@@ -1,11 +1,12 @@
 # AMC Knowledge Points API Documentation
 
 ## Authentication
-- Two authentication methods available:
+- Three authentication methods available:
   1. Basic Auth (username: `admin`, password: `password`)
   2. Google OAuth
+  3. Apple Sign-In
 
-- All endpoints except `/api/login` and `/api/auth/google*` require authentication
+- All endpoints except `/api/login`, `/api/auth/google*` and `/api/auth/apple*` require authentication
 
 ## Endpoints
 
@@ -13,6 +14,8 @@
 - `POST /api/login` - Basic Auth login endpoint
 - `GET /api/auth/google` - Initiate Google OAuth login
 - `GET /api/auth/google/callback` - Google OAuth callback (used internally)
+- `GET /api/auth/apple` - Initiate Apple Sign-In
+- `GET /api/auth/apple/callback` - Apple Sign-In callback (used internally)
 - `POST /api/logout` - Logout endpoint
 
 ### Knowledge Points
@@ -65,6 +68,16 @@
    - Authentication: None (handled by Stripe signature)
    - Handles payment events from Stripe
 
+## User Data Structure
+
+The users table stores:
+- `id`: Unique user ID
+- `provider`: Authentication provider ('google' or 'apple')
+- `provider_id`: Unique ID from provider
+- `email`: User's email address
+- `name`: User's full name (if available)
+- `created_at`: Timestamp of account creation
+
 ## Sample Requests
 
 ```bash
@@ -74,6 +87,9 @@ curl -u admin:password http://localhost:8888/api/knowledge/categories/count
 # Get category count (Google OAuth - after login)
 curl -H "Authorization: Bearer YOUR_GOOGLE_TOKEN" http://localhost:8888/api/knowledge/categories/count
 
+# Get category count (Apple Sign-In - after login)
+curl -H "Authorization: Bearer YOUR_APPLE_TOKEN" http://localhost:8888/api/knowledge/categories/count
+
 # Get knowledge points
 curl -u admin:password "http://localhost:8888/api/knowledge/points?category=geometry&subcategory=complex%20plane"
 
@@ -81,4 +97,3 @@ curl -u admin:password "http://localhost:8888/api/knowledge/points?category=geom
 curl -u admin:password -X POST http://localhost:8888/api/payment/create-intent \
   -H "Content-Type: application/json" \
   -d '{"amount": 19.99}'
-curl -u admin:password "http://localhost:8888/api/knowledge/points?category=geometry&subcategory=complex%20plane"
