@@ -1,0 +1,1590 @@
+[
+  {
+    "category": "algebra",
+    "subcategory": "mean, median, mode",
+    "title": "Mean/Average",
+    "description": "$$ \\text{Mean} = \\text{average of all terms} = \\frac{\\text{sum of all terms}}{\\text{number of terms}} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "mean, median, mode",
+    "title": "Mode",
+    "description": "$$ \\text{Mode} = \\text{Most common term(s)} $$\n\n**Remark**: There could be multiple modes. If the problem says \"unique mode\", it means that there is only one mode."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "mean, median, mode",
+    "title": "Median",
+    "description": "After arranging the numbers in increasing or decreasing order:\n- If number of terms is odd: \n  $$ \\text{Median} = \\text{middle number} $$\n- If number of terms is even: \n  $$ \\text{Median} = \\text{average of middle two numbers} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "mean, median, mode",
+    "title": "Harmonic Mean",
+    "description": "$$ \\text{Harmonic Mean of Numbers } a_1, a_2, \\ldots, a_n = \\frac{n}{\\frac{1}{a_1} + \\frac{1}{a_2} + \\cdots + \\frac{1}{a_n}} $$\n\nThis means the harmonic mean is: \n$$ \\frac{n}{\\text{sum of reciprocals of all } a_k} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "arithmetic sequences",
+    "title": "Arithmetic Sequence",
+    "description": "An arithmetic sequence is a sequence of numbers with the same difference between consecutive terms.\n\nExample: \n$$ 1, 4, 7, 10, 13, \\ldots, 40 $$ \nis an arithmetic sequence because there is always a difference of 3 between consecutive terms.\n\n**Remark**: Note that an arithmetic sequence can also have a negative common difference."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "arithmetic sequences",
+    "title": "Arithmetic Sequence Notation",
+    "description": "In general, the terms of an arithmetic sequence can be represented as: \n$$ a_1, a_2, a_3, \\ldots, a_n $$ \nwhere:\n- $ d $ is the common difference between consecutive terms\n- $ n $ is the number of terms"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "arithmetic sequences",
+    "title": "nth term in an Arithmetic Sequence",
+    "description": "$$ a_n = a_1 + (n - 1)d $$ \nwhich means: \n$$ \\text{nth term} = \\text{first term} + (\\text{number of terms} - 1) \\times \\text{common difference} $$\n\nWe also have: \n$$ a_n = a_m + (n - m)d $$ \nwhich means: \n$$ \\text{nth term} = \\text{mth term} + (\\text{number of terms} - m) \\times \\text{common difference} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "arithmetic sequences",
+    "title": "Number of Terms in an Arithmetic Sequence",
+    "description": "$$ n = \\frac{a_n - a_1}{d} + 1 $$ \nEssentially: \n$$ \\text{Number of Terms} = \\frac{\\text{Last Term} - \\text{First Term}}{\\text{Common Difference}} + 1 $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "arithmetic sequences",
+    "title": "Average of Terms in an Arithmetic Sequence",
+    "description": "$$ \\text{Average of Terms} = \\frac{a_1 + a_n}{2} $$ \nor \n$$ \\text{Average of Terms} = \\frac{a_1 + a_2 + \\cdots + a_n}{n} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "arithmetic sequences",
+    "title": "Sum of all Terms in an Arithmetic Sequence",
+    "description": "$$ S_n = \\frac{a_1 + a_n}{2} \\times n $$ \nwhich means: \n$$ \\text{Sum of All Terms} = \\text{Average of Terms} \\times \\text{Number of Terms} $$\n\nWe can also substitute $ a_n = a_1 + (n - 1)d $ to get: \n$$ S_n = \\frac{2a_1 + (n - 1)d}{2} \\times n $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "geometric sequences",
+    "title": "Geometric Sequence",
+    "description": "A geometric sequence is a sequence of numbers with the same ratio between consecutive terms.\n\nExample: \n$$ 1, 2, 4, 8, 16, 32, \\ldots, 1024 $$ \nis a geometric sequence because there is always a ratio of 2 between consecutive terms."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "geometric sequences",
+    "title": "Geometric Sequence Notation",
+    "description": "In general, the terms of a geometric sequence can be represented as: \n$$ g_1, g_2, g_3, \\ldots, g_n $$ \nwhere:\n- $ r $ is the common ratio between consecutive terms\n- $ n $ is the number of terms\n\n**Remark**: Note that a geometric sequence can also have a negative common ratio."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "geometric sequences",
+    "title": "nth term in a Geometric Sequence",
+    "description": "$$ g_n = g_1 \\cdot r^{n-1} $$ \nwhich means: \n$$ \\text{nth term} = \\text{first term} \\times (\\text{common ratio})^{\\text{number of terms}-1} $$\n\nA general form: \n$$ g_n = g_m \\cdot r^{(n-m)} $$ \nwhich means: \n$$ \\text{nth term} = \\text{mth term} \\times \\text{common ratio}^{(n-m)} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "geometric sequences",
+    "title": "Number of Terms in a Finite Geometric Sequence",
+    "description": "$$ n = \\log_r\\left(\\frac{g_n}{g_1}\\right) + 1 $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "geometric sequences",
+    "title": "Sum of all Terms in a Finite Geometric Sequence",
+    "description": "$$ S_n = g_1 \\cdot \\frac{1 - r^n}{1 - r} $$ \nwhich means: \n$$ \\text{Sum of All Terms} = \\text{First Term} \\times \\frac{1 - \\text{common ratio}^n}{1 - \\text{common ratio}} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "geometric sequences",
+    "title": "Sum of all Terms in an Infinite Geometric Sequence",
+    "description": "For $ -1 < r < 1 $: \n$$ S_\\infty = \\frac{g_1}{1 - r} $$\n\n**Remark**: The formula only works for $ |r| < 1 $ because if $ |r| \\geq 1 $ the sum will diverge."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "special series",
+    "title": "Sum of Numbers Formula",
+    "description": "$$ 1 + 2 + 3 + \\cdots + n = \\frac{n(n + 1)}{2} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "special series",
+    "title": "Sum of Odd Numbers Formula",
+    "description": "$$ 1 + 3 + 5 + \\cdots + (2n - 1) = n^2 $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "special series",
+    "title": "Sum of Even Numbers Formula",
+    "description": "$$ 2 + 4 + 6 + \\cdots + 2n = n(n + 1) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "special series",
+    "title": "Sum of Squares Formula",
+    "description": "$$ 1^2 + 2^2 + \\cdots + n^2 = \\frac{n(n + 1)(2n + 1)}{6} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "special series",
+    "title": "Sum of Cubes Formula",
+    "description": "$$ 1^3 + 2^3 + \\cdots + n^3 = \\left(\\frac{n(n + 1)}{2}\\right)^2 $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "telescoping",
+    "title": "Telescoping",
+    "description": "Expand the first few and last few terms, and cancel out any terms you see.\n\n**Remark**: Generally, whenever you have long expressions that seem hard to compute manually, telescoping is probably at play."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "telescoping",
+    "title": "Partial Fraction Decomposition",
+    "description": "Partial fraction decomposition is a telescoping technique where you split terms into multiple terms to allow cancellation."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "speed, distance, and time",
+    "title": "Speed, Distance, and Time Relationship",
+    "description": "$$ \\text{Distance} = \\text{Speed} \\times \\text{Time} $$ \nEquivalently: \n$$ \\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} $$ \n$$ \\text{Time} = \\frac{\\text{Distance}}{\\text{Speed}} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "speed, distance, and time",
+    "title": "Average Speed",
+    "description": "$$ \\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}} $$\n\n**Remark**: A common mistake is to assume average speed is the average of all speeds."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "work, rate, and time",
+    "title": "Work, Rate, and Time Relationship",
+    "description": "$$ \\text{Work} = \\text{Rate} \\times \\text{Time} $$ \nEquivalently: \n$$ \\text{Rate} = \\frac{\\\\text{Work}}{\\text{Time}} $$ \n$$ \\text{Time} = \\frac{\\\\text{Work}}{\\text{Rate}} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "system of equations",
+    "title": "System of Equations Word Problems",
+    "description": "Assign variables to the unknowns in the problem and solve them."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "system of equations",
+    "title": "Solving Systems of Equations",
+    "description": "Consider one or more of these methods:\n1. Substitution\n2. Elimination\n3. Diagonal Product Method (for 2 variable equations)\n4. Adding/Subtracting Equations\n5. Common factorization tricks\n6. Constructing Polynomials using Vieta's Formula\n7. Graphing\n8. Using Symmetry\n9. Creating geometric setups"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Discriminant",
+    "description": "In the quadratic formula, $ b^2 - 4ac $ is the discriminant:\n- If 0: quadratic has a double root\n- If positive: 2 different real roots\n- If negative: no real roots\n\n**Remark**: The quadratic can only have integer solutions if the discriminant is a perfect square."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Quadratic Formula",
+    "description": "The solutions to $ ax^2 + bx + c = 0 $ are: \n$$ x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Vieta's Formula For Quadratics",
+    "description": "For $ ax^2 + bx + c = 0 $:\n- Sum of roots: $ -\\frac{b}{a} $\n- Product of roots: $ \\frac{c}{a} $"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Vieta's Formula For Higher Degree Polynomials",
+    "description": "For $ a_nx^n + a_{n-1}x^{n-1} + \\cdots + a_0 = 0 $ with roots $ r_1, r_2, \\ldots, r_n $:\n- Sum of roots: $ -\\frac{a_{n-1}}{a_n} $\n- Sum of products of roots two at a time: $ \\frac{a_{n-2}}{a_n} $\n- And so on, alternating signs"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Rational Root Theorem",
+    "description": "For polynomial $ P(x) = a_nx^n + \\cdots + a_0 $ with integer coefficients, all rational roots $ \\frac{p}{q} $ must have:\n- $ p $ divides $ a_0 $\n- $ q $ divides $ a_n $"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Integer Root Theorem",
+    "description": "All integer roots must divide $ a_0 $."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Remainder Theorem",
+    "description": "The remainder when $ P(x) $ is divided by $ x - r $ is $ P(r) $."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Factor Theorem",
+    "description": "$ x - r $ divides $ P(x) $ if $ P(r) = 0 $."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Representation of Polynomial in terms of roots",
+    "description": "$$ P(x) = a_n(x - r_1)(x - r_2)\\cdots(x - r_n) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Fundamental Theorem of Algebra",
+    "description": "A polynomial of degree $ n $ has $ n $ complex roots (counting multiplicity)."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Conjugate Root Theorem",
+    "description": "If $ a + bi $ is a root of a real polynomial, then $ a - bi $ is also a root."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Conjugate Root Theorem for Irrational Roots",
+    "description": "If $ a + b\\sqrt{c} $ is a root of a rational polynomial, then $ a - b\\sqrt{c} $ is also a root."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Reciprocal Roots",
+    "description": "The polynomial $ a_0x^n + a_1x^{n-1} + \\cdots + a_n $ has roots $ \\frac{1}{r_1}, \\frac{1}{r_2}, \\ldots, \\frac{1}{r_n} $."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Roots That Are More or Less",
+    "description": "The polynomial $ a_n(x - k)^n + \\cdots + a_0 $ has roots $ r_1 + k, r_2 + k, \\ldots, r_n + k $."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Newton Sums",
+    "description": "For polynomial $ P(x) = a_nx^n + \\cdots + a_0 $ with roots $ r_1, r_2, \\ldots, r_n $, define $ S_k = r_1^k + r_2^k + \\cdots + r_n^k $, then:\n$$ a_nS_1 + a_{n-1} = 0 $$\n$$ a_nS_2 + a_{n-1}S_1 + 2a_{n-2} = 0 $$\nand so on."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Powers of x + 1/x",
+    "description": "If $ x + \\frac{1}{x} = a $, then:\n$$ x^2 + \\frac{1}{x^2} = a^2 - 2 $$\n$$ x^3 + \\frac{1}{x^3} = a^3 - 3a $$\n$$ x^4 + \\frac{1}{x^4} = (a^2 - 2)^2 - 2 $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Symmetric Polynomials",
+    "description": "A polynomial where opposite coefficients are equal."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "polynomials",
+    "title": "Solving Symmetric Polynomials of Even Degree",
+    "description": "Divide by $ x^{n/2} $, group terms, make substitution $ y = x + \\frac{1}{x} $, and solve."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "algebraic manipulations",
+    "title": "Exponent Rules",
+    "description": "$$ x^{-a} = \\frac{1}{x^a} $$\n$$ x^a \\times x^b = x^{a+b} $$\n$$ x^a \\div x^b = x^{a-b} $$\n$$ (x^a)^b = x^{ab} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "algebraic manipulations",
+    "title": "Difference of Squares",
+    "description": "$$ x^2 - y^2 = (x - y)(x + y) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "algebraic manipulations",
+    "title": "Binomial Square Expansions",
+    "description": "$$ (x + y)^2 = x^2 + 2xy + y^2 $$\n$$ (x - y)^2 = x^2 - 2xy + y^2 $$\n$$ (x + y + z)^2 = x^2 + y^2 + z^2 + 2(xy + yz + xz) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "algebraic manipulations",
+    "title": "Simon's Favorite Factoring Trick",
+    "description": "$$ xy + kx + jy + jk = (x + j)(y + k) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "algebraic manipulations",
+    "title": "Difference of Cubes",
+    "description": "$$ x^3 - y^3 = (x - y)(x^2 + xy + y^2) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "algebraic manipulations",
+    "title": "Sum of Cubes",
+    "description": "$$ x^3 + y^3 = (x + y)(x^2 - xy + y^2) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "algebraic manipulations",
+    "title": "nth power Factorizations",
+    "description": "Sum of odd powers: \n$$ x^{2n+1} + y^{2n+1} = (x + y)(x^{2n} - x^{2n-1}y + \\cdots - xy^{2n-1} + y^{2n}) $$\n\nDifference of powers: \n$$ x^n - y^n = (x - y)(x^{n-1} + x^{n-2}y + \\cdots + xy^{n-2} + y^{n-1}) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "algebraic manipulations",
+    "title": "Sophie Germain's Identity",
+    "description": "$$ x^4 + 4y^4 = (x^2 - 2xy + 2y^2)(x^2 + 2xy + 2y^2) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "floor and ceiling functions",
+    "title": "Floor and Ceiling Functions",
+    "description": "$$ \\lfloor x \\rfloor = \\text{Greatest integer less than or equal to } x $$\n$$ \\lceil x \\rceil = \\text{Smallest integer greater than or equal to } x $$\n$$ \\{x\\} = \\text{Fractional part of } x $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "inequalities",
+    "title": "Trivial Inequality",
+    "description": "For real $ x $, $ x^2 \\geq 0 $."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "inequalities",
+    "title": "Completing the Square",
+    "description": "For quadratic $ Q(x) = ax^2 + bx + c $:\n- If $ a > 0 $, minimum value is $ c - \\frac{b^2}{4a} $ at $ x = -\\frac{b}{2a} $\n- If $ a < 0 $, maximum value is $ c - \\frac{b^2}{4a} $ at $ x = -\\frac{b}{2a} $"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "inequalities",
+    "title": "AM-GM Inequality For 2 variables",
+    "description": "For non-negative reals $ a $ and $ b $: \n$$ \\frac{a + b}{2} \\geq \\sqrt{ab} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "inequalities",
+    "title": "AM-GM Inequality For More Variables",
+    "description": "For non-negative reals $ a_1, a_2, \\ldots, a_n $: \n$$ \\frac{a_1 + a_2 + \\cdots + a_n}{n} \\geq \\sqrt[n]{a_1 a_2 \\cdots a_n} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "inequalities",
+    "title": "Weighted AM-GM Inequality",
+    "description": "For non-negative reals $ a_i, c_i $: \n$$ \\frac{c_1 a_1 + \\cdots + c_n a_n}{c_1 + \\cdots + c_n} \\geq \\sqrt[c_1 + \\cdots + c_n]{a_1^{c_1} a_2^{c_2} \\cdots a_n^{c_n}} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "inequalities",
+    "title": "Cauchy-Schwarz Inequality",
+    "description": "For reals $ a_i $ and $ b_i $: \n$$ (a_1 b_1 + \\cdots + a_n b_n)^2 \\leq (a_1^2 + \\cdots + a_n^2)(b_1^2 + \\cdots + b_n^2) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "inequalities",
+    "title": "Titu's Lemma",
+    "description": "For reals $ a_i $ and $ b_i $: \n$$ \\frac{a_1^2}{b_1} + \\cdots + \\frac{a_n^2}{b_n} \\geq \\frac{(a_1 + \\cdots + a_n)^2}{b_1 + \\cdots + b_n} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "inequalities",
+    "title": "Techniques For Optimization Problems",
+    "description": "Steps to find maximum/minimum:\n1. Find another simple expression using inequalities\n2. Verify the equality case\n3. Simplify and solve"
+  },
+  {
+    "category": "numbers",
+    "subcategory": "primes",
+    "title": "Primes",
+    "description": "Numbers with exactly two distinct positive divisors: 1 and itself."
+  },
+  {
+    "category": "numbers",
+    "subcategory": "divisibility",
+    "title": "Number of Factors",
+    "description": "For $n = p_1^{e_1}p_2^{e_2}\\cdots p_k^{e_k}$:\n$$ \\text{Factor count} = (e_1+1)(e_2+1)\\cdots(e_k+1) $$"
+  },
+  {
+    "category": "numbers",
+    "subcategory": "gcd and lcm",
+    "title": "GCD",
+    "description": "Greatest common divisor of two integers."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "gcd and lcm",
+    "title": "LCM",
+    "description": "Least common multiple of two integers."
+  },
+  {
+    "category": "numbers",
+    "subcategory": "gcd and lcm",
+    "title": "GCD-LCM Relationship",
+    "description": "$$ \\gcd(a,b) \\times \\text{lcm}(a,b) = a \\times b $$"
+  },
+  {
+    "category": "numbers",
+    "subcategory": "gcd and lcm",
+    "title": "Euclidean Algorithm",
+    "description": "$$ \\gcd(a,b) = \\gcd(b, a \\bmod b) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "gcd and lcm",
+    "title": "Bezout's Identity",
+    "description": "For $ax + by = c$, solutions exist iff $\\gcd(a,b) \\mid c$."
+  },
+  {
+    "category": "numbers",
+    "subcategory": "modular arithmetic",
+    "title": "Modular Congruence",
+    "description": "$$ a \\equiv b \\pmod{m} \\iff m \\mid (a-b) $$"
+  },
+  {
+    "category": "numbers",
+    "subcategory": "modular arithmetic",
+    "title": "Euler's Totient Function",
+    "description": "For $n = p_1^{e_1}p_2^{e_2}\\cdots p_k^{e_k}$:\n$$ \\phi(n) = n \\prod_{i=1}^k \\left(1 - \\frac{1}{p_i}\\right) $$"
+  },
+  {
+    "category": "numbers",
+    "subcategory": "modular arithmetic",
+    "title": "Euler's Theorem",
+    "description": "If $\\gcd(a,n)=1$:\n$$ a^{\\phi(n)} \\equiv 1 \\pmod{n} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "modular arithmetic",
+    "title": "Fermat's Little Theorem",
+    "description": "For prime $p$ and $\\gcd(a,p)=1$:\n$$ a^{p-1} \\equiv 1 \\pmod{p} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "modular arithmetic",
+    "title": "Wilson's Theorem",
+    "description": "For prime $p$:\n$$ (p-1)! \\equiv -1 \\pmod{p} $$"
+  },
+  {
+    "category": "numbers",
+    "subcategory": "modular arithmetic",
+    "title": "Chinese Remainder Theorem",
+    "description": "For pairwise coprime $n_i$, the system:\n$$ x \\equiv a_i \\pmod{n_i} $$\nhas a unique solution modulo $\\prod n_i$."
+  },
+  {
+    "category": "numbers",
+    "subcategory": "number bases",
+    "title": "Bases",
+    "description": "Number in base $b$: $\\sum_{k=0}^n a_k b^k$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "chicken mcnugget",
+    "title": "Chicken McNugget Theorem",
+    "description": "For coprime $a,b$, largest non-representable number is $ab-a-b$."
+  },
+  {
+    "category": "numbers",
+    "subcategory": "p-adic valuation",
+    "title": "p-adic Valuation",
+    "description": "$v_p(n)$ = exponent of $p$ in $n$'s factorization."
+  },
+  {
+    "category": "numbers",
+    "subcategory": "p-adic valuation",
+    "title": "LTE for odd primes",
+    "description": "If $a \\equiv b \\not\\equiv 0 \\pmod{p}$:\n$$ v_p(a^n - b^n) = v_p(a-b) + v_p(n) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "p-adic valuation",
+    "title": "LTE for 2",
+    "description": "$$ v_2(a^n - b^n) = v_2(a^2 - b^2) + v_2(n) - 1 $$"
+  },
+  {
+    "category": "numbers",
+    "subcategory": "p-adic valuation",
+    "title": "Legendre's Formula",
+    "description": "$$ v_p(n!) = \\sum_{k=1}^\\infty \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "factorials",
+    "title": "Factorial",
+    "description": "$$ n! = n \\times (n-1) \\times \\cdots \\times 1 $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "factorials",
+    "title": "Factorials in Combinatorics",
+    "description": "- Linear arrangements: $$ n! $$\n- Circular arrangements (rotations identical): $$ (n-1)! $$\n- Circular arrangements (rotations and reflections identical): $$ \\frac{(n-1)!}{2} $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "combinations",
+    "title": "Combination",
+    "description": "Selection where order doesn't matter."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "combinations",
+    "title": "Combinations Formula",
+    "description": "$$ \\binom{n}{k} = \\frac{n!}{k!(n-k)!} = \\frac{n^{\\underline{k}}}{k!} $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "permutations",
+    "title": "Permutation",
+    "description": "Arrangement where order matters."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "permutations",
+    "title": "Permutations Formula",
+    "description": "$$ P(n,k) = \\frac{n!}{(n-k)!} $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "subsets",
+    "title": "Subsets",
+    "description": "Number of subsets of an n-element set: $$ 2^n $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "counting techniques",
+    "title": "Complementary Counting",
+    "description": "Count total cases minus undesired cases."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "counting techniques",
+    "title": "Overcounting",
+    "description": "Count more than needed then adjust."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "counting techniques",
+    "title": "Casework",
+    "description": "Divide problem into cases and sum."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "word rearrangements",
+    "title": "Word Rearrangements",
+    "description": "$$ \\frac{n!}{d_1!d_2!\\cdots d_k!} $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "grid counting",
+    "title": "Rectangles in Grid",
+    "description": "$$ \\binom{m+1}{2} \\times \\binom{n+1}{2} $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "stars and bars",
+    "title": "Stars and Bars",
+    "description": "$$ \\binom{n+k-1}{n} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "binomial theorem",
+    "title": "Binomial Theorem",
+    "description": "$$ (x+y)^n = \\sum_{k=0}^n \\binom{n}{k}x^{n-k}y^k $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "binomial identities",
+    "title": "Binomial Identity",
+    "description": "$$ \\sum_{k=0}^n \\binom{n}{k} = 2^n $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "binomial identities",
+    "title": "Vandermonde's Identity",
+    "description": "$$ \\sum_{k=0}^r \\binom{m}{k}\\binom{n}{r-k} = \\binom{m+n}{r} $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "binomial identities",
+    "title": "Pascal's Identity",
+    "description": "$$ \\binom{n}{k} + \\binom{n}{k+1} = \\binom{n+1}{k+1} $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "binomial identities",
+    "title": "Hockey Stick Identity",
+    "description": "$$ \\sum_{i=k}^n \\binom{i}{k} = \\binom{n+1}{k+1} $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "pigeonhole principle",
+    "title": "Pigeonhole Principle",
+    "description": "With $nk+1$ objects in $k$ boxes, at least one box has $n+1$ objects."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "probability",
+    "title": "Probability",
+    "description": "$$ P(E) = \\frac{\\text{Desired Outcomes}}{\\text{Total Outcomes}} $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "probability",
+    "title": "Expected Value",
+    "description": "$$ E[X] = \\sum x_i P(x_i) $$"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "expectation",
+    "title": "Linearity of Expectation",
+    "description": "The expected value of the sum of random variables is equal to the sum of their expected values.",
+    "formula": "E\\left[\\sum X_i\\right] = \\sum E[X_i]"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "geometric probability",
+    "title": "Geometric Probability",
+    "description": "Probability via geometric measures (length/area/volume)."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "inclusion-exclusion",
+    "title": "PIE for 2 Sets",
+    "description": "Principle of Inclusion-Exclusion for two sets.",
+    "formula": "|A \\cup B| = |A| + |B| - |A \\cap B|"
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "inclusion-exclusion",
+    "title": "PIE for 3 Sets",
+    "description": "Principle of Inclusion-Exclusion for three sets.",
+    "formula": "|A \\cup B \\cup C| = |A| + |B| + |C| - |A \\cap B| - |A \\cap C| - |B \\cap C| + |A \\cap B \\cap C|"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "bijection",
+    "title": "Bijection",
+    "description": "One-to-one correspondence between sets."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "recursion",
+    "title": "Recursion",
+    "description": "Solve via base cases and recurrence relations."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "states",
+    "title": "States",
+    "description": "Model probabilities via state transitions."
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Using base and height",
+    "description": "Area of a triangle using base and height.",
+    "formula": "\\text{Area} = \\frac{1}{2}bh"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Heron's Formula",
+    "description": "Area of a triangle using its side lengths.",
+    "formula": "\\text{Area} = \\sqrt{s(s-a)(s-b)(s-c)} \\quad \\text{where } s = \\frac{a+b+c}{2}"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "In-radius",
+    "description": "Radius of inscribed circle in a triangle."
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Using inradius",
+    "description": "Area of a triangle using its inradius.",
+    "formula": "\\text{Area} = rs"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Circumradius",
+    "description": "Radius of circumscribed circle around a triangle."
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Using circumradius",
+    "description": "Area of a triangle using its circumradius.",
+    "formula": "\\text{Area} = \\frac{abc}{4R}"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Using Trigonometry",
+    "description": "Area of a triangle using two sides and included angle.",
+    "formula": "\\text{Area} = \\frac{1}{2}ab\\sin C"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "polygons",
+    "title": "Pick's Theorem",
+    "description": "Area of a simple polygon with integer vertex coordinates.",
+    "formula": "\\text{Area} = i + \\frac{b}{2} - 1"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "polygons",
+    "title": "Shoelace Theorem",
+    "description": "Area of a polygon given its vertices.",
+    "formula": "For vertices $(x_1,y_1),\\ldots,(x_n,y_n)$: $$ \\text{Area} = \\frac{1}{2}\\left|\\sum_{i=1}^n (x_iy_{i+1} - x_{i+1}y_i)\\right|"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Equilateral Triangle",
+    "description": "Properties of an equilateral triangle.",
+    "formula": "$$ \\text{Height} = \\frac{\\sqrt{3}}{2}a $$ $$ \\text{Area} = \\frac{\\sqrt{3}}{4}a^2 $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "45-45-90 Triangle",
+    "description": "Properties of a 45-45-90 right triangle.",
+    "formula": "$$ \\text{Hypotenuse} = a\\sqrt{2} $$ $$ \\text{Area} = \\frac{1}{2}a^2 $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "30-60-90 Triangle",
+    "description": "Properties of a 30-60-90 right triangle.",
+    "formula": "$$ \\text{Long leg} = a\\sqrt{3} $$ $$ \\text{Hypotenuse} = 2a $$ $$ \\text{Area} = \\frac{\\sqrt{3}}{2}a^2 $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Pythagorean Theorem",
+    "description": "Relation between sides of a right triangle.",
+    "formula": "c^2 = a^2 + b^2"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Special Properties",
+    "description": "Special property relating lengths in a triangle.",
+    "formula": "BD = \\sqrt{\\frac{AB \\cdot BC}{AC}}"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Angle Bisector Theorem",
+    "description": "Relation created by an angle bisector in a triangle.",
+    "formula": "\\frac{AB}{BD} = \\frac{AC}{CD}"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Viviani's Theorem",
+    "description": "Sum of distances from interior point to sides of equilateral triangle.",
+    "formula": "For equilateral triangle ABC and point P inside: $$ PQ + PR + PS = h $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "van Schooten's theorem",
+    "description": "Relation for point on minor arc of equilateral triangle.",
+    "formula": "For point P on minor arc BC: $$ PA = PB + PC $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "quadrilaterals",
+    "title": "Square",
+    "description": "Properties of a square.",
+    "formula": "$$ \\text{Area} = s^2 $$ $$ \\text{Perimeter} = 4s $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "quadrilaterals",
+    "title": "Rectangle",
+    "description": "Properties of a rectangle.",
+    "formula": "$$ \\text{Area} = bh $$ $$ \\text{Perimeter} = 2(b+h) $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "quadrilaterals",
+    "title": "British Flag Theorem",
+    "description": "Relation for point inside rectangle.",
+    "formula": "PA^2 + PC^2 = PB^2 + PD^2"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "quadrilaterals",
+    "title": "Rhombus",
+    "description": "Area of a rhombus using diagonals.",
+    "formula": "\\text{Area} = \\frac{1}{2}d_1d_2"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "quadrilaterals",
+    "title": "Parallelogram",
+    "description": "Area of a parallelogram.",
+    "formula": "\\text{Area} = bh"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "quadrilaterals",
+    "title": "Trapezoid",
+    "description": "Area of a trapezoid.",
+    "formula": "\\text{Area} = \\frac{b_1+b_2}{2}h"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "circles",
+    "title": "Circle",
+    "description": "Properties of a circle.",
+    "formula": "$$ \\text{Area} = \\pi r^2 $$ $$ \\text{Circumference} = 2\\pi r $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "circles",
+    "title": "Inscribed Arc Theorem",
+    "description": "Relation between central angle and inscribed angle.",
+    "formula": "\\angle AOB = 2\\angle ACB"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "circles",
+    "title": "Chord Properties",
+    "description": "Perpendicular bisector of chord passes through center."
+  },
+  {
+    "category": "geometry",
+    "subcategory": "circles",
+    "title": "Angle Between Chords",
+    "description": "Angle formed by two intersecting chords.",
+    "formula": "\\angle APC = \\frac{\\overset{\\frown}{BD} - \\overset{\\frown}{AC}}{2}"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "circles",
+    "title": "Intersecting Chords",
+    "description": "Angle formed by two chords intersecting at point.",
+    "formula": "\\angle BPC = \\frac{\\overset{\\frown}{BC} + \\overset{\\frown}{AD}}{2}"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "circles",
+    "title": "Power of Point - Tangents",
+    "description": "Equal tangent lengths from external point.",
+    "formula": "PT = PS"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "circles",
+    "title": "Power of Point - Secants",
+    "description": "Power of point theorem for two secants.",
+    "formula": "PA \\cdot PB = PC \\cdot PD"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "circles",
+    "title": "Power of Point - Mixed",
+    "description": "Power of point theorem for secant and tangent.",
+    "formula": "PA \\cdot PB = PT^2"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "quadrilaterals",
+    "title": "Tangential Quadrilateral",
+    "description": "Property of quadrilateral with incircle.",
+    "formula": "AB + CD = AD + BC"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Carnot's Theorem",
+    "description": "Relation in triangle between distances and radii.",
+    "formula": "OP + OQ + OR = R + r"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "polygons",
+    "title": "Polygon Angles",
+    "description": "Sum of interior angles of a polygon.",
+    "formula": "\\text{Sum of interior angles} = (n-2)\\times 180^\\circ"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "quadrilaterals",
+    "title": "Cyclic Quadrilateral",
+    "description": "Property of quadrilateral inscribed in circle.",
+    "formula": "\\angle A + \\angle C = \\angle B + \\angle D = 180^\\circ"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "quadrilaterals",
+    "title": "Ptolemy's Theorem",
+    "description": "Relation between sides and diagonals of cyclic quadrilateral.",
+    "formula": "AC \\cdot BD = AB \\cdot CD + AD \\cdot BC"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "quadrilaterals",
+    "title": "Brahmagupta's Formula",
+    "description": "Area of cyclic quadrilateral.",
+    "formula": "\\text{Area} = \\sqrt{(s-a)(s-b)(s-c)(s-d)}"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "solids",
+    "title": "Cube",
+    "description": "Properties of a cube.",
+    "formula": "$$ V = a^3 $$ $$ SA = 6a^2 $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "solids",
+    "title": "Rectangular Prism",
+    "description": "Properties of a rectangular prism.",
+    "formula": "$$ V = lwh $$ $$ SA = 2(lw + lh + wh) $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "solids",
+    "title": "Cylinder",
+    "description": "Properties of a cylinder.",
+    "formula": "$$ V = \\pi r^2h $$ $$ SA = 2\\pi r(r + h) $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "solids",
+    "title": "Cone",
+    "description": "Volume of a cone.",
+    "formula": "V = \\frac{1}{3}\\pi r^2h"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "solids",
+    "title": "Sphere",
+    "description": "Properties of a sphere.",
+    "formula": "$$ V = \\frac{4}{3}\\pi r^3 $$ $$ SA = 4\\pi r^2 $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "polyhedra",
+    "title": "Euler's Polyhedron Formula",
+    "description": "Relation between vertices, edges and faces of convex polyhedron.",
+    "formula": "V - E + F = 2"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Ceva's Theorem",
+    "description": "Condition for concurrent cevians in a triangle.",
+    "formula": "\\frac{BD}{DC} \\cdot \\frac{CE}{EA} \\cdot \\frac{AF}{FB} = 1"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Menelaus's Theorem",
+    "description": "Relation for collinear points on triangle sides.",
+    "formula": "\\frac{PB}{CP} \\cdot \\frac{QC}{QA} \\cdot \\frac{AR}{RB} = 1"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Stewart's Theorem",
+    "description": "Relation between lengths in triangle with cevian.",
+    "formula": "man + dad = bmb + cnc"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "triangles",
+    "title": "Euler's Geometry Theorem",
+    "description": "Relation between distance of circumcenter and incenter.",
+    "formula": "d^2 = R(R - 2r)"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "lines",
+    "title": "Slope",
+    "description": "Slope of line between two points.",
+    "formula": "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "distance",
+    "title": "Distance Formula",
+    "description": "Distance between two points.",
+    "formula": "d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "distance",
+    "title": "Point to Line Distance",
+    "description": "Distance from point to line.",
+    "formula": "d = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "circles",
+    "title": "Circle Equation",
+    "description": "Equation of circle with given center and radius.",
+    "formula": "(x-a)^2 + (y-b)^2 = r^2"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "conic sections",
+    "title": "Ellipse Equation",
+    "description": "Standard equation of ellipse centered at origin.",
+    "formula": "\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "conic sections",
+    "title": "Hyperbola Equation",
+    "description": "Standard equation of hyperbola centered at origin.",
+    "formula": "\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "basic identities",
+    "title": "Trigonometric Identities",
+    "description": "Basic trigonometric ratios.",
+    "formula": "$$ \\sin(a) = \\frac{\\text{Opposite}}{\\text{Hypotenuse}} $$ $$ \\cos(a) = \\frac{\\text{Adjacent}}{\\text{Hypotenuse}} $$ $$ \\tan(a) = \\frac{\\text{Opposite}}{\\text{Adjacent}} = \\frac{\\sin(a)}{\\cos(a)} $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "mnemonics",
+    "title": "SOHCAHTOA",
+    "description": "Mnemonic: SOH (Sin=Opposite/Hypotenuse), CAH (Cos=Adjacent/Hypotenuse), TOA (Tan=Opposite/Adjacent)"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "reciprocal identities",
+    "title": "More Trigonometric Identities",
+    "description": "Reciprocal trigonometric functions.",
+    "formula": "$$ \\csc(a) = \\frac{\\text{Hypotenuse}}{\\text{Opposite}} = \\frac{1}{\\sin(a)} $$ $$ \\sec(a) = \\frac{\\text{Hypotenuse}}{\\text{Adjacent}} = \\frac{1}{\\cos(a)} $$ $$ \\cot(a) = \\frac{\\text{Adjacent}}{\\text{Opposite}} = \\frac{1}{\\tan(a)} = \\frac{\\cos(a)}{\\sin(a)} $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "unit circle",
+    "title": "Unit Circle Identities",
+    "description": "Symmetry properties of trigonometric functions.",
+    "formula": "$$ \\sin(-a) = -\\sin(a) \\quad \\sin(a) = \\sin(180^\\circ - a) $$ $$ \\cos(a) = \\cos(-a) \\quad \\cos(a) = -\\cos(180^\\circ - a) $$ $$ \\tan(a) = -\\tan(180^\\circ - a) \\quad \\tan(-a) = -\\tan(a) $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "area",
+    "title": "Area of a Triangle using trigonometry",
+    "description": "Area using two sides and included angle.",
+    "formula": "For triangle with sides $a,b$ and included angle $C$: $$ \\text{Area} = \\frac{1}{2}ab\\sin(C) $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "laws",
+    "title": "Law of Sines",
+    "description": "Relation between sides and angles of triangle.",
+    "formula": "\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "laws",
+    "title": "Law of Cosines",
+    "description": "Generalization of Pythagorean theorem.",
+    "formula": "c^2 = a^2 + b^2 - 2ab\\cos(C)"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "pythagorean identities",
+    "title": "Pythagorean Identities",
+    "description": "Fundamental trigonometric identities.",
+    "formula": "$$ \\sin^2(a) + \\cos^2(a) = 1 $$ $$ \\tan^2(a) + 1 = \\sec^2(a) $$ $$ \\cot^2(a) + 1 = \\csc^2(a) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "double angle",
+    "title": "Double Angle Identities",
+    "description": "Identities for double angles.",
+    "formula": "$$ \\sin(2a) = 2\\sin(a)\\cos(a) $$ $$ \\cos(2a) = \\cos^2(a) - \\sin^2(a) = 2\\cos^2(a) - 1 = 1 - 2\\sin^2(a) $$ $$ \\tan(2a) = \\frac{2\\tan(a)}{1 - \\tan^2(a)} $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "angle sum",
+    "title": "Addition and Subtraction Identities",
+    "description": "Identities for sum/difference of angles.",
+    "formula": "$$ \\sin(a \\pm b) = \\sin(a)\\cos(b) \\pm \\cos(a)\\sin(b) $$ $$ \\cos(a \\pm b) = \\cos(a)\\cos(b) \\mp \\sin(a)\\sin(b) $$ $$ \\tan(a \\pm b) = \\frac{\\tan(a) \\pm \\tan(b)}{1 \\mp \\tan(a)\\tan(b)} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "half angle",
+    "title": "Half Angle Identities",
+    "description": "Identities for half angles.",
+    "formula": "$$ \\sin\\left(\\frac{a}{2}\\right) = \\pm\\sqrt{\\frac{1 - \\cos(a)}{2}} $$ $$ \\cos\\left(\\frac{a}{2}\\right) = \\pm\\sqrt{\\frac{1 + \\cos(a)}{2}} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "sum to product",
+    "title": "Sum to Product Identities",
+    "description": "Converting sums to products.",
+    "formula": "$$ \\sin(a) \\pm \\sin(b) = 2\\sin\\left(\\frac{a \\pm b}{2}\\right)\\cos\\left(\\frac{a \\mp b}{2}\\right) $$ $$ \\cos(a) + \\cos(b) = 2\\cos\\left(\\frac{a + b}{2}\\right)\\cos\\left(\\frac{a - b}{2}\\right) $$ $$ \\cos(a) - \\cos(b) = -2\\sin\\left(\\frac{a - b}{2}\\right)\\sin\\left(\\frac{a + b}{2}\\right) $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "product to sum",
+    "title": "Product to Sum Identities",
+    "description": "Converting products to sums.",
+    "formula": "$$ \\sin(a)\\sin(b) = \\frac{1}{2}[\\cos(a-b) - \\cos(a+b)] $$ $$ \\cos(a)\\cos(b) = \\frac{1}{2}[\\cos(a-b) + \\cos(a+b)] $$ $$ \\sin(a)\\cos(b) = \\frac{1}{2}[\\sin(a+b) + \\sin(a-b)] $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "periodicity",
+    "title": "Periodic Function",
+    "description": "Trigonometric functions have period $2\\pi$.",
+    "formula": "$$ \\text{Period}(\\sin) = \\text{Period}(\\cos) = \\text{Period}(\\tan) = 2\\pi $$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "graphs",
+    "title": "Sine Graph",
+    "description": "Graphical representation of $y = \\sin(x)$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "graphs",
+    "title": "Cosine Graph",
+    "description": "Graphical representation of $y = \\cos(x)$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "graphs",
+    "title": "Tan Graph",
+    "description": "Graphical representation of $y = \\tan(x)$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "evaluation",
+    "title": "Evaluation Techniques",
+    "description": "Trigonometric expressions can be evaluated by: 1. Telescoping series 2. Clever identity substitutions 3. Complex number substitutions"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "definition",
+    "title": "Logarithm Definition",
+    "description": "A logarithm is the power to which a number must be raised in order to get some other number.",
+    "formula": "a = \\log_b n"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "basic",
+    "title": "Logarithm Conversion",
+    "description": "Conversion between logarithmic and exponential forms.",
+    "formula": "\\log_x y = a \\implies x^a = y"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "properties",
+    "title": "Logarithm Properties",
+    "description": "Fundamental properties of logarithms.",
+    "formula": "1. $$ \\log_a a^r = r $$ 2. $$ \\log_a (bc) = \\log_a b + \\log_a c $$ 3. $$ \\log_a \\left(\\frac{b}{c}\\right) = \\log_a b - \\log_a c $$ 4. $$ \\log_a b^c = c \\log_a b $$ 5. $$ \\frac{\\log_a c}{\\log_a b} = \\log_b c $$ 6. $$ \\log_a b \\cdot \\log_b c = \\log_a c $$ 7. $$ \\log_b a = \\frac{1}{\\log_a b} $$ 8. $$ \\log_b a = \\frac{\\log_c a}{\\log_c b} = \\frac{\\log_d a}{\\log_d b} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "remarks",
+    "title": "Base Change Formula",
+    "description": "This last formula is known as the \"Base Change Formula\" and is the most useful of them all. Often times in logarithm problems you can just expand out your expression in terms of this formula and simplify the expression to get the answer."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "remarks",
+    "title": "Importance of Formulas",
+    "description": "These formulas are extremely important for working with logarithms and should definitely be memorized."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "remarks",
+    "title": "Verification Example",
+    "description": "If you ever forget which way the sign of these logarithms are, you can just try a small example like $\\log_{10} 100 + \\log_{10} 1000 = \\log_{10} 100000$ so from here for example you could figure out the sum of logarithms identity."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "additional",
+    "title": "Additional Logarithm Properties",
+    "description": "Less common but useful logarithm properties.",
+    "formula": "1. $$ \\log_{a^m} a^n = \\frac{n}{m} $$ 2. $$ \\log_a \\left(\\frac{1}{b}\\right) = -\\log_a b $$ 3. $$ \\log_{1/a} b = -\\log_a b $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "remarks",
+    "title": "Additional Properties Note",
+    "description": "These formulas are less important and aren't necessary for most logarithm problems, but still good to know."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Definition of Complex Number",
+    "description": "A complex number is a number that can be expressed in the form $a + bi$, where $a$ and $b$ are real numbers, and $i$ represents the \"imaginary unit\". $a$ is the real part of our number, and $bi$ is the imaginary part. Complex numbers are often represented by the variable $z$."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Definition of Imaginary Unit",
+    "description": "$$ i = \\sqrt{-1}, \\quad i^2 = -1, \\quad i^3 = -i, \\quad i^4 = 1 $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Powers of $i$",
+    "description": "Powers of $i$ cycle every 4 terms, so: $$ i^{4n} = i^4 = 1, \\quad i^{4n+1} = i = \\sqrt{-1}, \\quad i^{4n+2} = i^2 = -1, \\quad i^{4n+3} = i^3 = -i $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Adding Complex Numbers",
+    "description": "$$ (a + bi) + (c + di) = (a + c) + (b + d)i $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Subtracting Complex Numbers",
+    "description": "$$ (a + bi) - (c + di) = (a - c) + (b - d)i $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Multiplying Complex Numbers",
+    "description": "$$ (a + bi) \\cdot (c + di) = (ac - bd) + (bc + ad)i $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Real and Imaginary Parts",
+    "description": "The imaginary part of a complex number $a + bi$ is $b$ and the real part is $a$."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Imaginary Part Clarification",
+    "description": "The imaginary part does not include a factor of $i$."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Complex Conjugate",
+    "description": "A complex conjugate is found by flipping the sign of the imaginary part of complex number, and is represented as $\\overline{z}$."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Finding Conjugates",
+    "description": "$$ \\overline{a + bi} = a - bi $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Multiplying Complex Numbers with their Conjugates",
+    "description": "$$ (a + bi)(a - bi) = a^2 + b^2 $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Polynomial Roots",
+    "description": "A polynomial of degree $n$ has $n$ roots, and these roots may be complex. For binomials, if our discriminant is negative we have complex roots."
+  },
+  {
+    "category": "geometry",
+    "subcategory": "complex plane",
+    "title": "Complex Plane Representation",
+    "description": "A complex number can also be represented geometrically by expressing $a + bi$ as $(a, b)$ on the Complex plane. The x-axis represents the Real axis and the y-axis represents the Imaginary axis."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Magnitude of a Complex Number",
+    "description": "The magnitude of a complex number is represented by $|z|$, and is the distance of a complex number $(a, b)$ from the origin."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Magnitude Formula",
+    "description": "$$ |z| = |a + bi| = \\sqrt{a^2 + b^2} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Argument of a Complex Number",
+    "description": "The angle that the positive real axis makes with the ray that connects the origin with a complex number is called the argument of that complex number and is represented by $\\theta$."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Argument Formula",
+    "description": "The argument $\\theta$ of a complex number $a + bi$ is: $$ \\tan \\theta = \\frac{b}{a} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Modulus of a Complex Number",
+    "description": "The distance between $0$ and a complex number is sometimes called the modulus of that complex number and is represented by $r$."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Modulus Formula",
+    "description": "The modulus $r$ of a complex number $a + bi$ is: $$ r = |a + bi| = \\sqrt{a^2 + b^2} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Polar Form",
+    "description": "Polar form is another way to represent a complex number based on its modulus $r$ and argument $\\theta$."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Polar Form Representation",
+    "description": "$$ z = a + bi = r(\\cos \\theta + i \\sin \\theta) = r \\operatorname{cis} \\theta $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "cis Notation",
+    "description": "$\\operatorname{cis} \\theta$ is just short for $\\cos \\theta + i \\sin \\theta$"
+  },
+  {
+    "category": "geometry",
+    "subcategory": "complex plane",
+    "title": "Trigonometric Ratios in Polar Form",
+    "description": "Trigonometric ratios tell us that $\\cos \\theta = \\frac{a}{r}$ and $\\sin \\theta = \\frac{b}{r}$, which we can rearrange to see that $r \\cos \\theta = a$ and $r \\sin \\theta = b$."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Euler's Formula",
+    "description": "Euler's Formula tells us that: $$ \\cos \\theta + i \\sin \\theta = e^{i\\theta} $$ which tells us that: $$ z = a + bi = r(\\cos \\theta + i \\sin \\theta) = re^{i\\theta} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Euler's Identity",
+    "description": "Euler's Identity is a special case of Euler's Formula and tells us that: $$ e^{\\pi i} = -1 $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "De Moivre's Theorem",
+    "description": "For a complex number $z = re^{i\\theta}$ and a real number $n$: $$ z^n = (re^{i\\theta})^n = r^n[\\cos(n\\theta) + i \\sin(n\\theta)] $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Application of De Moivre's Theorem",
+    "description": "We can use this to evaluate expressions like $(3 + 2i)^8$ much easier because we just convert to polar form and apply De Moivre's Theorem."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Usefulness of De Moivre's Theorem",
+    "description": "DeMoivre's Theorem is very useful when dealing with complex numbers and exponents."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex plane",
+    "title": "Rotating a Point",
+    "description": "To rotate a point $\\theta$ radians counterclockwise, convert a coordinate to its corresponding complex number and multiply it by $e^{i\\theta}$."
+  },
+  {
+    "category": "geometry",
+    "subcategory": "complex plane",
+    "title": "Complex Numbers in Geometry",
+    "description": "Complex numbers and their relations to circles makes them easy to work with for many geometry problems, especially when dealing with polygons such as equilateral triangles or squares."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Roots of Unity",
+    "description": "Roots of unity are the complex solutions to an equation $x^n = 1$, for some positive integer $n$. There will always be $n$ solutions to $x^n = 1$."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Roots of Unity Formula",
+    "description": "The set of the $n$th roots of unity is: $$ e^{2k\\pi i/n} \\quad \\text{for} \\quad k \\in \\{1, 2, \\ldots, n\\} $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Sin and Cos in Terms of Complex Numbers",
+    "description": "$$ \\sin \\theta = \\frac{e^{i\\pi} + e^{i(180-\\pi)}}{2i} $$ $$ \\cos \\theta = \\frac{e^{i\\pi} + e^{i(-\\pi)}}{2} $$ $$ \\tan \\theta = \\frac{e^{i\\pi} + e^{i(180-\\pi)}}{e^{i\\pi} + e^{i(-\\pi)}} i $$"
+  },
+  {
+    "category": "algebra",
+    "subcategory": "complex numbers",
+    "title": "Trigonometric Substitutions",
+    "description": "By using these substitutions, we can bash out the value of trigonometric expressions easily without clever manipulation of trigonometric identities."
+  },
+  {
+    "category": "problem solving",
+    "subcategory": "meta-solving",
+    "title": "Meta-Solving Definition",
+    "description": "Meta-solving is finding the answer to a problem without actually solving it."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "meta-solving",
+    "title": "Meta-Solving Techniques",
+    "description": "These techniques may not work for all problems. These techniques are especially useful when the problem provides answer choices."
+  },
+  {
+    "category": "problem solving",
+    "subcategory": "meta-solving",
+    "title": "Meta-Solving Warning",
+    "description": "Don't get too carried away with these techniques to the point where you don't even try to solve the problem legitimately."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "meta-solving",
+    "title": "Engineering Induction",
+    "description": "Engineering Induction is the process of trying and finding the value to small cases and assuming it's true for larger ones."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "meta-solving",
+    "title": "Application of Engineering Induction",
+    "description": "We can try to apply engineering induction when we see the values in the problem seem hard/impossible to compute."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "meta-solving",
+    "title": "Looking for Unique Properties",
+    "description": "Rather than computing the exact answer, we can compute unique properties of your answer choices to eliminate options."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "meta-solving",
+    "title": "Unique Properties in Combinatorics",
+    "description": "These properties are especially useful in combinatorics problems as you can easily find numbers you have to multiply with each other to get your answer."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "meta-solving",
+    "title": "Odd One Out",
+    "description": "Look for the option choices that are the \"odd one out\" or that are different from all others."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "meta-solving",
+    "title": "Trying All Option Choices",
+    "description": "In some problems, you can try all the option choices into the conditions in the problem."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "meta-solving",
+    "title": "Elimination of Option Choices",
+    "description": "You can usually eliminate option choices based on unique properties or how large/small the number must be."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "meta-solving",
+    "title": "Guessing Strategy",
+    "description": "We would recommend guessing ONLY if you can narrow it to 2 or 3 option choices."
+  },
+  {
+    "category": "geometry",
+    "subcategory": "meta-solving",
+    "title": "Estimation of Answer",
+    "description": "Often times in problems (especially geometry) you can easily find an approximate answer."
+  },
+  {
+    "category": "problem solving",
+    "subcategory": "meta-solving",
+    "title": "Using Freedom in Problems",
+    "description": "Assuming facts when you have freedom in the problem statement can be very useful."
+  },
+  {
+    "category": "problem solving",
+    "subcategory": "meta-solving",
+    "title": "Warning About Assumptions",
+    "description": "Make sure not to assume false information! Be very careful that your assumption can be true."
+  },
+  {
+    "category": "numbers",
+    "subcategory": "error prevention",
+    "title": "Avoiding Arithmetic Errors",
+    "description": "A good way to avoid arithmetic errors is to do your computation 2 ways and be more organized."
+  },
+  {
+    "category": "problem solving",
+    "subcategory": "error prevention",
+    "title": "Avoiding Mathematical Errors",
+    "description": "Do your work neatly, don't skip steps, and check your work."
+  },
+  {
+    "category": "problem solving",
+    "subcategory": "error prevention",
+    "title": "Avoid Reading Errors",
+    "description": "Reading the problem wrong is one of the most common mistakes."
+  },
+  {
+    "category": "problem solving",
+    "subcategory": "error prevention",
+    "title": "Avoid Missing a Final Step Errors",
+    "description": "Sometimes you might forget an important step at the end."
+  },
+  {
+    "category": "algebra",
+    "subcategory": "error prevention",
+    "title": "Common Reading Mistake",
+    "description": "A very common reading mistake is getting confused between non-negative and positive."
+  },
+  {
+    "category": "problem solving",
+    "subcategory": "error prevention",
+    "title": "Avoid Making False Assumptions",
+    "description": "Prove all your assumptions or at least see some reasoning for why they should be correct."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "error prevention",
+    "title": "Avoid Casework Errors",
+    "description": "Be methodical in your casework and make sure all cases work."
+  },
+  {
+    "category": "problem solving",
+    "subcategory": "error prevention",
+    "title": "Analyzing Mistakes",
+    "description": "Analyze how you are making silly mistakes and see which strategies you will want to follow."
+  },
+  {
+    "category": "problem solving",
+    "subcategory": "test strategies",
+    "title": "Plan Your Time",
+    "description": "Make sure to plan your time and don't get stuck on questions."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "test strategies",
+    "title": "Guessing Strategies",
+    "description": "If you want to guess, keep in mind you get 1.5 points for leaving a question blank."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "test strategies",
+    "title": "Test Day Strategies",
+    "description": "Don't try to cram, be relaxed, and get a good night's sleep."
+  },
+  {
+    "category": "problem solving",
+    "subcategory": "test strategies",
+    "title": "Problem Solving Strategies",
+    "description": "When stuck, try to use unused information in the problem."
+  },
+  {
+    "category": "numbers",
+    "subcategory": "test strategies",
+    "title": "AIME Qualification",
+    "description": "To qualify for AIME, aim for a score of at least 105 (preferably 110+)."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "test strategies",
+    "title": "USAJMO/USAMO Qualification",
+    "description": "To qualify for USAJMO/USAMO, you'll probably need a score of at least 120."
+  },
+  {
+    "category": "counting and probability",
+    "subcategory": "test strategies",
+    "title": "AMC 10/12B Strategy",
+    "description": "For AMC 10/12B, take a \"higher risk higher reward\" approach if you did well on the A."
+  },
+  {
+    "category": "problem solving",
+    "subcategory": "test strategies",
+    "title": "Final Advice",
+    "description": "Don't stress out too much - it's just a math contest with many future opportunities."
+  }
+]
