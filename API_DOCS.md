@@ -11,12 +11,71 @@
 ## Endpoints
 
 ### Authentication
-- `POST /api/login` - Basic Auth login endpoint
-- `GET /api/auth/google` - Initiate Google OAuth login
-- `GET /api/auth/google/callback` - Google OAuth callback (used internally)
-- `GET /api/auth/apple` - Initiate Apple Sign-In
-- `GET /api/auth/apple/callback` - Apple Sign-In callback (used internally)
-- `POST /api/logout` - Logout endpoint
+
+#### `POST /api/login`
+- **Description**: Basic Auth login endpoint
+- **Input**:
+  - Headers:
+    - `Authorization: Basic <base64 encoded credentials>` (optional)
+  - Body (JSON):
+    ```typescript
+    {
+      username: string,
+      password: string
+    }
+    ```
+- **Output** (JSON):
+  ```typescript
+  {
+    success: boolean,
+    user: string,
+    token: string, // JWT token
+    message: string
+  }
+  ```
+- **Errors**:
+  - 401 Unauthorized: Invalid credentials
+
+#### `GET /api/auth/google`
+- **Description**: Initiate Google OAuth login
+- **Output**: Redirects to Google OAuth consent screen
+
+#### `GET /api/auth/google/callback`
+- **Description**: Google OAuth callback (used internally)
+- **Output** (JSON):
+  ```typescript
+  {
+    success: boolean,
+    user: UserObject,
+    token: string, // JWT token
+    message: string
+  }
+  ```
+
+#### `GET /api/auth/apple`
+- **Description**: Initiate Apple Sign-In
+- **Output**: Redirects to Apple Sign-In screen
+
+#### `GET /api/auth/apple/callback`
+- **Description**: Apple Sign-In callback (used internally)
+- **Output** (JSON):
+  ```typescript
+  {
+    success: boolean,
+    user: UserObject,
+    token: string, // JWT token
+    message: string
+  }
+  ```
+
+#### `POST /api/logout`
+- **Description**: Logout endpoint
+- **Output** (JSON):
+  ```typescript
+  {
+    message: string
+  }
+  ```
 
 ### Knowledge Points
 
