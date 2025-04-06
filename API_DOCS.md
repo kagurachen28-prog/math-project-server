@@ -1,0 +1,84 @@
+# AMC Knowledge Points API Documentation
+
+## Authentication
+- Two authentication methods available:
+  1. Basic Auth (username: `admin`, password: `password`)
+  2. Google OAuth
+
+- All endpoints except `/api/login` and `/api/auth/google*` require authentication
+
+## Endpoints
+
+### Authentication
+- `POST /api/login` - Basic Auth login endpoint
+- `GET /api/auth/google` - Initiate Google OAuth login
+- `GET /api/auth/google/callback` - Google OAuth callback (used internally)
+- `POST /api/logout` - Logout endpoint
+
+### Knowledge Points
+
+1. **Get Category Count**
+   - `GET /api/knowledge/categories/count`
+   - Returns: `{ count: number }`
+
+2. **Get Knowledge Points Count by Category**
+   - `GET /api/knowledge/category-points/count?category={category}`
+   - Parameters:
+     - `category` (required): The category name
+   - Returns: `{ count: number }`
+
+3. **Get Subcategory Count**
+   - `GET /api/knowledge/subcategories/count?category={category}`
+   - Parameters:
+     - `category` (required): The category name
+   - Returns: `{ count: number }`
+
+3. **Get Knowledge Points Count**
+   - `GET /api/knowledge/points/count?category={category}&subcategory={subcategory}`
+   - Parameters:
+     - `category` (required): The category name
+     - `subcategory` (required): The subcategory name
+   - Returns: `{ count: number }`
+
+4. **Get Knowledge Points**
+   - `GET /api/knowledge/points?category={category}&subcategory={subcategory}&from={from}&to={to}`
+   - Parameters:
+     - `category` (required): The category name
+     - `subcategory` (required): The subcategory name
+     - `from` (optional, default=0): Starting index
+     - `to` (optional, default=10): Ending index
+   - Returns: Array of knowledge point objects
+## Payment Endpoints
+
+1. **Create Payment Intent**
+   - `POST /api/payment/create-intent`
+   - Authentication: Required
+   - Request Body:
+     - `amount` (required): Payment amount in dollars
+     - `currency` (optional, default='usd'): Currency code
+   - Returns:
+     - `clientSecret`: Client secret for Stripe.js
+     - `publishableKey`: Stripe publishable key
+
+2. **Payment Webhook**
+   - `POST /api/payment/webhook`
+   - Authentication: None (handled by Stripe signature)
+   - Handles payment events from Stripe
+
+## Sample Requests
+
+```bash
+# Get category count (Basic Auth)
+curl -u admin:password http://localhost:8888/api/knowledge/categories/count
+
+# Get category count (Google OAuth - after login)
+curl -H "Authorization: Bearer YOUR_GOOGLE_TOKEN" http://localhost:8888/api/knowledge/categories/count
+
+# Get knowledge points
+curl -u admin:password "http://localhost:8888/api/knowledge/points?category=geometry&subcategory=complex%20plane"
+
+# Create payment intent
+curl -u admin:password -X POST http://localhost:8888/api/payment/create-intent \
+  -H "Content-Type: application/json" \
+  -d '{"amount": 19.99}'
+curl -u admin:password "http://localhost:8888/api/knowledge/points?category=geometry&subcategory=complex%20plane"
