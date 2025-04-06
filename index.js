@@ -42,19 +42,99 @@ function initializeDatabase() {
       console.log('Knowledge points table ready');
     }
   });
+
+  db.run(`CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    provider TEXT NOT NULL,
+    provider_id TEXT NOT NULL,
+    email TEXT NOT NULL,
+    name TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(provider, provider_id)
+  )`, (err) => {
+    if (err) {
+      console.error('Error creating users table', err.message);
+    } else {
+      console.log('Users table ready');
+    }
+  });
 }
 
 // Configure Google OAuth
+// Configure Google OAuth with user storage
 passport.use(new GoogleStrategy({
     clientID: process.env.GOOGLE_CLIENT_ID,
     clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     callbackURL: "/api/auth/google/callback"
   },
   (accessToken, refreshToken, profile, done) => {
-    // For now just pass the profile through
-    return done(null, profile);
+    db.get(
+      'SELECT * FROM users WHERE provider = ? AND provider_id = ?',
+      ['google', profile.id],
+      (err, user) => {
+        if (err) return done(err);
+        
+        if (!user) {
+          // Create new user
+          db.run(
+            'INSERT INTO users (provider, provider_id, email, name) VALUES (?, ?, ?, ?)',
+            ['google', profile.id, profile.emails[0].value, profile.displayName],
+            function(err) {
+              if (err) return done(err);
+              db.get('SELECT * FROM users WHERE id = ?', [this.lastID], (err, newUser) => {
+                done(err, newUser);
+              });
+            }
+          );
+        } else {
+          // Existing user
+          done(null, user);
+        }
+      }
+    );
   }
 ));
+
+// Configure Apple OAuth
+const AppleStrategy = require('passport-apple');
+passport.use(new AppleStrategy({
+  clientID: process.env.APPLE_CLIENT_ID,
+  teamID: process.env.APPLE_TEAM_ID,
+  keyID: process.env.APPLE_KEY_ID,
+  privateKeyString: process.env.APPLE_PRIVATE_KEY,
+  callbackURL: "/api/auth/apple/callback",
+  scope: ['name', 'email']
+},
+(accessToken, refreshToken, idToken, profile, done) => {
+  const decoded = jwt.decode(idToken);
+  const email = decoded.email;
+  const name = profile.name ? `${profile.name.firstName} ${profile.name.lastName}` : null;
+  
+  db.get(
+    'SELECT * FROM users WHERE provider = ? AND provider_id = ?',
+    ['apple', decoded.sub],
+    (err, user) => {
+      if (err) return done(err);
+      
+      if (!user) {
+        // Create new user
+        db.run(
+          'INSERT INTO users (provider, provider_id, email, name) VALUES (?, ?, ?, ?)',
+          ['apple', decoded.sub, email, name],
+          function(err) {
+            if (err) return done(err);
+            db.get('SELECT * FROM users WHERE id = ?', [this.lastID], (err, newUser) => {
+              done(err, newUser);
+            });
+          }
+        );
+      } else {
+        // Existing user
+        done(null, user);
+      }
+    }
+  );
+}));
 
 // Authentication middleware
 const authenticate = (req, res, next) => {
@@ -63,7 +143,7 @@ const authenticate = (req, res, next) => {
     return next();
   }
   
-  // Check for Google session first
+  // Check for authenticated session first
   if (req.isAuthenticated()) {
     return next();
   }
@@ -84,8 +164,9 @@ const authenticate = (req, res, next) => {
   
   // Fall back to Basic Auth
   const credentials = auth(req);
+  console.log(credentials);
   if (!credentials ||
-      credentials.name !== 'admin' ||
+      credentials.username !== 'admin' ||
       credentials.pass !== 'password') {
     res.set('WWW-Authenticate', 'Basic realm="example"');
     return res.status(401).send('Authentication required');
@@ -115,6 +196,7 @@ passport.deserializeUser((user, done) => {
 });
 
 // Google OAuth routes
+// Google OAuth routes
 app.get('/api/auth/google',
   passport.authenticate('google', { scope: ['profile', 'email'] }));
 
@@ -123,33 +205,91 @@ app.get('/api/auth/google/callback',
   (req, res) => {
     const token = jwt.sign(
       {
-        user: req.user.displayName,
-        email: req.user.emails[0].value
+        id: req.user.id,
+        email: req.user.email,
+        name: req.user.name
       },
       process.env.JWT_SECRET || 'default-secret',
       { expiresIn: '1h' }
     );
     res.json({
       success: true,
-      user: req.user.displayName,
-      email: req.user.emails[0].value,
+      user: req.user,
       token: token,
       message: 'Google login successful'
     });
   });
 
+// Apple OAuth routes
+app.get('/api/auth/apple',
+  passport.authenticate('apple', { scope: ['name', 'email'] }));
+
+app.get('/api/auth/apple/callback',
+  passport.authenticate('apple', { failureRedirect: '/login' }),
+  (req, res) => {
+    const token = jwt.sign(
+      {
+        id: req.user.id,
+        email: req.user.email,
+        name: req.user.name
+      },
+      process.env.JWT_SECRET || 'default-secret',
+      { expiresIn: '1h' }
+    );
+    res.json({
+      success: true,
+      user: req.user,
+      token: token,
+      message: 'Apple login successful'
+    });
+  });
+
 // Basic Auth login endpoint
-app.post('/api/login', authenticate, (req, res) => {
-  const credentials = auth(req);
+/**
+ * Login endpoint - handles user authentication
+ * Supports both Basic Auth and form-based authentication
+ * Returns JWT token on successful authentication
+ */
+app.post('/api/login', (req, res) => {
+  // First try to get credentials from Basic Auth headers
+  let credentials = auth(req);
+  
+  // If Basic Auth not provided, check for form data credentials
+  if (!credentials && req.body.username && req.body.password) {
+    credentials = {
+      name: req.body.username,  // Map to expected credential fields
+      pass: req.body.password
+    };
+  }
+
+  // Validate credentials against hardcoded admin user
+  // In production, this should validate against database
+  if (!credentials || credentials.name !== 'admin' || credentials.pass !== 'password') {
+    // Set authentication challenge and CORS headers
+    res.set({
+      'WWW-Authenticate': 'Basic realm="example"', // Basic Auth challenge
+      'Access-Control-Allow-Origin': '*',          // Allow CORS
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization'
+    });
+    return res.status(401).json({
+      error: 'Authentication required',
+      message: 'Please provide valid credentials'
+    });
+  }
+  
+  // Generate JWT token with 1 hour expiration
   const token = jwt.sign(
-    { user: credentials.name },
-    process.env.JWT_SECRET || 'default-secret',
-    { expiresIn: '1h' }
+    { user: credentials.name },  // Payload
+    process.env.JWT_SECRET || 'default-secret',  // Secret key
+    { expiresIn: '1h' }  // Token expiration
   );
+  
+  // Set CORS header and return success response
+  res.set('Access-Control-Allow-Origin', '*');
   res.json({
     success: true,
     user: credentials.name,
-    token: token,
+    token: token,  // JWT token for authenticated requests
     message: 'Login successful'
   });
 });

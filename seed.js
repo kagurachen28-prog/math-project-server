@@ -7,15 +7,34 @@ const rawData = fs.readFileSync('./MathFormulasAndStrategy.json');
 const formulasData = JSON.parse(rawData);
 
 db.serialize(() => {
+  // Create table if not exists
+  db.run(`CREATE TABLE IF NOT EXISTS knowledge_points (
+    id INTEGER PRIMARY KEY,
+    category TEXT,
+    subcategory TEXT,
+    title TEXT,
+    description TEXT,
+    detailedDescription TEXT,
+    examples TEXT
+  )`);
+
   db.run('DELETE FROM knowledge_points'); // Clear existing data
 
   const stmt = db.prepare(
-    'INSERT INTO knowledge_points (category, subcategory, title, description) VALUES (?, ?, ?, ?)'
+    'INSERT INTO knowledge_points (id, category, subcategory, title, description, detailedDescription, examples) VALUES (?, ?, ?, ?, ?, ?, ?)'
   );
 
   // Insert all data from JSON
-  formulasData.forEach(item => {
-    stmt.run(item.category, item.subcategory, item.title, item.description);
+  formulasData.forEach((item, index) => {
+    stmt.run(
+      index + 1,
+      item.category,
+      item.subcategory,
+      item.title,
+      item.description,
+      JSON.stringify(item.detailedDescription),
+      JSON.stringify(item.examples)
+    );
   });
 
   stmt.finalize();
