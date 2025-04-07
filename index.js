@@ -58,6 +58,24 @@ function initializeDatabase() {
       console.log('Users table ready');
     }
   });
+
+  db.run(`CREATE TABLE IF NOT EXISTS problems (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    category TEXT NOT NULL,
+    index INTEGER NOT NULL,
+    difficulty REAL,
+    question TEXT NOT NULL,
+    options TEXT NOT NULL,  -- JSON string
+    answer TEXT NOT NULL,
+    solution TEXT NOT NULL,  -- JSON string
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  )`, (err) => {
+    if (err) {
+      console.error('Error creating questions table', err.message);
+    } else {
+      console.log('Questions table ready');
+    }
+  });
 }
 
 // Configure Google OAuth
@@ -275,6 +293,8 @@ app.post('/api/login', (req, res) => {
       error: 'Authentication required',
       message: 'Please provide valid credentials'
     });
+  
+    
   }
   
   // Generate JWT token with 1 hour expiration
@@ -326,6 +346,28 @@ app.get('/api/knowledge/category-points/count', authenticate, (req, res) => {
         return res.status(500).json({ error: err.message });
       }
       res.json({ count: row.count });
+    }
+  );
+});
+
+// 4. Get knowledge points for category with pagination
+app.get('/api/knowledge/points', authenticate, (req, res) => {
+  const { category, from = 0, to = 100 } = req.query;
+  if (!category) {
+    return res.status(400).json({ error: 'Category parameter is required' });
+  }
+
+  db.all(
+    `SELECT * FROM knowledge_points
+     WHERE category = ?
+     ORDER BY id ASC
+     LIMIT ? OFFSET ?`,
+    [category, to - from, from],
+    (err, rows) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      res.json(rows);
     }
   );
 });
@@ -398,6 +440,65 @@ app.get('/api/knowledge/points', authenticate, (req, res) => {
     }
     res.json(rows);
   });
+});
+
+// Problems API
+// 1. Get number of problem categories
+app.get('/api/problems/categories/count', authenticate, (req, res) => {
+  db.get('SELECT COUNT(DISTINCT category) as count FROM problems',
+    (err, row) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      res.json({ count: row.count });
+  });
+});
+
+// 2. Get number of problems for a category
+app.get('/api/problems/category/count', authenticate, (req, res) => {
+  const { category } = req.query;
+  if (!category) {
+    return res.status(400).json({ error: 'Category parameter is required' });
+  }
+
+  db.get(
+    'SELECT COUNT(*) as count FROM problems WHERE category = ?',
+    [category],
+    (err, row) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      res.json({ count: row.count });
+    }
+  );
+});
+
+// 3. Get problems for category with pagination
+app.get('/api/problems/list', authenticate, (req, res) => {
+  const { category, from = 0, to = 100 } = req.query;
+  if (!category) {
+    return res.status(400).json({ error: 'Category parameter is required' });
+  }
+
+  db.all(
+    `SELECT * FROM problems
+     WHERE category = ?
+     ORDER BY problem_index ASC
+     LIMIT ? OFFSET ?`,
+    [category, to - from, from],
+    (err, rows) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      // Parse JSON fields
+      const parsedRows = rows.map(row => ({
+        ...row,
+        options: JSON.parse(row.options),
+        solution: JSON.parse(row.solution)
+      }));
+      res.json(parsedRows);
+    }
+  );
 });
 
 // Payment endpoints

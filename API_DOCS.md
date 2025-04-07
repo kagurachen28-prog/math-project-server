@@ -110,6 +110,34 @@
      - `from` (optional, default=0): Starting index
      - `to` (optional, default=10): Ending index
    - Returns: Array of knowledge point objects
+## Problems Endpoints
+
+1. **Get Problem Category Count**
+   - `GET /api/problems/categories/count`
+   - Returns: `{ count: number }` (count of distinct problem categories)
+
+2. **Get Problems Count by Category**
+   - `GET /api/problems/category/count?category={category}`
+   - Parameters:
+     - `category` (required): The problem category name
+   - Returns: `{ count: number }` (count of problems in specified category)
+
+3. **Get Problems List**
+   - `GET /api/problems/list?category={category}&from={from}&to={to}`
+   - Parameters:
+     - `category` (required): The problem category name
+     - `from` (optional, default=0): Starting index
+     - `to` (optional, default=100): Ending index
+   - Returns: Array of problem objects with these fields:
+     - `id`: Problem ID
+     - `category`: Problem category
+     - `problem_index`: Index within category
+     - `difficulty`: Difficulty rating
+     - `question`: Problem text
+     - `options`: Array of answer options (JSON parsed)
+     - `answer`: Correct answer
+     - `solution`: Solution explanation (JSON parsed)
+
 ## Payment Endpoints
 
 1. **Create Payment Intent**

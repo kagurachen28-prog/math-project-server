@@ -3,7 +3,7 @@ const fs = require('fs');
 const db = new sqlite3.Database('./knowledge.db');
 
 // Read data from JSON file
-const rawData = fs.readFileSync('./MathFormulasAndStrategy.json');
+const rawData = fs.readFileSync('./data/MathFormulasAndStrategy.json');
 const formulasData = JSON.parse(rawData);
 
 db.serialize(() => {
