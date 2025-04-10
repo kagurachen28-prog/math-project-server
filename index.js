@@ -1,4 +1,6 @@
 require('dotenv').config();
+const path = require('path');
+const fs = require('fs');
 const express = require('express');
 const session = require('express-session');
 const sqlite3 = require('sqlite3').verbose();
@@ -16,6 +18,97 @@ const port = 8888;
 // Middleware
 app.use(cors());
 app.use(bodyParser.json());
+
+// Authentication middleware
+const authenticate = (req, res, next) => {
+  // Skip authentication for login endpoint
+  if (req.path === '/api/login') {
+    return next();
+  }
+  
+  // Check for authenticated session first
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  
+  // Check for JWT token
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+  
+  if (token) {
+    try {
+      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'default-secret');
+      req.user = decoded; // Attach decoded user to request
+      return next();
+    } catch (err) {
+      return res.status(403).json({ error: 'Invalid token' });
+    }
+  }
+  
+  // Fall back to Basic Auth
+  const credentials = auth(req);
+  console.log(credentials);
+  if (!credentials ||
+      credentials.username !== 'admin' ||
+      credentials.pass !== 'password') {
+    res.set('WWW-Authenticate', 'Basic realm="example"');
+    return res.status(401).send('Authentication required');
+  }
+  next();
+};
+
+// Create images directory if it doesn't exist
+const imagesDir = path.join(__dirname, 'images');
+if (!fs.existsSync(imagesDir)) {
+  fs.mkdirSync(imagesDir, { recursive: true });
+}
+
+// Serve static images
+app.use('/images', express.static(imagesDir, {
+  fallthrough: false,
+  setHeaders: (res, path) => {
+    res.set('Cache-Control', 'public, max-age=86400');
+  }
+}));
+
+// API endpoint for controlled image access with subfolders
+app.get('/api/images/*', authenticate, (req, res) => {
+  const relativePath = req.params[0];
+  
+  // Normalize and validate the path
+  const normalizedPath = path.normalize(relativePath).replace(/^(\.\.(\/|\\|$))+/, '');
+  const fullPath = path.join(imagesDir, normalizedPath);
+  
+  // Verify the path is within the images directory
+  if (!fullPath.startsWith(imagesDir + path.sep)) {
+    return res.status(403).json({ error: 'Invalid image path' });
+  }
+
+  // Check if file exists and is an image
+  fs.access(fullPath, fs.constants.R_OK, (err) => {
+    if (err) {
+      return res.status(404).json({ error: 'Image not found' });
+    }
+
+    // Set proper content type based on file extension
+    const ext = path.extname(fullPath).toLowerCase();
+    const mimeTypes = {
+      '.jpg': 'image/jpeg',
+      '.jpeg': 'image/jpeg',
+      '.png': 'image/png',
+      '.gif': 'image/gif',
+      '.webp': 'image/webp',
+      '.svg': 'image/svg+xml'
+    };
+    
+    const contentType = mimeTypes[ext] || 'application/octet-stream';
+    res.set('Content-Type', contentType);
+    
+    // Stream the image file
+    const stream = fs.createReadStream(fullPath);
+    stream.pipe(res);
+  });
+});
 
 // SQLite database setup
 const db = new sqlite3.Database('./knowledge.db', (err) => {
@@ -62,18 +155,18 @@ function initializeDatabase() {
   db.run(`CREATE TABLE IF NOT EXISTS problems (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     category TEXT NOT NULL,
-    index INTEGER NOT NULL,
+    problem_index INTEGER NOT NULL,
     difficulty REAL,
     question TEXT NOT NULL,
     options TEXT NOT NULL,  -- JSON string
-    answer TEXT NOT NULL,
+    answer TEXT,
     solution TEXT NOT NULL,  -- JSON string
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
   )`, (err) => {
     if (err) {
-      console.error('Error creating questions table', err.message);
+      console.error('Error creating problems table', err.message);
     } else {
-      console.log('Questions table ready');
+      console.log('Problems table ready');
     }
   });
 }
@@ -154,43 +247,6 @@ passport.use(new AppleStrategy({
   );
 }));
 
-// Authentication middleware
-const authenticate = (req, res, next) => {
-  // Skip authentication for login endpoint
-  if (req.path === '/api/login') {
-    return next();
-  }
-  
-  // Check for authenticated session first
-  if (req.isAuthenticated()) {
-    return next();
-  }
-  
-  // Check for JWT token
-  const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1];
-  
-  if (token) {
-    try {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'default-secret');
-      req.user = decoded; // Attach decoded user to request
-      return next();
-    } catch (err) {
-      return res.status(403).json({ error: 'Invalid token' });
-    }
-  }
-  
-  // Fall back to Basic Auth
-  const credentials = auth(req);
-  console.log(credentials);
-  if (!credentials ||
-      credentials.username !== 'admin' ||
-      credentials.pass !== 'password') {
-    res.set('WWW-Authenticate', 'Basic realm="example"');
-    return res.status(401).send('Authentication required');
-  }
-  next();
-};
 
 // Configure session
 app.use(session({
@@ -321,7 +377,8 @@ app.post('/api/logout', authenticate, (req, res) => {
 
 // Knowledge Points API
 // 1. Get number of categories
-app.get('/api/knowledge/categories/count', authenticate, (req, res) => {
+// 1. Get number of categories
+app.get('/api/knowledge/category/count', authenticate, (req, res) => {
   db.get('SELECT COUNT(DISTINCT category) as count FROM knowledge_points',
     (err, row) => {
       if (err) {
@@ -331,21 +388,52 @@ app.get('/api/knowledge/categories/count', authenticate, (req, res) => {
   });
 });
 
+// 2. Get category list
+app.get('/api/knowledge/category/list', authenticate, (req, res) => {
+  db.all('SELECT DISTINCT category FROM knowledge_points ORDER BY category',
+    (err, rows) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      res.json(rows.map(row => row.category));
+  });
+});
+
 // 2. Get number of knowledge points for a category
-app.get('/api/knowledge/category-points/count', authenticate, (req, res) => {
+// 3. Get subcategory count for a category
+app.get('/api/knowledge/category/subcategory/count', authenticate, (req, res) => {
   const { category } = req.query;
   if (!category) {
     return res.status(400).json({ error: 'Category parameter is required' });
   }
 
   db.get(
-    'SELECT COUNT(*) as count FROM knowledge_points WHERE category = ?',
+    'SELECT COUNT(DISTINCT subcategory) as count FROM knowledge_points WHERE category = ?',
     [category],
     (err, row) => {
       if (err) {
         return res.status(500).json({ error: err.message });
       }
       res.json({ count: row.count });
+    }
+  );
+});
+
+// 4. Get subcategory list for a category
+app.get('/api/knowledge/category/subcategory/list', authenticate, (req, res) => {
+  const { category } = req.query;
+  if (!category) {
+    return res.status(400).json({ error: 'Category parameter is required' });
+  }
+
+  db.all(
+    'SELECT DISTINCT subcategory FROM knowledge_points WHERE category = ? ORDER BY subcategory',
+    [category],
+    (err, rows) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      res.json(rows.map(row => row.subcategory));
     }
   );
 });
@@ -373,14 +461,15 @@ app.get('/api/knowledge/points', authenticate, (req, res) => {
 });
 
 // 2. Get number of subcategories for a category
-app.get('/api/knowledge/subcategories/count', authenticate, (req, res) => {
+// 5. Get formula count for a category
+app.get('/api/knowledge/category/formula/count', authenticate, (req, res) => {
   const { category } = req.query;
   if (!category) {
     return res.status(400).json({ error: 'Category parameter is required' });
   }
 
   db.get(
-    'SELECT COUNT(DISTINCT subcategory) as count FROM knowledge_points WHERE category = ?',
+    'SELECT COUNT(*) as count FROM knowledge_points WHERE category = ?',
     [category],
     (err, row) => {
       if (err) {
@@ -413,38 +502,31 @@ app.get('/api/knowledge/points/count', authenticate, (req, res) => {
 });
 
 // 4. Get knowledge points with pagination
-app.get('/api/knowledge/points', authenticate, (req, res) => {
-  const { category, subcategory, from = 0, to = 10 } = req.query;
+// 6. Get formula list for a category (with optional pagination)
+app.get('/api/knowledge/category/formula/list', authenticate, (req, res) => {
+  const { category, from = 0, to = 100 } = req.query;
   if (!category) {
-    return res.status(400).json({
-      error: 'Category parameter is required'
-    });
+    return res.status(400).json({ error: 'Category parameter is required' });
   }
 
-  let query, params;
-  if (subcategory) {
-    query = `SELECT * FROM knowledge_points
-             WHERE category = ? AND subcategory = ?
-             ORDER BY id LIMIT ? OFFSET ?`;
-    params = [category, subcategory, to - from, from];
-  } else {
-    query = `SELECT * FROM knowledge_points
-             WHERE category = ?
-             ORDER BY id LIMIT ? OFFSET ?`;
-    params = [category, to - from, from];
-  }
-
-  db.all(query, params, (err, rows) => {
-    if (err) {
-      return res.status(500).json({ error: err.message });
+  db.all(
+    `SELECT * FROM knowledge_points
+     WHERE category = ?
+     ORDER BY id ASC
+     LIMIT ? OFFSET ?`,
+    [category, to - from, from],
+    (err, rows) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      res.json(rows);
     }
-    res.json(rows);
-  });
+  );
 });
 
 // Problems API
 // 1. Get number of problem categories
-app.get('/api/problems/categories/count', authenticate, (req, res) => {
+app.get('/api/problems/category/count', authenticate, (req, res) => {
   db.get('SELECT COUNT(DISTINCT category) as count FROM problems',
     (err, row) => {
       if (err) {
@@ -454,8 +536,50 @@ app.get('/api/problems/categories/count', authenticate, (req, res) => {
   });
 });
 
-// 2. Get number of problems for a category
-app.get('/api/problems/category/count', authenticate, (req, res) => {
+// 2. Get problem category list
+app.get('/api/problems/category/list', authenticate, (req, res) => {
+  db.all('SELECT DISTINCT category FROM problems ORDER BY category',
+    (err, rows) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      res.json(rows.map(row => row.category));
+  });
+});
+
+// Get random problems
+app.get('/api/exam/random', authenticate, (req, res) => {
+const count = parseInt(req.query.count) || 10; // Default to 10 if not specified
+
+if (isNaN(count) || count <= 0) {
+  return res.status(400).json({ error: 'Invalid count parameter - must be positive integer' });
+}
+
+db.all(
+  `SELECT * FROM problems
+   WHERE answer IS NOT NULL
+   ORDER BY RANDOM()
+   LIMIT ?`,
+  [count],
+  (err, rows) => {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    
+    // Parse JSON strings in options and solution
+    const parsedRows = rows.map(row => ({
+      ...row,
+      options: JSON.parse(row.options),
+      solution: JSON.parse(row.solution)
+    }));
+    
+    res.json(parsedRows);
+  }
+);
+});
+
+// 3. Get problem count for a category
+app.get('/api/problems/category/problem/count', authenticate, (req, res) => {
   const { category } = req.query;
   if (!category) {
     return res.status(400).json({ error: 'Category parameter is required' });
@@ -473,8 +597,8 @@ app.get('/api/problems/category/count', authenticate, (req, res) => {
   );
 });
 
-// 3. Get problems for category with pagination
-app.get('/api/problems/list', authenticate, (req, res) => {
+// 4. Get problem list for a category
+app.get('/api/problems/category/problem/list', authenticate, (req, res) => {
   const { category, from = 0, to = 100 } = req.query;
   if (!category) {
     return res.status(400).json({ error: 'Category parameter is required' });

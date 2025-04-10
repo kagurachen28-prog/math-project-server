@@ -77,58 +77,76 @@
   }
   ```
 
-### Knowledge Points
+### Knowledge Points (Formulas)
 
 1. **Get Category Count**
-   - `GET /api/knowledge/categories/count`
-   - Returns: `{ count: number }`
+   - `GET /api/knowledge/category/count`
+   - Returns: `{ count: number }` (count of distinct categories)
 
-2. **Get Knowledge Points Count by Category**
-   - `GET /api/knowledge/category-points/count?category={category}`
-   - Parameters:
-     - `category` (required): The category name
-   - Returns: `{ count: number }`
+2. **Get Category List**
+   - `GET /api/knowledge/category/list`
+   - Returns: Array of category names (strings)
 
 3. **Get Subcategory Count**
-   - `GET /api/knowledge/subcategories/count?category={category}`
+   - `GET /api/knowledge/category/subcategory/count?category={category}`
    - Parameters:
      - `category` (required): The category name
-   - Returns: `{ count: number }`
+   - Returns: `{ count: number }` (count of subcategories in specified category)
 
-3. **Get Knowledge Points Count**
-   - `GET /api/knowledge/points/count?category={category}&subcategory={subcategory}`
+4. **Get Subcategory List**
+   - `GET /api/knowledge/category/subcategory/list?category={category}`
    - Parameters:
      - `category` (required): The category name
-     - `subcategory` (required): The subcategory name
-   - Returns: `{ count: number }`
+   - Returns: Array of subcategory names (strings) for the specified category
 
-4. **Get Knowledge Points**
-   - `GET /api/knowledge/points?category={category}&subcategory={subcategory}&from={from}&to={to}`
+5. **Get Formula Count**
+   - `GET /api/knowledge/category/formula/count?category={category}`
    - Parameters:
      - `category` (required): The category name
-     - `subcategory` (required): The subcategory name
+   - Returns: `{ count: number }` (count of formulas in specified category)
+
+6. **Get Formula List**
+   - `GET /api/knowledge/category/formula/list?category={category}`
+   - Parameters:
+     - `category` (required): The category name
+   - Returns: Array of formula objects (all formulas in category)
+
+7. **Get Paginated Formula List**
+   - `GET /api/knowledge/category/formula/list?category={category}&from={from}&to={to}`
+   - Parameters:
+     - `category` (required): The category name
      - `from` (optional, default=0): Starting index
-     - `to` (optional, default=10): Ending index
-   - Returns: Array of knowledge point objects
+     - `to` (optional, default=100): Ending index
+   - Returns: Array of formula objects (subset of formulas in category)
 ## Problems Endpoints
 
 1. **Get Problem Category Count**
-   - `GET /api/problems/categories/count`
+   - `GET /api/problems/category/count`
    - Returns: `{ count: number }` (count of distinct problem categories)
 
-2. **Get Problems Count by Category**
-   - `GET /api/problems/category/count?category={category}`
+2. **Get Problem Category List**
+   - `GET /api/problems/category/list`
+   - Returns: Array of category names (strings)
+
+3. **Get Problem Count by Category**
+   - `GET /api/problems/category/problem/count?category={category}`
    - Parameters:
      - `category` (required): The problem category name
    - Returns: `{ count: number }` (count of problems in specified category)
 
-3. **Get Problems List**
-   - `GET /api/problems/list?category={category}&from={from}&to={to}`
+4. **Get Problem List by Category**
+   - `GET /api/problems/category/problem/list?category={category}`
+   - Parameters:
+     - `category` (required): The problem category name
+   - Returns: Array of problem objects (all problems in category)
+
+5. **Get Paginated Problem List**
+   - `GET /api/problems/category/problem/list?category={category}&from={from}&to={to}`
    - Parameters:
      - `category` (required): The problem category name
      - `from` (optional, default=0): Starting index
      - `to` (optional, default=100): Ending index
-   - Returns: Array of problem objects with these fields:
+   - Returns: Array of problem objects (subset of problems in category) with these fields:
      - `id`: Problem ID
      - `category`: Problem category
      - `problem_index`: Index within category
@@ -168,17 +186,23 @@ The users table stores:
 ## Sample Requests
 
 ```bash
-# Get category count (Basic Auth)
-curl -u admin:password http://localhost:8888/api/knowledge/categories/count
+# Get category count
+curl -u admin:password http://localhost:8888/api/knowledge/category/count
 
-# Get category count (Google OAuth - after login)
-curl -H "Authorization: Bearer YOUR_GOOGLE_TOKEN" http://localhost:8888/api/knowledge/categories/count
+# Get category list
+curl -u admin:password http://localhost:8888/api/knowledge/category/list
 
-# Get category count (Apple Sign-In - after login)
-curl -H "Authorization: Bearer YOUR_APPLE_TOKEN" http://localhost:8888/api/knowledge/categories/count
+# Get subcategory count for geometry
+curl -u admin:password "http://localhost:8888/api/knowledge/category/subcategory/count?category=geometry"
 
-# Get knowledge points
-curl -u admin:password "http://localhost:8888/api/knowledge/points?category=geometry&subcategory=complex%20plane"
+# Get subcategory list for geometry
+curl -u admin:password "http://localhost:8888/api/knowledge/category/subcategory/list?category=geometry"
+
+# Get formula count for geometry
+curl -u admin:password "http://localhost:8888/api/knowledge/category/formula/count?category=geometry"
+
+# Get first 10 formulas for geometry
+curl -u admin:password "http://localhost:8888/api/knowledge/category/formula/list?category=geometry&from=0&to=10"
 
 # Create payment intent
 curl -u admin:password -X POST http://localhost:8888/api/payment/create-intent \
