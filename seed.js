@@ -18,6 +18,16 @@ db.serialize(() => {
     examples TEXT
   )`);
 
+  db.run(`CREATE TABLE IF NOT EXISTS exam_history (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    exam_date DATE NOT NULL,
+    exam_start_time DATETIME NOT NULL,
+    exam_end_time DATETIME NOT NULL,
+    problems TEXT NOT NULL,
+    score REAL NOT NULL
+  )`);
+
   db.run('DELETE FROM knowledge_points'); // Clear existing data
 
   const stmt = db.prepare(

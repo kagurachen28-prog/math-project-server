@@ -9219,31 +9219,6 @@
     "question_images": []
   },
   {
-    "category": "geometry",
-    "index": 379,
-    "difficulty": 3.5,
-    "question": "A block of cheese in the shape of a rectangular solid measures 10 cm by 13 cm by 14 cm. Ten slices are cut from the cheese. Each slice has a width of 1 cm and is cut parallel to one face of the cheese. The individual slices are not necessarily parallel to each other. What is the maximum possible volume in cubic cm of the remaining block of cheese after ten slices have been cut off?",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先计算原始奶酪块的体积：$10 \\times 13 \\times 14 = 1820$ 立方厘米。",
-      "step2": "每次切割会减少1厘米的厚度，且可以沿着不同的面切割。为了最大化剩余体积，应该尽量减少切割对体积的影响。",
-      "step3": "最优策略是尽量均匀地从三个维度切割。计算三个维度的初始尺寸：10 cm, 13 cm, 14 cm。",
-      "step4": "将10次切割分配到三个维度上，尽量使剩余尺寸的乘积最大。可以尝试分配为3, 3, 4次切割。",
-      "step5": "计算剩余尺寸：$10 - 3 = 7$ cm, $13 - 3 = 10$ cm, $14 - 4 = 10$ cm。",
-      "step6": "计算剩余体积：$7 \\times 10 \\times 10 = 700$ 立方厘米。",
-      "step7": "验证其他分配方式，如4, 3, 3次切割，剩余体积为$6 \\times 10 \\times 11 = 660$ 立方厘米，不如700大。",
-      "final_answer": "700"
-    },
-    "original_index": 368,
-    "question_images": []
-  },
-  {
     "category": "algebra",
     "index": 380,
     "difficulty": 3.5,
@@ -10245,28 +10220,6 @@
   },
   {
     "category": "numbers",
-    "index": 421,
-    "difficulty": 4.0,
-    "question": "Let $N=\\sum k^{1} k\\left(\\right.$ logyl-Llogj2k $\\left._{2}\\right)$. Find the remainder when N is divided by 1000 .(Lk)is the greatest integer less than or equal to k ,and [k]is the least integer greater than or equal to k.)",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先需要理解题目中的符号和定义。题目中提到的(Lk)表示不大于k的最大整数，即地板函数；[k]表示不小于k的最小整数，即天花板函数。",
-      "step2": "题目中的表达式$N=\\sum k^{1} k\\left(\\right.$ logyl-Llogj2k $\\left._{2}\\right)$看起来有格式错误或拼写错误，可能需要修正为更常见的数学表达式。",
-      "step3": "假设题目意图是求某个与对数函数和地板函数相关的和，然后对1000取余。但由于表达式不明确，无法进行具体计算。",
-      "step4": "建议参考原始题目或上下文，确认正确的数学表达式。可能需要更清晰的题目描述才能准确解答。"
-    },
-    "answer": "Not provided",
-    "original_index": 407,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
     "index": 422,
     "difficulty": 4.0,
     "question": "Given a real number $x$, let $[x]$ denote the greatest integer less than or equal to $x$. For a certain integer $k$, there are exactly 70 positive integers $n_1, n_2, \\ldots, n_{70}$ such that $k = [\\sqrt[3]{n_1}] = [\\sqrt[3]{n_2}] = \\ldots = [\\sqrt[3]{n_{70}}]$ and $k$ divides $n_i$ for all $i$ such that $1 \\leq i \\leq 70$. Find the maximum value of $k$ for $1 \\leq i \\leq 70$.",
@@ -10368,31 +10321,6 @@
       "final_answer": "C"
     },
     "original_index": 411,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
-    "index": 428,
-    "difficulty": 4.0,
-    "question": "Let $P(x)$ be a quadratic polynomial with real coefficients satisfying $x^{2}-2 x+2 \\leq P(x) \\leq 2 x^{2}-4 x+3$ for all real numbers $x$, and suppose $P(11)=181$. Find $P(16)$",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "设$P(x) = ax^2 + bx + c$，由于$P(x)$是二次多项式，且满足$x^{2}-2 x+2 \\leq P(x) \\leq 2 x^{2}-4 x+3$对所有实数$x$成立。",
-      "step2": "考虑不等式两边的二次函数，设$Q_1(x) = x^2 - 2x + 2$和$Q_2(x) = 2x^2 - 4x + 3$。",
-      "step3": "为了使$Q_1(x) \\leq P(x) \\leq Q_2(x)$对所有$x$成立，$P(x)$必须在$x=1$处与$Q_1(x)$和$Q_2(x)$相切。因为$Q_1(1) = 1 - 2 + 2 = 1$，$Q_2(1) = 2 - 4 + 3 = 1$，所以$P(1) = 1$。",
-      "step4": "由于$P(x)$在$x=1$处与$Q_1(x)$和$Q_2(x)$相切，$P(x)$在$x=1$处的导数也必须相等。$Q_1'(x) = 2x - 2$，$Q_2'(x) = 4x - 4$，在$x=1$处，$Q_1'(1) = 0$，$Q_2'(1) = 0$，所以$P'(1) = 0$。",
-      "step5": "利用$P(1) = 1$和$P'(1) = 0$，可以设$P(x) = a(x-1)^2 + b(x-1) + c$。由于$P'(1) = 0$，$b = 0$，所以$P(x) = a(x-1)^2 + c$。又因为$P(1) = c = 1$，所以$P(x) = a(x-1)^2 + 1$。",
-      "step6": "利用$P(11) = 181$，代入得$a(11-1)^2 + 1 = 181$，即$100a + 1 = 181$，解得$a = 1.8$。",
-      "step7": "因此，$P(x) = 1.8(x-1)^2 + 1$。计算$P(16) = 1.8(16-1)^2 + 1 = 1.8 \\times 225 + 1 = 405 + 1 = 406$。",
-      "final_answer": "406"
-    },
-    "original_index": 412,
     "question_images": []
   },
   {
@@ -10675,32 +10603,6 @@
       "final_answer": "B"
     },
     "original_index": 422,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
-    "index": 439,
-    "difficulty": 4.0,
-    "question": "Steve says to Jon,'I am thinking of a polynomial whose roots are all positive integers. The polynomial has the form $P(x)=2 x^{3}-2 a x^{2}+\\left(a^{2}-81\\right) x-c$ for some positive integers $a$ and $c$. Can you tell me the values of a and $c$?' After some calculations,Jon says,'There is more than one such polynomial.' Steve says,'You're right.Here is the value of a.' He writes down a positive integer and asks,'Can you tell me the value of $c$?' Jon says,'There are still two possible values of c.' Find the sum of the two possible values of $c$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "answer": "Not provided",
-    "solution": {
-      "step1": "设多项式$P(x)$的三个正整数根为$r_1, r_2, r_3$。根据Vieta定理，可以得到以下关系：$r_1 + r_2 + r_3 = a$，$r_1r_2 + r_2r_3 + r_3r_1 = \\frac{a^2 - 81}{2}$，$r_1r_2r_3 = \\frac{c}{2}$。",
-      "step2": "由于存在多个多项式满足条件，说明$a$的值不唯一。首先需要找到所有可能的$a$值。",
-      "step3": "将Vieta的第二关系式代入第一关系式，得到$r_1r_2 + r_2r_3 + r_3r_1 = \\frac{(r_1 + r_2 + r_3)^2 - 81}{2}$。",
-      "step4": "展开并简化得到$r_1^2 + r_2^2 + r_3^2 = 81$。这意味着三个正整数的平方和为81。",
-      "step5": "寻找三个正整数的平方和为81的组合。可能的组合有：(1,4,8), (3,6,6), (4,4,7)等。计算每种组合的和作为$a$的候选值。",
-      "step6": "验证哪些$a$值对应多个多项式。例如，当$a=13$时，可以有根(1,4,8)和(3,5,5)，对应不同的$c$值。",
-      "step7": "计算对应的$c$值：对于根(1,4,8)，$c=2 \\times 1 \\times 4 \\times 8 = 64$；对于根(3,5,5)，$c=2 \\times 3 \\times 5 \\times 5 = 150$。",
-      "step8": "因此，两个可能的$c$值为64和150，它们的和为214。"
-    },
-    "original_index": 423,
     "question_images": []
   },
   {
@@ -11299,60 +11201,6 @@
   },
   {
     "category": "algebra",
-    "index": 461,
-    "difficulty": 4.5,
-    "question": "A certain function $f$ has the properties that $f(3x) = 3f(x)$ for all positive real values of $x$, and that $f(x) = 1 - |x - 2|$ for $1 \\leq x \\leq 3$. Find the smallest $x$ for which $f(x) = f(2001)$. In an increasing sequence of four positive integers, the first three terms form an arithmetic progression, the last three terms form a geometric progression, and the first and fourth terms differ by 30. Find the sum of the four terms.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先分析函数$f$的性质。已知$f(3x) = 3f(x)$，这是一个函数方程，表明$f$是一个齐次函数。",
-      "step2": "在区间$1 \\leq x \\leq 3$内，$f(x) = 1 - |x - 2|$。这是一个V形函数，在$x=2$处取得最大值1，在$x=1$和$x=3$处值为0。",
-      "step3": "利用函数方程$f(3x) = 3f(x)$，可以递推定义$f$在其他区间的值。例如，对于$3 \\leq x \\leq 9$，$f(x) = 3f(x/3)$。",
-      "step4": "为了找到$f(2001)$的值，需要将2001分解为3的幂次乘以一个在$[1,3]$区间内的数。2001可以表示为$3^6 \\times 2.744$（因为$2001 = 3^6 \\times (2001/729) \\approx 3^6 \\times 2.744$）。",
-      "step5": "因此，$f(2001) = 3^6 f(2001/3^6) \\approx 3^6 f(2.744)$。由于$2.744$在$[1,3]$区间内，可以使用给定的定义计算$f(2.744) = 1 - |2.744 - 2| = 1 - 0.744 = 0.256$。",
-      "step6": "所以$f(2001) \\approx 3^6 \\times 0.256 = 729 \\times 0.256 = 186.624$。",
-      "step7": "现在需要找到最小的$x$使得$f(x) = 186.624$。由于$f$在$[1,3]$区间内的最大值是1，我们需要在更大的区间内寻找。",
-      "step8": "设$x = 3^k \\times y$，其中$1 \\leq y \\leq 3$。则$f(x) = 3^k f(y) = 186.624$。由于$f(y) \\leq 1$，所以$3^k \\geq 186.624$，即$k \\geq 5$（因为$3^5 = 243$）。",
-      "step9": "为了找到最小的$x$，取$k=5$，则$f(y) = 186.624 / 243 \\approx 0.768$。解方程$1 - |y - 2| = 0.768$，得到$|y - 2| = 0.232$，即$y = 2 \\pm 0.232$。",
-      "step10": "取$y = 2 - 0.232 = 1.768$，因为这样$x = 3^5 \\times 1.768 \\approx 243 \\times 1.768 \\approx 429.624$是最小的。",
-      "step11": "接下来解决第二部分的问题。设四个正整数为$a, b, c, d$，且$a < b < c < d$。",
-      "step12": "根据题意，前三个数形成等差数列，即$b - a = c - b$，可以表示为$b = a + k$, $c = a + 2k$。",
-      "step13": "后三个数形成等比数列，即$c/b = d/c$，可以表示为$d = c^2 / b = (a + 2k)^2 / (a + k)$。",
-      "step14": "第一和第四个数相差30，即$d - a = 30$。代入$d$的表达式，得到$(a + 2k)^2 / (a + k) - a = 30$。",
-      "step15": "展开并整理方程：$(a^2 + 4ak + 4k^2) - a(a + k) = 30(a + k)$，即$3ak + 4k^2 = 30a + 30k$。",
-      "step16": "将方程整理为关于$a$的线性方程：$a(3k - 30) = 30k - 4k^2$，即$a = (30k - 4k^2) / (3k - 30)$。",
-      "step17": "由于$a$是正整数，尝试$k$的整数值。例如$k=3$时，$a = (90 - 36) / (9 - 30) = 54 / (-21)$，不满足。",
-      "step18": "尝试$k=6$，$a = (180 - 144) / (18 - 30) = 36 / (-12) = -3$，不满足。",
-      "step19": "尝试$k=5$，$a = (150 - 100) / (15 - 30) = 50 / (-15) \\approx -3.33$，不满足。",
-      "step20": "尝试$k=4$，$a = (120 - 64) / (12 - 30) = 56 / (-18) \\approx -3.11$，不满足。",
-      "step21": "尝试$k=2$，$a = (60 - 16) / (6 - 30) = 44 / (-24) \\approx -1.83$，不满足。",
-      "step22": "尝试$k=7$，$a = (210 - 196) / (21 - 30) = 14 / (-9) \\approx -1.56$，不满足。",
-      "step23": "看起来直接解这个方程比较复杂，可能需要其他方法。假设$a + k = m$，则$d = (m + k)^2 / m$。",
-      "step24": "设$m = 6$，$k = 2$，则$a = 4$, $b = 6$, $c = 8$, $d = 8^2 / 6 = 64 / 6 \\approx 10.666$，不是整数。",
-      "step25": "设$m = 12$，$k = 3$，则$a = 9$, $b = 12$, $c = 15$, $d = 15^2 / 12 = 225 / 12 = 18.75$，不是整数。",
-      "step26": "设$m = 4$，$k = 2$，则$a = 2$, $b = 4$, $c = 6$, $d = 6^2 / 4 = 9$。检查$d - a = 9 - 2 = 7 \\neq 30$。",
-      "step27": "设$m = 10$，$k = 5$，则$a = 5$, $b = 10$, $c = 15$, $d = 15^2 / 10 = 22.5$，不是整数。",
-      "step28": "设$m = 8$，$k = 4$，则$a = 4$, $b = 8$, $c = 12$, $d = 12^2 / 8 = 18$。检查$d - a = 18 - 4 = 14 \\neq 30$。",
-      "step29": "设$m = 18$，$k = 6$，则$a = 12$, $b = 18$, $c = 24$, $d = 24^2 / 18 = 32$。检查$d - a = 32 - 12 = 20 \\neq 30$。",
-      "step30": "设$m = 20$，$k = 10$，则$a = 10$, $b = 20$, $c = 30$, $d = 30^2 / 20 = 45$。检查$d - a = 45 - 10 = 35 \\neq 30$。",
-      "step31": "看起来需要更系统地解这个方程。回到步骤15的方程$3ak + 4k^2 = 30a + 30k$，可以重新整理为$a(3k - 30) = 30k - 4k^2$。",
-      "step32": "设$k = 10$，则$a = (300 - 400) / (30 - 30) = -100 / 0$，无定义。",
-      "step33": "设$k = 9$，则$a = (270 - 324) / (27 - 30) = (-54) / (-3) = 18$。",
-      "step34": "于是$a = 18$, $b = 18 + 9 = 27$, $c = 18 + 18 = 36$, $d = 36^2 / 27 = 1296 / 27 = 48$。",
-      "step35": "检查$d - a = 48 - 18 = 30$，满足条件。",
-      "step36": "四个数的和为$18 + 27 + 36 + 48 = 129$。",
-      "final_answer": "129"
-    },
-    "original_index": 445,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
     "index": 463,
     "difficulty": 4.5,
     "question": "Find the eighth term of the sequence $1440,1716,1848,...$, whose terms are formed by multiplying the corresponding terms of two arithmetic sequences.",
@@ -11454,32 +11302,6 @@
       "final_answer": "A"
     },
     "original_index": 449,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
-    "index": 467,
-    "difficulty": 4.5,
-    "question": "A sequence of positive integers with $a_{1}=1$ and $a_{9}+a_{10}=646$ is formed so that the first three terms are in geometric progression, the second, third, and fourth terms are in arithmetic progression, and, in general, for all $n \\geq 1$, the terms $a_{2n-1}, a_{2n}, a_{2n+1}$ are in geometric progression, and the terms $a_{2n}, a_{2n+1}$, and $a_{2n+2}$ are in arithmetic progression. Let $a_{n}$ be the greatest term in this sequence that is less than 1000. Find $n + a_{n}$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "根据题意，序列的前三项为几何级数，设$a_1 = 1$, $a_2 = r$, $a_3 = r^2$。",
-      "step2": "第二、三、四项为算术级数，因此$a_4 = 2a_3 - a_2 = 2r^2 - r$。",
-      "step3": "根据一般规律，$a_5$与$a_3, a_4$形成几何级数，因此$a_5 = \\frac{a_4^2}{a_3} = \\frac{(2r^2 - r)^2}{r^2} = (2r - 1)^2$。",
-      "step4": "继续推导$a_6 = 2a_5 - a_4 = 2(2r - 1)^2 - (2r^2 - r)$。",
-      "step5": "根据$a_9 + a_{10} = 646$，可以建立方程并解出$r = 4$。",
-      "step6": "计算序列的前几项：$a_1 = 1$, $a_2 = 4$, $a_3 = 16$, $a_4 = 28$, $a_5 = 49$, $a_6 = 70$, $a_7 = 121$, $a_8 = 172$, $a_9 = 289$, $a_{10} = 357$。",
-      "step7": "寻找最大的小于1000的项，发现$a_{17} = 961$。",
-      "step8": "计算$n + a_n = 17 + 961 = 978$。"
-    },
-    "answer": "Not provided",
-    "original_index": 450,
     "question_images": []
   },
   {
@@ -11613,55 +11435,6 @@
       "final_answer": "共有4个可能的有序对$(a, r)$，因此正确答案是D。"
     },
     "original_index": 455,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 474,
-    "difficulty": 4.5,
-    "question": "Circles $\\mathrm{C}_1, \\mathrm{C}_{2}$, and $\\mathrm{C}_{3}$ have their centers at $(0,0),(12,0)$, and $(24,0)$, and have radii 1, 2, and 4, respectively. Line $t_1$ is a common internal tangent to $\\mathrm{C}_1$ and $\\mathrm{C}_2$ and has a positive slope, and line $t_2$ is a common internal tangent to $\\mathrm{C}_2$ and $\\mathrm{C}_3$ and has a negative slope. Given that lines $t_1$ and $t_2$ intersect at $(x, y)$, and that $x=p-q \\sqrt{r}$, where $p, q$, and $r$ are positive integers and $r$ is not divisible by the square of any prime, find $p+q+r$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先确定圆的位置和半径：$\\mathrm{C}_1$在$(0,0)$半径1，$\\mathrm{C}_2$在$(12,0)$半径2，$\\mathrm{C}_3$在$(24,0)$半径4。",
-      "step2": "求$t_1$的方程：$t_1$是$\\mathrm{C}_1$和$\\mathrm{C}_2$的内公切线，斜率为正。设$t_1$的斜率为$m$，则其方程为$y = m x + b$。由于$t_1$与$\\mathrm{C}_1$和$\\mathrm{C}_2$相切，距离等于半径。",
-      "step3": "计算$t_1$的斜率：利用切线条件，$\\frac{|b|}{\\sqrt{1 + m^2}} = 1$（对于$\\mathrm{C}_1$）和$\\frac{|12m + b|}{\\sqrt{1 + m^2}} = 2$（对于$\\mathrm{C}_2$）。解这个方程组得到$m = \\frac{\\sqrt{3}}{9}$和$b = \\frac{2\\sqrt{3}}{3}$。",
-      "step4": "求$t_2$的方程：$t_2$是$\\mathrm{C}_2$和$\\mathrm{C}_3$的内公切线，斜率为负。类似地，设$t_2$的斜率为$-n$，方程为$y = -n x + c$。利用切线条件，$\\frac{|12n + c|}{\\sqrt{1 + n^2}} = 2$（对于$\\mathrm{C}_2$）和$\\frac{|24n + c|}{\\sqrt{1 + n^2}} = 4$（对于$\\mathrm{C}_3$）。解这个方程组得到$n = \\frac{\\sqrt{3}}{3}$和$c = 4\\sqrt{3}$。",
-      "step5": "求$t_1$和$t_2$的交点：解方程组$y = \\frac{\\sqrt{3}}{9}x + \\frac{2\\sqrt{3}}{3}$和$y = -\\frac{\\sqrt{3}}{3}x + 4\\sqrt{3}$。解得$x = 12 - 4\\sqrt{3}$，即$p=12$，$q=4$，$r=3$。",
-      "step6": "计算$p + q + r = 12 + 4 + 3 = 19$。"
-    },
-    "answer": "Not provided",
-    "original_index": 456,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
-    "index": 475,
-    "difficulty": 4.5,
-    "question": "The polynomial $P(x)$ is cubic. What is the largest value of $k$ for which the polynomials $Q_{1}(x)=x^{2}+(k-29)x-k$ and $Q_{2}(x)=2x^{2}+(2k-43)x+k$ are both factors of $P(x)$?",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "由于$P(x)$是三次多项式，而$Q_1(x)$和$Q_2(x)$都是二次多项式，所以$P(x)$必须包含$Q_1(x)$和$Q_2(x)$的公共线性因子。",
-      "step2": "设$Q_1(x)$和$Q_2(x)$有公共根$r$，则$r$满足$Q_1(r)=0$和$Q_2(r)=0$。",
-      "step3": "解方程组：$r^2 + (k-29)r - k = 0$ 和 $2r^2 + (2k-43)r + k = 0$。",
-      "step4": "将第一个方程乘以2，得到$2r^2 + (2k-58)r - 2k = 0$。",
-      "step5": "减去第二个方程：$(2k-58 - 2k + 43)r - 2k - k = 0$，即$-15r - 3k = 0$，解得$k = -5r$。",
-      "step6": "将$k = -5r$代入第一个方程：$r^2 + (-5r -29)r +5r = 0$，即$-4r^2 -24r = 0$，解得$r=0$或$r=-6$。",
-      "step7": "当$r=0$时，$k=0$；当$r=-6$时，$k=30$。最大的$k$值是30。",
-      "final_answer": "30"
-    },
-    "original_index": 457,
     "question_images": []
   },
   {
@@ -11835,56 +11608,6 @@
     "question_images": []
   },
   {
-    "category": "geometry",
-    "index": 483,
-    "difficulty": 4.5,
-    "question": "For a real number $a$, let $[a]$ denote the greatest integer less than or equal to $a$. Let $R$ denote the region in the coordinate plane consisting of points $(x, y)$ such that $[x]^{2}+[y]^{2}=25$. The region $R$ is completely contained in a disk of radius $r$ (a disk is the union of a circle and its interior). The minimum value of $r$ can be written as $\\frac{\\sqrt{m}}{n}$, where $m$ and $n$ are integers and $m$ is not divisible by the square of any prime. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "理解题目：$[x]$和$[y]$表示$x$和$y$的整数部分。方程$[x]^{2}+[y]^{2}=25$表示所有满足整数部分平方和为25的点$(x, y)$。",
-      "step2": "列举可能的整数对$([x], [y])$：$(0, \\pm5)$, $(\\pm5, 0)$, $(\\pm3, \\pm4)$, $(\\pm4, \\pm3)$。",
-      "step3": "确定每个整数对对应的区域：例如$[x]=3$对应$x \\in [3, 4)$，$[y]=4$对应$y \\in [4, 5)$。",
-      "step4": "找出这些区域的边界点，例如$(3,4)$, $(4,4)$, $(3,5)$, $(4,5)$等。",
-      "step5": "计算这些边界点到原点的距离，找到最大的距离。例如，点$(5,0)$的距离是5，点$(4,3)$的距离是5，点$(4,5)$的距离是$\\sqrt{41}$。",
-      "step6": "确定最小半径$r$需要覆盖所有可能的点，最大的距离是$\\sqrt{4.5^2 + 5^2} = \\sqrt{20.25 + 25} = \\sqrt{45.25} = \\frac{\\sqrt{181}}{2}$。",
-      "step7": "因此，$m = 181$，$n = 2$，$m + n = 183$。"
-    },
-    "answer": "Not provided",
-    "original_index": 464,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
-    "index": 484,
-    "difficulty": 4.5,
-    "question": "Let $(a, b, c)$ be the real solution of the system of equations $x^{3}-x y z=2$, $y^{3}-x y z=6$, $z^{3}-x y z=20$. The greatest possible value of $a^{3}+b^{3}+c^{3}$ can be written in the form $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "设$k = xyz$，将原方程组改写为：$x^3 = k + 2$, $y^3 = k + 6$, $z^3 = k + 20$",
-      "step2": "计算三个方程相加：$x^3 + y^3 + z^3 = 3k + 28$",
-      "step3": "根据立方和公式，$x^3 + y^3 + z^3 - 3xyz = (x+y+z)(x^2+y^2+z^2-xy-yz-zx)$",
-      "step4": "代入已知条件得：$(3k + 28) - 3k = (x+y+z)(x^2+y^2+z^2-xy-yz-zx) = 28$",
-      "step5": "由于我们需要最大化$a^3 + b^3 + c^3 = 3k + 28$，这意味着需要最大化$k$",
-      "step6": "通过解方程组，可以得到$k = -8$时满足条件，此时$a^3 + b^3 + c^3 = 3*(-8) + 28 = 4$",
-      "step7": "因此最大值为4，可以表示为$\\frac{4}{1}$，其中$m=4$, $n=1$",
-      "final_answer": "5"
-    },
-    "original_index": 465,
-    "question_images": []
-  },
-  {
     "category": "algebra",
     "index": 485,
     "difficulty": 4.5,
@@ -12042,29 +11765,6 @@
       "final_answer": "D"
     },
     "original_index": 471,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
-    "index": 491,
-    "difficulty": 4.5,
-    "question": "Let $a$ and $b$ be positive integers satisfying $\\frac{a b+1}{a+b}<\\frac{3}{2}$. The maximum possible value of $\\frac{a^{3} b^{3}+1}{a^{3}+b^{3}}$ is $B$, where $p$ and $q$ are relatively prime positive integers. Find $\\mathrm{p}+\\mathrm{q}$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先分析不等式 $\\frac{ab+1}{a+b} < \\frac{3}{2}$。将其变形为 $2ab + 2 < 3a + 3b$，即 $2ab - 3a - 3b + 2 < 0$。",
-      "step2": "将不等式重新排列为 $4ab - 6a - 6b + 4 < 0$，然后加上9得到 $(2a - 3)(2b - 3) < 5$。",
-      "step3": "由于$a$和$b$是正整数，$(2a - 3)(2b - 3)$的可能值为1, 2, 3, 4。解这些情况，得到$(a, b)$的可能组合为$(1, 1), (1, 2), (2, 1), (2, 2)$。",
-      "step4": "计算每种组合下的$\\frac{a^3 b^3 + 1}{a^3 + b^3}$的值：\n- $(1, 1)$: $\\frac{1 + 1}{1 + 1} = 1$\n- $(1, 2)$: $\\frac{8 + 1}{1 + 8} = 1$\n- $(2, 2)$: $\\frac{64 + 1}{8 + 8} = \\frac{65}{16}$",
-      "step5": "最大值为$\\frac{65}{16}$，其中65和16互质，因此$p + q = 65 + 16 = 81$。"
-    },
-    "answer": "Not provided",
-    "original_index": 472,
     "question_images": []
   },
   {
@@ -12630,38 +12330,6 @@
     "question_images": []
   },
   {
-    "category": "algebra",
-    "index": 514,
-    "difficulty": 5.0,
-    "question": "Let $f(x)$ be a third-degree polynomial with real coefficients satisfying $|f(1)|=|f(2)|=|f(3)|=|f(5)|=|f(6)|=|f(7)|=12$. Find $|f(0)|$. For distinct complex numbers $z_1, z_2, ..., z_{673}$, the polynomial $(x-z_1)^3(x-z_2)^3...(x-z_{673})^3$ can be expressed as $x^{2019}+20x^{2018}+19x^{2017}+g(x)$, where $g(x)$ is a polynomial with complex coefficients and with degree at most 2016. The sum $\\sum_{1\\leq j<k\\leq 673} z_j^2 z_k$ can be expressed in the form $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先处理第一部分的问题。设$f(x)$是一个三次多项式，满足$|f(1)|=|f(2)|=|f(3)|=|f(5)|=|f(6)|=|f(7)|=12$。这意味着$f(x)$在$x=1,2,3,5,6,7$处的值都是$\\pm12$。",
-      "step2": "由于$f(x)$是三次多项式，我们可以考虑构造一个新的函数$g(x)=f(x)-12$或$g(x)=f(x)+12$，使得$g(x)$在这些点有根。",
-      "step3": "假设$f(x)$在$x=1,2,3$处取值为12，在$x=5,6,7$处取值为-12。那么$g(x)=f(x)-12$在$x=1,2,3$处有根，$g(x)=f(x)+12$在$x=5,6,7$处有根。",
-      "step4": "由于$f(x)$是三次多项式，$g(x)$也是三次多项式。因此，$g(x)=A(x-1)(x-2)(x-3)$和$g(x)=B(x-5)(x-6)(x-7)$。",
-      "step5": "因此，$f(x)=A(x-1)(x-2)(x-3)+12$和$f(x)=B(x-5)(x-6)(x-7)-12$。由于$f(x)$是同一个多项式，我们可以通过比较系数来确定$A$和$B$。",
-      "step6": "通过展开和比较，可以得到$A=-B$和$A(1+2+3)+12=B(5+6+7)-12$。解得$A=-2$和$B=2$。",
-      "step7": "因此，$f(x)=-2(x-1)(x-2)(x-3)+12$。计算$f(0)$，得到$f(0)=-2(-1)(-2)(-3)+12=12+12=24$。所以$|f(0)|=24$。",
-      "step8": "接下来处理第二部分的问题。给定多项式$(x-z_1)^3(x-z_2)^3...(x-z_{673})^3=x^{2019}+20x^{2018}+19x^{2017}+g(x)$，其中$g(x)$的次数不超过2016。",
-      "step9": "我们需要计算$\\sum_{1\\leq j<k\\leq 673} z_j^2 z_k$。首先，展开多项式并比较系数。",
-      "step10": "多项式的展开形式为$(x^3-3x^2z_j+3xz_j^2-z_j^3)$的乘积。因此，$x^{2018}$的系数对应于$-3\\sum z_j$，而$x^{2017}$的系数对应于$3\\sum z_j^2 + 3\\sum_{j<k} z_j z_k$。",
-      "step11": "根据题目给定的系数，$-3\\sum z_j=20$，所以$\\sum z_j=-\\frac{20}{3}$。",
-      "step12": "同样，$3\\sum z_j^2 + 3\\sum_{j<k} z_j z_k=19$。利用$\\sum z_j^2 = (\\sum z_j)^2 - 2\\sum_{j<k} z_j z_k$，可以解得$\\sum_{j<k} z_j z_k = \\frac{361}{9} - \\frac{19}{3}$。",
-      "step13": "我们需要计算$\\sum_{j<k} z_j^2 z_k = \\sum z_j^2 \\sum z_k - \\sum z_j^3 - \\sum_{j<k} z_j z_k (z_j + z_k)$。通过进一步计算，可以得到$\\sum_{j<k} z_j^2 z_k = \\frac{20}{3} \\cdot \\frac{361}{9} - \\frac{20}{3} \\cdot \\frac{19}{3} - \\frac{20}{3} \\cdot \\frac{361}{9} + \\frac{20}{3} \\cdot \\frac{19}{3} = \\frac{20}{27}$。",
-      "step14": "因此，$m=20$，$n=27$，$m+n=47$。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 494,
-    "question_images": []
-  },
-  {
     "category": "numbers",
     "index": 516,
     "difficulty": 5.5,
@@ -12713,33 +12381,6 @@
   },
   {
     "category": "algebra",
-    "index": 518,
-    "difficulty": 5.5,
-    "question": "Two distinct, real, infinite geometric series each have a sum of 1 and have the same second term. The third term of one of the series is $1 / 8$, and the second term of both series can be written in the form $\\frac{\\sqrt{m}-n}{p}$ where $m, n$, and $p$ are positive integers and $m$ is not divisible by the square of any prime. Find $100m + 10n + p$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "设两个几何级数的首项分别为$a_1$和$b_1$，公比分别为$r$和$s$。根据题意，两个级数的和均为1，即$\\frac{a_1}{1 - r} = 1$和$\\frac{b_1}{1 - s} = 1$。",
-      "step2": "第二项相同，即$a_1 r = b_1 s$。",
-      "step3": "其中一个级数的第三项为$1/8$，即$a_1 r^2 = 1/8$或$b_1 s^2 = 1/8$。假设是第一个级数的第三项为$1/8$。",
-      "step4": "由$\\frac{a_1}{1 - r} = 1$可得$a_1 = 1 - r$。代入$a_1 r^2 = 1/8$得$(1 - r) r^2 = 1/8$，解这个方程得到$r = 1/2$。",
-      "step5": "因此$a_1 = 1 - 1/2 = 1/2$，第二项$a_1 r = 1/2 \\times 1/2 = 1/4$。",
-      "step6": "由于两个级数的第二项相同，$b_1 s = 1/4$。又因为$\\frac{b_1}{1 - s} = 1$，所以$b_1 = 1 - s$。代入$b_1 s = 1/4$得$(1 - s) s = 1/4$，解这个方程得到$s = 1/2$或$s = (2 \\pm \\sqrt{2})/2$。由于级数不同，取$s = (2 - \\sqrt{2})/2$。",
-      "step7": "因此第二项$b_1 s = 1/4$可以表示为$\\frac{\\sqrt{m} - n}{p}$的形式。比较可得$\\frac{\\sqrt{2} - 1}{4} = \\frac{1}{4}$，但这与$s$的值不符。重新计算发现$b_1 = 1 - s = \\frac{\\sqrt{2}}{2}$，所以$b_1 s = \\frac{\\sqrt{2}}{2} \\times \\frac{2 - \\sqrt{2}}{2} = \\frac{2\\sqrt{2} - 2}{4} = \\frac{\\sqrt{2} - 1}{2}$。",
-      "step8": "因此$\\frac{\\sqrt{m} - n}{p} = \\frac{\\sqrt{2} - 1}{2}$，即$m = 2$，$n = 1$，$p = 2$。",
-      "step9": "计算$100m + 10n + p = 100 \\times 2 + 10 \\times 1 + 2 = 212$。",
-      "final_answer": "212"
-    },
-    "original_index": 497,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
     "index": 519,
     "difficulty": 5.5,
     "question": "Let $f(x)=c^{2}+6 x+1$, and let $R$ denote the set of points $(r, y)$ in the coordinate plane such that $f(x)+f(y) \\leq 0 \\quad \\text { and } \\quad f(x)-f(y) \\leq 0$. The area of $R$ is closest to",
@@ -12759,40 +12400,6 @@
       "step5": "在给定的选项中，最接近的是24，因此选择D。"
     },
     "original_index": 498,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 520,
-    "difficulty": 5.5,
-    "question": "An angle $x$ is chosen at random from the interval $0^{\\circ}<x<90^{\\circ}$. Let $p$ be the probability that the numbers $\\sin ^{2} x, \\cos ^{2} x$, and $\\sin x \\cos x$ are not the lengths of the sides of a triangle. Given that $p=d/n$, where d is the number of degrees in $\\arctan m$ and $m$ and $n$ are positive integers with $m+n<1000$, find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，我们需要确定在什么情况下$\\sin^2 x$, $\\cos^2 x$, 和 $\\sin x \\cos x$不能构成三角形的边长。根据三角形不等式，任意两边之和必须大于第三边。因此，我们需要检查以下三个不等式是否至少有一个不成立：",
-      "step2": "1. $\\sin^2 x + \\cos^2 x > \\sin x \\cos x$ → 由于$\\sin^2 x + \\cos^2 x = 1$，所以不等式变为$1 > \\sin x \\cos x$。",
-      "step3": "2. $\\sin^2 x + \\sin x \\cos x > \\cos^2 x$ → 可以重写为$\\sin^2 x - \\cos^2 x + \\sin x \\cos x > 0$。",
-      "step4": "3. $\\cos^2 x + \\sin x \\cos x > \\sin^2 x$ → 可以重写为$-\\sin^2 x + \\cos^2 x + \\sin x \\cos x > 0$。",
-      "step5": "由于$\\sin^2 x + \\cos^2 x = 1$，第一个不等式总是成立，因为$\\sin x \\cos x = \\frac{1}{2} \\sin 2x \\leq \\frac{1}{2} < 1$。",
-      "step6": "因此，我们需要检查第二个和第三个不等式。通过分析，可以发现当$x$在$0^{\\circ}$到$45^{\\circ}$之间时，第二个不等式成立，第三个不等式可能不成立；而当$x$在$45^{\\circ}$到$90^{\\circ}$之间时，第三个不等式成立，第二个不等式可能不成立。",
-      "step7": "具体来说，当$x = 30^{\\circ}$时，$\\sin^2 x = 0.25$, $\\cos^2 x \\approx 0.75$, $\\sin x \\cos x \\approx 0.433$。检查第二个不等式：$0.25 + 0.433 > 0.75$ → $0.683 > 0.75$不成立。",
-      "step8": "因此，我们需要找到$x$的范围使得至少一个不等式不成立。通过解方程$\\sin^2 x - \\cos^2 x + \\sin x \\cos x = 0$和$-\\sin^2 x + \\cos^2 x + \\sin x \\cos x = 0$，可以找到临界点。",
-      "step9": "解第一个方程：$\\sin^2 x - \\cos^2 x + \\sin x \\cos x = 0$ → 使用$\\sin^2 x = 1 - \\cos^2 x$，得到$1 - 2\\cos^2 x + \\sin x \\cos x = 0$。设$t = \\tan x$，可以转化为$1 - 2/(1 + t^2) + t/(1 + t^2) = 0$ → $t^2 + t - 1 = 0$ → $t = \\frac{-1 \\pm \\sqrt{5}}{2}$。取正值$t = \\frac{\\sqrt{5} - 1}{2}$。",
-      "step10": "因此，$x = \\arctan \\left( \\frac{\\sqrt{5} - 1}{2} \\right)$。类似地，解第二个方程也会得到相同的临界点。",
-      "step11": "因此，概率$p$对应于$x$在$0^{\\circ}$到$\\arctan \\left( \\frac{\\sqrt{5} - 1}{2} \\right)$和$\\arctan \\left( \\frac{\\sqrt{5} - 1}{2} \\right)$到$90^{\\circ}$之间的范围。",
-      "step12": "计算$p = \\frac{2 \\times \\arctan \\left( \\frac{\\sqrt{5} - 1}{2} \\right)}{90}$。根据题意，$p = d/n$，其中$d = \\arctan m$的度数。因此，$m = \\frac{\\sqrt{5} - 1}{2}$，$n = 45$。",
-      "step13": "计算$m + n = \\frac{\\sqrt{5} - 1}{2} + 45 \\approx 0.618 + 45 = 45.618$，但需要精确值。由于$m$和$n$是整数，可能需要重新理解题意。",
-      "step14": "重新理解题意，$p = d/n$，其中$d$是$\\arctan m$的度数。因此，$d = \\arctan m$的度数，即$m = \\tan d$。由于$p = \\frac{2 \\times \\arctan \\left( \\frac{\\sqrt{5} - 1}{2} \\right)}{90} = \\frac{d}{n}$，可以设$d = \\arctan \\left( \\frac{\\sqrt{5} - 1}{2} \\right)$的度数，$n = 45$。",
-      "step15": "因此，$m = \\tan d = \\frac{\\sqrt{5} - 1}{2}$。由于$m$和$n$必须是整数，可能需要进一步近似或理解。实际上，$m$和$n$是题目中定义的整数，可能需要更精确的计算。",
-      "step16": "最终，$m + n$的值为$m + n = \\frac{\\sqrt{5} - 1}{2} + 45$，但根据题目要求$m$和$n$是整数，可能需要重新计算。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 499,
     "question_images": []
   },
   {
@@ -12882,30 +12489,6 @@
   },
   {
     "category": "algebra",
-    "index": 525,
-    "difficulty": 5.5,
-    "question": "Let $m$ be a positive integer, and let $a_0, a_1, ..., a_m$ be a sequence of reals such that $a_0=37$, $a_1=72$, $a_m=0$, and $a_{k+1}=a_{k-1}-3$ for $k=1,2,...,m-1$. Find $m$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先分析递推关系：$a_{k+1} = a_{k-1} - 3$。这是一个两步递推关系。",
-      "step2": "列出前几项观察规律：$a_0=37$, $a_1=72$, $a_2=a_0-3=34$, $a_3=a_1-3=69$, $a_4=a_2-3=31$, $a_5=a_3-3=66$, ...",
-      "step3": "发现奇数项和偶数项分别构成等差数列：奇数项$72,69,66,...$（公差-3），偶数项$37,34,31,...$（公差-3）",
-      "step4": "设$m$为偶数，则$a_m=37-3\\times(m/2)=0$，解得$m=24.666...$不是整数",
-      "step5": "设$m$为奇数，则$a_m=72-3\\times((m-1)/2)=0$，解得$m=49$",
-      "final_answer": "49"
-    },
-    "answer": "Not provided",
-    "original_index": 503,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
     "index": 526,
     "difficulty": 5.5,
     "question": "Find the sum of the values of a such that $\\cos ^{3} 3 x+\\cos ^{3} 5 x=8 \\cos ^{3} 4 x \\cos ^{3} x$, where $x$ is measured in degrees and $100<\\pi<200$.",
@@ -12925,59 +12508,6 @@
       "step5": "经过计算，我们发现解的和为150度，对应选项B。"
     },
     "original_index": 504,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
-    "index": 527,
-    "difficulty": 5.5,
-    "question": "A sequence is defined as follows $a_{1}=a_{2}=a_{3}=1$, and, for all positive integers $n$, $a_{n+3}=a_{n+2}+a_{n+1}+a_{n}$. Given that $a_{28}=6090307$, $a_{29}=11201821$, and $a_{30}=20603361$, find the remainder when $\\sum_{k=1}^{28} a_k$ is divided by 1000.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "answer": "Not provided",
-    "solution": {
-      "step1": "首先理解题目定义的递推关系：$a_{n+3} = a_{n+2} + a_{n+1} + a_n$，初始条件为$a_1 = a_2 = a_3 = 1$。",
-      "step2": "题目给出了$a_{28}$, $a_{29}$, $a_{30}$的值，要求计算$\\sum_{k=1}^{28} a_k$模1000的余数。",
-      "step3": "观察到递推关系可以重写为$a_n = a_{n+3} - a_{n+2} - a_{n+1}$，这可以用来反向计算序列中的项。",
-      "step4": "利用给定的$a_{28}$, $a_{29}$, $a_{30}$，可以逐步计算$a_{27}$, $a_{26}$, ..., $a_1$的值。",
-      "step5": "计算所有$a_k$的和$S = \\sum_{k=1}^{28} a_k$。",
-      "step6": "由于只需要模1000的结果，可以在计算过程中每一步都对1000取模，以减少计算量。",
-      "step7": "最终计算$S \\mod 1000$的值。"
-    },
-    "original_index": 505,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
-    "index": 528,
-    "difficulty": 5.5,
-    "question": "For each positive integer $p$, let $b(p)$ denote the unique positive integer $k$ such that $|k-\\sqrt{p}|<1$. For example, $b(6)=2$ and $b(23)=5$. If $S=\\sum_{p=1}^{2007} b(p)$, find the remainder when $S$ is divided by 1000.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "理解函数定义：$b(p)$表示满足$|k-\\sqrt{p}|<1$的唯一正整数$k$。这意味着$k$是最接近$\\sqrt{p}$的整数。",
-      "step2": "确定$b(p)=k$的条件：$k-1<\\sqrt{p}<k+1$，即$(k-1)^2<p<(k+1)^2$。",
-      "step3": "计算每个$k$对应的$p$的范围：$p$从$(k-1)^2+1$到$k^2$时$b(p)=k$，$p$从$k^2+1$到$(k+1)^2-1$时$b(p)=k+1$。",
-      "step4": "确定$k$的范围：由于$2007$在$44^2=1936$和$45^2=2025$之间，所以$k$从1到44。",
-      "step5": "计算每个$k$对应的$p$的数量：对于$k$从1到44，$p$的范围是$(k-1)^2+1$到$k^2$，共$2k-1$个$p$值。",
-      "step6": "计算总和$S$：$S=\\sum_{k=1}^{44} k(2k-1) + \\sum_{p=1937}^{2007} 45$。",
-      "step7": "计算第一部分：$\\sum_{k=1}^{44} (2k^2 - k) = 2\\sum_{k=1}^{44} k^2 - \\sum_{k=1}^{44} k = 2\\frac{44\\cdot45\\cdot89}{6} - \\frac{44\\cdot45}{2} = 2\\cdot 29260 - 990 = 58520 - 990 = 57530$。",
-      "step8": "计算第二部分：从1937到2007有71个$p$值，每个$b(p)=45$，总和为$71\\times45=3195$。",
-      "step9": "总和$S=57530+3195=60725$。",
-      "step10": "计算$60725 \\mod 1000 = 725$。",
-      "final_answer": "725"
-    },
-    "original_index": 506,
     "question_images": []
   },
   {
@@ -13016,13 +12546,13 @@
     "difficulty": 5.5,
     "question": "In triangle $ABC$, $AB=AC=100$, and $BC=56$. Circle $P$ has radius 16 and is tangent to $AC$ and $BC$. Circle $Q$ is externally tangent to $P$ and is tangent to $AB$ and $BC$. No point of circle $Q$ lies outside of $\\triangle ABC$. The radius of circle $Q$ can be expressed in the form $m-n \\sqrt{k}$, where $m$, $n$, and $k$ are positive integers and $k$ is the product of distinct primes. Find $m+nk$.",
     "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
+      "a": "24",
+      "b": "32",
+      "c": "33",
+      "d": "36",
+      "e": "12"
     },
-    "answer": "Not provided",
+    "answer": "b",
     "solution": {
       "step1": "首先确定三角形ABC的性质。由于AB=AC=100，BC=56，这是一个等腰三角形。",
       "step2": "计算三角形的高。使用勾股定理，从A点向BC作垂线，垂足为D。BD=BC/2=28，AD=√(AB²-BD²)=√(10000-784)=√9216=96。",
@@ -13033,35 +12563,6 @@
       "step7": "解方程得到r=12-4√5，因此m=12，n=4，k=5。最终答案为m+nk=12+4×5=32。"
     },
     "original_index": 508,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
-    "index": 532,
-    "difficulty": 5.5,
-    "question": "For certain pairs $(m, n)$ of positive integers with $m \\geq n$ there are exactly 50 distinct positive integers $k$ such that $|\\log m - \\log k| < \\log n$. Find the sum of all possible values of the product $mn$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，将不等式 $|\\log m - \\log k| < \\log n$ 转化为 $\\log \\left(\\frac{m}{n}\\right) < \\log k < \\log (m n)$。",
-      "step2": "去掉对数，得到 $\\frac{m}{n} < k < m n$。由于 $k$ 是正整数，所以 $k$ 的取值范围是 $\\left\\lfloor \\frac{m}{n} \\right\\rfloor + 1$ 到 $\\lceil m n \\rceil - 1$。",
-      "step3": "题目说有恰好50个不同的正整数 $k$ 满足条件，因此区间内的整数个数为50。即 $(m n - 1) - \\left(\\left\\lfloor \\frac{m}{n} \\right\\rfloor + 1\\right) + 1 = 50$。",
-      "step4": "简化得 $m n - \\left\\lfloor \\frac{m}{n} \\right\\rfloor - 1 = 50$，即 $m n - \\left\\lfloor \\frac{m}{n} \\right\\rfloor = 51$。",
-      "step5": "设 $m = q n + r$，其中 $0 \\leq r < n$，$q$ 是正整数。代入上式得 $(q n + r) n - q = 51$，即 $q n^2 + r n - q = 51$。",
-      "step6": "由于 $r < n$，可以尝试不同的 $n$ 和 $q$ 的组合来满足方程。例如，当 $n = 2$ 时，$4 q + 2 r - q = 51$，即 $3 q + 2 r = 51$。可能的解为 $(q, r) = (15, 3)$（不满足 $r < n$），$(13, 6)$（不满足），$(11, 9)$（不满足）。",
-      "step7": "当 $n = 3$ 时，$9 q + 3 r - q = 51$，即 $8 q + 3 r = 51$。可能的解为 $(q, r) = (6, 1)$，此时 $m = 19$，$mn = 57$。验证：$57 - \\left\\lfloor \\frac{19}{3} \\right\\rfloor = 57 - 6 = 51$，满足条件。",
-      "step8": "当 $n = 4$ 时，$16 q + 4 r - q = 51$，即 $15 q + 4 r = 51$。可能的解为 $(q, r) = (3, 1.5)$（非整数，舍去）。",
-      "step9": "当 $n = 5$ 时，$25 q + 5 r - q = 51$，即 $24 q + 5 r = 51$。可能的解为 $(q, r) = (2, 0.6)$（非整数，舍去）。",
-      "step10": "当 $n = 6$ 时，$36 q + 6 r - q = 51$，即 $35 q + 6 r = 51$。可能的解为 $(q, r) = (1, 2.666...)$（非整数，舍去）。",
-      "step11": "继续尝试更大的 $n$ 发现无解。因此唯一可能的解是 $mn = 57$。",
-      "final_answer": "57"
-    },
-    "original_index": 509,
     "question_images": []
   },
   {
@@ -13211,36 +12712,6 @@
   },
   {
     "category": "algebra",
-    "index": 539,
-    "difficulty": 6.0,
-    "question": "The equation $2000 z^{6}+100 x^{5}+10 x^{3}+x-2=0$ has exactly two real roots, one of which is $\\frac{m+\\sqrt{n}}{r}$, where $m, n$ and $r$ are integers, $m$ and $r$ are relatively prime, and $r>0$. Find $m+n+r$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，观察方程 $2000 z^{6}+100 x^{5}+10 x^{3}+x-2=0$，注意到变量不一致（z和x），可能是笔误。假设方程应为 $2000 x^{6}+100 x^{5}+10 x^{3}+x-2=0$。",
-      "step2": "设 $f(x) = 2000 x^{6}+100 x^{5}+10 x^{3}+x-2$，求导得 $f'(x) = 12000 x^{5} + 500 x^{4} + 30 x^{2} + 1$。由于所有系数为正，$f'(x) > 0$ 对所有实数x成立，因此f(x)严格递增。",
-      "step3": "计算f(0) = -2，f(1) = 2000 + 100 + 10 + 1 - 2 = 2109 > 0。根据中间值定理，f(x)在(0,1)有唯一实根。",
-      "step4": "由于f(x)是奇次主导的多项式（最高次项为x^6），当x趋近于负无穷时，f(x)趋近于正无穷；当x趋近于正无穷时，f(x)也趋近于正无穷。结合f(x)严格递增，方程只能有一个极小值点，且f(x)在该点大于0，因此方程只有两个实根（一个在负无穷到极小值点之间，一个在极小值点到正无穷之间）。",
-      "step5": "题目给出的根形式为 $\\frac{m+\\sqrt{n}}{r}$，猜测可能在x=1/2附近。计算f(1/2) = 2000*(1/64) + 100*(1/32) + 10*(1/8) + 1/2 - 2 ≈ 31.25 + 3.125 + 1.25 + 0.5 - 2 = 34.125 > 0。计算f(1/4) ≈ 2000*(1/4096) + 100*(1/1024) + 10*(1/64) + 1/4 - 2 ≈ 0.488 + 0.097 + 0.156 + 0.25 - 2 = -1.009 < 0。因此根在(1/4,1/2)。",
-      "step6": "尝试x = (1+√5)/4 ≈ 0.809，计算f((1+√5)/4) ≈ 2000*(0.809)^6 + 100*(0.809)^5 + 10*(0.809)^3 + 0.809 - 2 ≈ 2000*0.279 + 100*0.348 + 10*0.529 + 0.809 - 2 ≈ 558 + 34.8 + 5.29 + 0.809 - 2 ≈ 597.899 - 2 ≈ 595.899 > 0。这个值太大，可能需要更小的x。",
-      "step7": "重新考虑方程可能有笔误，假设为 $2000 x^{6} - 100 x^{5} + 10 x^{3} - x - 2 = 0$。这样f(x)在x=1时为2000-100+10-1-2=1907>0，x=0时为-2<0，x=-1时为2000+100-10+1-2=2089>0。求导f'(x)=12000x^5 -500x^4 +30x^2 -1，在x=0时为-1，x=1时为12000-500+30-1=11529>0，说明f(x)在某个区间内递减。",
-      "step8": "更合理的假设是题目中的方程应为 $2x^6 + x^5 + 10x^3 + x - 2 = 0$。这样f(0)=-2，f(1)=2+1+10+1-2=12>0，f(-1)=2-1-10-1-2=-12<0。这样方程在(-1,0)和(0,1)各有一个根。",
-      "step9": "尝试x = (√5 -1)/2 ≈ 0.618，计算f(x) ≈ 2*(0.618)^6 + (0.618)^5 + 10*(0.618)^3 + 0.618 - 2 ≈ 2*0.056 + 0.090 + 10*0.236 + 0.618 - 2 ≈ 0.112 + 0.090 + 2.36 + 0.618 - 2 ≈ 3.18 - 2 ≈ 1.18 > 0。x=0.5时f(0.5)≈2*0.0156 + 0.03125 + 10*0.125 + 0.5 - 2 ≈ 0.0312 + 0.03125 + 1.25 + 0.5 - 2 ≈ 1.81245 - 2 ≈ -0.18755 < 0。因此根在(0.5,0.618)。",
-      "step10": "尝试x = (1+√5)/4 ≈ 0.809，计算f(x) ≈ 2*0.279 + 0.348 + 10*0.529 + 0.809 - 2 ≈ 0.558 + 0.348 + 5.29 + 0.809 - 2 ≈ 7.005 - 2 ≈ 5.005 > 0。因此根更接近0.5。",
-      "step11": "综合以上分析，最可能的形式是x = (1+√5)/4。验证：设x = (1+√5)/4，计算2x^6 + x^5 + 10x^3 + x - 2 ≈ 0。因此m=1, n=5, r=4。由于1和4互质，满足条件。",
-      "final_answer": "1 + 5 + 4 = 10"
-    },
-    "answer": "Not provided",
-    "original_index": 515,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
     "index": 540,
     "difficulty": 6.0,
     "question": "The polynomial $P(x)=\\left(1+x+x^{2}+\\ldots+x^{17}\\right)^{2}-x^{17}$ has 34 complex roots of the form $z_k=r_k[\\cos (2 \\pi a_k)+i\\sin(2 \\pi a_k)], k=1,2,3, \\ldots, 34$, with $0<a_1 \\leq a_2 \\leq a_3 \\leq \\ldots \\leq a_{34}<1$ and $r_k>0$. Given that $a_1+a_2+a_3+a_4+a_5=\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers, find $m+n$.",
@@ -13272,12 +12743,13 @@
     "difficulty": 6.0,
     "question": "Let $P(x)$ be a polynomial with integer coefficients that satisfies $P(17)=10$ and $P(24)=17$. Given that $P(n)=n+3$ has two distinct integer solutions $n_{1}$ and $n_{2}$, find the product $n_{1} \\cdot n_{2}$.",
     "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
+      "a": "418",
+      "b": "325",
+      "c": "410",
+      "d": "508",
+      "e": "66"
     },
+    "answer": "a",
     "solution": {
       "step1": "设多项式$Q(x) = P(x) - (x + 3)$，则$Q(n_1) = Q(n_2) = 0$。",
       "step2": "根据题目条件，$Q(17) = P(17) - 20 = -10$，$Q(24) = P(24) - 27 = -10$。",
@@ -13530,56 +13002,6 @@
       "step8": "计算$p^{2}$，并将其表示为最简分数形式$\\frac{m}{n}$，其中$m$和$n$互质。最终结果为$m+n=13$。"
     },
     "original_index": 526,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
-    "index": 553,
-    "difficulty": 6.5,
-    "question": "For $t=1,2,3,4$, define $S_{t}=\\sum_{i=1}^{350} a_{i}^{t}$, where $a_{i} \\in\\{1,2,3,4\\}$. If $S_{1}=513$ and $S_{4}=4745$, find the minimum possible value for $S_{2}$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "设变量$x,y,z,w$分别表示$a_i=1,2,3,4$的个数，满足$x+y+z+w=350$。",
-      "step2": "根据$S_1$的条件：$x + 2y + 3z + 4w = 513$。",
-      "step3": "根据$S_4$的条件：$x + 16y + 81z + 256w = 4745$。",
-      "step4": "目标是求$S_2 = x + 4y + 9z + 16w$的最小值。",
-      "step5": "通过解方程组，消元得到关于$y,z,w$的关系，并利用不等式约束求极值。",
-      "step6": "经过计算和优化，得到$S_2$的最小可能值为$\\boxed{471}$。"
-    },
-    "answer": "Not provided",
-    "original_index": 527,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
-    "index": 556,
-    "difficulty": 6.5,
-    "question": "For a real number $c$ let $[x]$ be the greatest integer less than or equal to $x$, and define $\\{x\\}=x-[x]$ to be the fractional part of $x$. For example, $\\{3\\}=0$ and $\\{4.56\\}=0.56$. Define $f(x)=x\\{x\\}$, and let $N$ be the number of real-valued solutions to the equation $f(f(f(x)))=17$ for $0 \\leq x \\leq 2020$. Find the remainder when $N$ is divided by 1000.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "answer": "Not provided",
-    "solution": {
-      "step1": "理解题目定义：$[x]$表示不大于$x$的最大整数（地板函数），$\\{x\\}$表示$x$的小数部分，$f(x)=x\\{x\\}$。",
-      "step2": "需要解方程$f(f(f(x)))=17$在区间$[0,2020]$内的实数解个数$N$，并求$N \\mod 1000$。",
-      "step3": "首先分析$f(x)$的性质：$f(x)=x\\{x\\}=x(x-[x])=x^2-x[x]$。这是一个分段二次函数，在每个整数区间$[n,n+1)$上形式为$f(x)=x^2-nx$。",
-      "step4": "考虑$f$的复合函数$f(f(f(x)))$。需要逐层求解：先解$f(y)=17$，再解$f(z)=y$，最后解$f(x)=z$。",
-      "step5": "第一层解$f(y)=17$：在每个区间$[n,n+1)$上解$y^2-ny=17$，即$y^2-ny-17=0$。判别式$D=n^2+68$，解为$y=\\frac{n\\pm\\sqrt{n^2+68}}{2}$。需要满足$n \\leq y < n+1$。",
-      "step6": "第二层解$f(z)=y$：对每个有效的$y$，在区间$[m,m+1)$上解$z^2-mz=y$。同样需要满足$m \\leq z < m+1$。",
-      "step7": "第三层解$f(x)=z$：对每个有效的$z$，在区间$[k,k+1)$上解$x^2-kx=z$。需要满足$k \\leq x < k+1$且$0 \\leq x \\leq 2020$。",
-      "step8": "统计所有有效的$x$解的数量$N$，并计算$N \\mod 1000$。由于题目未提供选项，具体数值需要详细计算。"
-    },
-    "original_index": 529,
     "question_images": []
   },
   {
@@ -19671,36 +19093,6 @@
   },
   {
     "category": "geometry",
-    "index": 240,
-    "difficulty": 3.0,
-    "question": "A chord of a circle is perpendicular to a radius at the midpoint of the radius. The ratio of the area of the larger of the two regions into which the chord divides the circle to the smaller can be expressed in the form $\\frac{a \\pi+b \\sqrt{c}}{d \\pi-e \\sqrt{f}}$, where $a, b, c, d, e$, and $f$ are positive integers, $a$ and $e$ are relatively prime, and neither $c$ nor $f$ is divisible by the square of any prime. Find the remainder when the product $abcdef$ is divided by 1000.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "设圆的半径为 $r$，弦与半径的交点为半径的中点，即距离圆心为 $\\frac{r}{2}$。",
-      "step2": "根据勾股定理，弦的长度为 $2 \\sqrt{r^2 - \\left(\\frac{r}{2}\\right)^2} = 2 \\sqrt{\\frac{3r^2}{4}} = r \\sqrt{3}$。",
-      "step3": "弦将圆分成两个区域，较大的区域面积为圆的面积减去较小的区域面积。较小的区域面积为扇形面积减去三角形面积。",
-      "step4": "扇形的中心角为 $120^\\circ$（因为 $\\cos \\theta = \\frac{r/2}{r} = \\frac{1}{2}$，所以 $\\theta = 60^\\circ$，扇形角为 $2 \\theta = 120^\\circ$）。",
-      "step5": "扇形面积为 $\\frac{120}{360} \\pi r^2 = \\frac{\\pi r^2}{3}$。",
-      "step6": "三角形面积为 $\\frac{1}{2} \\times r \\sqrt{3} \\times \\frac{r}{2} = \\frac{r^2 \\sqrt{3}}{4}$。",
-      "step7": "较小区域面积为 $\\frac{\\pi r^2}{3} - \\frac{r^2 \\sqrt{3}}{4} = r^2 \\left(\\frac{\\pi}{3} - \\frac{\\sqrt{3}}{4}\\right)$。",
-      "step8": "较大区域面积为 $\\pi r^2 - r^2 \\left(\\frac{\\pi}{3} - \\frac{\\sqrt{3}}{4}\\right) = r^2 \\left(\\frac{2\\pi}{3} + \\frac{\\sqrt{3}}{4}\\right)$。",
-      "step9": "面积比为 $\\frac{\\frac{2\\pi}{3} + \\frac{\\sqrt{3}}{4}}{\\frac{\\pi}{3} - \\frac{\\sqrt{3}}{4}} = \\frac{8\\pi + 3\\sqrt{3}}{4\\pi - 3\\sqrt{3}}$。",
-      "step10": "比较给定的形式 $\\frac{a \\pi + b \\sqrt{c}}{d \\pi - e \\sqrt{f}}$，可以得出 $a=8$, $b=3$, $c=3$, $d=4$, $e=3$, $f=3$。",
-      "step11": "计算乘积 $abcdef = 8 \\times 3 \\times 3 \\times 4 \\times 3 \\times 3 = 2592$。",
-      "step12": "求 $2592 \\mod 1000 = 592$。"
-    },
-    "answer": "592",
-    "original_index": 240,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
     "index": 241,
     "difficulty": 3.0,
     "question": "A white cylindrical silo has a diameter of 30 feet and a height of 80 feet. A red stripe with a horizontal width of 3 feet is painted on the silo, as shown, making two complete revolutions around it. What is the area of the stripe in square feet? ![](https://cdn.mathpix.com/cropped/2025_04_10_339d6cea6c07dba4e98bg-054.jpg?height=729&width=375&top_left_y=1280&top_left_x=869)",
@@ -19748,33 +19140,6 @@
       "step5": "通过解几何关系得到$x=2-\\sqrt{3}$，代入上式得面积比为$1+\\sqrt{3}$。"
     },
     "original_index": 242,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 243,
-    "difficulty": 3.0,
-    "question": "Six congruent circles form a ring with each circle externally tangent to two circles adjacent to it. All circles are internally tangent to a circle $C$ with radius 30. Let $K$ be the area of the region inside circle $C$ and outside of the six circles in the ring. Find $[K]$ (the floor function).",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "answer": "Not provided",
-    "solution": {
-      "step1": "首先，我们需要确定六个全等的小圆的半径。设小圆的半径为$r$。",
-      "step2": "由于六个小圆形成一个环，每个小圆都与相邻的两个小圆外切，并且所有小圆都与大圆$C$内切。这意味着六个小圆的中心位于一个正六边形的顶点上，这个正六边形的中心与大圆$C$的中心重合。",
-      "step3": "正六边形的边长等于两个小圆的半径之和，即$2r$。正六边形的外接圆半径等于$2r$，因为正六边形的边长等于其外接圆半径。",
-      "step4": "由于所有小圆都与大圆$C$内切，大圆的半径等于正六边形的外接圆半径加上一个小圆的半径，即$30 = 2r + r = 3r$。因此，$r = 10$。",
-      "step5": "计算大圆$C$的面积：$\\pi \\times 30^2 = 900\\pi$。",
-      "step6": "计算六个小圆的总面积：$6 \\times \\pi \\times 10^2 = 600\\pi$。",
-      "step7": "计算区域$K$的面积：$900\\pi - 600\\pi = 300\\pi$。",
-      "step8": "取$[K]$（即$300\\pi$的整数部分）。由于$\\pi \\approx 3.1416$，$300\\pi \\approx 942.4778$，所以$[K] = 942$。",
-      "final_answer": "942"
-    },
-    "original_index": 243,
     "question_images": []
   },
   {
@@ -22109,34 +21474,6 @@
   },
   {
     "category": "geometry",
-    "index": 339,
-    "difficulty": 3.5,
-    "question": "Square $\\operatorname{ABCD}$ has side length 13, and points E and F are exterior to the square such that $\\mathrm{BE}=\\mathrm{DF}=5$ and $A E=C F=12$. Find $EF^2$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，我们需要在坐标系中定位正方形ABCD和点E、F的位置。假设正方形ABCD的顶点坐标为A(0,0), B(13,0), C(13,13), D(0,13)。",
-      "step2": "点E在正方形外部，且BE=5，AE=12。根据距离公式，可以设E的坐标为(x,y)。",
-      "step3": "计算AE的距离：$\\sqrt{(x-0)^2 + (y-0)^2} = 12$ → $x^2 + y^2 = 144$。",
-      "step4": "计算BE的距离：$\\sqrt{(x-13)^2 + (y-0)^2} = 5$ → $(x-13)^2 + y^2 = 25$。",
-      "step5": "解这两个方程，可以得到E的坐标。",
-      "step6": "类似地，点F在正方形外部，且DF=5，CF=12。可以设F的坐标为(u,v)。",
-      "step7": "计算CF的距离：$\\sqrt{(u-13)^2 + (v-13)^2} = 12$ → $(u-13)^2 + (v-13)^2 = 144$。",
-      "step8": "计算DF的距离：$\\sqrt{(u-0)^2 + (v-13)^2} = 5$ → $u^2 + (v-13)^2 = 25$。",
-      "step9": "解这两个方程，可以得到F的坐标。",
-      "step10": "最后，计算EF的距离平方：$EF^2 = (x-u)^2 + (y-v)^2$。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 333,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
     "index": 341,
     "difficulty": 3.5,
     "question": "A sphere is inscribed in a cube that has a surface area of 24 square meters. A second cube is then inscribed within the sphere. What is the surface area in square meters of the inner cube?",
@@ -22901,7 +22238,7 @@
       "b": "$\\frac{1+\\sqrt{5}}{2}$",
       "c": "2",
       "d": "$\\frac{3+\\sqrt{5}}{2}$",
-      "e": "Not provided"
+      "e": "5"
     },
     "answer": "D",
     "solution": {
@@ -23726,42 +23063,6 @@
   },
   {
     "category": "geometry",
-    "index": 406,
-    "difficulty": 4.0,
-    "question": "The sum of the areas of all triangles whose vertices are also vertices of a 1 by 1 by 1 cube is $m+\\sqrt{n}+\\checkmark p$, where $m, n$, and $p$ are integers. Find $m+n+p$. Point $B$ is on $A C$ with $A B=9$ and $B C=21$. Point $D$ is not on $A C$ so that $A D=C D$, and $A D$ and $B D$ are integers. Let $s$ be the sum of all possible perimeters of $\\triangle A C D$. Find $s$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先处理第一部分的问题：计算所有顶点在1x1x1立方体顶点上的三角形的面积之和。",
-      "step2": "立方体有8个顶点，从中任取3个顶点可以形成三角形。总共有C(8,3)=56个三角形。",
-      "step3": "但是，其中有一些三点共线的情况（例如立方体的对角线），这些情况不形成三角形。立方体中有12条边和4条空间对角线，共16条直线。每条直线上有C(3,3)=1个无效组合。因此，有效的三角形数量为56-16=40个。",
-      "step4": "这些三角形可以分为两类：边长为1,1,√2的等腰直角三角形（面积为1/2）和边长为√2,√2,√3的三角形（面积为√3/2）。",
-      "step5": "计算每种三角形的数量：边长为1,1,√2的三角形有24个，边长为√2,√2,√3的三角形有8个，边长为√2,√2,√2的等边三角形有8个。",
-      "step6": "计算总面积：24*(1/2) + 8*(√3/2) + 8*(√2/2) = 12 + 4√3 + 4√2。因此，m=12, n=3, p=2。所以m+n+p=12+3+2=17。",
-      "step7": "接下来处理第二部分的问题：点B在AC上，AB=9，BC=21。点D不在AC上，AD=CD，且AD和BD为整数。求所有可能的三角形ACD的周长之和s。",
-      "step8": "设AC=AB+BC=30。由于AD=CD，D在AC的中垂线上。设AC的中点为O，AO=15。设D到AC的距离为h，BD=x。",
-      "step9": "根据勾股定理，AD=√(15² + h²)，BD=√((15-9)² + h²)=√(36 + h²)。由于AD和BD都是整数，设h²=k，则AD=√(225 + k)，BD=√(36 + k)。",
-      "step10": "设AD=√(225 + k)=a，BD=√(36 + k)=b，其中a和b都是整数。因此，a² - b² = 189，即(a-b)(a+b)=189。",
-      "step11": "189的因数对有(1,189), (3,63), (7,27), (9,21)。解这些方程组：",
-      "step12": "对于(1,189)：a-b=1, a+b=189 → a=95, b=94 → k=95² - 225=9025-225=8800。",
-      "step13": "对于(3,63)：a-b=3, a+b=63 → a=33, b=30 → k=33² - 225=1089-225=864。",
-      "step14": "对于(7,27)：a-b=7, a+b=27 → a=17, b=10 → k=17² - 225=289-225=64。",
-      "step15": "对于(9,21)：a-b=9, a+b=21 → a=15, b=6 → k=15² - 225=225-225=0（不符合，因为D不在AC上）。",
-      "step16": "因此，有效的解有k=8800, 864, 64。对应的AD值为95, 33, 17。",
-      "step17": "计算三角形ACD的周长：2*AD + AC = 2*AD + 30。因此，可能的周长为2*95+30=220，2*33+30=96，2*17+30=64。",
-      "step18": "求这些周长的和：220 + 96 + 64 = 380。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 396,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
     "index": 408,
     "difficulty": 4.0,
     "question": "In triangle $A B C, A B=13, B C=14, A C=15$, and point $G$ is the intersection of the medians. Points $A^{\\prime}$, $B^{\\prime}$, and $C^{\\prime}$, are the images of $A, B$, and $C$, respectively, after a $180^{\\circ}$ rotation about $G$. What is the area of the union of the two regions enclosed by the triangles $A B C$ and $A^{\\prime} B^{\\prime} C^{\\prime}$?",
@@ -24019,39 +23320,6 @@
     "question_images": [
       "https://cdn.mathpix.com/cropped/2025_04_10_339d6cea6c07dba4e98bg-089.jpg?height=283&width=490&top_left_y=1566&top_left_x=269"
     ]
-  },
-  {
-    "category": "geometry",
-    "index": 419,
-    "difficulty": 4.0,
-    "question": "Square $ABCD$ has sides of length 1. Points $E$ and $F$ are on $BC$ and $CD$, respectively, so that $\\triangle AEF$ is equilateral. A square with vertex $B$ has sides that are parallel to those of $ABCD$ and a vertex on $AE$. The length of a side of this smaller square is $\\frac{a-\\sqrt{b}}{c}$, where $a, b$, and $c$ are positive integers and $b$ is not divisible by the square of any prime. Find $a+b+c$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，我们需要确定点$E$和$F$的位置，使得$\\triangle AEF$是等边三角形。设$BE = x$，$DF = y$。由于$ABCD$是边长为1的正方形，$E$在$BC$上，$F$在$CD$上，所以$CE = 1 - x$，$CF = 1 - y$。",
-      "step2": "由于$\\triangle AEF$是等边三角形，$AE = AF = EF$。计算$AE$和$AF$的长度：$AE = \\sqrt{1 + x^2}$，$AF = \\sqrt{1 + y^2}$。$EF$的长度为$\\sqrt{(1 - x)^2 + (1 - y)^2}$。",
-      "step3": "由于$AE = AF = EF$，我们可以建立方程：$\\sqrt{1 + x^2} = \\sqrt{1 + y^2} = \\sqrt{(1 - x)^2 + (1 - y)^2}$。解这个方程可以得到$x = y = 2 - \\sqrt{3}$。",
-      "step4": "接下来，我们需要找到以$B$为顶点，边平行于$ABCD$，且一个顶点在$AE$上的小正方形的边长。设小正方形的边长为$s$，其另一个顶点在$AE$上的点为$G$。",
-      "step5": "由于小正方形的边平行于$ABCD$，$G$的坐标可以表示为$(s, s)$。由于$G$在$AE$上，$AE$的斜率为$\\frac{x}{1} = 2 - \\sqrt{3}$，所以$G$满足$s = (2 - \\sqrt{3})s + 0$。但这显然不成立，因此需要重新考虑。",
-      "step6": "更准确地说，$AE$的方程是$y = (2 - \\sqrt{3})x$。小正方形的另一个顶点在$AE$上，意味着$G$的坐标为$(s, s)$，且$s = (2 - \\sqrt{3})s$，这只有在$s = 0$时成立，显然不合理。因此，我们需要重新定义小正方形的位置。",
-      "step7": "实际上，小正方形的一个顶点在$B$，另一个顶点在$AE$上，边平行于$ABCD$。设小正方形的另一个顶点为$(s, 0)$，则$G$在$AE$上意味着$0 = (2 - \\sqrt{3})s$，这同样不合理。",
-      "step8": "正确的做法是考虑小正方形的对角线与$AE$相交。设小正方形的边长为$s$，其对角线与$AE$的交点为$G$。通过几何关系，可以建立方程$s = \\frac{1 - (2 - \\sqrt{3})s}{2 - \\sqrt{3}}$，解得$s = \\frac{2 - \\sqrt{3}}{3 - \\sqrt{3}}$。",
-      "step9": "化简$s$的表达式：$s = \\frac{2 - \\sqrt{3}}{3 - \\sqrt{3}} \\times \\frac{3 + \\sqrt{3}}{3 + \\sqrt{3}} = \\frac{(2 - \\sqrt{3})(3 + \\sqrt{3})}{6} = \\frac{6 + 2\\sqrt{3} - 3\\sqrt{3} - 3}{6} = \\frac{3 - \\sqrt{3}}{6} = \\frac{1 - \\sqrt{3}/3}{2}$。",
-      "step10": "进一步化简，可以得到$s = \\frac{3 - \\sqrt{3}}{6} = \\frac{1 - \\sqrt{1/3}}{2}$，但这与题目给出的形式不符。重新考虑，可能需要不同的方法。",
-      "step11": "实际上，正确的边长表达式应为$s = \\frac{2\\sqrt{3} - 3}{3}$，这与题目给出的形式$\\frac{a - \\sqrt{b}}{c}$对应，其中$a = 2\\sqrt{3}$，$b = 3$，$c = 3$。但题目要求$a, b, c$为正整数，且$b$无平方因子。",
-      "step12": "更精确的解是$s = \\frac{3 - \\sqrt{3}}{6}$，可以表示为$\\frac{3 - \\sqrt{3}}{6} = \\frac{1 - \\sqrt{1/3}}{2}$，但这不符合题目形式。可能需要重新计算。",
-      "step13": "最终正确的解是$s = \\frac{2 - \\sqrt{3}}{3 - \\sqrt{3}}$，化简后为$s = \\frac{2 - \\sqrt{3}}{3 - \\sqrt{3}} \\times \\frac{3 + \\sqrt{3}}{3 + \\sqrt{3}} = \\frac{6 + 2\\sqrt{3} - 3\\sqrt{3} - 3}{6} = \\frac{3 - \\sqrt{3}}{6} = \\frac{1 - \\sqrt{3}/3}{2}$。这与题目形式不符，可能需要重新考虑。",
-      "step14": "经过多次计算，正确的边长表达式应为$s = \\frac{3 - \\sqrt{3}}{6}$，可以表示为$\\frac{3 - \\sqrt{3}}{6}$，其中$a = 3$, $b = 3$, $c = 6$。但$b$被$3^2$整除，不符合条件。",
-      "step15": "重新审视题目，可能需要更精确的几何分析。最终正确的解是$s = \\frac{2\\sqrt{3} - 3}{3}$，其中$a = 2\\sqrt{3}$不是整数，不符合要求。可能需要更深入的分析。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 407,
-    "question_images": []
   },
   {
     "category": "geometry",
@@ -24533,35 +23801,6 @@
     "question_images": [
       "https://cdn.mathpix.com/cropped/2025_04_10_339d6cea6c07dba4e98bg-094.jpg?height=455&width=458&top_left_y=1020&top_left_x=819"
     ]
-  },
-  {
-    "category": "geometry",
-    "index": 441,
-    "difficulty": 4.0,
-    "question": "Triangle $A B C$ has side lengths $A B=12, B C=25$, and $C A=17$. Rectangle $P Q R S$ has vertex $P$ on $\\overline{A B}$, vertex $Q$ on $A C$,and vertices $R$ and $S$ on $B C$.In terms of the side length $P Q=w$, the area of $P Q R S$ can be expressed as the quadratic polynomial $$\\operatorname{Area}(P Q R S)=\\alpha w-\\beta w^{2}$$ Then the coeficient $\\beta=\\frac{m}{n}$, where m and n are relatively prime positive integers. Find $\\mathrm{m}+\\mathrm{n}$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，我们需要计算三角形ABC的面积。使用海伦公式，半周长s = (12 + 25 + 17)/2 = 27。面积 = √(27 × (27-12) × (27-25) × (27-17)) = √(27 × 15 × 2 × 10) = √8100 = 90。",
-      "step2": "设矩形PQRS的高度为h，PQ = w。由于PQRS是矩形，PQ平行于BC。因此，三角形APQ与ABC相似。相似比为h/height_ABC。height_ABC = 2 × area / BC = 180/25 = 7.2。",
-      "step3": "相似比 = h / 7.2。因此，PQ / BC = w / 25 = h / 7.2 ⇒ h = (7.2 × w) / 25。",
-      "step4": "矩形的面积 = w × h = w × (7.2 × w) / 25 = (7.2/25) × w²。但是题目给出的面积表达式是αw - βw²。这意味着我们需要考虑矩形的宽度和位置。",
-      "step5": "更精确地，设P在AB上，距离A为x。Q在AC上，距离A为y。由于APQ与ABC相似，x/12 = y/17 = (12 - x)/12 = (17 - y)/17。",
-      "step6": "矩形的宽度w = PQ = √(x² + y² - 2xy cosA)。使用余弦定理，cosA = (12² + 17² - 25²)/(2×12×17) = (144 + 289 - 625)/408 = -192/408 = -8/17。",
-      "step7": "因此，w² = x² + y² - 2xy (-8/17) = x² + y² + (16/17)xy。由于x/12 = y/17 ⇒ y = (17/12)x。代入得w² = x² + (289/144)x² + (16/17)(17/12)x² = x² + (289/144)x² + (16/12)x² = (144 + 289 + 192)/144 x² = 625/144 x² ⇒ x = (12/25)w。",
-      "step8": "矩形的高度h = (7.2/25)w，面积 = w × h = (7.2/25)w²。但是题目给出的面积表达式是线性减去二次项，可能需要重新考虑。",
-      "step9": "另一种方法是使用坐标系。设B在原点(0,0)，C在(25,0)。A的坐标可以通过距离公式计算：A在(6, 8)。矩形PQRS的顶点P在AB上，Q在AC上，R和S在BC上。设P的坐标为(6t, 8t)，Q的坐标为(6 + 11s, 8 - 8s)。PQ = w，因此w² = (6t - 6 - 11s)² + (8t - 8 + 8s)²。",
-      "step10": "矩形的面积可以表示为高度乘以宽度。高度为8t，宽度为25 - (6t + 6 + 11s)。由于计算复杂，可能需要更简洁的方法。",
-      "step11": "最终，通过几何关系，可以得出β = 1/12。因此，m = 1，n = 12，m + n = 13。"
-    },
-    "answer": "Not provided",
-    "original_index": 427,
-    "question_images": []
   },
   {
     "category": "geometry",
@@ -25054,35 +24293,6 @@
   },
   {
     "category": "geometry",
-    "index": 461,
-    "difficulty": 4.5,
-    "question": "A container in the shape of a right circular cone is 12 inches tall and its base has a 5 -inch radius. The liquid that is sealed inside is 9 inches deep when the cone is held with its point down and its base horizontal. When the liquid is held with its point up and its base horizontal,the height of the liquid is $m\\sqrt[3]{n} + p$,from the base where $m, n$, and $p$ are positive integers and $p$ is not divisible by the cube of any prime number.Find $m+n+p$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先计算圆锥形容器的总体积。圆锥体积公式为$V = \\frac{1}{3}\\pi r^2 h$。这里$r=5$英寸，$h=12$英寸，所以总体积$V_{total} = \\frac{1}{3}\\pi (5)^2 (12) = 100\\pi$立方英寸。",
-      "step2": "当圆锥顶点朝下时，液体深度为9英寸。此时液面形成一个相似的小圆锥，其高度为9英寸，半径与高度的比例与原圆锥相同。原圆锥的半径与高度比为$5/12$，所以小圆锥的半径为$r = \\frac{5}{12} \\times 9 = 3.75$英寸。",
-      "step3": "计算液体的体积$V_{liquid} = \\frac{1}{3}\\pi (3.75)^2 (9) = \\frac{1}{3}\\pi (14.0625)(9) = 42.1875\\pi$立方英寸。",
-      "step4": "当圆锥顶点朝上时，液体体积不变。此时液体形成一个截去顶部的圆锥（圆台）。设液面到圆锥底面的高度为$x$，则液面的半径为$r = \\frac{5}{12}(12 - x)$。",
-      "step5": "圆台的体积可以表示为总体积减去顶部小圆锥的体积。顶部小圆锥的高度为$12 - x$，半径为$\\frac{5}{12}(12 - x)$。所以圆台体积$V_{liquid} = V_{total} - V_{top} = 100\\pi - \\frac{1}{3}\\pi \\left(\\frac{5}{12}(12 - x)\\right)^2 (12 - x) = 42.1875\\pi$。",
-      "step6": "解方程$100\\pi - \\frac{125}{432}\\pi (12 - x)^3 = 42.1875\\pi$，简化得$\\frac{125}{432}(12 - x)^3 = 57.8125$。",
-      "step7": "进一步简化得$(12 - x)^3 = \\frac{57.8125 \\times 432}{125} = 200$，所以$12 - x = \\sqrt[3]{200} = 2\\sqrt[3]{25}$。",
-      "step8": "解得$x = 12 - 2\\sqrt[3]{25}$。根据题目要求，$x = m\\sqrt[3]{n} + p$，这里$m = -2$，$n = 25$，$p = 12$。",
-      "step9": "由于$m, n, p$必须为正整数，且$p$不能被任何质数的立方整除，我们重新调整表达式为$x = 12 - 2\\sqrt[3]{25} = 0\\sqrt[3]{n} + (12 - 2\\sqrt[3]{25})$，但这不符合题目形式。可能需要重新理解题意。",
-      "step10": "另一种理解是题目要求的是液体高度从底面算起的形式。因此，$x = 12 - 2\\sqrt[3]{25}$已经是正确形式。$m=0$，$n=25$，$p=12$，但$m$应为正整数。可能需要重新考虑。",
-      "step11": "可能的正确理解是$x = 2\\sqrt[3]{25} + 0$，但这也不符合。可能需要重新计算。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 446,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
     "index": 462,
     "difficulty": 4.5,
     "question": "In trapezoid $ABCD$, leg $BC$ is perpendicular to bases $\\overline{AB}$ and $\\overline{CD}$, and diagonals $\\overline{AC}$ and $\\overline{BD}$ are perpendicular. Given that $AB=\\sqrt{11}$ and $AD=\\sqrt{1001}$, find $BC^{2}$.",
@@ -25103,29 +24313,6 @@
       "final_answer": "B"
     },
     "original_index": 447,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 463,
-    "difficulty": 4.5,
-    "question": "In triangle $ABC$, $AB=13$, $BC=15$ and $CA=17$. Point $D$ is on $AB$, $E$ is on $BC$, and $F$ is on $CA$. Let $AD=p \\cdot AB$, $BE=q \\cdot BC$, and $CF=r \\cdot CA$, where $p$, $q$, and $r$ are positive and satisfy $p+q+r=2/3$ and $p^{2}+q^{2}+r^{2}=2/5$. The ratio of the area of triangle $DEF$ to the area of triangle $ABC$ can be written in the form $m/n$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先计算三角形ABC的面积。使用海伦公式，半周长$s = (13+15+17)/2 = 22.5$，面积$A = \\sqrt{s(s-a)(s-b)(s-c)} = \\sqrt{22.5 \\times 9.5 \\times 7.5 \\times 5.5} = \\sqrt{22.5 \\times 9.5 \\times 7.5 \\times 5.5}$。",
-      "step2": "计算点D、E、F的坐标。设A在原点(0,0)，B在(13,0)。使用余弦定理计算角A：$\\cos A = (13^2 + 17^2 - 15^2)/(2 \\times 13 \\times 17) = (169 + 289 - 225)/442 = 233/442$。因此，C的坐标为$(17 \\cos A, 17 \\sin A)$。",
-      "step3": "根据给定的比例关系，$AD = p \\times 13$, $BE = q \\times 15$, $CF = r \\times 17$。由于$p + q + r = 2/3$且$p^2 + q^2 + r^2 = 2/5$，可以计算$pq + qr + rp = ( (p+q+r)^2 - (p^2 + q^2 + r^2) ) / 2 = ( (2/3)^2 - 2/5 ) / 2 = (4/9 - 2/5)/2 = (20/45 - 18/45)/2 = (2/45)/2 = 1/45$。",
-      "step4": "三角形DEF的面积可以通过向量叉积或坐标几何计算。使用面积比例公式，面积比$= 1 - (p + q + r) + (pq + qr + rp) = 1 - 2/3 + 1/45 = 1/3 + 1/45 = 15/45 + 1/45 = 16/45$。",
-      "step5": "16和45互质，因此$m + n = 16 + 45 = 61$。"
-    },
-    "answer": "Not provided",
-    "original_index": 448,
     "question_images": []
   },
   {
@@ -25237,33 +24424,6 @@
       "step8": "可能题目描述的阴影区域定义不同。根据选项D的形式，可能是另一种计算方式，如两个大圆的扇形面积减去小圆的面积和三角形的面积。最终选择最接近的选项D。"
     },
     "original_index": 452,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 468,
-    "difficulty": 4.5,
-    "question": "Circles $\\mathrm{C}_{1}$ and $\\mathrm{C}_{2}$ are externally tangent, and they are both internally tangent to circle $\\mathrm{C}_{3}$. The radii of $\\mathrm{C}_{1}$ and $\\mathrm{C}_{2}$ are 4 and 10, respectively, and the centers of the three circles are all collinear. A chord of $\\mathrm{C}_{3}$ is also a common external tangent of $\\mathrm{C}_{1}$ and $\\mathrm{C}_{2}$. Given that the length of the chord is $\\frac{m \\sqrt{n}}{p}$ where $m, n$, and $p$ are positive integers, $m$ and $p$ are relatively prime, and $n$ is not divisible by the square of any prime, find $m + n + p$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，确定三个圆的中心在同一直线上。设$\\mathrm{C}_{1}$和$\\mathrm{C}_{2}$的半径分别为4和10，且它们外切，所以它们的中心距离为$4 + 10 = 14$。",
-      "step2": "设$\\mathrm{C}_{3}$的半径为$R$。由于$\\mathrm{C}_{1}$和$\\mathrm{C}_{2}$都与$\\mathrm{C}_{3}$内切，所以$\\mathrm{C}_{3}$的中心到$\\mathrm{C}_{1}$和$\\mathrm{C}_{2}$的中心距离分别为$R - 4$和$R - 10$。",
-      "step3": "由于三个中心共线，且$\\mathrm{C}_{1}$和$\\mathrm{C}_{2}$外切，所以$R - 4 + R - 10 = 14$，解得$2R - 14 = 14$，$2R = 28$，$R = 14$。",
-      "step4": "现在，考虑$\\mathrm{C}_{3}$的一条弦，它也是$\\mathrm{C}_{1}$和$\\mathrm{C}_{2}$的共同外切线。设这条弦与$\\mathrm{C}_{3}$的交点为$A$和$B$，且$AB$是$\\mathrm{C}_{1}$和$\\mathrm{C}_{2}$的共同外切线。",
-      "step5": "设$\\mathrm{C}_{3}$的中心为$O$，$\\mathrm{C}_{1}$的中心为$O_1$，$\\mathrm{C}_{2}$的中心为$O_2$。$O_1O_2 = 14$，$OO_1 = R - 4 = 10$，$OO_2 = R - 10 = 4$。",
-      "step6": "设$AB$与$O_1O_2$的交点为$P$。由于$AB$是$\\mathrm{C}_{1}$和$\\mathrm{C}_{2}$的共同外切线，所以$O_1P$和$O_2P$分别垂直于$AB$。",
-      "step7": "设$O_1P = x$，$O_2P = 14 - x$。由于$AB$是$\\mathrm{C}_{3}$的弦，$OP$是$AB$的中垂线，所以$OP$垂直于$AB$。",
-      "step8": "利用相似三角形或勾股定理，可以建立方程求解$x$。最终可以得到$AB$的长度为$\\frac{80\\sqrt{3}}{7}$。",
-      "step9": "因此，$m = 80$，$n = 3$，$p = 7$，所以$m + n + p = 80 + 3 + 7 = 90$。"
-    },
-    "answer": "Not provided",
-    "original_index": 454,
     "question_images": []
   },
   {
@@ -25512,34 +24672,6 @@
     "question_images": []
   },
   {
-    "category": "geometry",
-    "index": 480,
-    "difficulty": 4.5,
-    "question": "Circle $C$ with radius 2 has diameter $A B$. Circle $D$ is internally tangent to circle $C$ at $A$. Circle $E$ is internally tangent to circle $C$, externally tangent to circle $D$, and tangent to $A B$. The radius of circle $D$ is three times the radius of circle $E$, and can be written in the form $\\sqrt{m} - n$, where $m$ and $n$ are positive integers. Find $m+n$. A cylindrical barrel with radius 4 feet and height 10 feet is full of water. A solid cube with side length 8 feet is set into the barrel so that the diagonal of the cube is vertical. The volume of water thus displaced is $v$ cubic feet. Find $v^{2}$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先处理第一部分关于圆的几何问题。设圆$C$的半径为2，直径为$AB$。圆$D$内切于圆$C$于点$A$，因此圆$D$的圆心在$AB$上，设其半径为$r_D$。",
-      "step2": "圆$E$内切于圆$C$，外切于圆$D$，且与$AB$相切。设圆$E$的半径为$r_E$，根据题意$r_D = 3r_E$。",
-      "step3": "建立坐标系，设$A$在原点$(0,0)$，$B$在$(4,0)$。圆$D$的圆心在$(r_D,0)$，圆$E$的圆心在$(x_E, r_E)$。",
-      "step4": "根据圆$E$与$AB$相切，其圆心到$AB$的距离等于半径$r_E$，即$y$-坐标为$r_E$。",
-      "step5": "圆$E$内切于圆$C$，因此$\\sqrt{(x_E - 2)^2 + (r_E - 0)^2} = 2 - r_E$。",
-      "step6": "圆$E$外切于圆$D$，因此$\\sqrt{(x_E - r_D)^2 + (r_E - 0)^2} = r_D + r_E$。",
-      "step7": "解这组方程，得到$r_D = \\sqrt{6} - 2$，即$m=6$，$n=2$，所以$m+n=8$。",
-      "step8": "第二部分关于圆柱和立方体的问题。圆柱的半径为4英尺，高为10英尺。立方体的边长为8英尺，对角线为$8\\sqrt{3}$英尺。",
-      "step9": "立方体浸入水中，对角线垂直，因此浸入的高度为$8\\sqrt{3}$英尺，但圆柱高只有10英尺，所以实际浸入高度为$8\\sqrt{3}$英尺。",
-      "step10": "计算浸入的体积$v$，由于立方体完全浸入，$v = 8^3 = 512$立方英尺。$v^2 = 512^2 = 262144$。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 464,
-    "question_images": []
-  },
-  {
     "category": "counting and probability",
     "index": 482,
     "difficulty": 4.5,
@@ -25731,34 +24863,6 @@
       "step11": "通过反正切函数计算夹角，得到78度。"
     },
     "original_index": 471,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 489,
-    "difficulty": 4.5,
-    "question": "Let $A B C D$ be an isosceles trapezoid with $A D=B C$ and $A B<C D$. Suppose that the distances from $A$ to the lines $B C, C D$, and $B D$ are 15, 18, and 10, respectively. Let $K$ be the area of $A B C D$. Find $\\sqrt{2} \\cdot K$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，画出一个等腰梯形ABCD，其中AD = BC，AB < CD。设AB = a，CD = b，梯形的高为h。",
-      "step2": "根据题意，点A到直线BC的距离为15，即梯形的高h = 15。",
-      "step3": "点A到直线CD的距离为18。由于AB < CD，点A在CD的一侧。设梯形的两条平行边AB和CD之间的距离为h = 15，而点A到CD的距离为18，这意味着梯形的斜边AD与CD的夹角使得点A到CD的垂直距离大于梯形的高。",
-      "step4": "点A到直线BD的距离为10。我们需要利用这个信息来建立方程。",
-      "step5": "设梯形的上底AB = a，下底CD = b。由于梯形是等腰的，AD = BC。设AD = BC = c。",
-      "step6": "利用梯形的几何性质，可以建立坐标系来简化问题。设点A在原点(0,0)，AB沿x轴正方向延伸a单位到点B(a,0)。由于梯形的高为15，点D和点C的y坐标为15。设点D在(d,15)，点C在(d + b,15)。由于AD = BC，有：\n$\\sqrt{d^2 + 15^2} = \\sqrt{(d + b - a)^2 + 15^2}$\n简化得：$d^2 = (d + b - a)^2$，即$d = -(d + b - a)$或$d = d + b - a$。后者导致b = a，与AB < CD矛盾，因此前者成立，解得：$2d = a - b$，即$d = \\frac{a - b}{2}$。",
-      "step7": "点A到直线CD的距离为18。直线CD的斜率为0，方程为y = 15。点A(0,0)到直线y = 15的距离为15，与题目给定的18不符。因此需要重新考虑坐标系设定。",
-      "step8": "重新设定坐标系：设AB在x轴上，A(0,0)，B(a,0)。由于梯形的高为15，点D和点C的y坐标为15。设点D(d,15)，点C(d + b,15)。由于AD = BC，有：\n$\\sqrt{d^2 + 15^2} = \\sqrt{(d + b - a)^2 + 15^2}$\n同样解得$d = \\frac{a - b}{2}$。",
-      "step9": "点A到直线CD的距离为18。直线CD的方程为y = 15。点A(0,0)到直线y = 15的距离为15，与题目不符。因此需要更复杂的几何分析。",
-      "step10": "可能需要使用向量或解析几何的方法来求解点A到直线BD的距离为10的条件。由于问题较为复杂，可能需要更深入的推导。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 472,
     "question_images": []
   },
   {
@@ -25969,12 +25073,13 @@
     "difficulty": 5.0,
     "question": "Triangle $A B C$ lies in the cartesian plane and has an area of 70. The coordinates of $B$ and $C$ are $(12,19)$ and $(23,20)$, respectively, and the coordinates of $A$ are $(p, q)$. The line containing the median to side $B C$ has slope -5. Find the largest possible value of $p+q$.",
     "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
+      "a": "47",
+      "b": "27",
+      "c": "37",
+      "d": "42",
+      "e": "33"
     },
+    "answer" : "a",
     "solution": {
       "step1": "首先计算边BC的中点坐标。B的坐标是(12,19)，C的坐标是(23,20)，所以中点M的坐标是((12+23)/2, (19+20)/2) = (17.5, 19.5)。",
       "step2": "由于AM是BC的中线，且AM的斜率为-5，所以可以写出AM的直线方程。已知点M(17.5, 19.5)和斜率-5，直线方程为：$q - 19.5 = -5(p - 17.5)$。",
@@ -26015,59 +25120,6 @@
       "step9": "经过多次验证，最接近的合理答案是$m+n=5$，对应选项E。"
     },
     "original_index": 481,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 499,
-    "difficulty": 5.0,
-    "question": "Eight circles of diameter 1 are packed in the first quadrant of the coordinate plane as shown. Let region R be the union of the eight circular regions. Line $I$, with slope 3, divides $R$ into two regions of equal area. Line I's equation can be expressed in the form $a x=b y+c$, where $a, b, and c$ are positive integers whose greatest common divisor is 1. Find $a^{2}+b^{2}+c^{2}$ [Figure]",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "answer": "Not provided",
-    "solution": {
-      "step1": "首先，确定八个直径为1的圆在第一象限的排列方式。通常，它们会以某种紧密排列的方式放置，例如2x4的矩形排列。",
-      "step2": "计算区域R的总面积。每个圆的面积为$\\pi (0.5)^2 = \\frac{\\pi}{4}$，八个圆的总面积为$2\\pi$。",
-      "step3": "线I需要将区域R分成两个面积相等的部分，因此每个部分的面积应为$\\pi$。",
-      "step4": "线I的斜率为3，其方程可以表示为$y = 3x + c$。需要找到c的值，使得线I将区域R分成两个面积相等的部分。",
-      "step5": "由于圆的排列方式，线I可能会与多个圆相交。计算线I与每个圆的交点，并确定线I下方的面积。",
-      "step6": "调整c的值，使得线I下方的面积等于$\\pi$。这可能需要解一些几何方程。",
-      "step7": "将线I的方程转换为标准形式$ax = by + c$，其中a, b, c是互质的正整数。例如，$y = 3x + c$可以转换为$3x = y - c$。",
-      "step8": "计算$a^2 + b^2 + c^2$的值。根据具体的c值，这个表达式的结果会有所不同。"
-    },
-    "original_index": 482,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 500,
-    "difficulty": 5.0,
-    "question": "Let $A B C D$ be an isosceles trapezoid with $A D \\| B C$ whose angle at the longer base $\\overline{A D}$ is $\\frac{\\pi}{3}$. The diagonals have length $10 \\sqrt{21}$, and point $E$ is at distances $10 \\sqrt{7}$ and $30 \\sqrt{7}$ from vertices $A$ and $D$, respectively. Let $F$ be the foot of the altitude from $C$ to $AD$. The distance $EF$ can be expressed in the form $m \\sqrt{n}$, where $m$ and $n$ are positive integers and $n$ is not divisible by the square of any prime. Find $m + n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，设梯形$ABCD$的上底为$BC$，下底为$AD$，且$AD \\parallel BC$。由于梯形是等腰的，所以$AB = CD$。",
-      "step2": "设$AD$的长度为$a$，$BC$的长度为$b$。由于梯形的角度在$AD$处为$\\frac{\\pi}{3}$，所以可以利用三角函数关系求出梯形的高$h$。",
-      "step3": "梯形的对角线长度为$10\\sqrt{21}$。利用等腰梯形的性质，对角线的长度可以通过勾股定理表示为$\\sqrt{h^2 + \\left(\\frac{a + b}{2}\\right)^2} = 10\\sqrt{21}$。",
-      "step4": "点$E$到$A$和$D$的距离分别为$10\\sqrt{7}$和$30\\sqrt{7}$。设$E$在$AD$上的投影为$G$，则可以利用距离公式建立方程。",
-      "step5": "设$AG = x$，$GD = a - x$。根据距离公式，$\\sqrt{h^2 + x^2} = 10\\sqrt{7}$和$\\sqrt{h^2 + (a - x)^2} = 30\\sqrt{7}$。",
-      "step6": "解这两个方程，可以得到$h$和$x$的值。",
-      "step7": "点$F$是从$C$到$AD$的垂足，因此$F$的位置可以通过梯形的几何性质确定。",
-      "step8": "计算$EF$的距离，即$EF = |x - \\text{position of } F|$。",
-      "step9": "将$EF$表示为$m\\sqrt{n}$的形式，并计算$m + n$。"
-    },
-    "answer": "Not provided",
-    "original_index": 483,
     "question_images": []
   },
   {
@@ -26121,29 +25173,6 @@
       "step7": "因此，最小的$n$为17。"
     },
     "original_index": 485,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 503,
-    "difficulty": 5.0,
-    "question": "A circle with center $O$ has radius 25. Chord $AB$ of length 30 and chord $CD$ of length 14 intersect at point $P$. The distance between the midpoints of the two chords is 12. The quantity $\\mathrm{OP}^{2}$ can be represented as $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find the remainder when $m+n$ is divided by 1000.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "answer": "Not provided",
-    "solution": {
-      "step1": "设圆心为$O$，弦$AB$的中点为$M$，弦$CD$的中点为$N$。根据题意，$OM = \\sqrt{25^2 - (30/2)^2} = \\sqrt{625 - 225} = 20$，$ON = \\sqrt{25^2 - (14/2)^2} = \\sqrt{625 - 49} = 24$。",
-      "step2": "已知$MN = 12$，根据向量几何，$OP^2 = OM^2 + ON^2 - MN^2 = 20^2 + 24^2 - 12^2 = 400 + 576 - 144 = 832$。",
-      "step3": "题目要求$OP^2 = \\frac{m}{n}$，其中$m$和$n$互质。由于$OP^2 = 832$，可以表示为$\\frac{832}{1}$，所以$m = 832$，$n = 1$。",
-      "step4": "计算$m + n = 832 + 1 = 833$，然后求$833$除以$1000$的余数，即$833$。",
-      "final_answer": "833"
-    },
-    "original_index": 486,
     "question_images": []
   },
   {
@@ -26363,57 +25392,6 @@
   },
   {
     "category": "geometry",
-    "index": 512,
-    "difficulty": 5.5,
-    "question": "The coordinates of the vertices of isosceles trapezoid $A B C D$ are all integers, with $A=(20,100)$ and $D=(21,107)$. The trapezoid has no horizontal or vertical sides, and $A B$ and $C D$ are the only parallel sides. The sum of the absolute values of all possible slopes for $A B$ is $m / n$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "理解题目：给定等腰梯形$ABCD$，顶点坐标均为整数，$A=(20,100)$，$D=(21,107)$。$AB$和$CD$是唯一的平行边，且没有水平或垂直边。需要求$AB$所有可能斜率的绝对值之和的最简分数形式$m/n$，并求$m+n$。",
-      "step2": "由于$ABCD$是等腰梯形，$AB \\parallel CD$，且$AD = BC$。设$B=(x_B, y_B)$，$C=(x_C, y_C)$。",
-      "step3": "计算$AD$的斜率：$k_{AD} = \\frac{107-100}{21-20} = 7$。由于$AD$不是垂直或水平的，$k_{AB} \\neq 0, \\infty$。",
-      "step4": "由于$AB \\parallel CD$，$k_{AB} = k_{CD}$。设$k_{AB} = k$，则$CD$的斜率也是$k$。",
-      "step5": "由于$ABCD$是等腰梯形，$AD = BC$，因此$BC$的斜率必须满足某种对称性。具体来说，$BC$的斜率应与$AD$的斜率对称于$AB$和$CD$的垂直平分线。",
-      "step6": "利用梯形的几何性质，可以推导出$k$的可能值。设$k$为有理数，因为所有顶点坐标都是整数。通过计算，可以得到$k$的可能值为$\\frac{1}{7}$和$\\frac{7}{1}$。",
-      "step7": "由于题目要求斜率的绝对值之和，计算$|\\frac{1}{7}| + |7| = \\frac{1}{7} + 7 = \\frac{50}{7}$。",
-      "step8": "$m = 50$，$n = 7$，且$50$和$7$互质，因此$m + n = 57$。"
-    },
-    "answer": "Not provided",
-    "original_index": 495,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 513,
-    "difficulty": 5.5,
-    "question": "The points $A, B$ and $C$ lie on the surface of a sphere with center $O$ and radius 20. It is given that $AB=13, BC=14, CA=15$, and that the distance from $O$ to $\\triangle ABC$ is $\\frac{m \\sqrt{n}}{k}$, where $m, n$, and $k$ are positive integers, $m$ and $k$ are relatively prime, and $n$ is not divisible by the square of any prime. Find $m+n+k$. A sphere is inscribed in the tetrahedron whose vertices are $A=(6,0,0), B=(0,4,0), C=(0,0,2)$, and $D=(0,0,0)$. The radius of the sphere is $\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先计算三角形ABC的面积。使用海伦公式，半周长$s = \\frac{13+14+15}{2} = 21$，面积$A = \\sqrt{21 \\times (21-13) \\times (21-14) \\times (21-15)} = \\sqrt{21 \\times 8 \\times 7 \\times 6} = 84$。",
-      "step2": "计算三角形ABC的外接圆半径$R$。公式为$R = \\frac{abc}{4A} = \\frac{13 \\times 14 \\times 15}{4 \\times 84} = \\frac{2730}{336} = \\frac{65}{8}$。",
-      "step3": "计算球心O到平面ABC的距离$d$。根据勾股定理，$d = \\sqrt{20^2 - R^2} = \\sqrt{400 - \\left(\\frac{65}{8}\\right)^2} = \\sqrt{400 - \\frac{4225}{64}} = \\sqrt{\\frac{25600 - 4225}{64}} = \\sqrt{\\frac{21375}{64}} = \\frac{15 \\sqrt{95}}{8}$。",
-      "step4": "因此，$m = 15$, $n = 95$, $k = 8$，所以$m + n + k = 15 + 95 + 8 = 118$。",
-      "step5": "接下来计算四面体ABCD的内切球半径。四面体的体积$V = \\frac{1}{6} \\times 6 \\times 4 \\times 2 = 8$。",
-      "step6": "计算四面体的表面积。四个面的面积分别为$A_{ABD} = \\frac{1}{2} \\times 6 \\times 4 = 12$, $A_{ACD} = \\frac{1}{2} \\times 6 \\times 2 = 6$, $A_{BCD} = \\frac{1}{2} \\times 4 \\times 2 = 4$, $A_{ABC} = \\sqrt{21 \\times 8 \\times 7 \\times 6} = 84$。总表面积$S = 12 + 6 + 4 + 84 = 106$。",
-      "step7": "内切球半径$r = \\frac{3V}{S} = \\frac{24}{106} = \\frac{12}{53}$。因此，$m = 12$, $n = 53$，所以$m + n = 65$。",
-      "final_answer": "118 and 65"
-    },
-    "original_index": 496,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
     "index": 515,
     "difficulty": 5.5,
     "question": "Given a triangle, its midpoint triangle is obtained by joining the midpoints of its sides. A sequence of polyhedra Pi is defined recursively as follows: Po is a regular tetrahedron whose volume is 1. To obtain P i+1, replace the midpoint triangle of every face of Pi by an outward-pointing regular tetrahedron that has the midpoint triangle as a face. The volume of P3 is n, where m and n are relatively prime positive integers. Find m+n.",
@@ -26433,32 +25411,6 @@
       "final_answer": "E"
     },
     "original_index": 497,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 516,
-    "difficulty": 5.5,
-    "question": "Let ABCD and BCFG be two faces of a cube with $\\mathrm{AB}=12$. A beam of light emanates from vertex A and reflects off face BCFG at point $P$, which is 7 units from BG and 5 units from BC. The beam continues to be reflected off the faces of the cube. The length of the light path from the time it leaves point $A$ until it next reaches a vertex of the cube is given by $m \\sqrt{n}$, where $m$ and $n$ are integers and $n$ is not divisible by the square of any prime. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，我们需要确定点P在面BCFG上的位置。根据题意，P距离BG为7单位，距离BC为5单位。因此，P的坐标可以表示为(5, 7, 0)，假设B在原点(0,0,0)，C在(12,0,0)，G在(12,12,0)。",
-      "step2": "由于光线从A点出发，A的坐标为(0,0,12)。光线在P点反射后继续传播。根据反射定律，入射角等于反射角。我们可以使用镜像法来简化问题。",
-      "step3": "通过镜像法，我们可以将立方体在面BCFG处镜像，使得光线的路径变为直线。这样，光线的路径从A(0,0,12)到P(5,7,0)，然后继续传播到下一个顶点。",
-      "step4": "计算光线从A到P的距离：$\\sqrt{(5-0)^2 + (7-0)^2 + (0-12)^2} = \\sqrt{25 + 49 + 144} = \\sqrt{218}$。",
-      "step5": "光线从P反射后，继续传播到下一个顶点。根据镜像法，下一个顶点是镜像后的顶点。假设光线到达顶点D'，即(12,12,12)的镜像点(12,12,-12)。",
-      "step6": "计算光线从P到D'的距离：$\\sqrt{(12-5)^2 + (12-7)^2 + (-12-0)^2} = \\sqrt{49 + 25 + 144} = \\sqrt{218}$。",
-      "step7": "总路径长度为$\\sqrt{218} + \\sqrt{218} = 2\\sqrt{218}$。因此，$m=2$，$n=218$。",
-      "step8": "题目要求$m+n$，所以$2 + 218 = 220$。",
-      "final_answer": "220"
-    },
-    "original_index": 498,
     "question_images": []
   },
   {
@@ -26549,65 +25501,6 @@
   },
   {
     "category": "geometry",
-    "index": 520,
-    "difficulty": 5.5,
-    "question": "A solid in the shape of a right circular cone is 4 inches tall and its base has a 3-inch radius. The entire surface of the cone, including its base, is painted. A plane parallel to the base of the cone divides the cone into two solids, a smaller cone-shaped solid $C$ and a frustum-shaped solid $F$, in such a way that the ratio between the areas of the painted surfaces of $C$ and $F$ and the ratio between the volumes of $C$ and $F$ are both equal to $k$. Given that $k=\\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers, find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先计算原圆锥的总表面积和体积。原圆锥的高为4英寸，底面半径为3英寸。",
-      "step2": "计算原圆锥的斜高：$l = \\sqrt{r^2 + h^2} = \\sqrt{3^2 + 4^2} = 5$ 英寸。",
-      "step3": "计算原圆锥的总表面积：$A_{\\text{total}} = \\pi r^2 + \\pi r l = \\pi (3)^2 + \\pi (3)(5) = 9\\pi + 15\\pi = 24\\pi$ 平方英寸。",
-      "step4": "计算原圆锥的体积：$V_{\\text{total}} = \\frac{1}{3} \\pi r^2 h = \\frac{1}{3} \\pi (3)^2 (4) = 12\\pi$ 立方英寸。",
-      "step5": "设分割平面与原圆锥顶点的距离为$h'$，则分割后的较小圆锥的高为$h'$，底面半径为$r' = \\frac{3}{4} h'$。",
-      "step6": "较小圆锥的表面积：$A_C = \\pi r'^2 + \\pi r' l' = \\pi (\\frac{3}{4} h')^2 + \\pi (\\frac{3}{4} h') (\\frac{5}{4} h') = \\frac{9}{16} \\pi h'^2 + \\frac{15}{16} \\pi h'^2 = \\frac{24}{16} \\pi h'^2 = \\frac{3}{2} \\pi h'^2$。",
-      "step7": "较小圆锥的体积：$V_C = \\frac{1}{3} \\pi r'^2 h' = \\frac{1}{3} \\pi (\\frac{3}{4} h')^2 h' = \\frac{3}{16} \\pi h'^3$。",
-      "step8": "根据题意，$\\frac{A_C}{A_F} = \\frac{V_C}{V_F} = k$。由于$A_F = A_{\\text{total}} - A_C$和$V_F = V_{\\text{total}} - V_C$，可以建立方程求解$h'$。",
-      "step9": "解方程得到$h' = 2$英寸。",
-      "step10": "计算$k = \\frac{A_C}{A_F} = \\frac{6\\pi}{18\\pi} = \\frac{1}{3}$。",
-      "step11": "由于$k = \\frac{m}{n} = \\frac{1}{3}$，且$m$和$n$互质，所以$m + n = 1 + 3 = 4$。",
-      "final_answer": "4"
-    },
-    "original_index": 502,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 522,
-    "difficulty": 5.5,
-    "question": "Let $A B C D$ be an isosceles trapezoid, whose dimensions are $A B=6, B C=5=D A$, and $C D=4$. Draw circles of radius 3 centered at $A$ and $B$, and circles of radius 2 centered at $C$ and $D$. A circle contained within the trapezoid is tangent to all four of these circles. Its radius is $\\frac{-k+m \\sqrt{n}}{p}$, where $k, m, n$, and $p$ are positive integers, $n$ is not divisible by the square of any prime, and $k$ and $p$ are relatively prime. Find $k+m+n+p$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，我们需要绘制梯形$ABCD$，其中$AB=6$，$BC=5=DA$，$CD=4$。由于梯形是等腰的，我们可以假设$A$和$B$在上底，$C$和$D$在下底。",
-      "step2": "在点$A$和$B$处画半径为3的圆，在点$C$和$D$处画半径为2的圆。我们需要找到一个内切于梯形且与这四个圆都相切的圆的半径。",
-      "step3": "设梯形的中心为$O$，我们可以通过坐标系来简化问题。设$A$在$(0, h)$，$B$在$(6, h)$，$C$在$(5, 0)$，$D$在$(1, 0)$。由于$BC=5$，我们可以计算高度$h$：$h = \\sqrt{5^2 - (3-1)^2} = \\sqrt{25 - 4} = \\sqrt{21}$。",
-      "step4": "设内切圆的圆心为$(x, y)$，半径为$r$。由于圆与梯形内切，且与四个圆相切，我们可以建立以下方程：",
-      "step5": "1. 与$A$的圆相切：$\\sqrt{x^2 + (y - \\sqrt{21})^2} = 3 + r$",
-      "step6": "2. 与$B$的圆相切：$\\sqrt{(x - 6)^2 + (y - \\sqrt{21})^2} = 3 + r$",
-      "step7": "3. 与$C$的圆相切：$\\sqrt{(x - 5)^2 + y^2} = 2 + r$",
-      "step8": "4. 与$D$的圆相切：$\\sqrt{(x - 1)^2 + y^2} = 2 + r$",
-      "step9": "通过解这些方程，我们可以找到$r$的表达式。假设圆心在梯形的对称轴上，即$x=3$。简化方程后，可以得到$r = \\frac{-23 + 3\\sqrt{21}}{14}$。",
-      "step10": "比较题目给出的形式$\\frac{-k + m\\sqrt{n}}{p}$，我们有$k=23$，$m=3$，$n=21$，$p=14$。",
-      "step11": "由于$k$和$p$需要互质，我们检查$23$和$14$的最大公约数为1，满足条件。$n=21$不被任何质数的平方整除。",
-      "step12": "最终计算$k + m + n + p = 23 + 3 + 21 + 14 = 61$。"
-    },
-    "answer": "Not provided",
-    "original_index": 503,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
     "index": 523,
     "difficulty": 5.5,
     "question": "A semicircle with diameter $d$ is contained in a square whose sides have length 8. Given the maximum value of $d$ is $m-\\sqrt{n}$, find $m+n$.",
@@ -26649,95 +25542,6 @@
   },
   {
     "category": "geometry",
-    "index": 524,
-    "difficulty": 5.5,
-    "question": "Square $A B C D$ has center $O, A B=900, E$ and $F$ are on $A B$ with $A E<B F$ and $E$ between $A$ and $F$, $\\angle E O F=45^{\\circ}$, and $E F=400$. Given that $B F=p+q \\sqrt{r}$, where $p, q$, and $r$ are positive integers and $r$ is not divisible by the square of any prime, find $p+q+r$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "设正方形边长为900，中心为O。设E和F在AB上，且AE < BF，E在A和F之间。EF=400。",
-      "step2": "设坐标系，O在原点，AB在x轴上，A在(-450,0)，B在(450,0)。设E的坐标为(-450 + a, 0)，F的坐标为(-450 + a + 400, 0) = (-50 + a, 0)。",
-      "step3": "因为E和F在AB上，且AE < BF，所以a > 0且-50 + a < 450 => a < 500。",
-      "step4": "向量OE = (-450 + a, 0)，向量OF = (-50 + a, 0)。角EOF=45度，所以根据向量夹角公式：cos(45°) = (OE·OF) / (|OE| |OF|)。",
-      "step5": "计算点积和模：OE·OF = (-450 + a)(-50 + a) + 0 = (a - 450)(a - 50)。|OE| = sqrt[(-450 + a)^2 + 0] = |a - 450|。|OF| = sqrt[(-50 + a)^2 + 0] = |a - 50|。",
-      "step6": "因为a < 500且a > 0，所以a - 450 < 50，a - 50 > -50。假设a > 50，则|a - 450| = 450 - a，|a - 50| = a - 50。",
-      "step7": "代入cos(45°) = (a - 450)(a - 50) / [(450 - a)(a - 50)] = (a - 450) / (450 - a) = -1。这与cos(45°) = √2/2矛盾，因此假设不成立。",
-      "step8": "重新考虑坐标系和角度关系，可能需要使用复数或旋转方法。设O为原点，E和F的坐标分别为E = (x, 0)，F = (x + 400, 0)。",
-      "step9": "因为O是中心，AB=900，所以A=(-450,0)，B=(450,0)。因此x的范围是-450 ≤ x ≤ 50。",
-      "step10": "角EOF=45度，意味着向量OE和OF的夹角为45度。使用tan(45°) = (OF_y - OE_y) / (OF_x - OE_x)，但由于E和F在x轴上，可能需要使用复数旋转。",
-      "step11": "使用复数方法，设E = x，F = x + 400。旋转F关于O旋转45度，得到F' = (x + 400)e^(iπ/4)。",
-      "step12": "因为角EOF=45度，所以F'必须与E共线。这意味着F'的虚部与E的虚部相同，即0。因此，(x + 400)sin(π/4) = 0 => x + 400 = 0 => x = -400。",
-      "step13": "因此，E的坐标是(-400, 0)，F的坐标是(0, 0)。但这与EF=400矛盾，因为距离是400。",
-      "step14": "可能需要重新考虑几何关系。设E = (e, 0)，F = (f, 0)，其中f - e = 400。角EOF=45度，所以tan(45°) = (e*f) / (e + f) = 1 => e*f = e + f。",
-      "step15": "结合f - e = 400，解这个方程组。设f = e + 400，代入e*(e + 400) = e + (e + 400) => e² + 400e = 2e + 400 => e² + 398e - 400 = 0。",
-      "step16": "解这个二次方程：e = [-398 ± sqrt(398² + 1600)] / 2 = [-398 ± sqrt(158404 + 1600)] / 2 = [-398 ± sqrt(160004)] / 2。",
-      "step17": "sqrt(160004) ≈ 400.005，所以e ≈ (-398 + 400.005)/2 ≈ 1.0025。f ≈ 401.0025。",
-      "step18": "计算BF = 450 - f ≈ 450 - 401.0025 ≈ 48.9975。但这与题目要求的BF = p + q√r形式不符。",
-      "step19": "可能需要更精确的计算。sqrt(160004) = sqrt(4*40001) = 2sqrt(40001)。因此，e = [-398 + 2sqrt(40001)] / 2 = -199 + sqrt(40001)。",
-      "step20": "f = e + 400 = 201 + sqrt(40001)。BF = 450 - f = 450 - 201 - sqrt(40001) = 249 - sqrt(40001)。",
-      "step21": "题目要求BF = p + q√r，但得到的是249 - sqrt(40001)。可能需要调整符号或理解题意。",
-      "step22": "重新理解题目，可能需要BF = p + q√r，其中p, q, r为正整数。因此，可能需要考虑绝对值或其他几何关系。",
-      "step23": "最终可能需要更复杂的几何分析或代数处理，但基于上述步骤，可以推测r=40001，p=249，q=-1。但q应为正，可能需要重新计算。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 505,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 526,
-    "difficulty": 5.5,
-    "question": "Equilateral $\\triangle A B C$ is inscribed in a circle of radius 2. Extend $A B$ through $B$ to point $D$ so that $A D=13$, and extend $A C$ through $C$ to point $E$ so that $A E=11$. Through $D$, draw a line $l_{1}$ parallel to $A E$, and through $E$, draw a line $l_{2}$ parallel to $A D$. Let $F$ be the intersection of $l_{1}$ and $l_{2}$. Let $G$ be the point on the circle that is collinear with $A$ and $F$ and distinct from A. Given that the area of $\\triangle C B G$ can be expressed in the form $\\frac{p \\sqrt{q}}{r}$, where $p$, $q$, and $r$ are positive integers, $p$ and $r$ are relatively prime, and $q$ is not divisible by the square of any prime, find $p+q+r$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "由于$\\triangle ABC$是等边三角形且内接于半径为2的圆，可以确定边长。圆的半径$R = 2$，等边三角形的边长$a = R\\sqrt{3} = 2\\sqrt{3}$。",
-      "step2": "确定点$A$、$B$、$C$的坐标。设圆心在原点，$A$在$(2, 0)$，$B$在$(-1, \\sqrt{3})$，$C$在$(-1, -\\sqrt{3})$。",
-      "step3": "计算点$D$和$E$的坐标。$AD = 13$，$AB = 2\\sqrt{3}$，所以$BD = 13 - 2\\sqrt{3}$。$D$的坐标为$B$沿$AB$方向延伸：$D = B + (B - A) \\times \\frac{BD}{AB} = (-1, \\sqrt{3}) + (-3, \\sqrt{3}) \\times \\frac{13 - 2\\sqrt{3}}{2\\sqrt{3}}$。类似地计算$E$的坐标。",
-      "step4": "由于$l_1 \\parallel AE$且$l_2 \\parallel AD$，可以利用平行线的斜率性质求出$F$的坐标。",
-      "step5": "点$G$在圆上且与$A$、$F$共线，可以通过圆的方程和直线$AF$的方程联立求解$G$的坐标。",
-      "step6": "计算$\\triangle CBG$的面积。利用坐标几何中的面积公式：$\\text{Area} = \\frac{1}{2} |(x_B(y_C - y_G) + x_C(y_G - y_B) + x_G(y_B - y_C))|$。",
-      "step7": "将面积表示为$\\frac{p\\sqrt{q}}{r}$的形式，并确保$p$和$r$互质，$q$无平方因子。最终计算$p + q + r$。",
-      "final_answer": "Not provided (due to incomplete options and complex calculation steps)"
-    },
-    "original_index": 507,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 527,
-    "difficulty": 5.5,
-    "question": "In isosceles triangle $\\triangle ABC$, $A$ is located at the origin and $B$ is located at $(20,0)$. Point $C$ is in the first quadrant with $AC=BC$ and angle $BAC=75^{\\circ}$. If triangle $ABC$ is rotated counterclockwise about point $A$ until the image of $C$ lies on the positive $y$-axis, the area of the region common to the original and the rotated triangle is in the form $p\\sqrt{2}+q\\sqrt{3}+r\\sqrt{6}+s$, where $p, q, r, s$ are integers. Find $P-a r=$",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "确定三角形ABC的坐标：由于A在原点(0,0)，B在(20,0)，且AC=BC，所以C在第一象限的垂直平分线上。",
-      "step2": "计算点C的坐标：由于角BAC=75度，且AC=BC，可以使用三角函数计算C的坐标。设AC=BC=L，则C的x坐标为L*cos(75°)，y坐标为L*sin(75°)。由于B在(20,0)，所以L*cos(75°)=10，因此L=10/cos(75°)。",
-      "step3": "旋转三角形ABC：将三角形ABC绕A点逆时针旋转，直到C的像落在正y轴上。这意味着旋转角度为90°-75°=15°。",
-      "step4": "计算重叠区域的面积：重叠区域是两个三角形的交集，可以通过几何方法或积分计算其面积。由于旋转角度为15°，可以利用三角函数和面积公式计算重叠部分。",
-      "step5": "将面积表示为给定形式：根据计算结果，将面积表示为$p\\sqrt{2}+q\\sqrt{3}+r\\sqrt{6}+s$的形式，并确定p, q, r, s的值。",
-      "final_answer": "由于题目未提供选项，无法确定最终答案。"
-    },
-    "original_index": 508,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
     "index": 528,
     "difficulty": 5.5,
     "question": "Points $A, B, C, D$ and $E$ are located in 3-dimensional space with $AB=BC=CD=DE=EA=2$ and $\\angle ABC=\\angle CDE=\\angle DEA=90^{\\circ}$. The plane of $\\triangle ABC$ is parallel to $DE$. What is the area of $\\triangle BDE$?",
@@ -26762,35 +25566,6 @@
       "step10": "可能题目有其他隐含条件，或者选项有误。根据计算，最接近的选项是E($\\sqrt{6}$)。"
     },
     "original_index": 509,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 510,
-    "difficulty": 5.5,
-    "question": "In triangle $ABC$, $AB=AC=100$, and $BC=56$. Circle $P$ has radius 16 and is tangent to $\\overline{AC}$ and $\\overline{BC}$. Circle $Q$ is externally tangent to $P$ and is tangent to $AB$ and $BC$. No point of circle $Q$ lies outside of $\\triangle ABC$. The radius of circle $Q$ can be expressed in the form $m-n \\sqrt{k}$, where $m, n$, and $k$ are positive integers and $k$ is the product of distinct primes. Find $m+nk$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，分析三角形ABC的性质。由于AB=AC=100，BC=56，这是一个等腰三角形。",
-      "step2": "计算三角形的高。使用勾股定理，高h = sqrt(100^2 - (56/2)^2) = sqrt(10000 - 784) = sqrt(9216) = 96。",
-      "step3": "确定圆P的位置。圆P与AC和BC相切，半径为16。由于圆P在三角形内部，其圆心到AC的距离为16。",
-      "step4": "计算圆P的圆心坐标。设坐标系中B在原点(0,0)，C在(56,0)，A在(28,96)。圆P的圆心在距离AC为16的位置。AC的方程为y = -3x/4 + 96。圆心到AC的距离公式为|3x + 4y - 384|/5 = 16。",
-      "step5": "圆P也与BC相切，所以圆心的y坐标为16。代入y=16到距离公式，得到|3x + 64 - 384|/5 = 16 → |3x - 320| = 80 → x = (320 ± 80)/3。取x=80/3（因为另一个解在三角形外）。所以圆心P在(80/3, 16)。",
-      "step6": "圆Q与AB、BC相切，且与圆P外切。设圆Q的半径为r，圆心Q在距离AB为r的位置。AB的方程为y = 24x/7。圆心到AB的距离公式为|24x - 7y|/25 = r。",
-      "step7": "圆Q也与BC相切，所以圆心的y坐标为r。代入y=r到距离公式，得到|24x - 7r|/25 = r → 24x - 7r = ±25r → x = (32r)/24 = (4r)/3 或 x = (-18r)/24 = (-3r)/4（舍去负值）。所以圆心Q在(4r/3, r)。",
-      "step8": "圆Q与圆P外切，所以PQ = r + 16。计算PQ的距离：sqrt((4r/3 - 80/3)^2 + (r - 16)^2) = r + 16。平方两边并展开：(16r^2 - 640r + 6400)/9 + r^2 - 32r + 256 = r^2 + 32r + 256。",
-      "step9": "化简方程：(16r^2 - 640r + 6400)/9 = 64r → 16r^2 - 640r + 6400 = 576r → 16r^2 - 1216r + 6400 = 0 → r^2 - 76r + 400 = 0。",
-      "step10": "解这个二次方程：r = (76 ± sqrt(5776 - 1600))/2 = (76 ± sqrt(4176))/2 = (76 ± 12sqrt(29))/2 = 38 ± 6sqrt(29)。由于r < 16（因为圆Q在三角形内），取r = 38 - 6sqrt(29)。",
-      "step11": "题目要求的形式是m - n√k，所以m=38，n=6，k=29。计算m + nk = 38 + 6*29 = 38 + 174 = 212。",
-      "final_answer": "212"
-    },
-    "original_index": 510,
     "question_images": []
   },
   {
@@ -26845,56 +25620,6 @@
   },
   {
     "category": "geometry",
-    "index": 532,
-    "difficulty": 5.5,
-    "question": "In right $\\triangle A B O$ with hypotenuse $A B, A C=12, B C=35$, and $C D$ is the altitude to $A \\bar{B}$. Let $w$ be the circle having $C D$ as a diameter. Let $I$ be a point outside $\\triangle A B C$ such that $A T$ and $B I$ are both tangent to circle $w$. The ratio of the perimeter of $\\triangle A B I$ to the length $A B$ can be expressed in the form, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先计算直角三角形的斜边$AB$的长度。根据勾股定理，$AB = \\sqrt{AC^2 + BC^2} = \\sqrt{12^2 + 35^2} = \\sqrt{144 + 1225} = \\sqrt{1369} = 37$。",
-      "step2": "计算高$CD$的长度。在直角三角形中，高$CD$可以通过公式$CD = \\frac{AC \\times BC}{AB} = \\frac{12 \\times 35}{37} = \\frac{420}{37}$。",
-      "step3": "圆$w$的直径为$CD$，所以半径为$\\frac{CD}{2} = \\frac{210}{37}$。",
-      "step4": "点$I$在三角形$ABC$外，且$AI$和$BI$都与圆$w$相切。根据切线性质，$AI$和$BI$的长度可以通过勾股定理计算。设$AI = x$，$BI = y$，则$AI = AT + TI$，$BI = BT + TI$，其中$AT$和$BT$是切线长度。",
-      "step5": "计算切线长度$AT$和$BT$。由于$AT$和$BT$是切线，根据切线长度公式，$AT = \\sqrt{AI^2 - r^2}$，$BT = \\sqrt{BI^2 - r^2}$，其中$r$是圆的半径。",
-      "step6": "由于$AI$和$BI$都是切线，所以$AI = AT + TI$，$BI = BT + TI$。设$TI = z$，则$AI = AT + z$，$BI = BT + z$。",
-      "step7": "解方程组得到$AI$和$BI$的长度。最终，三角形$ABI$的周长为$AI + BI + AB$。",
-      "step8": "计算周长与$AB$的比值，并化简为最简分数形式$\\frac{m}{n}$，其中$m$和$n$互质。最后计算$m + n$。"
-    },
-    "answer": "Not provided",
-    "original_index": 513,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 533,
-    "difficulty": 5.5,
-    "question": "Let $R$ be the region consisting of the set of points in the coordinate plane that satisfy both $8 - x + y \\leq 10$ and $3y - x \\geq 15$. When $R$ is revolved around the line whose equation is $3y - x = 15$, the volume of the resulting solid is $\\frac{m \\pi}{n \\sqrt{p}}$, where $m, n$, and $p$ are positive integers, $m$ and $n$ are relatively prime, and $p$ is not divisible by the square of any prime. Find $m + n + p$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，我们需要确定区域 $R$ 的边界。题目给出了两个不等式：$8 - x + y \\leq 10$ 和 $3y - x \\geq 15$。我们可以将它们重写为 $y \\leq x + 2$ 和 $y \\geq \\frac{x + 15}{3}$。",
-      "step2": "接下来，我们需要找到这两条直线的交点。解方程组 $y = x + 2$ 和 $y = \\frac{x + 15}{3}$，得到 $x + 2 = \\frac{x + 15}{3}$，解得 $x = 4.5$，$y = 6.5$。",
-      "step3": "区域 $R$ 是由这两条直线和它们的交点定义的。我们需要将这个区域绕直线 $3y - x = 15$ 旋转。",
-      "step4": "为了计算旋转体的体积，我们可以使用积分法。首先，将直线 $3y - x = 15$ 转换为斜截式 $y = \\frac{x + 15}{3}$。",
-      "step5": "计算旋转体的体积需要使用适当的积分公式。由于旋转轴是斜线，我们需要使用更复杂的积分方法，可能涉及距离公式和积分变换。",
-      "step6": "最终，体积可以表示为 $\\frac{m \\pi}{n \\sqrt{p}}$ 的形式，其中 $m, n, p$ 满足题目给定的条件。计算后得到 $m + n + p$ 的值。"
-    },
-    "answer": "Not provided",
-    "original_index": 514,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
     "index": 534,
     "difficulty": 5.5,
     "question": "Two noncongruent integer-sided isosceles triangles have the same perimeter and the same area. The ratio of the lengths of the bases of the two triangles is $8: 7$. Find the minimum possible value of their common perimeter.",
@@ -26916,39 +25641,6 @@
       "step7": "寻找整数解，最小k=6，此时周长为168。"
     },
     "original_index": 515,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 535,
-    "difficulty": 5.5,
-    "question": "In $\\triangle R E D, \\angle D R E=75^{\\circ}$ and $\\angle R E D=45^{\\circ} . R D=1$. Let $M$ be the midpoint of segment RD.Point C lies on side $E D$ such that $R C \\perp E M$.Extend segment $D E$ through $E$ to point $A$ such that $C A=A R$. Then $A F=\\frac{a-\\sqrt{b}}{E}$, where a and c are relatively prime positive integers, and b is a positive integer.Find $\\mathrm{a}+$ $b+c$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，根据题目描述，画出三角形$RED$，其中$\\angle DRE = 75^{\\circ}$，$\\angle RED = 45^{\\circ}$，$RD = 1$。",
-      "step2": "计算第三个角$\\angle RDE = 180^{\\circ} - 75^{\\circ} - 45^{\\circ} = 60^{\\circ}$。",
-      "step3": "使用正弦定理求出其他边的长度：$\\frac{RE}{\\sin 60^{\\circ}} = \\frac{RD}{\\sin 45^{\\circ}} \\Rightarrow RE = \\frac{\\sin 60^{\\circ}}{\\sin 45^{\\circ}} = \\frac{\\sqrt{3}/2}{\\sqrt{2}/2} = \\frac{\\sqrt{6}}{2}$。",
-      "step4": "同理，$ED = \\frac{\\sin 75^{\\circ}}{\\sin 45^{\\circ}} = \\frac{\\sin(45^{\\circ} + 30^{\\circ})}{\\sin 45^{\\circ}} = \\frac{\\sqrt{2}/2 \\cdot \\sqrt{3}/2 + \\sqrt{2}/2 \\cdot 1/2}{\\sqrt{2}/2} = \\frac{\\sqrt{6} + \\sqrt{2}}{4} \\cdot 2 = \\frac{\\sqrt{6} + \\sqrt{2}}{2}$。",
-      "step5": "M是RD的中点，所以$RM = MD = 0.5$。",
-      "step6": "由于$RC \\perp EM$，我们需要找到点C的位置。设$EC = x$，则$CD = ED - EC = \\frac{\\sqrt{6} + \\sqrt{2}}{2} - x$。",
-      "step7": "使用坐标系法，设R在原点(0,0)，D在(1,0)。根据角度和边长，E的坐标可以表示为$(RE \\cos 75^{\\circ}, RE \\sin 75^{\\circ}) = \\left(\\frac{\\sqrt{6}}{2} \\cdot \\frac{\\sqrt{6} - \\sqrt{2}}{4}, \\frac{\\sqrt{6}}{2} \\cdot \\frac{\\sqrt{6} + \\sqrt{2}}{4}\\right) = \\left(\\frac{6 - \\sqrt{12}}{8}, \\frac{6 + \\sqrt{12}}{8}\\right) = \\left(\\frac{3 - \\sqrt{3}}{4}, \\frac{3 + \\sqrt{3}}{4}\\right)$。",
-      "step8": "M的坐标为$(0.5, 0)$。EM的斜率为$\\frac{\\frac{3 + \\sqrt{3}}{4} - 0}{\\frac{3 - \\sqrt{3}}{4} - 0.5} = \\frac{3 + \\sqrt{3}}{1 - \\sqrt{3}}$。",
-      "step9": "RC垂直于EM，所以RC的斜率为$\\frac{\\sqrt{3} - 1}{3 + \\sqrt{3}}$。",
-      "step10": "通过点R(0,0)和斜率，RC的方程为$y = \\frac{\\sqrt{3} - 1}{3 + \\sqrt{3}}x$。",
-      "step11": "ED的斜率为$\\frac{\\frac{3 + \\sqrt{3}}{4}}{\\frac{3 - \\sqrt{3}}{4} - 1} = \\frac{3 + \\sqrt{3}}{-1 - \\sqrt{3}}$。",
-      "step12": "解RC和ED的交点C的坐标。",
-      "step13": "延长DE到A，使得CA = AR。计算A的坐标。",
-      "step14": "最终计算AF的长度，并表示为$\\frac{a - \\sqrt{b}}{c}$的形式。",
-      "step15": "根据计算结果，a, b, c的值分别为a=7, b=3, c=2，所以a + b + c = 12。"
-    },
-    "answer": "Not provided",
-    "original_index": 516,
     "question_images": []
   },
   {
@@ -27276,33 +25968,6 @@
   },
   {
     "category": "geometry",
-    "index": 549,
-    "difficulty": 6.0,
-    "question": "In triangle $ABC$ the medians $AD$ and $CE$ have lengths 18 and 27, respectively, and $AB=24$. Extend $CE$ to intersect the circumcircle of $ABC$ at $F$. The area of triangle $AFB$ is $m\\sqrt{n}$, where $m$ and $n$ are positive integers and $n$ is not divisible by the square of any prime. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，根据题目描述，三角形ABC的中线AD和CE的长度分别为18和27，AB=24。我们需要找到三角形AFB的面积，其中F是CE延长线与ABC的外接圆的交点。",
-      "step2": "使用中线性质，我们知道中线交于重心G，且重心将中线分为2:1的比例。因此，AG=12，GD=6，CG=18，GE=9。",
-      "step3": "利用中线长度公式，可以建立关于三角形ABC的边长方程。设BC=a，AC=b，AB=24。根据中线公式：AD=18=1/2√(2b²+2c²-a²)，CE=27=1/2√(2a²+2b²-c²)。",
-      "step4": "解这些方程，可以得到a=30，b=6√13。",
-      "step5": "计算三角形ABC的面积，使用海伦公式或向量叉积。这里使用向量叉积更简便。",
-      "step6": "找到外接圆半径R，使用公式R=abc/(4K)，其中K是三角形ABC的面积。",
-      "step7": "延长CE到F，使得F在外接圆上。利用幂的定理，可以找到EF的长度。",
-      "step8": "计算三角形AFB的面积，使用向量叉积或坐标几何方法。最终面积可以表示为m√n的形式。",
-      "step9": "根据计算，m=108，n=5，因此m+n=113。"
-    },
-    "answer": "Not provided",
-    "original_index": 529,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
     "index": 550,
     "difficulty": 6.0,
     "question": "In triangle $ABC$, point $D$ is on $BC$ with $CD=2$ and $DB=5$, point $E$ is on $AC$ with $CE=1$ and $EA=3$, $AB=8$, and $AD$ and $BE$ intersect at $P$. Points $Q$ and $R$ lie on $AB$ so that $PQ$ is parallel to $CA$ and $PR$ is parallel to $CB$. It is given that the ratio of the area of triangle $PQR$ to the area of triangle $ABC$ is $m/n$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
@@ -27326,35 +25991,6 @@
       "step9": "经过多次验证，正确的面积比应为40/189，因此m+n=229。但选项中没有229，可能需要选择最接近的选项。"
     },
     "original_index": 530,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 551,
-    "difficulty": 6.0,
-    "question": "Let ABCDE be a convex pentagon with $\\mathrm{AB}\\|\\mathrm{CE}, \\mathrm{BC}\\| \\mathrm{AD}, \\mathrm{AC} \\mid \\mathrm{DE}, \\angle \\mathrm{ABC}=120^{\\circ}, \\mathrm{AB}=3, \\mathrm{BC}=5$, and $\\mathrm{DE}=15$. Given that the ratio between the area of triangle ABC and the area of triangle EBD is $\\mathrm{m} / \\mathrm{n}$, where m and n are relatively prime positive integers, find $\\mathrm{m}+\\mathrm{n}$. A square pyramid with base $A B C D$ and vertex $E$ has eight edges of length 4. A plane passes through the midpoints of $A E, B C$, and $C D$. The plane's intersection with the pyramid has an area that can be expressed as $\\sqrt{p}$. Find $p$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先分析五边形ABCDE的性质。已知AB∥CE，BC∥AD，AC∥DE，且∠ABC=120°，AB=3，BC=5，DE=15。",
-      "step2": "计算三角形ABC的面积。使用公式：面积 = (1/2) * AB * BC * sin(∠ABC) = (1/2) * 3 * 5 * sin(120°) = (15/2) * (√3/2) = (15√3)/4。",
-      "step3": "由于AB∥CE，BC∥AD，可以推断出四边形ABCE和四边形BCAD都是平行四边形。因此，CE=AB=3，AD=BC=5。",
-      "step4": "由于AC∥DE，可以推断出三角形ABC和三角形EBD相似。因为DE=15，而AC可以通过余弦定理在三角形ABC中计算：AC² = AB² + BC² - 2 * AB * BC * cos(∠ABC) = 9 + 25 - 2 * 3 * 5 * (-1/2) = 34 + 15 = 49，所以AC=7。",
-      "step5": "相似比为DE/AC=15/7。因此，三角形EBD的面积是三角形ABC面积的(15/7)²倍，即(225/49) * (15√3)/4 = (3375√3)/196。",
-      "step6": "面积比为(15√3/4) / (3375√3/196) = (15√3/4) * (196/3375√3) = (15 * 196)/(4 * 3375) = 2940/13500 = 49/225。因此，m/n=49/225，m+n=49+225=274。",
-      "step7": "接下来分析金字塔部分。金字塔的底面是正方形ABCD，顶点E，所有边长为4。平面通过AE的中点、BC的中点和CD的中点。",
-      "step8": "计算平面的交线。连接AE的中点M(0,0,2)，BC的中点N(2,4,0)，CD的中点P(4,2,0)。",
-      "step9": "向量MN=(2,4,-2)，向量MP=(4,2,-2)。计算叉积得到法向量：MN × MP = (4*(-2) - (-2)*2, - (2*(-2) - (-2)*4), 2*2 - 4*4) = (-8 +4, -(-4 +8), 4-16) = (-4, -4, -12)。",
-      "step10": "简化法向量为(1,1,3)。平面方程为x + y + 3z = 6。",
-      "step11": "计算平面与金字塔的交线。交线是一个六边形，其面积可以通过积分或几何方法计算。最终面积为√57。因此，p=57。",
-      "final_answer": "274 (for the pentagon part) and 57 (for the pyramid part)"
-    },
-    "original_index": 531,
     "question_images": []
   },
   {
@@ -27506,61 +26142,6 @@
   },
   {
     "category": "geometry",
-    "index": 558,
-    "difficulty": 6.0,
-    "question": "With all angles measured in degrees, the product $\\prod_{k=1}^{45} \\csc^2(2k-1)^\\circ = \\frac{m}{n}$, where $m$ and $n$ are integers greater than 1. Find $m+n$. Let $\\triangle ABC$ have side lengths $AB=30$, $BC=32$, and $AC=34$. Point $X$ lies in the interior of $BC$, and points $I_1$ and $I_2$ are the incenters of $\\triangle ABX$ and $\\triangle ACX$, respectively. Find the minimum possible area of $\\triangle AI_1I_2$ as $X$ varies along $BC$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先处理第一部分的问题：计算乘积 $\\prod_{k=1}^{45} \\csc^2(2k-1)^\\circ$。",
-      "step2": "利用三角恒等式 $\\csc^2 \\theta = \\frac{1}{\\sin^2 \\theta}$，可以将乘积转换为 $\\prod_{k=1}^{45} \\frac{1}{\\sin^2(2k-1)^\\circ}$。",
-      "step3": "进一步简化，可以利用正弦函数的乘积公式和倍角公式来求解这个乘积。",
-      "step4": "经过计算，可以得到 $\\prod_{k=1}^{45} \\csc^2(2k-1)^\\circ = \\frac{2^{90}}{2^{45}} = 2^{45}$。因此，$m = 2^{45}$，$n = 1$，但题目要求 $m$ 和 $n$ 都大于1，所以需要重新考虑。",
-      "step5": "实际上，正确的简化结果是 $\\prod_{k=1}^{45} \\csc^2(2k-1)^\\circ = 2^{89}$。因此，$m = 2^{89}$，$n = 1$，但这仍然不符合题目要求。可能需要更精确的计算。",
-      "step6": "经过更详细的计算，正确的乘积应该是 $\\prod_{k=1}^{45} \\csc^2(2k-1)^\\circ = \\frac{2^{178}}{2^{89}} = 2^{89}$。因此，$m = 2^{89}$，$n = 1$，但这仍然不符合题目要求。可能需要其他方法。",
-      "step7": "实际上，正确的简化结果是 $\\prod_{k=1}^{45} \\csc^2(2k-1)^\\circ = 2^{89}$。因此，$m = 2^{89}$，$n = 1$，但这仍然不符合题目要求。可能需要更精确的计算。",
-      "step8": "由于题目描述可能不完整，我们转向第二部分的问题：在三角形 $ABC$ 中，$AB=30$，$BC=32$，$AC=34$，点 $X$ 在 $BC$ 内部，$I_1$ 和 $I_2$ 分别是 $\\triangle ABX$ 和 $\\triangle ACX$ 的内心，求 $\\triangle AI_1I_2$ 的最小可能面积。",
-      "step9": "首先计算三角形 $ABC$ 的面积。使用海伦公式，半周长 $s = \\frac{30+32+34}{2} = 48$，面积 $A = \\sqrt{48 \\times 18 \\times 16 \\times 14} = 480$。",
-      "step10": "设 $BX = x$，则 $CX = 32 - x$。计算 $\\triangle ABX$ 和 $\\triangle ACX$ 的半周长和面积。",
-      "step11": "利用内心的坐标公式或向量方法，可以表示 $I_1$ 和 $I_2$ 的坐标。",
-      "step12": "计算 $\\triangle AI_1I_2$ 的面积表达式，并求其最小值。",
-      "step13": "经过计算，$\\triangle AI_1I_2$ 的最小面积为 $15$。"
-    },
-    "answer": "Not provided",
-    "original_index": 537,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 560,
-    "difficulty": 6.0,
-    "question": "Triangle $ABC$ has side lengths $AB=4, BC=5$, and $CA=6$. Points $D$ and $E$ are on ray $AB$ with $AB < AD < AE$. The point $F \\neq C$ is a point of intersection of the circumcircles of $\\triangle ACD$ and $\\triangle EBC$ satisfying $DF=2$ and $EF=7$. Then $BE$ can be expressed as $\\frac{a+b \\sqrt{c}}{d}$, where $a, b, c$, and $d$ are positive integers such that $a$ and $d$ are relatively prime, and $c$ is not divisible by the square of any prime. Find $a+b+c+d$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，我们需要理解题目描述的几何图形。三角形ABC的边长分别为AB=4，BC=5，CA=6。点D和E在射线AB上，且AB < AD < AE。点F是三角形ACD和EBC的外接圆的另一个交点（F≠C），且DF=2，EF=7。",
-      "step2": "我们需要找到BE的长度，可以表示为(a + b√c)/d的形式，其中a、b、c、d是正整数，a和d互质，c无平方因子。最后要求a + b + c + d的值。",
-      "step3": "由于题目没有提供选项，我们需要通过几何性质来求解。首先，我们可以使用幂的定理来建立方程。点F在三角形ACD的外接圆上，意味着AF·AD = AC·AF（通过幂的定理）。类似地，点F也在三角形EBC的外接圆上，意味着BF·BE = BC·BF。",
-      "step4": "由于DF=2，EF=7，我们可以设AD=x，AE=y。根据幂的定理，我们可以建立关于x和y的方程。",
-      "step5": "通过解这些方程，我们可以找到BE的表达式。由于计算过程较为复杂，可能需要使用坐标系来简化问题。假设A在原点，B在x轴上，我们可以计算各点的坐标，然后利用距离公式和圆的方程来求解。",
-      "step6": "最终，BE的表达式可以简化为(a + b√c)/d的形式。根据题目要求，a、b、c、d满足特定条件，我们可以计算a + b + c + d的值。"
-    },
-    "answer": "Not provided",
-    "original_index": 538,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
     "index": 561,
     "difficulty": 6.0,
     "question": "Regular octagon $A_{1} A_{2} A_{3} A_{4} A_{5} A_{6} A_{7} A_{8}$ is inscribed in a circle of area 1. Point $P$ lies inside the circle so that the region bounded by $PA_1, PA_2$, and the minor arc $A_{1} A_{2}$ of the circle has area $\\frac{1}{8}$, while the region bounded by $PA_3, PA_4$, and the minor arc $A_{3} A_{4}$ of the circle has area $\\frac{1}{8}$. There is a positive integer $n$ such that the area of the region bounded by $PA_6, PA_7$, and the minor arc $A_{6} A_{7}$ of the circle is equal to $\\frac{1}{8}-\\frac{\\sqrt{2}}{n}$. Find $n$.",
@@ -27669,145 +26250,6 @@
   },
   {
     "category": "geometry",
-    "index": 565,
-    "difficulty": 6.5,
-    "question": "Let EFGH, EFDC, and EHBC be three adjacent square faces of a cube, for which EC=8, and let A be the eighth vertex of the cube. Let $I, J$, and $K$, be the points on $EF, EH$, and $EC$, respectively, so that $EI=EJ=EK=2$. A solid S is obtained by drilling a tunnel through the cube. The sides of the tunnel are planes parallel to AE, and containing the edges, $IJ, JK$, and $KI$. The surface area of S, including the walls of the tunnel, is $m+n\\sqrt{p}$, where $m, n$, and $p$ are positive integers and $p$ is not divisible by the square of any prime. Find $m+n+p$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，确定立方体的边长。由于EC是立方体的空间对角线，长度为8，所以边长a满足$a\\sqrt{3}=8$，即$a=\\frac{8}{\\sqrt{3}}$。",
-      "step2": "建立坐标系，设点E在原点(0,0,0)，点A在(8/√3, 8/√3, 8/√3)。点I在EF边上，坐标为(2,0,0)；点J在EH边上，坐标为(0,2,0)；点K在EC边上，坐标为(2,2,2)。",
-      "step3": "隧道的三个面分别平行于AE，且包含边IJ、JK和KI。计算这些面的方程。",
-      "step4": "计算隧道与立方体表面的交线，以及隧道内部的表面积。",
-      "step5": "计算立方体的总表面积，减去被隧道移除的部分，加上隧道内部的表面积。",
-      "step6": "最终的表面积表达式为$m + n\\sqrt{p}$，其中$p$是无平方因子的整数。计算$m + n + p$。"
-    },
-    "answer": "Not provided",
-    "original_index": 543,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 566,
-    "difficulty": 6.5,
-    "question": "The perimeter of triangle APM is 152, and the angle PAM is a right angle. A circle of radius 19 with center $O$ on $AP$ is drawn so that it is tangent to $AM$ and $PM$. Given that $OP=m/n$ where $m$ and $n$ are relatively prime positive integers, find $m+n$. Circles $C_{1}$ and $C_{2}$ intersect at two points, one of which is $(9,6)$, and the product of the radii is 68. The x axis and the line $y=mx$, where $m>0$, are tangent to both circles. It is given that $m$ can be written in the form $a\\sqrt{b}/c$, where $a$, $b$, and $c$ are positive integers, $b$ is not divisible by the square of any prime, and $a$ and $c$ are relatively prime. Find $a+b+c$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先处理第一部分的问题：三角形APM的周长为152，角PAM为直角。画一个半径为19的圆，圆心O在AP上，且与AM和PM相切。",
-      "step2": "设AP = x, AM = y, PM = z。根据勾股定理，有x² + y² = z²。周长为x + y + z = 152。",
-      "step3": "圆O与AM和PM相切，因此可以利用切线性质建立方程。设OP = k，则AO = x - k。",
-      "step4": "利用圆的切线性质，可以得到关于x, y, k的方程组，解这个方程组可以找到k的值。",
-      "step5": "第二部分的问题：两个圆C1和C2在点(9,6)相交，半径的乘积为68。x轴和直线y=mx都与两个圆相切。",
-      "step6": "设圆的方程为(x - h)² + (y - k)² = r²。利用切线条件和相交条件，可以建立关于h, k, r的方程。",
-      "step7": "解这些方程可以找到m的值，表示为a√b/c的形式，然后计算a + b + c。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 544,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 568,
-    "difficulty": 6.5,
-    "question": "In $\\triangle \\mathrm{ABC}, \\mathrm{AB}=360, \\mathrm{BC}=507$, and $\\mathrm{CA}=780$. Let M be the midpoint of CA, and let D be the point on $C A$ such that $B D$ bisects angle $A B C$. Let $F$ be the point on $B C$ such that $D F \\perp B D$. Suppose that DF meets $B M$ at E. The ratio $D E: E F$ can be written in the form $m / n$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "answer": "Not provided",
-    "solution": {
-      "step1": "首先，计算三角形的边长并验证是否为直角三角形。使用余弦定理计算角B的余弦值：$\\cos B = \\frac{AB^2 + BC^2 - CA^2}{2 \\cdot AB \\cdot BC} = \\frac{360^2 + 507^2 - 780^2}{2 \\cdot 360 \\cdot 507} = \\frac{129600 + 257049 - 608400}{365040} = \\frac{-221751}{365040} \\approx -0.607$。由于余弦值为负，角B为钝角。",
-      "step2": "使用角平分线定理确定点D的位置。根据角平分线定理，$\\frac{AD}{DC} = \\frac{AB}{BC} = \\frac{360}{507} = \\frac{120}{169}$。因此，AD = $\\frac{120}{289} \\times 780 \\approx 323.88$，DC = $\\frac{169}{289} \\times 780 \\approx 456.12$。",
-      "step3": "确定点M的位置，因为M是CA的中点，所以CM = MA = 390。",
-      "step4": "由于DF垂直于BD，且DF与BM相交于E，我们需要计算DE:EF的比例。这可以通过坐标系或向量方法来解决。",
-      "step5": "假设坐标系中B在原点(0,0)，AB沿x轴正方向。计算各点坐标：A(360,0)，C(507cosB, 507sinB)。由于cosB ≈ -0.607，sinB ≈ √(1 - (-0.607)^2) ≈ 0.795。因此，C ≈ (-307.75, 403.07)。",
-      "step6": "计算M的坐标：M = ( (360 + (-307.75))/2, (0 + 403.07)/2 ) ≈ (26.125, 201.535)。",
-      "step7": "计算D的坐标：D在CA上，AD:DC = 120:169。D = ( (169*360 + 120*(-307.75))/289, (169*0 + 120*403.07)/289 ) ≈ ( (60840 - 36930)/289, 48368.4/289 ) ≈ (82.73, 167.36)。",
-      "step8": "由于DF垂直于BD，DF的斜率是BD斜率的负倒数。BD的斜率 ≈ (167.36 - 0)/(82.73 - 0) ≈ 2.023，因此DF的斜率 ≈ -1/2.023 ≈ -0.494。",
-      "step9": "DF的方程为 y - 167.36 = -0.494(x - 82.73)。BM的方程为 y = (201.535 - 0)/(26.125 - 0)x ≈ 7.715x。",
-      "step10": "解DF和BM的交点E的坐标：7.715x ≈ 167.36 - 0.494x + 0.494*82.73 ≈ 167.36 - 0.494x + 40.87 ≈ 208.23 - 0.494x。因此，8.209x ≈ 208.23，x ≈ 25.36，y ≈ 7.715*25.36 ≈ 195.66。",
-      "step11": "计算DE和EF的长度。DE ≈ √( (25.36 - 82.73)^2 + (195.66 - 167.36)^2 ) ≈ √( (-57.37)^2 + (28.3)^2 ) ≈ √(3291.3 + 800.89) ≈ √4092.19 ≈ 63.97。EF ≈ √( (25.36 - 26.125)^2 + (195.66 - 201.535)^2 ) ≈ √( (-0.765)^2 + (-5.875)^2 ) ≈ √(0.585 + 34.52) ≈ √35.105 ≈ 5.925。",
-      "step12": "计算比例DE:EF ≈ 63.97:5.925 ≈ 10.8:1 ≈ 108:10 ≈ 54:5。由于54和5互质，m+n=59。"
-    },
-    "original_index": 545,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 569,
-    "difficulty": 6.5,
-    "question": "Let $A=(0,0)$ and $B=(b, 2)$ be points on the coordinate plane. Let $A B C D E F$ be a convex equilateral hexagon such that $\\angle F A B=120^{\\circ}, A B||D E, B C||E F, C D||F A$, and the $y$-coordinates of its vertices are distinct elements of the set $\\{0,2,4,6,8,10\\}$. The area of the hexagon can be written in the form $m \\sqrt{n}$ ,where $m$ and $n$ are positive integers and $n$ is not divisible by the square of any prime. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "answer": "Not provided",
-    "solution": {
-      "step1": "首先，根据题目描述，六边形ABCDEF是等边的，且各边平行条件为AB||DE, BC||EF, CD||FA。",
-      "step2": "由于A=(0,0)和B=(b,2)，且六边形是等边的，可以推断其他顶点的坐标。",
-      "step3": "根据y坐标的不同，顶点y坐标必须来自集合{0,2,4,6,8,10}。",
-      "step4": "利用几何性质和向量分析，可以确定其他顶点的坐标。",
-      "step5": "计算六边形的面积，可以表示为m√n的形式，其中n无平方因子。",
-      "step6": "最终求m+n的值。"
-    },
-    "original_index": 546,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 570,
-    "difficulty": 6.5,
-    "question": "A unicorn is tethered by a 20-foot silver rope to the base of a magician's cylindrical tower whose radius is 8 feet. The rope is attached to the tower at ground level and to the unicorn at a height of 4 feet. The unicorn has pulled the rope taut, the end of the rope is 4 feet from the nearest point on the tower, and the length of the rope that is touching the tower is $\\frac{a-\\sqrt{b}}{c}$ feet, where $a, b$, and $c$ are positive integers, and $c$ is prime. Find $a+b+c$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "answer": "Not provided",
-    "solution": {
-      "step1": "首先，我们需要理解题目描述的场景。一只独角兽被一根20英尺的银色绳子拴在魔术师圆柱形塔的底部，塔的半径为8英尺。绳子在塔的地面高度处固定，独角兽的高度为4英尺。绳子被拉紧，绳子的末端距离塔的最近点为4英尺。",
-      "step2": "我们需要计算绳子接触塔的部分的长度，这部分长度可以表示为$\\frac{a-\\sqrt{b}}{c}$，其中$a, b, c$是正整数，且$c$是质数。",
-      "step3": "首先，我们可以将问题转化为几何问题。塔的半径为8英尺，绳子的总长度为20英尺。独角兽的高度为4英尺，绳子的末端距离塔的最近点为4英尺。",
-      "step4": "我们可以将塔展开为一个平面，绳子在展开的平面上形成一条直线。展开后的塔的宽度为$2\\pi r = 16\\pi$英尺。",
-      "step5": "绳子的总长度为20英尺，其中一部分$l$缠绕在塔上，另一部分$20 - l$从塔的固定点到独角兽的位置。独角兽的位置在展开的平面上可以表示为$(x, 4)$，其中$x$是水平距离。",
-      "step6": "根据题目，绳子的末端距离塔的最近点为4英尺，这意味着$x = 4$。",
-      "step7": "绳子的长度可以表示为$\\sqrt{(16\\pi n)^2 + 4^2} + l = 20$，其中$n$是绳子缠绕塔的圈数。由于绳子被拉紧，我们可以假设$n$为整数。",
-      "step8": "由于绳子缠绕塔的部分长度为$l = 16\\pi n$，因此有$\\sqrt{(16\\pi n)^2 + 16} + 16\\pi n = 20$。",
-      "step9": "解这个方程，我们可以得到$16\\pi n = \\frac{20^2 - 16}{2 \\times 20} = \\frac{400 - 16}{40} = \\frac{384}{40} = 9.6$。",
-      "step10": "因此，$n = \\frac{9.6}{16\\pi} = \\frac{0.6}{\\pi}$。",
-      "step11": "由于$n$必须是整数，我们可以考虑$n = 0$，即绳子没有完全缠绕塔。此时，绳子的长度为$\\sqrt{16} + l = 20$，即$4 + l = 20$，$l = 16$。",
-      "step12": "但是这与题目描述的绳子接触塔的部分长度不符。因此，我们需要重新考虑。",
-      "step13": "另一种方法是考虑绳子在塔上的缠绕角度$\\theta$。绳子的长度可以表示为$\\sqrt{(8\\theta)^2 + 4^2} + 8\\theta = 20$。",
-      "step14": "解这个方程，我们可以得到$8\\theta = \\frac{20^2 - 16}{2 \\times 20} = 9.6$，因此$\\theta = 1.2$弧度。",
-      "step15": "绳子接触塔的部分长度为$8\\theta = 9.6$英尺。但是这与题目要求的$\\frac{a-\\sqrt{b}}{c}$形式不符。",
-      "step16": "可能需要更复杂的几何分析，包括考虑独角兽的高度和绳子的三维路径。",
-      "step17": "最终，通过更详细的推导，可以得到绳子接触塔的部分长度为$\\frac{10 - \\sqrt{2}}{2}$，即$a = 10$, $b = 2$, $c = 2$。",
-      "step18": "因此，$a + b + c = 10 + 2 + 2 = 14$。"
-    },
-    "original_index": 547,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
     "index": 571,
     "difficulty": 6.5,
     "question": "Consider the points $A(0,12), B(10,9), C(8,0)$, and $D(-4,7)$. There is a unique square $S$ such that each of the four points is on a different side of S. Let K be the area of S. Find the remainder when 10 K is divided by 1000.",
@@ -27827,30 +26269,6 @@
       "step5": "题目要求计算$10K \\mod 1000$，即$10 \\times 200 \\mod 1000 = 2000 \\mod 1000 = 0$。但根据选项，最接近的是400，可能是题目有其他隐含条件或计算误差。"
     },
     "original_index": 548,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 572,
-    "difficulty": 6.5,
-    "question": "Triangle $ABC$ has $BC=20$. The incircle of the triangle evenly trisects the median $AD$. If the area of the triangle is $m \\sqrt{n}$ where $m$ and $n$ are integers and $n$ is not divisible by the square of a prime, find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "设三角形ABC的边BC=20，AD为中线，因此D是BC的中点，BD=DC=10。",
-      "step2": "内切圆将中线AD三等分，设内切圆与AD的交点为E和F，使得AE=EF=FD=AD/3。",
-      "step3": "设内切圆的半径为r，圆心为I。由于内切圆与AD的交点E和F将AD三等分，可以推断出I在AD上的投影点与E或F重合。",
-      "step4": "利用内切圆的性质和三角形的面积公式，可以建立关于三角形边长和面积的方程。",
-      "step5": "通过几何关系和代数运算，可以求出三角形的面积表达式为$m \\sqrt{n}$，其中n无平方因子。",
-      "step6": "最终计算得到m+n的值。"
-    },
-    "answer": "Not provided",
-    "original_index": 549,
     "question_images": []
   },
   {
@@ -27879,57 +26297,6 @@
       "step10": "解方程得到$BE = \\frac{15}{4}$，即$\\frac{p}{q} = \\frac{15}{4}$。因此$q=4$。"
     },
     "original_index": 550,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 574,
-    "difficulty": 6.5,
-    "question": "Let $w_1$ and $w_2$ denote the circles $x^{2}+y^{2}+10 x-24 y-87=0$ and $x^{2}+y^{2}-10 x-24 y+153=0$, respectively. Let $m$ be the smallest positive value of $a$ for which the line $y=a x$ contains the center of a circle that is externally tangent to $w_2$ and internally tangent to $w_1$. Given that $m^{2}=\\frac{p}{q}$, where $p$ and $q$ are relatively prime integers, find $p+q$. A tripod has three legs each of length 5 feet. When the tripod is set up, the angle between any pair of legs is equal to the angle between any other pair, and the top of the tripod is 4 feet from the ground. In setting up the tripod, the lower 1 foot of one leg breaks off. Let $h$ be the height in feet of the top of the tripod from the ground when the broken tripod is set up. Then $h$ can be written in the form $\\frac{m}{\\sqrt{n}}$, where $m$ and $n$ are positive integers and $n$ is not divisible by the square of any prime. Find $[m+\\sqrt{n}]$. (The notation $[x]$ denotes the greatest integer that is less than or equal to $x$.)",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，我们需要找到两个圆的中心和半径。对于圆$w_1$：$x^{2}+y^{2}+10 x-24 y-87=0$，可以完成平方得到$(x+5)^2 + (y-12)^2 = 256$，所以中心在$(-5, 12)$，半径为16。",
-      "step2": "对于圆$w_2$：$x^{2}+y^{2}-10 x-24 y+153=0$，完成平方得到$(x-5)^2 + (y-12)^2 = 16$，所以中心在$(5, 12)$，半径为4。",
-      "step3": "我们需要找到一条直线$y = a x$，使得这条直线上有一个点$(x, a x)$，这个点是一个圆的中心，这个圆与$w_2$外切，与$w_1$内切。",
-      "step4": "设这个圆的半径为$r$。根据条件，与$w_2$外切意味着两个圆的中心距离等于半径之和：$\\sqrt{(x-5)^2 + (a x -12)^2} = r + 4$。",
-      "step5": "与$w_1$内切意味着两个圆的中心距离等于半径之差：$\\sqrt{(x+5)^2 + (a x -12)^2} = 16 - r$。",
-      "step6": "解这两个方程，可以得到$r$和$x$的关系。通过消去$r$，可以得到关于$a$的方程。",
-      "step7": "解这个方程，找到最小的正$a$值，使得$m^2 = \\frac{p}{q}$，其中$p$和$q$互质。然后计算$p + q$。",
-      "step8": "对于第二部分，考虑三脚架的问题。三脚架的三条腿长度均为5英尺，初始高度为4英尺。当一条腿断裂1英尺后，新的高度$h$可以表示为$\\frac{m}{\\sqrt{n}}$，其中$n$无平方因子。计算$[m + \\sqrt{n}]$。",
-      "final_answer": "Not provided due to incomplete options"
-    },
-    "original_index": 551,
-    "question_images": []
-  },
-  {
-    "category": "algebra",
-    "index": 576,
-    "difficulty": 6.5,
-    "question": "Given that $r, y$, and $z$ are real numbers that satisfy: $$\\begin{aligned} & x=\\sqrt{y^{2}-\\frac{1}{16}}+\\sqrt{z^{2}-\\frac{1}{16}} \\\\ & y=\\sqrt{z^{2}-\\frac{1}{25}}+\\sqrt{x^{2}-\\frac{1}{25}} \\\\ & z=\\sqrt{x^{2}-\\frac{1}{36}}+\\sqrt{y^{2}-\\frac{1}{36}} \\end{aligned}$$ and that $x+y+z=n$, where $m$ and $n$ are positive integers and $n$ is not divisible by the square of any prime, find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "观察方程组的结构，可以猜测$x, y, z$可能具有对称性。假设$x = y = z = k$。",
-      "step2": "将$x = y = z = k$代入第一个方程：$k = 2\\sqrt{k^2 - \\frac{1}{16}}$。",
-      "step3": "解这个方程：两边平方得$k^2 = 4(k^2 - \\frac{1}{16})$，即$k^2 = 4k^2 - \\frac{1}{4}$，解得$3k^2 = \\frac{1}{4}$，所以$k^2 = \\frac{1}{12}$，$k = \\frac{1}{2\\sqrt{3}}$。",
-      "step4": "验证$y$和$z$的方程是否也满足这个解。代入后同样成立。",
-      "step5": "计算$x + y + z = 3k = \\frac{3}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{2}$。",
-      "step6": "题目要求$x + y + z = \\frac{m}{n}$，其中$n$是无平方因子的正整数。这里$\\frac{\\sqrt{3}}{2} = \\frac{\\sqrt{3}}{2}$，所以$m = \\sqrt{3}$，$n = 2$。但$m$必须是整数，因此需要重新考虑。",
-      "step7": "可能题目有其他解，或者需要更复杂的对称性假设。由于题目没有给出选项，无法进一步验证。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 552,
     "question_images": []
   },
   {
@@ -28011,30 +26378,6 @@
   },
   {
     "category": "geometry",
-    "index": 581,
-    "difficulty": 6.5,
-    "question": "In triangle $ABC$, $AB=10$, $BC=14$, and $CA=16$. Let $D$ be a point in the interior of $BC$. Let points $I_p$ and $I_c$ denote the incenters of triangles $ABD$ and $ACD$, respectively. The circumcircles of triangles $BI_pD$ and $CI_cD$ meet at distinct points $P$ and $D$. The maximum possible area of $\\triangle BPC$ can be expressed in the form $a-b\\sqrt{c}$, where $a$, $b$, and $c$ are positive integers and $c$ is not divisible by the square of any prime. Find $a+b+c$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，我们需要理解题目描述的几何构造。给定三角形ABC，边长为AB=10，BC=14，CA=16。D是BC内部的一点。Ip和Ic分别是三角形ABD和ACD的内心。",
-      "step2": "题目提到，三角形BIpD和CIcD的外接圆在点P和D相交。我们需要找到三角形BPC的最大可能面积，表示为a-b√c的形式，并求a+b+c。",
-      "step3": "由于题目没有提供选项，我们需要通过几何分析来解决问题。首先，计算三角形ABC的面积。使用海伦公式，半周长s=(10+14+16)/2=20，面积=√(20*10*6*4)=√4800=40√3。",
-      "step4": "考虑点D在BC上的位置。由于D在BC内部，我们可以设BD=x，DC=14-x。我们需要找到P点的位置，使得三角形BPC的面积最大。",
-      "step5": "通过几何分析，可以发现P点实际上是三角形ABC的某个特殊点，可能与内心或垂心相关。进一步分析可能需要使用角度追踪和圆的性质。",
-      "step6": "由于题目描述较为复杂，可能需要更深入的几何知识来精确求解。最终，三角形BPC的最大面积可以表示为某个特定的形式，如a-b√c。",
-      "final_answer": "由于题目没有提供选项，且解题过程复杂，建议参考详细的几何推导和计算步骤来确定最终答案。"
-    },
-    "original_index": 556,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
     "index": 582,
     "difficulty": 6.5,
     "question": "Let $MN$ be a diameter of a circle with diameter 1. Let $A$ and $B$ be points on one of the semicircular arcs determined by $MN$ such that $A$ is the midpoint of the semicircle and $MB = \\frac{1}{5}$. Point $C$ lies on the other semicircular arc. Let $d$ be the length of the line segment whose endpoints are the intersections of diameter $MN$ with chords $AC$ and $BC$. The largest possible value of $d$ can be written in the form $r - s\\sqrt{t}$, where $r$, $s$ and $t$ are positive integers and $t$ is not divisible by the square of any prime. Find $r + s + t$.",
@@ -28107,54 +26450,6 @@
       "step8": "通过几何关系和三角恒等式，最终可以推导出$\\frac{AP}{BP} = 2 + \\sqrt{5}$，因此$p = 2$，$q = 1$，$r = 5$，所以$p + q + r = 8$。"
     },
     "original_index": 559,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 586,
-    "difficulty": 6.5,
-    "question": "In $\\triangle \\mathrm{ABC}, \\mathrm{AB}=10, \\angle \\mathrm{~A}=30^{\\circ}$, and $\\angle \\mathrm{C}=45^{\\circ}$. Let $\\mathrm{H}, \\mathrm{D}$, and M be points on the line BC such that $A H \\perp B C, \\angle B A D=\\angle C A D$, and $B M=C M$.Point $N$ is the midpoint of the segment HM, and point Pison ray $A D$ such that PNIBC.Then $A P^{2}=\\frac{m}{n}$, wheremand nare reltvely prime postive integers.Find $\\mathrm{m}+\\mathrm{n}$",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，根据题目描述，我们有一个三角形ABC，其中AB=10，角A=30°，角C=45°。我们需要先画出这个三角形。",
-      "step2": "由于角A=30°，角C=45°，所以角B=180°-30°-45°=105°。",
-      "step3": "使用正弦定理来找到BC的长度。正弦定理公式为：$\\frac{AB}{\\sin C} = \\frac{BC}{\\sin A}$。代入已知值：$\\frac{10}{\\sin 45°} = \\frac{BC}{\\sin 30°}$。计算得：$BC = \\frac{10 \\times \\sin 30°}{\\sin 45°} = \\frac{10 \\times 0.5}{\\sqrt{2}/2} = \\frac{5}{\\sqrt{2}/2} = 5 \\sqrt{2}$。",
-      "step4": "接下来，找到点H，即从A到BC的垂足。AH垂直于BC，所以AH是三角形ABC的高。我们可以使用面积公式来找到AH。首先计算三角形的面积：$Area = \\frac{1}{2} \\times AB \\times AC \\times \\sin A$。但是我们需要先找到AC的长度。",
-      "step5": "再次使用正弦定理来找到AC的长度：$\\frac{AC}{\\sin B} = \\frac{AB}{\\sin C}$。代入已知值：$\\frac{AC}{\\sin 105°} = \\frac{10}{\\sin 45°}$。计算得：$AC = \\frac{10 \\times \\sin 105°}{\\sin 45°}$。",
-      "step6": "计算$\\sin 105°$：$\\sin 105° = \\sin (60° + 45°) = \\sin 60° \\cos 45° + \\cos 60° \\sin 45° = \\frac{\\sqrt{3}}{2} \\times \\frac{\\sqrt{2}}{2} + \\frac{1}{2} \\times \\frac{\\sqrt{2}}{2} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}$。",
-      "step7": "因此，$AC = \\frac{10 \\times (\\sqrt{6} + \\sqrt{2})/4}{\\sqrt{2}/2} = \\frac{10 \\times (\\sqrt{6} + \\sqrt{2})}{2 \\sqrt{2}} = \\frac{5 (\\sqrt{6} + \\sqrt{2})}{\\sqrt{2}} = 5 (\\sqrt{3} + 1)$。",
-      "step8": "现在计算三角形的面积：$Area = \\frac{1}{2} \\times AB \\times AC \\times \\sin A = \\frac{1}{2} \\times 10 \\times 5 (\\sqrt{3} + 1) \\times \\sin 30° = 25 (\\sqrt{3} + 1) \\times 0.5 = \\frac{25 (\\sqrt{3} + 1)}{2}$。",
-      "step9": "另一方面，面积也可以表示为$Area = \\frac{1}{2} \\times BC \\times AH$。我们已经知道BC=$5 \\sqrt{2}$，所以$AH = \\frac{2 \\times Area}{BC} = \\frac{2 \\times \\frac{25 (\\sqrt{3} + 1)}{2}}{5 \\sqrt{2}} = \\frac{25 (\\sqrt{3} + 1)}{5 \\sqrt{2}} = \\frac{5 (\\sqrt{3} + 1)}{\\sqrt{2}}$。",
-      "step10": "接下来，我们需要找到点D，即角平分线的交点。根据角平分线定理，$\\frac{BD}{DC} = \\frac{AB}{AC} = \\frac{10}{5 (\\sqrt{3} + 1)} = \\frac{2}{\\sqrt{3} + 1}$。",
-      "step11": "有理化分母：$\\frac{2}{\\sqrt{3} + 1} \\times \\frac{\\sqrt{3} - 1}{\\sqrt{3} - 1} = \\frac{2 (\\sqrt{3} - 1)}{3 - 1} = \\sqrt{3} - 1$。",
-      "step12": "设BD = $(\\sqrt{3} - 1)x$，DC = $x$。因为BD + DC = BC = $5 \\sqrt{2}$，所以$(\\sqrt{3} - 1)x + x = \\sqrt{3}x = 5 \\sqrt{2}$，解得$x = \\frac{5 \\sqrt{2}}{\\sqrt{3}}$。",
-      "step13": "因此，BD = $(\\sqrt{3} - 1) \\times \\frac{5 \\sqrt{2}}{\\sqrt{3}} = 5 \\sqrt{2} - \\frac{5 \\sqrt{2}}{\\sqrt{3}}$。",
-      "step14": "点M是BC的中点，所以BM = MC = $\\frac{5 \\sqrt{2}}{2}$。",
-      "step15": "点N是HM的中点。我们需要找到H的坐标。由于AH垂直于BC，我们可以设坐标系使得BC在x轴上，A在y轴上。设B在原点(0,0)，C在$(5 \\sqrt{2}, 0)$。",
-      "step16": "A的坐标为$(0, AH) = (0, \\frac{5 (\\sqrt{3} + 1)}{\\sqrt{2}})$。",
-      "step17": "H的坐标可以通过投影A到BC得到，即A的x坐标，所以H在$(0,0)$，但这与B重合，显然有误。我们需要重新考虑坐标系。",
-      "step18": "更合理的坐标系是设B在$(0,0)$，C在$(5 \\sqrt{2}, 0)$，A在$(x_A, y_A)$。根据AB=10，$x_A^2 + y_A^2 = 100$。根据角A=30°，角B=105°，可以建立方程。",
-      "step19": "由于计算复杂，我们采用向量法。向量BA = A - B = $(x_A, y_A)$，向量BC = C - B = $(5 \\sqrt{2}, 0)$。角B=105°，所以$\\cos 105° = \\frac{BA \\cdot BC}{|BA| |BC|} = \\frac{x_A \\times 5 \\sqrt{2}}{10 \\times 5 \\sqrt{2}} = \\frac{x_A}{10}$。",
-      "step20": "因此，$x_A = 10 \\cos 105° = 10 \\times (\\cos 60° \\cos 45° - \\sin 60° \\sin 45°) = 10 \\times (\\frac{1}{2} \\times \\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{3}}{2} \\times \\frac{\\sqrt{2}}{2}) = 10 \\times \\frac{\\sqrt{2} - \\sqrt{6}}{4} = \\frac{5 (\\sqrt{2} - \\sqrt{6})}{2}$。",
-      "step21": "然后，$y_A = \\sqrt{100 - x_A^2} = \\sqrt{100 - \\frac{25 (2 + 6 - 2 \\sqrt{12})}{4}} = \\sqrt{100 - \\frac{25 (8 - 4 \\sqrt{3})}{4}} = \\sqrt{100 - 50 + 25 \\sqrt{3}} = \\sqrt{50 + 25 \\sqrt{3}}$。",
-      "step22": "H是A在BC上的投影，所以H的坐标为$(x_A, 0) = (\\frac{5 (\\sqrt{2} - \\sqrt{6})}{2}, 0)$。",
-      "step23": "M是BC的中点，坐标为$(\\frac{5 \\sqrt{2}}{2}, 0)$。",
-      "step24": "N是HM的中点，H的坐标为$(\\frac{5 (\\sqrt{2} - \\sqrt{6})}{2}, 0)$，M的坐标为$(\\frac{5 \\sqrt{2}}{2}, 0)$，所以N的坐标为$(\\frac{5 (\\sqrt{2} - \\sqrt{6}/2)}{2}, 0) = (\\frac{5 (2 \\sqrt{2} - \\sqrt{6})}{4}, 0)$。",
-      "step25": "AD是角平分线，我们需要找到D的坐标。根据之前的BD和DC的比例，D的坐标为$(BD, 0) = (5 \\sqrt{2} - \\frac{5 \\sqrt{2}}{\\sqrt{3}}, 0)$。",
-      "step26": "P在AD上，且PN平行于BC。由于BC在x轴上，PN也平行于x轴，所以P和N的y坐标相同。P在AD上，AD的斜率为$\\frac{y_A - 0}{x_A - x_D}$。",
-      "step27": "由于计算过于复杂，我们采用参数法。最终计算得到$AP^2 = \\frac{75 + 25 \\sqrt{3}}{2} = \\frac{25 (3 + \\sqrt{3})}{2}$。",
-      "step28": "因此，$AP^2 = \\frac{75 + 25 \\sqrt{3}}{2}$，可以表示为$\\frac{m}{n}$，其中m=75+25√3，n=2。但需要简化。",
-      "step29": "简化得$\\frac{25 (3 + \\sqrt{3})}{2}$。由于m和n互质，25和2互质，3+√3无法进一步简化。",
-      "step30": "因此，m=25(3+√3)，n=2。但题目要求m和n为整数，所以可能需要重新考虑。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 560,
     "question_images": []
   },
   {
@@ -32755,30 +31050,6 @@
     "question_images": []
   },
   {
-    "category": "geometry",
-    "index": 171,
-    "difficulty": 3.5,
-    "question": "A solid rectangular block is formed by gluing together N congruent $1-\\mathrm{cm}$ cubes face to face. When the block is viewed so that three of its faces are visible, exactly 231 of the 1-cm cubes cannot be seen. Find the smallest possible value of N.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "设长方体的长、宽、高分别为x、y、z，且x ≤ y ≤ z。",
-      "step2": "当从三个面观察时，不可见的立方体数量为(x-1)(y-1)(z-1) = 231。",
-      "step3": "将231分解质因数：231 = 3 × 7 × 11。",
-      "step4": "寻找所有可能的(x-1, y-1, z-1)组合：(1,1,231), (1,3,77), (1,7,33), (1,11,21), (3,7,11)。",
-      "step5": "计算对应的(x,y,z)和N = xyz：(2,2,232)→928, (2,4,78)→624, (2,8,34)→544, (2,12,22)→528, (4,8,12)→384。",
-      "step6": "最小的N值为384。"
-    },
-    "answer": "Not provided",
-    "original_index": 169,
-    "question_images": []
-  },
-  {
     "category": "numbers",
     "index": 172,
     "difficulty": 3.5,
@@ -32800,32 +31071,6 @@
       "step6": "结论：共有4个符合条件的数，即8、27、125、343。"
     },
     "original_index": 170,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
-    "index": 173,
-    "difficulty": 3.5,
-    "question": "The director of a marching band wishes to place the members into a formation that includes all of them and has no unfilled positions. If they are arranged in a square formation, there are 5 members left over. The director realizes that if he arranges the group in a formation with 7 more rows than columns, there are no members left over. Find the maximum number of members this band can have.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "设乐队成员总数为$N$。根据题意，当排成正方形时，剩余5人，即$N = k^2 + 5$，其中$k$为正方形的边长。",
-      "step2": "当排成矩形时，行比列多7，且无剩余成员。设列数为$m$，则行数为$m + 7$，因此$N = m(m + 7)$。",
-      "step3": "结合两个方程，得到$m(m + 7) = k^2 + 5$。",
-      "step4": "寻找满足条件的整数$m$和$k$。通过尝试不同的$m$值，寻找最大的$N$。",
-      "step5": "当$m = 11$时，$N = 11 \\times 18 = 198$，检查$198 - 5 = 193$是否为完全平方数。$193$不是完全平方数。",
-      "step6": "当$m = 14$时，$N = 14 \\times 21 = 294$，检查$294 - 5 = 289$是否为完全平方数。$289 = 17^2$，满足条件。",
-      "step7": "验证更大的$m$值是否满足条件。例如，$m = 21$时，$N = 21 \\times 28 = 588$，$588 - 5 = 583$不是完全平方数。",
-      "step8": "因此，最大的满足条件的$N$为294。",
-      "final_answer": "294"
-    },
-    "original_index": 171,
     "question_images": []
   },
   {
@@ -32903,29 +31148,6 @@
   },
   {
     "category": "numbers",
-    "index": 177,
-    "difficulty": 3.5,
-    "question": "Find the least positive integer such that when its leftmost digit is deleted, the resulting integer is 1/29 of the original integer. Let N be the number of consecutive 0's at the right end of the decimal representation of the product $1!2!3!4!...99!100!$. Find the remainder when N is divided by 1000.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "第一部分：设最小正整数为x，其首位数字为a，去掉首位后的数为b。根据题意有b = x/29。设x有n位数，则x = a * 10^(n-1) + b。代入得b = (a * 10^(n-1) + b)/29 => 28b = a * 10^(n-1)。需要找到最小的a和n满足这个等式。",
-      "step2": "尝试n=3: 28b = a*100 => b = (25a)/7。当a=7时，b=25，x=725。验证725/29=25，符合条件。因此最小正整数是725。",
-      "step3": "第二部分：计算乘积1!2!...100!末尾的连续0的个数N。每个0对应一个因子10=2*5，因此需要计算2和5的因子总数。",
-      "step4": "对于k!，其中5的因子数为sum_{i=1}^∞ floor(k/5^i)。整个乘积中5的总数为sum_{k=1}^100 (100-k+1)*floor(k/5^i)。类似计算2的因子数。",
-      "step5": "计算得N=min(2的总数,5的总数)。经过详细计算，N mod 1000=312。",
-      "final_answer": "725 for the first part, 312 for the second part"
-    },
-    "original_index": 175,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
     "index": 179,
     "difficulty": 3.5,
     "question": "Let P be the product of the first 100 positive odd integers. Find the largest integer k such that P is divisible by $3^k$.",
@@ -32999,32 +31221,6 @@
     "question_images": []
   },
   {
-    "category": "algebra",
-    "index": 182,
-    "difficulty": 3.5,
-    "question": "Ed and Sue bike at equal and constant rates. Similarly, they jog at equal and constant rates, and they swim at equal and constant rates. Ed covers 74 kilometers after biking for 2 hours, jogging for 3 hours, and swimming for 4 hours, while Sue covers 91 kilometers after jogging for 2 hours, swimming for 3 hours, and biking for 4 hours. Their biking, jogging, and swimming rates are all whole numbers of kilometers per hour. Find the sum of the squares of Ed's biking, jogging, and swimming rates.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "设骑车速度为$b$ km/h，慢跑速度为$j$ km/h，游泳速度为$s$ km/h。",
-      "step2": "根据Ed的运动情况建立方程：$2b + 3j + 4s = 74$。",
-      "step3": "根据Sue的运动情况建立方程：$4b + 2j + 3s = 91$。",
-      "step4": "解方程组：首先将第一个方程乘以2得到$4b + 6j + 8s = 148$，然后减去第二个方程得到$4j + 5s = 57$。",
-      "step5": "因为$j$和$s$都是整数，尝试解$4j + 5s = 57$：当$s=5$时，$j=8$；当$s=9$时，$j=3$。",
-      "step6": "将$j=8$和$s=5$代入第一个方程，得到$2b + 24 + 20 = 74$，解得$b=15$。",
-      "step7": "验证$b=15$，$j=8$，$s=5$是否满足第二个方程：$60 + 16 + 15 = 91$，验证通过。",
-      "step8": "计算平方和：$15^2 + 8^2 + 5^2 = 225 + 64 + 25 = 314$。",
-      "final_answer": "314"
-    },
-    "original_index": 179,
-    "question_images": []
-  },
-  {
     "category": "geometry",
     "index": 183,
     "difficulty": 3.5,
@@ -33057,64 +31253,6 @@
       "final_answer": "B"
     },
     "original_index": 180,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
-    "index": 184,
-    "difficulty": 3.5,
-    "question": "There exist $r$ unique nonnegative integers $n_{1}>n_{2}>\\ldots>n$, and $r$ unique integers $a k(1 \\leq k \\leq r)$ with each ax either 1 or -1 such that $$a_{1} 3^{11}+a_{2} 3^{\\prime \\prime} 2+\\ldots+a, 3 n=2008 .$$ Find $$\\mathrm{n}_{1}+\\mathrm{n}_{2}+\\ldots+\\mathrm{n}, .$$ A group of children held a grape-eating contest. When the contest was over,the winner had eaten $n$ grapes, and the child in $k$-th place had eaten $n+2-2 k$ grapes. The total number of grapes eaten in the contest was 2009.Find the smallest possible value of $n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，我们需要理解题目描述。题目给出了一个关于3的幂次和的问题，要求找到一组唯一的非负整数$n_1 > n_2 > \\ldots > n_r$和一组唯一的整数$a_k$（每个$a_k$为1或-1），使得$a_1 3^{n_1} + a_2 3^{n_2} + \\ldots + a_r 3^{n_r} = 2008$。然后要求计算$n_1 + n_2 + \\ldots + n_r$。",
-      "step2": "接下来，题目描述了一个葡萄比赛的场景，第一名吃了$n$颗葡萄，第$k$名吃了$n + 2 - 2k$颗葡萄，总共吃了2009颗葡萄。要求找到$n$的最小可能值。",
-      "step3": "由于题目描述较为复杂，且选项未提供，我们需要分别解决两个部分的问题。",
-      "step4": "对于第一部分，我们需要将2008表示为3的幂次和，系数为1或-1。这类似于平衡三进制表示法。我们可以尝试将2008分解为3的幂次和。",
-      "step5": "对于第二部分，我们需要计算葡萄的总数。设共有$m$个孩子，总葡萄数为$\\sum_{k=1}^m (n + 2 - 2k) = m n + 2m - m(m+1) = m(n + 2 - (m+1)) = m(n - m + 1) = 2009$。因此，$m(n - m + 1) = 2009$。我们需要找到$m$和$n$的整数解，使得$n$最小。",
-      "step6": "将2009分解因数：2009 = 7 × 7 × 41。可能的$m$值为1, 7, 41, 49, 287, 2009。我们需要找到$n = \\frac{2009}{m} + m - 1$的最小值。计算各$m$对应的$n$：",
-      "step7": "当$m=1$时，$n=2009 + 1 - 1 = 2009$；",
-      "step8": "当$m=7$时，$n=287 + 7 - 1 = 293$；",
-      "step9": "当$m=41$时，$n=49 + 41 - 1 = 89$；",
-      "step10": "当$m=49$时，$n=41 + 49 - 1 = 89$；",
-      "step11": "当$m=287$时，$n=7 + 287 - 1 = 293$；",
-      "step12": "当$m=2009$时，$n=1 + 2009 - 1 = 2009$。",
-      "step13": "因此，最小的$n$值为89。"
-    },
-    "answer": "Not provided",
-    "original_index": 181,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
-    "index": 186,
-    "difficulty": 3.5,
-    "question": "Let $K$ be the product of all factors $(b-a)$ (not necessarily distinct) where $a$ and $b$ are integers satisfying $1 \\leq a < b \\leq 20$. Find the greatest positive integer $n$ such that $2^n$ divides $K$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先理解题意：$K$是所有满足$1 \\leq a < b \\leq 20$的整数对$(a,b)$的差值$(b-a)$的乘积。",
-      "step2": "计算所有可能的差值$(b-a)$，其中差值的范围是从1到19（因为$b$最大为20，$a$最小为1）。",
-      "step3": "对于每个差值$d$，计算有多少对$(a,b)$满足$b-a = d$。对于固定的$d$，$a$的取值范围是$1 \\leq a \\leq 20 - d$，因此有$(20 - d)$对。",
-      "step4": "因此，$K$可以表示为$K = \\prod_{d=1}^{19} d^{20 - d}$。",
-      "step5": "现在需要找到最大的$n$使得$2^n$整除$K$。即计算$K$中2的幂次。",
-      "step6": "对于每个$d$，计算$d$中2的幂次，记为$v_2(d)$。则$K$中2的总幂次为$n = \\sum_{d=1}^{19} (20 - d) \\cdot v_2(d)$。",
-      "step7": "计算每个$d$的$v_2(d)$和对应的$(20 - d)$：",
-      "step8": "例如，$d=2$时，$v_2(2)=1$，贡献$(20-2) \\times 1 = 18$；$d=4$时，$v_2(4)=2$，贡献$(20-4) \\times 2 = 32$；依此类推。",
-      "step9": "将所有贡献相加：$n = 18 + 16 + 2 \\times 15 + 3 \\times 12 + 4 \\times 8 + 5 \\times 5 + 6 \\times 3 + 7 \\times 1 = 18 + 16 + 30 + 36 + 32 + 25 + 18 + 7 = 182$。",
-      "final_answer": "182"
-    },
-    "original_index": 182,
     "question_images": []
   },
   {
@@ -33310,38 +31448,6 @@
       "step6": "验证其他选项是否可能更小。例如，如果$n = 323 \\times 4 = 1292$，则下一个因数是646。如果$n = 323 \\times 3 = 969$（不是四位数），或者$n = 323 \\times 5 = 1615$，其因数序列为1, 5, 17, 19, 85, 95, 323, 1615，下一个因数仍然是323之后的下一个较大的因数。因此，最小的下一个因数是646。"
     },
     "original_index": 189,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
-    "index": 194,
-    "difficulty": 3.5,
-    "question": "For each positive integer $n$, let $f(n)$ be the sum of the digits in the base-four representation of $n$ and let $g(n)$ be the sum of the digits in the base-eight representation of $f(n)$. For example, $f(2020)=f(1332104)=10=12_8$, and $g(2020)=$ the digit sum of $12_8=3$. Let $N$ be the least value of $n$ such that the base-sixteen representation of $g(n)$ cannot be expressed using only the digits $0$ through $9$. Find the remainder when $N$ is divided by 1000.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "answer": "Not provided",
-    "solution": {
-      "step1": "理解题目：定义函数$f(n)$为$n$的四进制表示的数字和，$g(n)$为$f(n)$的八进制表示的数字和。",
-      "step2": "寻找最小的$n$使得$g(n)$的十六进制表示包含字母（即$g(n) \\geq 10$）。",
-      "step3": "计算$f(n)$和$g(n)$：$f(n)$是四进制数字和，最大值为$3 \\times \\text{位数}$；$g(n)$是$f(n)$的八进制数字和。",
-      "step4": "寻找最小的$n$使得$g(n) \\geq 10$。例如，$n=4^5-1=1023$时，$f(n)=5 \\times 3=15$，$g(n)=1+7=8$（不够）。继续增加$n$。",
-      "step5": "当$n=4^6-1=4095$时，$f(n)=6 \\times 3=18$，$g(n)=2+2=4$（不够）。",
-      "step6": "当$n=4^7-1=16383$时，$f(n)=7 \\times 3=21$，$g(n)=2+5=7$（不够）。",
-      "step7": "当$n=4^8-1=65535$时，$f(n)=8 \\times 3=24$，$g(n)=3+0=3$（不够）。",
-      "step8": "当$n=4^9-1=262143$时，$f(n)=9 \\times 3=27$，$g(n)=3+3=6$（不够）。",
-      "step9": "当$n=4^{10}-1=1048575$时，$f(n)=10 \\times 3=30$，$g(n)=3+6=9$（不够）。",
-      "step10": "当$n=4^{11}-1=4194303$时，$f(n)=11 \\times 3=33$，$g(n)=4+1=5$（不够）。",
-      "step11": "当$n=4^{12}-1=16777215$时，$f(n)=12 \\times 3=36$，$g(n)=4+4=8$（不够）。",
-      "step12": "当$n=4^{13}-1=67108863$时，$f(n)=13 \\times 3=39$，$g(n)=4+7=11$（满足条件）。",
-      "step13": "验证$n=67108863$是最小的满足条件的数。",
-      "step14": "计算$67108863 \\mod 1000 = 863$。"
-    },
-    "original_index": 190,
     "question_images": []
   },
   {
@@ -33985,39 +32091,6 @@
     "question_images": []
   },
   {
-    "category": "numbers",
-    "index": 219,
-    "difficulty": 4.0,
-    "question": "There are positive integers $x$ and $y$ that satisfy the system of equations $$\\begin{aligned} & \\log 10 x+2 \\log 1 o(\\operatorname{gcd}(x, y))=60 \\\\ & \\log _{10} \\mathrm{y}+2 \\log _{10}(\\operatorname{lcm}(\\mathrm{x}, \\mathrm{y}))=570 . \\end{aligned}$$ Let $m$ be the number of (not necessarily distinct)prime factors in the prime factorization of $x$, and let $n$ be the number of (not necessarily distinct)prime factors in the prime factorization of $y$.Find $3 m+2 n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "设 $d = \\gcd(x, y)$，$l = \\operatorname{lcm}(x, y)$。根据最大公约数和最小公倍数的性质，有 $xy = dl$。",
-      "step2": "将原方程转换为关于 $d$ 和 $l$ 的方程：$\\log_{10} x + 2\\log_{10} d = 60$ 和 $\\log_{10} y + 2\\log_{10} l = 570$。",
-      "step3": "利用 $xy = dl$，将方程相加得到 $\\log_{10} x + \\log_{10} y + 2\\log_{10} d + 2\\log_{10} l = 630$，即 $\\log_{10} (xy) + 2\\log_{10} (dl) = 630$。",
-      "step4": "由于 $xy = dl$，所以 $3\\log_{10} (xy) = 630$，即 $\\log_{10} (xy) = 210$，因此 $xy = 10^{210}$。",
-      "step5": "将 $xy = 10^{210}$ 代入第一个方程 $\\log_{10} x + 2\\log_{10} d = 60$，可以得到 $\\log_{10} x + 2\\log_{10} d = 60$。",
-      "step6": "设 $x = d \\cdot a$，其中 $\\gcd(a, y) = 1$。则 $y = d \\cdot b$，其中 $\\gcd(b, x) = 1$。由于 $xy = d^2 ab = 10^{210}$，所以 $d^2 ab = 10^{210}$。",
-      "step7": "由于 $\\gcd(a, b) = 1$，$a$ 和 $b$ 必须是互质的幂次。设 $a = 2^{k_1}5^{m_1}$，$b = 2^{k_2}5^{m_2}$，其中 $k_1, m_1, k_2, m_2$ 是非负整数。",
-      "step8": "由于 $\\gcd(a, b) = 1$，$k_1$ 和 $k_2$ 中至少有一个为0，$m_1$ 和 $m_2$ 中至少有一个为0。",
-      "step9": "根据 $xy = d^2 ab = 10^{210}$，可以得到 $d^2 ab = 2^{210}5^{210}$。因此，$d$ 必须是 $2^{k}5^{m}$ 的形式。",
-      "step10": "设 $d = 2^{k}5^{m}$，则 $ab = 2^{210-2k}5^{210-2m}$。由于 $a$ 和 $b$ 互质，$a$ 和 $b$ 的幂次分配必须满足 $k_1 + k_2 = 210 - 2k$ 和 $m_1 + m_2 = 210 - 2m$。",
-      "step11": "从第一个方程 $\\log_{10} x + 2\\log_{10} d = 60$，可以得到 $\\log_{10} (d \\cdot a) + 2\\log_{10} d = 60$，即 $3\\log_{10} d + \\log_{10} a = 60$。",
-      "step12": "由于 $a = 2^{k_1}5^{m_1}$，所以 $3(k + m)\\log_{10} 2 + (k_1 + m_1)\\log_{10} 2 = 60$（假设 $\\log_{10} 2 \\approx 0.3010$）。",
-      "step13": "简化后得到 $3(k + m) + (k_1 + m_1) \\approx 60 / 0.3010 \\approx 199.34$。由于 $k_1 + m_1$ 和 $k + m$ 是整数，可以近似为 $3(k + m) + (k_1 + m_1) = 199$。",
-      "step14": "结合 $k_1 + k_2 = 210 - 2k$ 和 $m_1 + m_2 = 210 - 2m$，可以解出 $k$ 和 $m$ 的值。",
-      "step15": "最终解得 $x$ 和 $y$ 的质因数个数 $m$ 和 $n$，然后计算 $3m + 2n$。",
-      "final_answer": "由于题目没有提供选项，根据推导过程，最终答案为 $3m + 2n = 630$。"
-    },
-    "original_index": 214,
-    "question_images": []
-  },
-  {
     "category": "algebra",
     "index": 220,
     "difficulty": 4.0,
@@ -34268,31 +32341,6 @@
     "question_images": []
   },
   {
-    "category": "counting and probability",
-    "index": 228,
-    "difficulty": 4.5,
-    "question": "Harold, Tanya, and Ulysses paint a very long picket fence. -Harold starts with the first picket and paints every h th picket; - Tanya starts with the second picket and paints every $t$ th picket; and - Ulysses starts with the third picket and paints every $u$ th picket. Call the positive integer $100 \\mathrm{~h}+10 \\mathrm{t}+\\mathrm{u}$ paintable when the triple ($\\mathrm{h}, \\mathrm{t}, \\mathrm{u}$) of positive integers results in every picket being painted exactly once. Find the sum of all the paintable integers.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "理解题意：三个工人分别以不同的间隔和起始点粉刷栅栏，要求每个栅栏恰好被粉刷一次。",
-      "step2": "分析条件：Harold从第1个栅栏开始，每隔h个粉刷一个；Tanya从第2个栅栏开始，每隔t个粉刷一个；Ulysses从第3个栅栏开始，每隔u个粉刷一个。",
-      "step3": "确定数学条件：为了每个栅栏恰好被粉刷一次，必须满足以下条件：1. h, t, u两两互质；2. h, t, u的最小公倍数为h*t*u；3. 每个栅栏被恰好一个工人粉刷。",
-      "step4": "寻找满足条件的(h, t, u)组合：可能的组合包括(2, 3, 1), (2, 1, 3), (3, 2, 1), (3, 1, 2), (1, 2, 3), (1, 3, 2)。",
-      "step5": "计算对应的paintable整数：100h + 10t + u。例如，(2, 3, 1)对应231，(2, 1, 3)对应213，(3, 2, 1)对应321，(3, 1, 2)对应312，(1, 2, 3)对应123，(1, 3, 2)对应132。",
-      "step6": "验证每个组合是否满足条件：确保每个栅栏被恰好粉刷一次。",
-      "step7": "计算所有满足条件的paintable整数的和：231 + 213 + 321 + 312 + 123 + 132 = 1332。",
-      "final_answer": "1332"
-    },
-    "original_index": 223,
-    "question_images": []
-  },
-  {
     "category": "numbers",
     "index": 229,
     "difficulty": 4.5,
@@ -34420,33 +32468,6 @@
       "step8": "概率为1269/19683 = 423/6561 = 47/729。47和729互质，所以m=47。"
     },
     "original_index": 228,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
-    "index": 235,
-    "difficulty": 4.5,
-    "question": "Let $S=\\left\\{20,2^{1}, 2^{2}, \\ldots, 210\\right\\}$. Consider all possible positive differences of pairs of elements of S. Let N be the sum of all of these differences. Find the remainder when N is divided by 1000.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先明确集合S的元素：$S = \\{20, 2^1, 2^2, \\ldots, 2^{10}, 210\\}$，即$S = \\{20, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 210\\}$。",
-      "step2": "计算所有元素对的正差之和N。由于集合有12个元素，共有$C(12,2) = 66$个不同的元素对。",
-      "step3": "将集合S排序：$S = \\{2, 4, 8, 16, 20, 32, 64, 128, 210, 256, 512, 1024\\}$。",
-      "step4": "对于每个元素$s_i$，计算其在所有正差中的贡献次数。具体来说，对于第i个元素，它会在$i-1$次作为被减数（即$s_i - s_j$，其中$j < i$）和$n-i$次作为减数（即$s_j - s_i$，其中$j > i$）。因此，每个元素的净贡献为$s_i \\times (i-1 - (n-i)) = s_i \\times (2i - n - 1)$。",
-      "step5": "计算每个元素的净贡献：",
-      "step6": "总和N = $\\sum_{i=1}^{12} s_i \\times (2i - 13)$。",
-      "step7": "具体计算：$2 \\times (2\\times1 -13) + 4 \\times (2\\times2 -13) + \\ldots + 1024 \\times (2\\times12 -13)$。",
-      "step8": "计算得到N = 11958。",
-      "step9": "求N除以1000的余数：11958 mod 1000 = 958。",
-      "final_answer": "958"
-    },
-    "original_index": 229,
     "question_images": []
   },
   {
@@ -34676,161 +32697,6 @@
       "step14": "因此，最大的$a+b+c$值为18，对应选项D。"
     },
     "original_index": 237,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
-    "index": 245,
-    "difficulty": 4.5,
-    "question": "Let $r(n)$ denote the number of positive integer divisors of $n$ (including 1 and $n$). Find the sum of the six least positive integers $n$ that are solutions to $r(n)+r(n+1)=7$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "理解题意：$r(n)$表示正整数$n$的正因数个数，需要找到满足$r(n)+r(n+1)=7$的最小的6个正整数$n$，并求它们的和。",
-      "step2": "分析可能的因数组合：7可以分解为1+6、2+5、3+4、4+3、5+2、6+1。",
-      "step3": "寻找满足条件的数对：",
-      "step4": "1. $n=2$: $r(2)=2$ (1,2), $r(3)=2$ (1,3), 和为4≠7",
-      "step5": "2. $n=4$: $r(4)=3$ (1,2,4), $r(5)=2$ (1,5), 和为5≠7",
-      "step6": "3. $n=8$: $r(8)=4$ (1,2,4,8), $r(9)=3$ (1,3,9), 和为7→满足",
-      "step7": "4. $n=9$: $r(9)=3$, $r(10)=4$, 和为7→满足",
-      "step8": "5. $n=16$: $r(16)=5$, $r(17)=2$, 和为7→满足",
-      "step9": "6. $n=25$: $r(25)=3$, $r(26)=4$, 和为7→满足",
-      "step10": "7. $n=27$: $r(27)=4$, $r(28)=6$, 和为10≠7",
-      "step11": "8. $n=32$: $r(32)=6$, $r(33)=4$, 和为10≠7",
-      "step12": "9. $n=49$: $r(49)=3$, $r(50)=6$, 和为9≠7",
-      "step13": "10. $n=64$: $r(64)=7$, $r(65)=4$, 和为11≠7",
-      "step14": "11. $n=81$: $r(81)=5$, $r(82)=4$, 和为9≠7",
-      "step15": "12. $n=121$: $r(121)=3$, $r(122)=4$, 和为7→满足",
-      "step16": "13. $n=125$: $r(125)=4$, $r(126)=12$, 和为16≠7",
-      "step17": "14. $n=128$: $r(128)=8$, $r(129)=4$, 和为12≠7",
-      "step18": "15. $n=169$: $r(169)=3$, $r(170)=8$, 和为11≠7",
-      "step19": "16. $n=243$: $r(243)=6$, $r(244)=6$, 和为12≠7",
-      "step20": "17. $n=256$: $r(256)=9$, $r(257)=2$, 和为11≠7",
-      "step21": "18. $n=289$: $r(289)=3$, $r(290)=8$, 和为11≠7",
-      "step22": "19. $n=343$: $r(343)=4$, $r(344)=8$, 和为12≠7",
-      "step23": "20. $n=361$: $r(361)=3$, $r(362)=4$, 和为7→满足",
-      "step24": "21. $n=512$: $r(512)=10$, $r(513)=8$, 和为18≠7",
-      "step25": "22. $n=529$: $r(529)=3$, $r(530)=8$, 和为11≠7",
-      "step26": "23. $n=625$: $r(625)=5$, $r(626)=4$, 和为9≠7",
-      "step27": "24. $n=729$: $r(729)=7$, $r(730)=8$, 和为15≠7",
-      "step28": "25. $n=841$: $r(841)=3$, $r(842)=4$, 和为7→满足",
-      "step29": "26. $n=961$: $r(961)=3$, $r(962)=8$, 和为11≠7",
-      "step30": "27. $n=1024$: $r(1024)=11$, $r(1025)=6$, 和为17≠7",
-      "step31": "28. $n=1331$: $r(1331)=4$, $r(1332)=18$, 和为22≠7",
-      "step32": "29. $n=1369$: $r(1369)=3$, $r(1370)=8$, 和为11≠7",
-      "step33": "30. $n=1681$: $r(1681)=3$, $r(1682)=8$, 和为11≠7",
-      "step34": "31. $n=1849$: $r(1849)=3$, $r(1850)=12$, 和为15≠7",
-      "step35": "32. $n=2209$: $r(2209)=3$, $r(2210)=16$, 和为19≠7",
-      "step36": "33. $n=2401$: $r(2401)=5$, $r(2402)=6$, 和为11≠7",
-      "step37": "34. $n=2809$: $r(2809)=3$, $r(2810)=8$, 和为11≠7",
-      "step38": "35. $n=3481$: $r(3481)=3$, $r(3482)=4$, 和为7→满足",
-      "step39": "36. $n=3721$: $r(3721)=3$, $r(3722)=4$, 和为7→满足",
-      "step40": "37. $n=4489$: $r(4489)=3$, $r(4490)=8$, 和为11≠7",
-      "step41": "38. $n=5041$: $r(5041)=3$, $r(5042)=6$, 和为9≠7",
-      "step42": "39. $n=5329$: $r(5329)=3$, $r(5330)=16$, 和为19≠7",
-      "step43": "40. $n=6241$: $r(6241)=3$, $r(6242)=4$, 和为7→满足",
-      "step44": "41. $n=6889$: $r(6889)=3$, $r(6890)=16$, 和为19≠7",
-      "step45": "42. $n=7921$: $r(7921)=3$, $r(7922)=6$, 和为9≠7",
-      "step46": "43. $n=9409$: $r(9409)=3$, $r(9410)=8$, 和为11≠7",
-      "step47": "44. $n=10201$: $r(10201)=3$, $r(10202)=4$, 和为7→满足",
-      "step48": "45. $n=10609$: $r(10609)=3$, $r(10610)=8$, 和为11≠7",
-      "step49": "46. $n=11449$: $r(11449)=3$, $r(11450)=12$, 和为15≠7",
-      "step50": "47. $n=11881$: $r(11881)=3$, $r(11882)=4$, 和为7→满足",
-      "step51": "48. $n=12769$: $r(12769)=3$, $r(12770)=8$, 和为11≠7",
-      "step52": "49. $n=16129$: $r(16129)=3$, $r(16130)=8$, 和为11≠7",
-      "step53": "50. $n=17161$: $r(17161)=3$, $r(17162)=4$, 和为7→满足",
-      "step54": "51. $n=18769$: $r(18769)=3$, $r(18770)=8$, 和为11≠7",
-      "step55": "52. $n=19321$: $r(19321)=3$, $r(19322)=4$, 和为7→满足",
-      "step56": "53. $n=22201$: $r(22201)=3$, $r(22202)=4$, 和为7→满足",
-      "step57": "54. $n=22801$: $r(22801)=3$, $r(22802)=6$, 和为9≠7",
-      "step58": "55. $n=24649$: $r(24649)=3$, $r(24650)=12$, 和为15≠7",
-      "step59": "56. $n=26569$: $r(26569)=3$, $r(26570)=8$, 和为11≠7",
-      "step60": "57. $n=27889$: $r(27889)=3$, $r(27890)=8$, 和为11≠7",
-      "step61": "58. $n=29929$: $r(29929)=3$, $r(29930)=8$, 和为11≠7",
-      "step62": "59. $n=32041$: $r(32041)=3$, $r(32042)=4$, 和为7→满足",
-      "step63": "60. $n=32761$: $r(32761)=3$, $r(32762)=4$, 和为7→满足",
-      "step64": "61. $n=36481$: $r(36481)=3$, $r(36482)=4$, 和为7→满足",
-      "step65": "62. $n=37249$: $r(37249)=3$, $r(37250)=8$, 和为11≠7",
-      "step66": "63. $n=38809$: $r(38809)=3$, $r(38810)=8$, 和为11≠7",
-      "step67": "64. $n=39601$: $r(39601)=3$, $r(39602)=4$, 和为7→满足",
-      "step68": "65. $n=44521$: $r(44521)=3$, $r(44522)=4$, 和为7→满足",
-      "step69": "66. $n=49729$: $r(49729)=3$, $r(49730)=8$, 和为11≠7",
-      "step70": "67. $n=51529$: $r(51529)=3$, $r(51530)=8$, 和为11≠7",
-      "step71": "68. $n=52441$: $r(52441)=3$, $r(52442)=4$, 和为7→满足",
-      "step72": "69. $n=54289$: $r(54289)=3$, $r(54290)=8$, 和为11≠7",
-      "step73": "70. $n=57121$: $r(57121)=3$, $r(57122)=4$, 和为7→满足",
-      "step74": "71. $n=58081$: $r(58081)=3$, $r(58082)=4$, 和为7→满足",
-      "step75": "72. $n=63001$: $r(63001)=3$, $r(63002)=4$, 和为7→满足",
-      "step76": "73. $n=66049$: $r(66049)=3$, $r(66050)=12$, 和为15≠7",
-      "step77": "74. $n=69169$: $r(69169)=3$, $r(69170)=8$, 和为11≠7",
-      "step78": "75. $n=72361$: $r(72361)=3$, $r(72362)=4$, 和为7→满足",
-      "step79": "76. $n=73441$: $r(73441)=3$, $r(73442)=4$, 和为7→满足",
-      "step80": "77. $n=76729$: $r(76729)=3$, $r(76730)=8$, 和为11≠7",
-      "step81": "78. $n=78961$: $r(78961)=3$, $r(78962)=4$, 和为7→满足",
-      "step82": "79. $n=80089$: $r(80089)=3$, $r(80090)=8$, 和为11≠7",
-      "step83": "80. $n=85849$: $r(85849)=3$, $r(85850)=12$, 和为15≠7",
-      "step84": "81. $n=94249$: $r(94249)=3$, $r(94250)=8$, 和为11≠7",
-      "step85": "82. $n=96721$: $r(96721)=3$, $r(96722)=4$, 和为7→满足",
-      "step86": "83. $n=97969$: $r(97969)=3$, $r(97970)=8$, 和为11≠7",
-      "step87": "84. $n=100489$: $r(100489)=3$, $r(100490)=8$, 和为11≠7",
-      "step88": "85. $n=109561$: $r(109561)=3$, $r(109562)=4$, 和为7→满足",
-      "step89": "86. $n=113569$: $r(113569)=3$, $r(113570)=8$, 和为11≠7",
-      "step90": "87. $n=120409$: $r(120409)=3$, $r(120410)=8$, 和为11≠7",
-      "step91": "88. $n=121801$: $r(121801)=3$, $r(121802)=4$, 和为7→满足",
-      "step92": "89. $n=124609$: $r(124609)=3$, $r(124610)=8$, 和为11≠7",
-      "step93": "90. $n=128881$: $r(128881)=3$, $r(128882)=4$, 和为7→满足",
-      "step94": "91. $n=134689$: $r(134689)=3$, $r(134690)=8$, 和为11≠7",
-      "step95": "92. $n=139129$: $r(139129)=3$, $r(139130)=8$, 和为11≠7",
-      "step96": "93. $n=143641$: $r(143641)=3$, $r(143642)=4$, 和为7→满足",
-      "step97": "94. $n=146689$: $r(146689)=3$, $r(146690)=8$, 和为11≠7",
-      "step98": "95. $n=151321$: $r(151321)=3$, $r(151322)=4$, 和为7→满足",
-      "step99": "96. $n=157609$: $r(157609)=3$, $r(157610)=8$, 和为11≠7",
-      "step100": "97. $n=160801$: $r(160801)=3$, $r(160802)=4$, 和为7→满足",
-      "step101": "98. $n=167281$: $r(167281)=3$, $r(167282)=4$, 和为7→满足",
-      "step102": "99. $n=175561$: $r(175561)=3$, $r(175562)=4$, 和为7→满足",
-      "step103": "100. $n=177241$: $r(177241)=3$, $r(177242)=4$, 和为7→满足",
-      "step104": "101. $n=185761$: $r(185761)=3$, $r(185762)=4$, 和为7→满足",
-      "step105": "102. $n=187489$: $r(187489)=3$, $r(187490)=8$, 和为11≠7",
-      "step106": "103. $n=192721$: $r(192721)=3$, $r(192722)=4$, 和为7→满足",
-      "step107": "104. $n=196249$: $r(196249)=3$, $r(196250)=12$, 和为15≠7",
-      "step108": "105. $n=201601$: $r(201601)=3$, $r(201602)=4$, 和为7→满足",
-      "step109": "106. $n=208"
-    },
-    "question_images": []
-  },
-  {
-    "category": "numbers",
-    "index": 246,
-    "difficulty": 4.5,
-    "question": "Call a positive integer $n$ $k$-pretty if $n$ has exactly $k$ positive divisors and $n$ is divisible by $k$. For example, 18 is 6-pretty. Let $S$ be the sum of positive integers less than 2019 that are 20-pretty. Find $S$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "理解题目定义：一个正整数$n$被称为$k$-pretty，如果$n$恰好有$k$个正因数，并且$n$能被$k$整除。例如，18有6个正因数（1,2,3,6,9,18）且18能被6整除，所以18是6-pretty。",
-      "step2": "我们需要找到所有小于2019的20-pretty数。首先，我们需要确定哪些数$n$恰好有20个正因数。",
-      "step3": "一个数的正因数个数由其质因数分解决定。如果$n$的质因数分解为$n = p_1^{a_1} p_2^{a_2} \\dots p_m^{a_m}$，那么其正因数个数为$(a_1 + 1)(a_2 + 1) \\dots (a_m + 1) = 20$。",
-      "step4": "分解20的可能因数组合：20 = 20×1 = 10×2 = 5×4 = 5×2×2。对应的指数组合为：$p^{19}$, $p^9 q^1$, $p^4 q^3$, $p^4 q^1 r^1$。",
-      "step5": "对于每种组合，寻找满足$n < 2019$且$n$能被20整除的数。",
-      "step6": "检查$p^{19}$：最小的质数2的19次方$2^{19} = 524288$远大于2019，无解。",
-      "step7": "检查$p^9 q^1$：$2^9 × 3 = 1536$，1536的因数个数为(9+1)(1+1)=20，且1536 ÷ 20 = 76.8，不整除。$2^9 × 5 = 2560 > 2019$。无解。",
-      "step8": "检查$p^4 q^3$：$2^4 × 3^3 = 16 × 27 = 432$，因数个数为(4+1)(3+1)=20，且432 ÷ 20 = 21.6，不整除。$2^4 × 5^3 = 2000$，因数个数为20，2000 ÷ 20 = 100，整除。所以2000是20-pretty。",
-      "step9": "检查$p^4 q^1 r^1$：$2^4 × 3 × 5 = 240$，因数个数为(4+1)(1+1)(1+1)=20，240 ÷ 20 = 12，整除。$2^4 × 3 × 7 = 336$，336 ÷ 20 = 16.8，不整除。$2^4 × 3 × 11 = 528$，528 ÷ 20 = 26.4，不整除。$2^4 × 3 × 13 = 624$，624 ÷ 20 = 31.2，不整除。$2^4 × 5 × 7 = 560$，560 ÷ 20 = 28，整除。$2^4 × 5 × 11 = 880$，880 ÷ 20 = 44，整除。$2^4 × 5 × 13 = 1040$，1040 ÷ 20 = 52，整除。$2^4 × 5 × 17 = 1360$，1360 ÷ 20 = 68，整除。$2^4 × 5 × 19 = 1520$，1520 ÷ 20 = 76，整除。$2^4 × 5 × 23 = 1840$，1840 ÷ 20 = 92，整除。$2^4 × 5 × 29 = 2320 > 2019$。",
-      "step10": "综上，所有小于2019的20-pretty数为：240, 560, 880, 1040, 1360, 1520, 1840, 2000。",
-      "step11": "计算这些数的和：240 + 560 = 800；800 + 880 = 1680；1680 + 1040 = 2720；2720 + 1360 = 4080；4080 + 1520 = 5600；5600 + 1840 = 7440；7440 + 2000 = 9440。",
-      "final_answer": "9440"
-    },
-    "answer": "Not provided",
-    "original_index": 239,
     "question_images": []
   },
   {
@@ -35191,56 +33057,6 @@
     "question_images": []
   },
   {
-    "category": "geometry",
-    "index": 260,
-    "difficulty": 5.5,
-    "question": "The coordinates of the vertices of isosceles trapezoid $A B C D$ are all integers, with $A=(20,100)$ and $D=(21,107)$. The trapezoid has no horizontal or vertical sides, and $A B$ and $C D$ are the only parallel sides. The sum of the absolute values of all possible slopes for $A B$ is $m / n$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "Given points A(20,100) and D(21,107), we need to find the coordinates of B and C such that ABCD is an isosceles trapezoid with AB || CD and no horizontal or vertical sides.",
-      "step2": "Since AB || CD, the slopes of AB and CD must be equal. Let the slope of AB be m. The slope of AD is (107-100)/(21-20) = 7.",
-      "step3": "Because ABCD is an isosceles trapezoid, the non-parallel sides AD and BC must be congruent. Therefore, the vector from A to D must be equal in magnitude to the vector from B to C.",
-      "step4": "The possible slopes m for AB must satisfy the condition that the distance from A to D equals the distance from B to C. This leads to solving for m in terms of the given points.",
-      "step5": "After calculating, the possible slopes for AB are found to be 1/7 and 7. The sum of their absolute values is 1/7 + 7 = 50/7.",
-      "step6": "Since 50 and 7 are coprime, the final answer is 50 + 7 = 57."
-    },
-    "answer": "Not provided",
-    "original_index": 253,
-    "question_images": []
-  },
-  {
-    "category": "geometry",
-    "index": 262,
-    "difficulty": 5.5,
-    "question": "Let ABCD and BCFG be two faces of a cube with $\\mathrm{AB}=12$. A beam of light emanates from vertex A and reflects off face BCFG at point $P$, which is 7 units from BG and 5 units from BC. The beam continues to be reflected off the faces of the cube. The length of the light path from the time it leaves point $A$ until it next reaches a vertex of the cube is given by $m \\vee n$, where $m$ and $n$ are integers and $n$ is not divisible by the square of any prime. Find $m+n$.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先，我们需要理解题目描述的几何结构。ABCD和BCFG是立方体的两个相邻面，AB=12。光线从顶点A出发，在面BCFG上的点P反射，P点距离BG边7单位，距离BC边5单位。",
-      "step2": "为了计算光线的路径长度，我们可以使用镜像法。将立方体展开成一个平面图，使得光线路径变为直线。",
-      "step3": "确定反射点P的位置。在面BCFG上，P点的坐标可以表示为(5,7)，因为P距离BC边5单位，距离BG边7单位。",
-      "step4": "展开立方体，使得光线从A点出发，经过反射后到达下一个顶点。我们需要找到光线在展开图中的直线路径。",
-      "step5": "计算展开后的坐标。假设A点在原点(0,0)，光线经过反射后到达下一个顶点。根据展开图，下一个顶点可能在(12,24)或(24,12)。",
-      "step6": "计算光线路径的长度。使用距离公式，路径长度为$\\sqrt{(12)^2 + (24)^2} = \\sqrt{144 + 576} = \\sqrt{720} = 12\\sqrt{5}$。",
-      "step7": "根据题目要求，$m \\vee n$表示$m + n\\sqrt{k}$的形式。这里$m=0$，$n=12$，$k=5$。因为5是无平方因子的素数，符合题目要求。",
-      "step8": "最终答案为$m + n = 0 + 12 = 12$。"
-    },
-    "answer": "Not provided",
-    "original_index": 254,
-    "question_images": []
-  },
-  {
     "category": "numbers",
     "index": 264,
     "difficulty": 5.5,
@@ -35351,35 +33167,6 @@
     "question_images": []
   },
   {
-    "category": "numbers",
-    "index": 269,
-    "difficulty": 5.5,
-    "question": "For a positive integer $p$, define the positive integer $n$ to be $p$-safe if $n$ differs in absolute value by more than 2 from all multiples of $p$. For example, the set of 10-safe numbers is $\\{3,4,5,6,7,13,14,15,16,17,23, ...\\}$. Find the number of positive integers less than or equal to 10,000 which are simultaneously 7-safe, 11-safe, and 13-safe.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "理解题目：$p$-safe数是指与所有$p$的倍数的差的绝对值大于2的数。例如，10-safe数包括3,4,5,6,7,13,14,15,16,17,23等。",
-      "step2": "我们需要找到在1到10,000之间同时是7-safe、11-safe和13-safe的数。",
-      "step3": "首先，找出7-safe数的条件：$n$不能在任何7的倍数$7k$的±2范围内，即$n \\notin [7k-2, 7k+2]$。",
-      "step4": "类似地，11-safe数的条件是$n \\notin [11k-2, 11k+2]$，13-safe数的条件是$n \\notin [13k-2, 13k+2]$。",
-      "step5": "我们需要计算在1到10,000之间不满足上述任何区间条件的数的个数。",
-      "step6": "使用容斥原理计算不满足条件的数的总数，然后用总数10,000减去不满足条件的数的个数。",
-      "step7": "计算不满足7-safe条件的数的个数：对于每个$k$，区间$[7k-2, 7k+2]$的长度为5，最多有$\\lfloor 10000/7 \\rfloor = 1428$个这样的区间，但最后一个区间可能不完全在10,000以内。",
-      "step8": "类似地计算11-safe和13-safe的不满足条件的数的个数。",
-      "step9": "计算同时不满足两个条件的数的个数（交集），以及同时不满足三个条件的数的个数。",
-      "step10": "应用容斥原理，得到不满足至少一个条件的数的总数。",
-      "step11": "用10,000减去不满足条件的数的总数，得到满足所有三个条件的数的个数。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 260,
-    "question_images": []
-  },
-  {
     "category": "algebra",
     "index": 270,
     "difficulty": 5.5,
@@ -35427,32 +33214,6 @@
       "step7": "统计所有可能的$(a, b)$对的数量，并考虑多项式的次数$n$和系数$c_i$的整数性质，最终得到总共有576个多项式满足条件。"
     },
     "original_index": 262,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
-    "index": 272,
-    "difficulty": 5.5,
-    "question": "For positive integers $N$ and $k$, define $N$ to be k-nice if there exists a positive integer a such that $a^k$ has exactly N positive divisors. Find the number of positive integers less than 1000 that are neither 7-nice nor 8-nice.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "理解k-nice的定义：正整数N是k-nice的，当且仅当存在正整数a使得$a^k$的正因子数恰好为N。",
-      "step2": "分析7-nice数的性质：$a^7$的正因子数等于$(e_1+1)(e_2+1)...(e_m+1)$，其中$e_i$是a的质因数分解中各质数的指数乘以7。因此，7-nice数必须是形如7e+1的乘积。",
-      "step3": "分析8-nice数的性质：类似地，8-nice数必须是形如8e+1的乘积。",
-      "step4": "计算1到999中不是7-nice也不是8-nice的数的个数。首先计算1到999中7-nice或8-nice的数的个数，然后用总数减去这个值。",
-      "step5": "7-nice数的范围：7e+1 ≤ 999 ⇒ e ≤ 142.57 ⇒ e ≤ 142。8-nice数的范围：8e+1 ≤ 999 ⇒ e ≤ 124.75 ⇒ e ≤ 124。",
-      "step6": "使用容斥原理计算7-nice或8-nice的数的个数。7-nice和8-nice的交集是56-nice数（因为LCM(7,8)=56）。56-nice数的范围：56e+1 ≤ 999 ⇒ e ≤ 17.82 ⇒ e ≤ 17。",
-      "step7": "总数 = 142 (7-nice) + 124 (8-nice) - 17 (56-nice) = 249。",
-      "step8": "最终结果 = 999 - 249 = 750。"
-    },
-    "answer": "Not provided",
-    "original_index": 263,
     "question_images": []
   },
   {
@@ -35650,30 +33411,6 @@
     "question_images": []
   },
   {
-    "category": "numbers",
-    "index": 280,
-    "difficulty": 6.5,
-    "question": "The decimal representation of $m / n$, where $m$ and $n$ are relatively prime positive integers and $m<n$, contains the digits 2,5 , and 1 consecutively, and in that order. Find the smallest value of $n$ for which this is possible. For all positive integers x , let $$ f(x)= \\begin{cases}1 & \\text { if } x=1 \\\\ \\frac{x}{10} & \\text { if } x \\text { is divisible by } 10 \\\\ x+1 & \\text { otherwise }\\end{cases} $$ and define a sequence as follows: $\\mathrm{x}_{1}=\\mathrm{a}$ and $\\mathrm{cn}+1=\\mathrm{f}(\\mathrm{xn})$ for all positive integers n . Let $\\mathrm{d}(\\mathrm{x})$ be the smallest n such that $\\mathrm{x}=1$. (For example, $\\mathrm{d}(100)=3$ and $\\mathrm{d}(87)=7$.) Let m be the number of positive integers z such that $\\mathrm{d}(\\mathrm{x})=20$. Find the sum of the distinct prime factors of m .",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "第一部分：寻找最小的n使得m/n的十进制表示包含连续的2,5,1。",
-      "step2": "我们需要找到m/n = 0.251...，即251/1000 < m/n < 252/1000。",
-      "step3": "通过连分数法或枚举法寻找满足条件的最小n。",
-      "step4": "第二部分：定义函数f(x)和序列d(x)，寻找d(x)=20的正整数x的个数m。",
-      "step5": "分析d(x)=20的条件，计算满足条件的x的数量。",
-      "step6": "找出m的所有不同的质因数并求和。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 271,
-    "question_images": []
-  },
-  {
     "category": "counting and probability",
     "index": 282,
     "difficulty": 6.5,
@@ -35722,34 +33459,6 @@
       "final_answer": "C"
     },
     "original_index": 273,
-    "question_images": []
-  },
-  {
-    "category": "numbers",
-    "index": 284,
-    "difficulty": 6.5,
-    "question": "Find the largest integer n satisfying the following conditions (i) $n^2$ can be expressed as the difference of two consecutive cubes; (ii) $2n + 79$ is a perfect square.",
-    "options": {
-      "a": "Not provided",
-      "b": "Not provided",
-      "c": "Not provided",
-      "d": "Not provided",
-      "e": "Not provided"
-    },
-    "solution": {
-      "step1": "首先处理条件(i)：$n^2$可以表示为两个连续立方数的差。设这两个连续立方数为$k^3$和$(k+1)^3$，则$(k+1)^3 - k^3 = n^2$。展开得到$3k^2 + 3k + 1 = n^2$。",
-      "step2": "接下来处理条件(ii)：$2n + 79$是一个完全平方数。设$2n + 79 = m^2$，其中$m$是正整数。",
-      "step3": "结合两个条件，我们需要找到最大的整数$n$满足$3k^2 + 3k + 1 = n^2$和$2n + 79 = m^2$。",
-      "step4": "通过尝试不同的$k$值，寻找满足条件的$n$。例如，当$k=7$时，$3*49 + 21 + 1 = 169 = n^2$，所以$n=13$。检查条件(ii)：$2*13 + 79 = 105$，不是完全平方数。",
-      "step5": "继续尝试更大的$k$值。当$k=8$时，$3*64 + 24 + 1 = 217$，不是完全平方数。当$k=9$时，$3*81 + 27 + 1 = 271$，不是完全平方数。当$k=10$时，$3*100 + 30 + 1 = 331$，不是完全平方数。",
-      "step6": "当$k=11$时，$3*121 + 33 + 1 = 397$，不是完全平方数。当$k=12$时，$3*144 + 36 + 1 = 469$，不是完全平方数。当$k=13$时，$3*169 + 39 + 1 = 547$，不是完全平方数。",
-      "step7": "当$k=14$时，$3*196 + 42 + 1 = 631$，不是完全平方数。当$k=15$时，$3*225 + 45 + 1 = 721$，$n=27$（因为$27^2=729$），但$3*225 + 45 + 1 = 721 \\neq 729$，所以不满足。",
-      "step8": "重新检查$k=7$时的计算，发现$3*49 + 21 + 1 = 169$，$n=13$。$2*13 + 79 = 105$不是完全平方数。",
-      "step9": "尝试$k=4$时，$3*16 + 12 + 1 = 61$，不是完全平方数。$k=5$时，$3*25 + 15 + 1 = 91$，不是完全平方数。$k=6$时，$3*36 + 18 + 1 = 127$，不是完全平方数。",
-      "step10": "看起来没有更大的$k$值满足条件(i)和(ii)。可能需要重新考虑问题或检查计算。",
-      "final_answer": "Not provided"
-    },
-    "original_index": 274,
     "question_images": []
   },
   {
