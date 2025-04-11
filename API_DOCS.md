@@ -1,3 +1,56 @@
+# Exam History Management
+
+## GET /exam/history
+- Description: 获取用户的考试历史记录
+- Parameters:
+  - user_id (required)
+- Response:
+  ```json
+  {
+    "history": [
+      {
+        "exam_date": "YYYY-MM-DD",
+        "duration": "HH:MM",
+        "score": 95,
+        "problems": [
+          {
+            "index": 1,
+            "user_answer": "a",
+            "correct": true
+          }
+        ]
+      }
+    ]
+  }
+  ```
+
+## POST /exam/submit
+- Description: 提交新的考试结果
+- Request Body:
+  ```json
+  {
+    "user_id": 123,
+    "exam_date": "YYYY-MM-DD",
+    "start_time": "HH:MM:SS",
+    "end_time": "HH:MM:SS",
+    "problems": [
+      {
+        "index": 1,
+        "user_answer": "a",
+        "correct": true
+      }
+    ],
+    "score": 95
+  }
+  ```
+- Response:
+  ```json
+  {
+    "status": "success",
+    "exam_id": 456
+  }
+  ```
+
 # AMC Knowledge Points API Documentation
 
 ## Authentication

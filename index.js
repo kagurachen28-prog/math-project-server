@@ -169,6 +169,23 @@ function initializeDatabase() {
       console.log('Problems table ready');
     }
   });
+
+  db.run(`CREATE TABLE IF NOT EXISTS exams (
+    exam_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    questions TEXT NOT NULL,       -- JSON array of problem indexes
+    answers TEXT NOT NULL,        -- JSON array of answers
+    score INTEGER NOT NULL,
+    total_questions INTEGER NOT NULL,
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(user_id) REFERENCES users(id)
+  )`, (err) => {
+    if (err) {
+      console.error('Error creating exams table', err.message);
+    } else {
+      console.log('Exams table ready');
+    }
+  });
 }
 
 // Configure Google OAuth
@@ -341,14 +358,15 @@ app.post('/api/login', (req, res) => {
   if (!credentials || credentials.name !== 'admin' || credentials.pass !== 'password') {
     // Set authentication challenge and CORS headers
     res.set({
-      'WWW-Authenticate': 'Basic realm="example"', // Basic Auth challenge
-      'Access-Control-Allow-Origin': '*',          // Allow CORS
+      'WWW-Authenticate': 'Basic realm="example"',
+      'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization'
     });
     return res.status(401).json({
       error: 'Authentication required',
       message: 'Please provide valid credentials'
     });
+  }
   
     
   }
@@ -685,6 +703,119 @@ app.post('/api/payment/webhook',
 );
 
 // Start server
+app.post('/api/exam/submit', authenticate, (req, res) => {
+  const { questions, answers } = req.body;
+  
+  // Validate input types and format
+  if (!Array.isArray(questions) || !Array.isArray(answers) ||
+      questions.length !== answers.length || questions.length === 0 ||
+      questions.some(q => !Number.isInteger(q))) {
+    return res.status(400).json({ error: 'Invalid submission data format' });
+  }
+
+  // Calculate score
+  db.serialize(() => {
+    db.run('BEGIN TRANSACTION');
+    
+    // Get correct answers using parameterized query
+    const placeholders = questions.map(() => '?').join(',');
+    db.all(
+      `SELECT problem_index, answer FROM problems
+       WHERE problem_index IN (${placeholders})`,
+      questions.map(q => parseInt(q, 10)), // Explicit type conversion
+      (err, rows) => {
+        if (err) {
+          db.run('ROLLBACK');
+          return res.status(500).json({ error: err.message });
+        }
+
+        // Calculate score logic here
+        
+        db.run('COMMIT');
+      }
+    );
+  });
+});
+
+// Exam submission endpoint
+app.post('/api/exam/submit', authenticate, (req, res) => {
+  const { questions, answers } = req.body;
+  
+  // Validate input types and format
+  if (!Array.isArray(questions) || !Array.isArray(answers) ||
+      questions.length !== answers.length || questions.length === 0 ||
+      questions.some(q => !Number.isInteger(q))) {
+    return res.status(400).json({ error: 'Invalid submission data format' });
+  }
+
+  // Calculate score
+  db.serialize(() => {
+    db.run('BEGIN TRANSACTION');
+    
+    // Get correct answers using parameterized query
+    const placeholders = questions.map(() => '?').join(',');
+    db.all(
+      `SELECT problem_index, answer FROM problems
+       WHERE problem_index IN (${placeholders})`,
+      questions.map(q => parseInt(q, 10)),
+      (err, rows) => {
+        if (err) {
+          db.run('ROLLBACK');
+          return res.status(500).json({ error: err.message });
+        }
+
+        // Calculate score
+        const correctAnswers = new Map(rows.map(row => [row.problem_index, row.answer]));
+        const score = answers.reduce((acc, answer, index) => {
+          return acc + (answer === correctAnswers.get(questions[index]) ? 1 : 0);
+        }, 0);
+
+        // Store exam results
+        db.run(
+          `INSERT INTO exams (user_id, questions, answers, score, total_questions)
+           VALUES (?, ?, ?, ?, ?)`,
+          [req.user.id, JSON.stringify(questions), JSON.stringify(answers), score, questions.length],
+          (err) => {
+            if (err) {
+              db.run('ROLLBACK');
+              return res.status(500).json({ error: err.message });
+            }
+            db.run('COMMIT');
+            res.json({
+              success: true,
+              score: score,
+              total: questions.length
+            });
+          }
+        );
+      }
+    );
+  });
+});
+
+// Exam history endpoint
+app.get('/api/exam/history', authenticate, (req, res) => {
+  db.all(
+    `SELECT exam_id, timestamp, score, total_questions
+     FROM exams
+     WHERE user_id = ?
+     ORDER BY timestamp DESC
+     LIMIT 100`,
+    [req.user.id],
+    (err, rows) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      res.json(rows.map(row => ({
+        examId: row.exam_id,
+        timestamp: row.timestamp,
+        score: row.score,
+        total: row.total_questions
+      })));
+    }
+  );
+});
+
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
 });
