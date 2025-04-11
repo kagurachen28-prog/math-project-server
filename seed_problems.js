@@ -10,6 +10,7 @@ const problems = JSON.parse(problemsData);
 db.serialize(() => {
   // Drop existing table first to ensure schema changes take effect
   db.run(`DROP TABLE IF EXISTS problems`, (err) => {
+      console.log('dropping problems table:');
     if (err) {
       console.error('Error dropping problems table:', err.message);
       return;
@@ -27,6 +28,7 @@ db.serialize(() => {
       solution TEXT NOT NULL,  -- JSON string
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )`, (err) => {
+      console.log('creating problems table:');
       if (err) {
         console.error('Error creating problems table:', err.message);
         return;
