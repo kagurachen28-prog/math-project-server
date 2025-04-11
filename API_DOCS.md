@@ -18,160 +18,365 @@
   - Headers:
     - `Authorization: Basic <base64 encoded credentials>` (optional)
   - Body (JSON):
-    ```typescript
+    ```json
     {
-      username: string,
-      password: string
+      "username": "admin",
+      "password": "password"
     }
     ```
 - **Output** (JSON):
-  ```typescript
+  ```json
   {
-    success: boolean,
-    user: string,
-    token: string, // JWT token
-    message: string
+    "success": true,
+    "user": "admin",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "message": "Login successful"
   }
   ```
 - **Errors**:
   - 401 Unauthorized: Invalid credentials
+    ```json
+    {
+      "error": "Authentication required",
+      "message": "Please provide valid credentials"
+    }
+    ```
+- **Example**:
+  ```bash
+  curl -X POST http://localhost:8888/api/login \
+    -H "Content-Type: application/json" \
+    -d '{"username":"admin","password":"password"}'
+  ```
 
 #### `GET /api/auth/google`
 - **Description**: Initiate Google OAuth login
 - **Output**: Redirects to Google OAuth consent screen
+- **Example**:
+  ```bash
+  curl -v http://localhost:8888/api/auth/google
+  ```
 
 #### `GET /api/auth/google/callback`
 - **Description**: Google OAuth callback (used internally)
 - **Output** (JSON):
-  ```typescript
+  ```json
   {
-    success: boolean,
-    user: UserObject,
-    token: string, // JWT token
-    message: string
+    "success": true,
+    "user": {
+      "id": 1,
+      "email": "user@gmail.com",
+      "name": "John Doe"
+    },
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "message": "Google login successful"
   }
   ```
 
 #### `GET /api/auth/apple`
 - **Description**: Initiate Apple Sign-In
 - **Output**: Redirects to Apple Sign-In screen
+- **Example**:
+  ```bash
+  curl -v http://localhost:8888/api/auth/apple
+  ```
 
 #### `GET /api/auth/apple/callback`
 - **Description**: Apple Sign-In callback (used internally)
 - **Output** (JSON):
-  ```typescript
+  ```json
   {
-    success: boolean,
-    user: UserObject,
-    token: string, // JWT token
-    message: string
+    "success": true,
+    "user": {
+      "id": 2,
+      "email": "user@icloud.com",
+      "name": "Jane Smith"
+    },
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "message": "Apple login successful"
   }
   ```
 
 #### `POST /api/logout`
 - **Description**: Logout endpoint
 - **Output** (JSON):
-  ```typescript
+  ```json
   {
-    message: string
+    "message": "Logout successful"
   }
+  ```
+- **Example**:
+  ```bash
+  curl -X POST http://localhost:8888/api/logout \
+    -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
   ```
 
 ### Knowledge Points (Formulas)
 
-1. **Get Category Count**
-   - `GET /api/knowledge/category/count`
-   - Returns: `{ count: number }` (count of distinct categories)
+#### `GET /api/knowledge/category/count`
+- **Description**: Get count of distinct categories
+- **Output** (JSON):
+  ```json
+  {
+    "count": 5
+  }
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password http://localhost:8888/api/knowledge/category/count
+  ```
 
-2. **Get Category List**
-   - `GET /api/knowledge/category/list`
-   - Returns: Array of category names (strings)
+#### `GET /api/knowledge/category/list`
+- **Description**: Get list of all categories
+- **Output** (JSON):
+  ```json
+  [
+    "algebra",
+    "numbers",
+    "counting and probability",
+    "geometry"
+  ]
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password http://localhost:8888/api/knowledge/category/list
+  ```
 
-3. **Get Subcategory Count**
-   - `GET /api/knowledge/category/subcategory/count?category={category}`
-   - Parameters:
-     - `category` (required): The category name
-   - Returns: `{ count: number }` (count of subcategories in specified category)
+#### `GET /api/knowledge/category/subcategory/count?category={category}`
+- **Description**: Get count of subcategories for a category
+- **Parameters**:
+  - `category` (required): Category name (e.g. "geometry")
+- **Output** (JSON):
+  ```json
+  {
+    "count": 3
+  }
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password "http://localhost:8888/api/knowledge/category/subcategory/count?category=geometry"
+  ```
 
-4. **Get Subcategory List**
-   - `GET /api/knowledge/category/subcategory/list?category={category}`
-   - Parameters:
-     - `category` (required): The category name
-   - Returns: Array of subcategory names (strings) for the specified category
+#### `GET /api/knowledge/category/subcategory/list?category={category}`
+- **Description**: Get list of subcategories for a category
+- **Parameters**:
+  - `category` (required): Category name (e.g. "geometry")
+- **Output** (JSON):
+  ```json
+  [
+    "triangles",
+    "circles",
+    "polygons"
+  ]
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password "http://localhost:8888/api/knowledge/category/subcategory/list?category=geometry"
+  ```
 
-5. **Get Formula Count**
-   - `GET /api/knowledge/category/formula/count?category={category}`
-   - Parameters:
-     - `category` (required): The category name
-   - Returns: `{ count: number }` (count of formulas in specified category)
+#### `GET /api/knowledge/category/formula/count?category={category}`
+- **Description**: Get count of formulas in a category
+- **Parameters**:
+  - `category` (required): Category name (e.g. "geometry")
+- **Output** (JSON):
+  ```json
+  {
+    "count": 42
+  }
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password "http://localhost:8888/api/knowledge/category/formula/count?category=geometry"
+  ```
 
-6. **Get Formula List**
-   - `GET /api/knowledge/category/formula/list?category={category}`
-   - Parameters:
-     - `category` (required): The category name
-   - Returns: Array of formula objects (all formulas in category)
+#### `GET /api/knowledge/points?category={category}&from={from}&to={to}`
+- **Description**: Get paginated list of knowledge points
+- **Parameters**:
+  - `category` (required): Category name
+  - `from` (optional, default=0): Starting index
+  - `to` (optional, default=100): Ending index
+- **Output** (JSON):
+  ```json
+  [
+    {
+      "id": 1,
+      "category": "geometry",
+      "subcategory": "triangles",
+      "title": "Pythagorean Theorem",
+      "description": "a² + b² = c² for right triangles"
+    },
+    {
+      "id": 2,
+      "category": "geometry",
+      "subcategory": "triangles",
+      "title": "Area of Triangle",
+      "description": "A = ½ × base × height"
+    }
+  ]
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password "http://localhost:8888/api/knowledge/points?category=geometry&from=0&to=2"
+  ```
+### Problems Endpoints
 
-7. **Get Paginated Formula List**
-   - `GET /api/knowledge/category/formula/list?category={category}&from={from}&to={to}`
-   - Parameters:
-     - `category` (required): The category name
-     - `from` (optional, default=0): Starting index
-     - `to` (optional, default=100): Ending index
-   - Returns: Array of formula objects (subset of formulas in category)
-## Problems Endpoints
+#### `GET /api/problems/category/count`
+- **Description**: Get count of problem categories
+- **Output** (JSON):
+  ```json
+  {
+    "count": 4
+  }
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password http://localhost:8888/api/problems/category/count
+  ```
 
-1. **Get Problem Category Count**
-   - `GET /api/problems/category/count`
-   - Returns: `{ count: number }` (count of distinct problem categories)
+#### `GET /api/problems/category/list`
+- **Description**: Get list of problem categories
+- **Output** (JSON):
+  ```json
+  [
+    "algebra",
+    "numbers",
+    "counting and probability",
+    "geometry"
+  ]
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password http://localhost:8888/api/problems/category/list
+  ```
 
-2. **Get Problem Category List**
-   - `GET /api/problems/category/list`
-   - Returns: Array of category names (strings)
+#### `GET /api/problems/category/problem/count?category={category}`
+- **Description**: Get count of problems in a category
+- **Parameters**:
+  - `category` (required): Problem category (e.g. "AMC10")
+- **Output** (JSON):
+  ```json
+  {
+    "count": 25
+  }
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password "http://localhost:8888/api/problems/category/problem/count?category=AMC10"
+  ```
 
-3. **Get Problem Count by Category**
-   - `GET /api/problems/category/problem/count?category={category}`
-   - Parameters:
-     - `category` (required): The problem category name
-   - Returns: `{ count: number }` (count of problems in specified category)
+#### `GET /api/problems/category/problem/list?category={category}`
+- **Description**: Get all problems in a category
+- **Parameters**:
+  - `category` (required): Problem category
+- **Output** (JSON):
+  ```json
+  [
+    {
+      "id": 1,
+      "category": "algebra",
+      "problem_index": 1,
+      "difficulty": 2.5,
+      "question": "What is the value of 2 + 2?",
+      "options": ["3", "4", "5", "6", "7"],
+      "answer": "B",
+      "solution": {
+        "text": "Basic addition gives 2 + 2 = 4",
+        "steps": ["Identify operation", "Perform addition"]
+      }
+    }
+  ]
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password "http://localhost:8888/api/problems/category/problem/list?category=AMC10"
+  ```
 
-4. **Get Problem List by Category**
-   - `GET /api/problems/category/problem/list?category={category}`
-   - Parameters:
-     - `category` (required): The problem category name
-   - Returns: Array of problem objects (all problems in category)
+#### `GET /api/problems/category/problem/list?category={category}&from={from}&to={to}`
+- **Description**: Get paginated list of problems
+- **Parameters**:
+  - `category` (required): Problem category
+  - `from` (optional, default=0): Starting index
+  - `to` (optional, default=100): Ending index
+- **Output** (JSON):
+  ```json
+  [
+    {
+      "id": 1,
+      "category": "algebra",
+      "problem_index": 1,
+      "difficulty": 2.5,
+      "question": "What is the value of 2 + 2?",
+      "options": ["3", "4", "5", "6", "7"],
+      "answer": "B",
+      "solution": {
+        "text": "Basic addition gives 2 + 2 = 4",
+        "steps": ["Identify operation", "Perform addition"]
+      }
+    },
+    {
+      "id": 2,
+      "category": "algebra",
+      "problem_index": 2,
+      "difficulty": 3.0,
+      "question": "Solve for x: 2x + 5 = 15",
+      "options": ["3", "4", "5", "6", "7"],
+      "answer": "C",
+      "solution": {
+        "text": "2x = 10 → x = 5",
+        "steps": ["Subtract 5", "Divide by 2"]
+      }
+    }
+  ]
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password "http://localhost:8888/api/problems/category/problem/list?category=AMC10&from=0&to=2"
+  ```
 
-5. **Get Paginated Problem List**
-   - `GET /api/problems/category/problem/list?category={category}&from={from}&to={to}`
-   - Parameters:
-     - `category` (required): The problem category name
-     - `from` (optional, default=0): Starting index
-     - `to` (optional, default=100): Ending index
-   - Returns: Array of problem objects (subset of problems in category) with these fields:
-     - `id`: Problem ID
-     - `category`: Problem category
-     - `problem_index`: Index within category
-     - `difficulty`: Difficulty rating
-     - `question`: Problem text
-     - `options`: Array of answer options (JSON parsed)
-     - `answer`: Correct answer
-     - `solution`: Solution explanation (JSON parsed)
+### Payment Endpoints
 
-## Payment Endpoints
+#### `POST /api/payment/create-intent`
+- **Description**: Create Stripe payment intent
+- **Authentication**: Required
+- **Request Body** (JSON):
+  ```json
+  {
+    "amount": 19.99,
+    "currency": "usd"
+  }
+  ```
+- **Output** (JSON):
+  ```json
+  {
+    "clientSecret": "pi_1Hx1Z2KZvKYlo2Ck5X2X2X2X_secret_...",
+    "publishableKey": "pk_test_51Hx1Z2KZvKYlo2Ck..."
+  }
+  ```
+- **Example**:
+  ```bash
+  curl -X POST http://localhost:8888/api/payment/create-intent \
+    -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." \
+    -H "Content-Type: application/json" \
+    -d '{"amount":19.99,"currency":"usd"}'
+  ```
 
-1. **Create Payment Intent**
-   - `POST /api/payment/create-intent`
-   - Authentication: Required
-   - Request Body:
-     - `amount` (required): Payment amount in dollars
-     - `currency` (optional, default='usd'): Currency code
-   - Returns:
-     - `clientSecret`: Client secret for Stripe.js
-     - `publishableKey`: Stripe publishable key
-
-2. **Payment Webhook**
-   - `POST /api/payment/webhook`
-   - Authentication: None (handled by Stripe signature)
-   - Handles payment events from Stripe
+#### `POST /api/payment/webhook`
+- **Description**: Stripe webhook endpoint (handles payment events)
+- **Authentication**: None (uses Stripe signature verification)
+- **Example Event**:
+  ```json
+  {
+    "id": "evt_1Hx1Z2KZvKYlo2Ck5X2X2X2X",
+    "type": "payment_intent.succeeded",
+    "data": {
+      "object": {
+        "id": "pi_1Hx1Z2KZvKYlo2Ck5X2X2X2X",
+        "amount": 1999,
+        "currency": "usd",
+        "status": "succeeded"
+      }
+    }
+  }
+  ```
 
 ## User Data Structure
 
