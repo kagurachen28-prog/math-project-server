@@ -26688,27 +26688,6 @@
     "question_images": []
   },
   {
-    "category": "numbers",
-    "index": 4,
-    "difficulty": 1.0,
-    "question": "value s not defined.",
-    "options": {
-      "a": "A",
-      "b": "B",
-      "c": "C",
-      "d": "D",
-      "e": "E"
-    },
-    "answer": "A",
-    "solution": {
-      "step1": "题目描述不完整，无法进行具体解答。",
-      "step2": "由于题目信息缺失，无法提供详细解题步骤。",
-      "step3": "根据题目编号和难度值推测，这可能是一个数值计算题。"
-    },
-    "original_index": 4,
-    "question_images": []
-  },
-  {
     "category": "algebra",
     "index": 4,
     "difficulty": 1.0,

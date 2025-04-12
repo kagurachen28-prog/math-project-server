@@ -1,0 +1,340 @@
+[
+  {
+    "index": 1,
+    "country": "US",
+    "title": {
+      "en": "AMC8 (American Mathematics Competitions 8)",
+      "cn": "美国初中数学竞赛"
+    },
+    "description": {
+      "en": "```markdown\n# AMC8 (American Mathematics Competitions 8)\n\n## Overview\nThe AMC8 is a 25-question, 40-minute multiple-choice mathematics competition for middle school students (grades 8 and below). It is designed to promote problem-solving skills and mathematical creativity.\n\n## Exam Details\n- **Number of Questions**: 25\n- **Duration**: 40 minutes\n- **Annual Exam Date**: Typically held in November each year\n- **Format**: Single-round, multiple-choice exam\n\n## Scoring and Cutoffs\n- **Scoring**: Each correct answer earns 1 point; no points are deducted for incorrect or unanswered questions.\n- **Historical Cutoffs**:\n  - **Honor Roll (Top 5%)**: ~17-20 points\n  - **Distinguished Honor Roll (Top 1%)**: ~21-25 points\n\n## Key Topics\n- Arithmetic\n- Basic algebra\n- Geometry\n- Number theory\n- Probability and statistics\n- Logical reasoning\n\n## Purpose\nThe AMC8 serves as a stepping stone to higher-level competitions like AMC10/12, AIME, and beyond. It encourages students to explore advanced mathematical concepts early.\n```",
+      "cn": "```markdown\n# AMC8（美国数学竞赛8级）\n\n## 概述\nAMC8是一项面向初中生（8年级及以下）的25题、40分钟的多项选择题数学竞赛，旨在提升学生的问题解决能力和数学创造力。\n\n## 考试详情\n- **题目数量**: 25题\n- **考试时长**: 40分钟\n- **每年考试时间**: 通常在11月举行\n- **考试形式**: 单轮，多项选择题\n\n## 分数与分数线\n- **计分规则**: 每题答对得1分，答错或不答不扣分。\n- **历年分数线**:\n  - **荣誉榜（前5%）**: 约17-20分\n  - **杰出荣誉榜（前1%）**: 约21-25分\n\n## 主要知识点\n- 算术\n- 基础代数\n- 几何\n- 数论\n- 概率与统计\n- 逻辑推理\n\n## 竞赛意义\nAMC8是通往更高级别竞赛（如AMC10/12、AIME等）的起点，鼓励学生尽早接触高阶数学概念。\n```"
+    },
+    "abbreviation": "AMC8"
+  },
+  {
+    "index": 2,
+    "country": "US",
+    "title": {
+      "en": "AMC10 (American Mathematics Competitions 10)",
+      "cn": "美国高中数学竞赛10"
+    },
+    "description": {
+      "en": "```markdown\n# AMC10 (American Mathematics Competitions 10)\n\n## Overview\nThe AMC10 is a prestigious mathematics competition organized by the Mathematical Association of America (MAA). It is designed for students in grade 10 and below, aiming to promote problem-solving skills and mathematical creativity.\n\n## Exam Structure\n- **Number of Questions**: 25 multiple-choice questions.\n- **Duration**: 75 minutes.\n- **Annual Schedule**: Typically held in November (AMC10A) and February (AMC10B).\n- **Format**: Single-round exam. Top scorers qualify for the AIME (American Invitational Mathematics Examination).\n\n## Scoring and Cutoffs\n- **Scoring**: 6 points per correct answer, 1.5 points per unanswered question, 0 points for incorrect answers.\n- **Historical Cutoffs**:\n  - AIME Qualification: ~100-120 points (varies yearly).\n  - Distinguished Honor Roll: ~120-135 points.\n\n## Key Topics\n- Algebra (equations, sequences, functions).\n- Geometry (triangles, circles, coordinate geometry).\n- Number Theory (divisibility, primes).\n- Combinatorics (counting, probability).\n- Problem-solving strategies.\n```",
+      "cn": "```markdown\n# AMC10（美国数学竞赛10年级）\n\n## 概述\nAMC10是由美国数学协会（MAA）主办的一项知名数学竞赛，面向10年级及以下学生，旨在培养解题能力和数学创造力。\n\n## 考试结构\n- **题目数量**: 25道选择题。\n- **考试时长**: 75分钟。\n- **年度时间**: 通常在11月（AMC10A）和次年2月（AMC10B）举行。\n- **形式**: 单轮考试，高分者可晋级AIME（美国数学邀请赛）。\n\n## 分数线\n- **计分规则**: 每题答对得6分，空白得1.5分，答错不扣分。\n- **历年分数线**:\n  - AIME晋级线: 约100-120分（每年浮动）。\n  - 杰出荣誉榜: 约120-135分。\n\n## 核心知识点\n- 代数（方程、数列、函数）。\n- 几何（三角形、圆、坐标系）。\n- 数论（整除、质数）。\n- 组合数学（计数、概率）。\n- 综合问题解决技巧。\n```"
+    },
+    "abbreviation": "AMC10"
+  },
+  {
+    "index": 3,
+    "country": "US",
+    "title": {
+      "en": "AMC12 (American Mathematics Competitions 12)",
+      "cn": "美国高中数学竞赛12"
+    },
+    "description": {
+      "en": "```markdown\n# AMC12 (American Mathematics Competitions 12)\n\n## Overview\nThe AMC12 is a prestigious high school mathematics competition organized by the Mathematical Association of America (MAA). It is designed to challenge students with problem-solving skills and mathematical reasoning. The competition is open to students in grade 12 and below, under the age of 19.5 years on the day of the contest.\n\n## Exam Structure\n- **Number of Questions**: 25 multiple-choice questions.\n- **Duration**: 75 minutes.\n- **Annual Exam Date**: Typically held in February (with an alternate date for international participants).\n- **Format**: Single-round exam. Top performers qualify for the AIME (American Invitational Mathematics Examination).\n\n## Scoring and Cutoffs\n- **Scoring**: Each correct answer earns 6 points, unanswered questions earn 1.5 points, and incorrect answers earn 0 points. The maximum score is 150.\n- **Historical Cutoffs**: The cutoff for AIME qualification varies yearly but generally ranges between 85-100 points (approximately top 5% of participants).\n\n## Key Topics\n- Algebra (e.g., sequences, inequalities, polynomials).\n- Geometry (e.g., triangles, circles, coordinate geometry).\n- Number Theory (e.g., divisibility, primes, modular arithmetic).\n- Combinatorics (e.g., counting, probability).\n- Trigonometry and advanced functions.\n\n## Preparation Tips\n- Practice past AMC12 papers to familiarize yourself with the question style.\n- Focus on time management due to the limited duration.\n- Strengthen foundational topics like algebra and geometry, which form the bulk of the exam.\n```",
+      "cn": "```markdown\n# AMC12（美国数学竞赛12年级）\n\n## 概述\nAMC12是由美国数学协会（MAA）主办的一项面向高中生的高水平数学竞赛，旨在考察学生的问题解决能力和数学推理能力。参赛者需为12年级及以下学生，且在比赛当天年龄不超过19.5岁。\n\n## 考试结构\n- **题目数量**：25道选择题。\n- **考试时长**：75分钟。\n- **每年考试时间**：通常在2月举行（国际考生有备用考试日期）。\n- **考试形式**：单轮考试，成绩优异者可晋级AIME（美国数学邀请赛）。\n\n## 分数线与晋级\n- **计分规则**：每题答对得6分，不答得1.5分，答错得0分，满分150分。\n- **历史晋级线**：AIME晋级分数线每年浮动，通常在85-100分之间（约前5%的考生）。\n\n## 主要知识点\n- **代数**（如数列、不等式、多项式）。\n- **几何**（如三角形、圆、坐标系几何）。\n- **数论**（如整除性、质数、模运算）。\n- **组合数学**（如计数、概率）。\n- **三角函数与高等函数**。\n\n## 备考建议\n- 通过历年真题熟悉题型和难度。\n- 加强时间管理训练，因考试时间紧张。\n- 重点巩固代数和几何等基础板块，这些内容占比较大。\n```"
+    },
+    "abbreviation": "AMC12"
+  },
+  {
+    "index": 4,
+    "country": "CA",
+    "title": {
+      "en": "Pascal Mathematics Contest",
+      "cn": "帕斯卡数学竞赛"
+    },
+    "description": {
+      "en": "```markdown\n# Pascal Mathematics Contest\n\n## Overview\nThe Pascal Mathematics Contest is an annual mathematics competition designed for students in Grade 9 or below. It is organized by the Centre for Education in Mathematics and Computing (CEMC) at the University of Waterloo, Canada. The contest aims to challenge students' problem-solving skills and mathematical reasoning.\n\n## Exam Structure\n1. **Number of Questions**: The contest consists of 25 multiple-choice questions.\n2. **Duration**: Participants are given 60 minutes to complete the exam.\n3. **Annual Schedule**: The contest is typically held in February each year.\n4. **Format**: The Pascal Contest is a single-round competition with no preliminary or follow-up rounds.\n\n## Scoring and Cutoffs\n- **Scoring**: Each correct answer is worth 5 points, and unanswered questions receive 2 points. Incorrect answers are not penalized.\n- **Cutoff Scores**: The cutoff for certificates (Honour Roll) varies each year but generally falls around 100-120 points out of a possible 150.\n\n## Key Topics\nThe Pascal Contest covers a wide range of mathematical topics, including:\n- **Algebra**: Linear equations, inequalities, and basic functions.\n- **Geometry**: Properties of shapes, angles, and area calculations.\n- **Number Theory**: Divisibility, primes, and modular arithmetic.\n- **Combinatorics**: Basic counting principles and probability.\n- **Problem-Solving**: Logical reasoning and pattern recognition.\n\n## Preparation Tips\n- Practice past papers to familiarize yourself with the question style.\n- Focus on time management, as the contest is time-sensitive.\n- Strengthen foundational topics like algebra and geometry.\n```",
+      "cn": "```markdown\n# 帕斯卡数学竞赛（Pascal Mathematics Contest）\n\n## 概述\n帕斯卡数学竞赛是一项面向9年级及以下学生的年度数学竞赛，由加拿大滑铁卢大学数学与计算教育中心（CEMC）组织。该竞赛旨在挑战学生的问题解决能力和数学推理能力。\n\n## 考试结构\n1. **题目数量**：竞赛包含25道选择题。\n2. **考试时长**：考生需在60分钟内完成考试。\n3. **年度时间**：竞赛通常在每年的2月举行。\n4. **形式**：帕斯卡竞赛为单轮比赛，没有预赛或后续轮次。\n\n## 评分与分数线\n- **评分规则**：每答对一题得5分，未作答的题目得2分，答错不扣分。\n- **分数线**：荣誉证书（Honour Roll）的分数线每年有所不同，但通常为100-120分（满分150分）。\n\n## 主要知识点\n帕斯卡竞赛涵盖广泛的数学主题，包括：\n- **代数**：线性方程、不等式和基本函数。\n- **几何**：图形性质、角度和面积计算。\n- **数论**：整除性、素数和模运算。\n- **组合数学**：基本计数原理和概率。\n- **问题解决**：逻辑推理和模式识别。\n\n## 备考建议\n- 练习历年真题以熟悉题型。\n- 注重时间管理，因为竞赛时间紧张。\n- 强化代数、几何等基础知识点。\n```"
+    },
+    "abbreviation": "Pascal"
+  },
+  {
+    "index": 5,
+    "country": "AU",
+    "title": {
+      "en": "Australian Mathematics Competition (Level A)",
+      "cn": "澳大利亚数学竞赛（A级）"
+    },
+    "description": {
+      "en": "```markdown\n# Australian Mathematics Competition (Level A)\n\n## Overview\nThe Australian Mathematics Competition (AMC) is one of the largest mathematics competitions in the world, organized by the Australian Mathematics Trust (AMT). Level A is designed for students in **Years 3–4** (or equivalent).\n\n## Exam Structure\n- **Number of Questions**: 30 (25 multiple-choice + 5 integer answers)\n- **Duration**: 60 minutes\n- **Rounds**: Single-round competition\n\n## Annual Schedule\n- Held **annually in early August** (exact dates vary slightly each year).\n\n## Scoring & Cutoffs\n- **Total Marks**: 135 (Questions 1–10: 3 marks each; 11–20: 4 marks; 21–25: 5 marks; 26–30: 6 marks).\n- **Awards**:\n  - **Prize**: Top ~0.3% (scores ~115+)\n  - **HD (High Distinction)**: Top ~3% (scores ~85+)\n  - **Distinction**: Top ~20% (scores ~55+)\n\n## Key Topics\n1. **Arithmetic**: Basic operations, fractions, patterns.\n2. **Geometry**: Shapes, symmetry, simple area/perimeter.\n3. **Logic**: Puzzles, sequences, Venn diagrams.\n4. **Measurement**: Time, money, units.\n5. **Problem-Solving**: Word problems, non-routine questions.\n\n*Note: No calculators allowed.*\n```",
+      "cn": "```markdown\n# 澳大利亚数学竞赛（A级别）\n\n## 概述\n澳大利亚数学竞赛（AMC）由澳大利亚数学信托基金（AMT）主办，是全球规模最大的数学竞赛之一。A级别专为**3-4年级**（或同等学力）学生设计。\n\n## 考试结构\n- **题量**：30题（25道选择题 + 5道整数答案题）\n- **时长**：60分钟\n- **轮次**：单轮竞赛\n\n## 年度安排\n- 每年**8月初**举行（具体日期略有变动）。\n\n## 分数线与奖项\n- **总分**：135分（1-10题每题3分；11-20题每题4分；21-25题每题5分；26-30题每题6分）。\n- **奖项**：\n  - **卓越奖（Prize）**：前0.3%（约115分以上）\n  - **高分奖（HD）**：前3%（约85分以上）\n  - **优秀奖（Distinction）**：前20%（约55分以上）\n\n## 核心知识点\n1. **算术**：四则运算、分数、数字规律。\n2. **几何**：基本图形、对称性、简单周长/面积。\n3. **逻辑**：谜题、数列、韦恩图。\n4. **测量**：时间、货币、单位换算。\n5. **应用题**：文字题、非常规问题。\n\n*注：禁止使用计算器。*\n```"
+    },
+    "abbreviation": "AMC-A"
+  },
+  {
+    "index": 6,
+    "country": "AU",
+    "title": {
+      "en": "Australian Mathematics Competition (Level B)",
+      "cn": "澳大利亚数学竞赛（B级）"
+    },
+    "description": {
+      "en": "```markdown\n# Australian Mathematics Competition (Level B)\n\n## Overview\nThe Australian Mathematics Competition (AMC) is one of the largest mathematics competitions in the world, organized by the Australian Mathematics Trust (AMT). Level B is designed for students in **Year 7 and 8** (or equivalent). The competition aims to challenge students' problem-solving skills and mathematical reasoning.\n\n## Exam Structure\n- **Number of Questions**: 30 (25 multiple-choice + 5 integer answers)\n- **Duration**: 75 minutes\n- **Rounds**: Single-round competition\n\n## Annual Schedule\n- **Exam Date**: Usually held in **early August** each year.\n- **Results**: Typically released by late September.\n\n## Scoring and Cutoffs\n- **Total Marks**: 135 (each question is worth different points, ranging from 1 to 10).\n- **Awards**:\n  - **Prize**: Top ~0.3% of participants\n  - **High Distinction**: Top ~2% (usually requires ~100+ points)\n  - **Distinction**: Top ~15% (usually requires ~70+ points)\n  - **Credit**: Top ~50% (usually requires ~40+ points)\n\n## Key Topics\n1. **Arithmetic**: Fractions, percentages, ratios.\n2. **Algebra**: Basic equations, patterns, sequences.\n3. **Geometry**: Angles, area, perimeter, basic 3D shapes.\n4. **Number Theory**: Divisibility, primes, factors.\n5. **Combinatorics**: Counting, permutations, basic probability.\n6. **Problem-Solving**: Logical reasoning, word problems.\n\n## Notes\n- No calculators are allowed.\n- The competition emphasizes **creative thinking** over rote memorization.\n```",
+      "cn": "```markdown\n# 澳大利亚数学竞赛（B级）\n\n## 概述\n澳大利亚数学竞赛（AMC）是由澳大利亚数学信托基金（AMT）举办的全球最大规模的数学竞赛之一。B级面向**7年级和8年级**（或同等水平）的学生，旨在挑战学生的问题解决能力和数学推理能力。\n\n## 考试结构\n- **题目数量**: 30题（25道选择题 + 5道整数答案题）\n- **考试时长**: 75分钟\n- **考试轮次**: 单轮竞赛\n\n## 年度安排\n- **考试时间**: 通常在每年**8月初**举行。\n- **成绩公布**: 一般在9月下旬发布。\n\n## 分数线与奖项\n- **总分**: 135分（每题分值不同，1~10分不等）。\n- **奖项设置**:\n  - **卓越奖（Prize）**: 前约0.3%的考生（通常需100分以上）\n  - **高分奖（High Distinction）**: 前约2%（通常需70分以上）\n  - **优秀奖（Distinction）**: 前约15%（通常需40分以上）\n  - **良好奖（Credit）**: 前约50%\n\n## 主要知识点\n1. **算术**: 分数、百分数、比例。\n2. **代数**: 基础方程、数列、模式。\n3. **几何**: 角度、面积、周长、基本立体图形。\n4. **数论**: 整除性、质数、因数。\n5. **组合数学**: 计数、排列、基础概率。\n6. **问题解决**: 逻辑推理、应用题。\n\n## 注意事项\n- **禁止使用计算器**。\n- 竞赛注重**创造性思维**而非死记硬背。\n```"
+    },
+    "abbreviation": "AMC-B"
+  },
+  {
+    "index": 7,
+    "country": "AU",
+    "title": {
+      "en": "Australian Mathematics Competition (Level C)",
+      "cn": "澳大利亚数学竞赛（C级）"
+    },
+    "description": {
+      "en": "```markdown\n# Australian Mathematics Competition (Level C)\n\n## Overview\nThe **Australian Mathematics Competition (AMC)** is one of the largest and most prestigious mathematics competitions in the world. Level C is designed for students in **Years 9 and 10** (or equivalent). It aims to challenge and inspire students with engaging mathematical problems while fostering problem-solving skills.\n\n## Exam Structure\n- **Number of Questions**: 30 (25 multiple-choice + 5 integer-answer questions)\n- **Duration**: 75 minutes\n- **Annual Exam Date**: Typically held in **early August** each year.\n\n## Format\n- **Single Round**: The competition consists of a single round with no further stages.\n- **Scoring**: \n  - Questions 1–10: 3 points each\n  - Questions 11–20: 4 points each\n  - Questions 21–25: 5 points each\n  - Questions 26–30: 6 points each (integer answers, no penalty for incorrect responses)\n\n## Cut-off Scores (Approximate)\n- **Prize (Top 0.3%)**: ~110–130 points\n- **High Distinction (Top 3%)**: ~85–100 points\n- **Distinction (Top 20%)**: ~60–75 points\n- **Credit (Top 55%)**: ~35–50 points\n\n## Key Topics\n1. **Algebra**: Equations, inequalities, sequences.\n2. **Geometry**: Properties of shapes, angles, area/volume.\n3. **Number Theory**: Divisibility, primes, modular arithmetic.\n4. **Combinatorics**: Counting principles, probability.\n5. **Problem-Solving**: Logical reasoning, pattern recognition.\n\n*Note: Problems often require creative thinking beyond standard curriculum content.*\n```",
+      "cn": "```markdown\n# 澳大利亚数学竞赛（C级）\n\n## 概述\n**澳大利亚数学竞赛（AMC）**是全球规模最大、最具影响力的数学竞赛之一。C级面向**9年级和10年级**（或同等学力）学生，旨在通过富有挑战性的题目激发学生的数学兴趣，培养解决问题的能力。\n\n## 考试结构\n- **题目数量**: 30题（25道选择题 + 5道整数答案题）\n- **考试时长**: 75分钟\n- **每年考试时间**: 通常在**8月初**举行。\n\n## 赛制\n- **单轮比赛**: 仅一轮，无后续晋级赛。\n- **计分规则**: \n  - 第1–10题: 每题3分\n  - 第11–20题: 每题4分\n  - 第21–25题: 每题5分\n  - 第26–30题: 每题6分（需填写整数答案，答错不扣分）\n\n## 往年分数线（参考）\n- **卓越奖（前0.3%）**: 约110–130分\n- **特等奖（前3%）**: 约85–100分\n- **一等奖（前20%）**: 约60–75分\n- **二等奖（前55%）**: 约35–50分\n\n## 主要知识点\n1. **代数**: 方程、不等式、数列。\n2. **几何**: 图形性质、角度、面积/体积计算。\n3. **数论**: 整除性、质数、模运算。\n4. **组合数学**: 计数原理、概率。\n5. **问题解决**: 逻辑推理、模式识别。\n\n*注：题目常需超越课程标准的创造性思维。*\n```"
+    },
+    "abbreviation": "AMC-C"
+  },
+  {
+    "index": 8,
+    "country": "AU",
+    "title": {
+      "en": "Australian Mathematics Competition (Level D)",
+      "cn": "澳大利亚数学竞赛（D级）"
+    },
+    "description": {
+      "en": "```markdown\n# Australian Mathematics Competition (Level D)\n\n## Overview\nThe Australian Mathematics Competition (AMC) is one of the largest mathematics competitions in the world, organized by the Australian Mathematics Trust (AMT). Level D is designed for students in Years 11 and 12 (or equivalent).\n\n## Exam Structure\n1. **Number of Questions**: 30 questions (25 multiple-choice + 5 integer answers).\n2. **Duration**: 75 minutes.\n3. **Annual Schedule**: Typically held in early August each year.\n\n## Format\n- **Single Round**: The competition consists of one round with no further stages.\n- **Question Types**: \n  - Questions 1–10: Easy (3 points each).\n  - Questions 11–20: Medium (4 points each).\n  - Questions 21–25: Hard (5 points each).\n  - Questions 26–30: Very hard (6–10 points each, integer answers only).\n\n## Cut-off Scores (Approximate)\n- **Prize (Top 0.3%)**: ~110–130 points.\n- **High Distinction (Top 3%)**: ~90–110 points.\n- **Distinction (Top 20%)**: ~70–90 points.\n- **Credit (Top 55%)**: ~50–70 points.\n\n## Key Topics\n- Algebra (equations, sequences, inequalities).\n- Geometry (triangles, circles, coordinate geometry).\n- Number Theory (divisibility, primes, modular arithmetic).\n- Combinatorics (counting, probability).\n- Problem-Solving (logical reasoning, proofs).\n```",
+      "cn": "```markdown\n# 澳大利亚数学竞赛（D级）\n\n## 概述\n澳大利亚数学竞赛（AMC）是由澳大利亚数学信托基金（AMT）举办的全球最大规模的数学竞赛之一。D级面向11年级和12年级（或同等学力）的学生。\n\n## 考试结构\n1. **题目数量**: 30题（25道选择题 + 5道整数答案题）。\n2. **考试时长**: 75分钟。\n3. **每年考试时间**: 通常在8月初举行。\n\n## 考试形式\n- **单轮制**: 仅一轮比赛，无后续阶段。\n- **题目类型**: \n  - 第1–10题: 简单题（每题3分）。\n  - 第11–20题: 中等难度（每题4分）。\n  - 第21–25题: 难题（每题5分）。\n  - 第26–30题: 极难题（每题6–10分，仅需填写整数答案）。\n\n## 往年分数线（参考）\n- **卓越奖（前0.3%）**: 约110–130分。\n- **特等奖（前3%）**: 约90–110分。\n- **一等奖（前20%）**: 约70–90分。\n- **二等奖（前55%）**: 约50–70分。\n\n## 主要知识点\n- 代数（方程、数列、不等式）。\n- 几何（三角形、圆、坐标系几何）。\n- 数论（整除性、质数、模运算）。\n- 组合数学（计数、概率）。\n- 问题解决（逻辑推理、证明）。\n```"
+    },
+    "abbreviation": "AMC-D"
+  },
+  {
+    "index": 9,
+    "country": "AU",
+    "title": {
+      "en": "Australian Mathematics Competition (Level E)",
+      "cn": "澳大利亚数学竞赛（E级）"
+    },
+    "description": {
+      "en": "```markdown\n# Australian Mathematics Competition (Level E)\n\n## Overview\nThe Australian Mathematics Competition (AMC) is one of the largest mathematics competitions in the world, organized by the Australian Mathematics Trust (AMT). Level E is designed for students in upper primary school (Years 5-6 in Australia).\n\n## Exam Details\n1. **Number of Questions**: The competition consists of 30 questions, divided into three sections:\n   - Section A (10 questions, 3 points each)\n   - Section B (10 questions, 4 points each)\n   - Section C (10 questions, 5 points each)\n\n2. **Duration**: The competition lasts for 60 minutes.\n\n3. **Annual Schedule**: The AMC is typically held in early August each year.\n\n4. **Exam Format**: It is a single-round, paper-based test. Students answer multiple-choice questions, and no calculators are allowed.\n\n5. **Cut-off Scores**: The cut-off scores for awards vary each year. Generally:\n   - **Prize**: Top 0.3% of participants\n   - **High Distinction**: Top 2% of participants\n   - **Distinction**: Top 15% of participants\n   - **Credit**: Top 50% of participants\n\n6. **Key Topics**: The competition covers a broad range of mathematical concepts, including:\n   - Arithmetic and number theory\n   - Geometry and spatial reasoning\n   - Algebra and patterns\n   - Measurement and data interpretation\n   - Problem-solving and logical reasoning\n```",
+      "cn": "```markdown\n# 澳大利亚数学竞赛（E级）\n\n## 概述\n澳大利亚数学竞赛（AMC）是由澳大利亚数学信托基金（AMT）组织的全球最大规模的数学竞赛之一。E级专为小学高年级学生（澳大利亚5-6年级）设计。\n\n## 考试详情\n1. **题目数量**：竞赛共30道题，分为三个部分：\n   - A部分（10题，每题3分）\n   - B部分（10题，每题4分）\n   - C部分（10题，每题5分）\n\n2. **考试时长**：竞赛时长为60分钟。\n\n3. **每年考试时间**：通常在每年8月初举行。\n\n4. **考试形式**：单轮纸质考试，题型为选择题，不允许使用计算器。\n\n5. **分数线**：每年的奖项分数线有所不同，一般如下：\n   - **卓越奖（Prize）**：前0.3%的参赛者\n   - **高分奖（High Distinction）**：前2%的参赛者\n   - **优秀奖（Distinction）**：前15%的参赛者\n   - **良好奖（Credit）**：前50%的参赛者\n\n6. **主要知识点**：竞赛涵盖广泛的数学概念，包括：\n   - 算术与数论\n   - 几何与空间推理\n   - 代数与模式\n   - 测量与数据解读\n   - 问题解决与逻辑推理\n```"
+    },
+    "abbreviation": "AMC-E"
+  },
+  {
+    "index": 10,
+    "country": "US",
+    "title": {
+      "en": "American Invitational Mathematics Examination (AIME)",
+      "cn": "美国数学邀请赛"
+    },
+    "description": {
+      "en": "```markdown\n# American Invitational Mathematics Examination (AIME)\n\n## Overview\nThe American Invitational Mathematics Examination (AIME) is a challenging mathematics competition administered by the Mathematical Association of America (MAA). It serves as the second stage in the series of contests leading to the United States Mathematical Olympiad (USAMO) and the International Mathematical Olympiad (IMO).\n\n## Exam Details\n1. **Number of Questions**: The AIME consists of 15 problems.\n2. **Duration**: The exam lasts for 3 hours.\n3. **Annual Schedule**: The AIME is typically held twice a year, in March (AIME I) and a week later (AIME II).\n4. **Exam Format**: The AIME is a single-round exam. Students qualify for the AIME by performing well on the AMC 10 or AMC 12 competitions.\n5. **Score Range**: Each correct answer earns 1 point, with no penalty for incorrect answers. The maximum score is 15. The cutoff scores for qualification vary each year but generally range between 90-110 for AMC 10 and 100-120 for AMC 12.\n6. **Key Topics**: The AIME covers advanced topics in algebra, geometry, combinatorics, number theory, and trigonometry. Problems often require creative problem-solving and deep mathematical insight.\n\n## Preparation\nStudents preparing for the AIME should focus on mastering advanced problem-solving techniques and practicing past AIME problems to familiarize themselves with the exam's difficulty level and style.\n```",
+      "cn": "```markdown\n# 美国数学邀请赛 (AIME)\n\n## 概述\n美国数学邀请赛（AIME）是由美国数学协会（MAA）主办的一项高难度数学竞赛。它是通往美国数学奥林匹克（USAMO）和国际数学奥林匹克（IMO）的第二阶段竞赛。\n\n## 考试详情\n1. **题目数量**：AIME共有15道题目。\n2. **考试时长**：考试时间为3小时。\n3. **每年考试时间**：AIME通常每年举行两次，分别在3月（AIME I）和一周后（AIME II）。\n4. **考试形式**：AIME是单轮考试。学生需在AMC 10或AMC 12竞赛中表现优异才能获得参赛资格。\n5. **分数线**：每答对一题得1分，答错不扣分，满分为15分。每年的晋级分数线有所不同，但通常AMC 10的分数线在90-110分之间，AMC 12的分数线在100-120分之间。\n6. **主要知识点**：AIME涵盖代数、几何、组合数学、数论和三角学等高级数学知识。题目通常需要创造性思维和深入的数学理解。\n\n## 备考建议\n准备AIME的学生应重点掌握高级解题技巧，并通过练习历年AIME题目来熟悉考试的难度和风格。\n```"
+    },
+    "abbreviation": "AIME"
+  },
+  {
+    "index": 11,
+    "country": "US",
+    "title": {
+      "en": "Berkeley Math Tournament (BMT)",
+      "cn": "伯克利数学锦标赛"
+    },
+    "description": {
+      "en": "```markdown\n# Berkeley Math Tournament (BMT)\n\n## Overview\nThe **Berkeley Math Tournament (BMT)** is a prestigious high school mathematics competition hosted by the University of California, Berkeley. It attracts talented students from around the world to compete in challenging problem-solving events.\n\n## Exam Structure\n- **Number of Problems**: The competition typically consists of **10-15 problems** per round, varying by division and event.\n- **Duration**: Each round lasts **60-90 minutes**, depending on the specific event (e.g., individual or team rounds).\n\n## Annual Schedule\nBMT is usually held **once a year**, often in **February or March**. The exact date varies, so participants should check the official website for updates.\n\n## Format\nBMT features **multiple rounds**, including:\n1. **Individual Round**: Students solve problems independently.\n2. **Team Round**: Teams collaborate to solve more complex problems.\n3. **Power Round**: A proof-based challenge requiring deep mathematical insight.\n4. **Guts Round**: A fast-paced, sequential problem-solving event.\n\n## Score Cutoffs\nCutoffs vary yearly, but typically:\n- **Top 10%** of participants receive awards.\n- **Perfect or near-perfect scores** are often required for top honors.\n\n## Key Topics\nBMT covers a wide range of advanced mathematical concepts, including:\n- Algebra\n- Geometry\n- Number Theory\n- Combinatorics\n- Calculus (in higher divisions)\n- Proof Techniques (for Power Round)\n```",
+      "cn": "```markdown\n# 伯克利数学竞赛 (BMT)\n\n## 概述\n**伯克利数学竞赛 (BMT)** 是由加州大学伯克利分校举办的一项知名高中数学竞赛，吸引了全球顶尖学生参与高难度数学问题的挑战。\n\n## 考试结构\n- **题目数量**: 每轮通常包含 **10-15道题**，具体数量根据组别和比赛项目有所不同。\n- **考试时长**: 每轮比赛时间为 **60-90分钟**，具体取决于比赛形式（如个人赛或团队赛）。\n\n## 年度安排\nBMT 通常 **每年举办一次**，一般在 **2月或3月**。具体日期每年可能变动，建议参赛者关注官网通知。\n\n## 比赛形式\nBMT 包含 **多轮比赛**，例如：\n1. **个人赛**: 学生独立解题。\n2. **团队赛**: 团队合作解决更复杂的问题。\n3. **Power Round**: 基于证明的深度数学挑战。\n4. **Guts Round**: 快节奏的连续解题环节。\n\n## 往年分数线\n分数线每年不同，但通常：\n- **前10%** 的参赛者会获得奖项。\n- **满分或接近满分** 通常为最高奖项的必要条件。\n\n## 主要知识点\nBMT 涵盖广泛的数学领域，包括：\n- 代数\n- 几何\n- 数论\n- 组合数学\n- 微积分（高年级组）\n- 证明技巧（Power Round）\n```"
+    },
+    "abbreviation": "BMT"
+  },
+  {
+    "index": 12,
+    "country": "US",
+    "title": {
+      "en": "BmMT (Berkeley mini Math Tournament)",
+      "cn": "伯克利迷你数学赛"
+    },
+    "description": {
+      "en": "```markdown\n# BmMT (Berkeley mini Math Tournament)\n\n## Overview\nThe Berkeley mini Math Tournament (BmMT) is a prestigious math competition designed for middle and high school students. It is organized by the University of California, Berkeley, and aims to challenge students with creative and rigorous mathematical problems.\n\n## Exam Structure\n1. **Number of Questions**: The competition typically consists of 15-20 problems, varying by year and division.\n2. **Duration**: The contest usually lasts around 2-3 hours, depending on the round.\n3. **Annual Schedule**: BmMT is generally held in the fall, often in October or November.\n4. **Format**: The competition is divided into multiple rounds, including individual and team-based components. Common rounds include:\n   - **Individual Round**: Students solve problems independently.\n   - **Team Round**: Teams collaborate to solve more complex problems.\n   - **Guts Round**: A fast-paced round where teams solve a series of problems in sequence.\n\n## Cutoff Scores\nCutoff scores vary annually based on difficulty, but typically:\n- **Top 10%**: Distinguished Honor Roll\n- **Next 20%**: Honor Roll\n- **Remaining participants**: Certificate of Participation\n\n## Key Topics\nBmMT covers a wide range of mathematical topics, including but not limited to:\n- Algebra\n- Geometry\n- Number Theory\n- Combinatorics\n- Probability\n- Calculus (for advanced divisions)\n```",
+      "cn": "```markdown\n# BmMT (伯克利小型数学竞赛)\n\n## 概述\n伯克利小型数学竞赛（BmMT）是一项面向初中和高中学生的著名数学竞赛，由加州大学伯克利分校组织。该竞赛旨在通过富有创意和严谨的数学问题挑战学生。\n\n## 考试结构\n1. **题目数量**：通常包含15-20道题目，具体数量根据年份和组别有所不同。\n2. **考试时长**：比赛通常持续2-3小时，具体取决于轮次。\n3. **年度时间**：BmMT一般在秋季举行，通常是10月或11月。\n4. **考试形式**：比赛分为多个轮次，包括个人和团队项目。常见轮次包括：\n   - **个人轮**：学生独立解题。\n   - **团队轮**：团队合作解决更复杂的问题。\n   - **Guts轮**：快节奏轮次，团队按顺序解决一系列问题。\n\n## 往年分数线\n分数线每年根据难度有所不同，但通常：\n- **前10%**：杰出荣誉奖\n- **接下来的20%**：荣誉奖\n- **其余参与者**：参与证书\n\n## 主要知识点\nBmMT涵盖广泛的数学主题，包括但不限于：\n- 代数\n- 几何\n- 数论\n- 组合数学\n- 概率\n- 微积分（高级组别）\n```"
+    },
+    "abbreviation": "BmMT"
+  },
+  {
+    "index": 13,
+    "country": "CA",
+    "title": {
+      "en": "Duku Math Contest",
+      "cn": "杜克数学竞赛"
+    },
+    "description": {
+      "en": "```markdown\n# Duku Math Contest\n\nThe **Duku Math Contest** is an international mathematics competition designed to challenge students with creative and rigorous problems. Below are the key details about the contest:\n\n## Exam Structure\n- **Number of Questions**: The contest typically consists of **15-20 problems**, ranging in difficulty from moderate to very challenging.\n- **Duration**: The contest lasts for **90 minutes**, requiring students to solve problems efficiently under time constraints.\n- **Format**: The contest is usually a **single-round** event, though some editions may include multiple rounds for advanced participants.\n\n## Annual Schedule\n- The contest is generally held **once a year**, often in **November or December**. Exact dates may vary depending on the organizing country or region.\n\n## Scoring and Cutoffs\n- **Scoring**: Each problem is weighted equally, and partial credit may be awarded for incomplete solutions.\n- **Cutoffs**: While official cutoffs are not always published, top performers often score **80% or higher** of the total points.\n\n## Key Topics\nProblems in the Duku Math Contest cover a wide range of mathematical areas, including:\n- **Algebra**: Equations, inequalities, and functions.\n- **Geometry**: Plane and solid geometry, coordinate geometry.\n- **Number Theory**: Divisibility, primes, and modular arithmetic.\n- **Combinatorics**: Counting principles, graph theory, and probability.\n\nThe contest emphasizes **problem-solving skills** and **mathematical creativity**, making it a great opportunity for students to test their abilities beyond standard curricula.\n```",
+      "cn": "```markdown\n# Duku数学竞赛\n\n**Duku数学竞赛**是一项国际性的数学竞赛，旨在通过富有创意和严谨的题目挑战学生。以下是关于该竞赛的详细信息：\n\n## 考试结构\n- **题目数量**：竞赛通常包含**15-20道题目**，难度从中等到极高不等。\n- **考试时长**：竞赛时长为**90分钟**，要求学生在时间压力下高效解题。\n- **形式**：竞赛通常为**单轮**，但某些版本可能为高级参赛者设置多轮比赛。\n\n## 年度安排\n- 竞赛一般**每年举办一次**，通常在**11月或12月**举行，具体日期可能因组织国家或地区而异。\n\n## 评分与分数线\n- **评分**：每道题目分值相同，不完整的解答可能获得部分分数。\n- **分数线**：虽然官方分数线不总是公布，但顶尖选手通常能获得**总分80%或更高**的分数。\n\n## 主要知识点\nDuku数学竞赛的题目涵盖广泛的数学领域，包括：\n- **代数**：方程、不等式和函数。\n- **几何**：平面几何、立体几何和坐标几何。\n- **数论**：整除性、素数和模运算。\n- **组合数学**：计数原理、图论和概率。\n\n该竞赛注重**解题技巧**和**数学创造力**，是学生超越标准课程测试自身能力的绝佳机会。\n```"
+    },
+    "abbreviation": "Duku"
+  },
+  {
+    "index": 14,
+    "country": "US",
+    "title": {
+      "en": "Harvard-MIT Mathematics Tournament (HMMT)",
+      "cn": "哈佛-麻省理工数学锦标赛"
+    },
+    "description": {
+      "en": "```markdown\n# Harvard-MIT Mathematics Tournament (HMMT)\n\n## Overview\nThe Harvard-MIT Mathematics Tournament (HMMT) is one of the most prestigious high school math competitions in the world. It is organized annually by students from Harvard University and the Massachusetts Institute of Technology (MIT). The competition attracts top mathematical talent from around the globe.\n\n## Exam Structure\n1. **Number of Problems**: The tournament consists of multiple rounds with varying numbers of problems. Typically, the individual rounds have 10 problems, while the team rounds may have 10-15 problems.\n2. **Duration**: The competition lasts a full day, with each round typically lasting 50-60 minutes.\n3. **Annual Schedule**: HMMT is held twice a year: the November tournament (usually the first Saturday of November) and the February tournament (usually the second Saturday of February). The February tournament is generally more advanced.\n4. **Format**: The tournament includes several rounds:\n   - **Individual Round**: Participants solve problems individually in algebra, geometry, combinatorics, and calculus.\n   - **Team Round**: Teams of 6-8 students collaborate to solve a set of problems.\n   - **Guts Round**: A fast-paced team round where problems are handed out in sets, and teams must submit answers quickly to receive the next set.\n\n## Cutoffs\nCutoffs vary each year based on difficulty, but typically:\n- **Individual Round**: Top 10-20% of participants may receive awards.\n- **Team Round**: Top teams are recognized, often the top 5-10 teams.\n\n## Key Topics\nHMMT covers a wide range of advanced high school mathematics, including:\n- Algebra (inequalities, polynomials, functional equations)\n- Geometry (synthetic and coordinate geometry)\n- Combinatorics (counting, graph theory, probability)\n- Number Theory (divisibility, modular arithmetic)\n- Calculus (limits, derivatives, integrals, series)\n```",
+      "cn": "```markdown\n# 哈佛-麻省理工数学锦标赛 (HMMT)\n\n## 概述\n哈佛-麻省理工数学锦标赛（HMMT）是全球最负盛名的高中数学竞赛之一，由哈佛大学和麻省理工学院的学生每年联合举办。该竞赛吸引了来自世界各地的顶尖数学人才。\n\n## 考试结构\n1. **题目数量**：比赛包含多轮，每轮题目数量不一。个人轮通常有10道题，团队轮可能有10-15道题。\n2. **考试时长**：比赛持续一整天，每轮通常为50-60分钟。\n3. **每年考试时间**：HMMT每年举办两次：11月赛（通常在11月的第一个周六）和2月赛（通常在2月的第二个周六）。2月赛的难度通常更高。\n4. **考试形式**：比赛包含以下几轮：\n   - **个人轮**：参赛者单独解决代数、几何、组合数学和微积分等问题。\n   - **团队轮**：6-8名学生组成的团队协作解决一组问题。\n   - **Guts轮**：快节奏的团队轮，问题以小组形式分发，团队需快速提交答案以获取下一组问题。\n\n## 分数线\n每年的分数线根据难度有所不同，但通常：\n- **个人轮**：前10%-20%的参赛者可能获得奖项。\n- **团队轮**：排名前5-10的团队会被表彰。\n\n## 主要知识点\nHMMT涵盖广泛的高中高级数学内容，包括：\n- 代数（不等式、多项式、函数方程）\n- 几何（综合几何与坐标几何）\n- 组合数学（计数、图论、概率）\n- 数论（整除性、模运算）\n- 微积分（极限、导数、积分、级数）\n```"
+    },
+    "abbreviation": "HMMT"
+  },
+  {
+    "index": 15,
+    "country": "US",
+    "title": {
+      "en": "Princeton University Mathematics Competition (PUMaC)",
+      "cn": "普林斯顿大学数学竞赛"
+    },
+    "description": {
+      "en": "```markdown\n# Princeton University Mathematics Competition (PUMaC)\n\n## Overview\nPUMaC is a prestigious high school mathematics competition hosted by Princeton University. It attracts talented students from around the world to compete in challenging mathematical problems.\n\n## Exam Structure\n1. **Number of Problems**: The competition typically consists of 8-10 problems per round, covering various mathematical topics.\n2. **Duration**: Each round lasts about 1-2 hours, depending on the specific event.\n3. **Annual Schedule**: PUMaC is usually held in November each year.\n4. **Format**: The competition has multiple rounds, including individual and team events. The individual round is further divided into subject-based tests (e.g., Algebra, Combinatorics, Geometry, Number Theory).\n\n## Cutoff Scores\n- The cutoff scores vary yearly, but typically, top scorers in individual rounds and team events advance to the final rounds.\n\n## Key Topics\n- Algebra\n- Combinatorics\n- Geometry\n- Number Theory\n- Calculus (in some rounds)\n```",
+      "cn": "```markdown\n# 普林斯顿大学数学竞赛 (PUMaC)\n\n## 概述\nPUMaC是由普林斯顿大学举办的一项著名高中数学竞赛，吸引了来自全球的优秀学生参与挑战高难度数学问题。\n\n## 考试结构\n1. **题目数量**: 每轮比赛通常包含8-10道题目，涵盖多个数学领域。\n2. **考试时长**: 每轮比赛大约持续1-2小时，具体时间取决于比赛项目。\n3. **每年考试时间**: PUMaC通常在每年的11月举行。\n4. **考试形式**: 比赛分为多轮，包括个人赛和团队赛。个人赛进一步分为不同主题的测试（如代数、组合数学、几何、数论等）。\n\n## 往年分数线\n- 每年的分数线有所不同，但通常个人赛和团队赛中的高分选手会晋级到决赛轮。\n\n## 主要知识点\n- 代数\n- 组合数学\n- 几何\n- 数论\n- 微积分（部分轮次）\n```"
+    },
+    "abbreviation": "PUMaC"
+  },
+  {
+    "index": 16,
+    "country": "US",
+    "title": {
+      "en": "USA Mathematical Olympiad (USAMO)",
+      "cn": "美国数学奥林匹克"
+    },
+    "description": {
+      "en": "```markdown\n# USA Mathematical Olympiad (USAMO)\n\n## Overview\nThe USA Mathematical Olympiad (USAMO) is a prestigious high school mathematics competition in the United States. It serves as the final round of the American Mathematics Competitions (AMC) series and is used to select the U.S. team for the International Mathematical Olympiad (IMO).\n\n## Exam Structure\n1. **Number of Problems**: 6 problems (typically 3 per day).\n2. **Duration**: 9 hours total (split over two days, 4.5 hours each day).\n3. **Annual Timing**: Usually held in April.\n4. **Format**: A two-day exam with proof-based problems. Students must write detailed solutions.\n5. **Cutoff Scores**: The cutoff varies yearly, but typically, a score of around 14-16 out of 42 is required to qualify for the next stage (e.g., the Mathematical Olympiad Summer Program, MOSP).\n6. **Key Topics**:\n   - Algebra (inequalities, functional equations)\n   - Geometry (synthetic and coordinate)\n   - Number Theory (divisibility, Diophantine equations)\n   - Combinatorics (graph theory, counting principles)\n```",
+      "cn": "```markdown\n# 美国数学奥林匹克竞赛 (USAMO)\n\n## 概述\n美国数学奥林匹克竞赛（USAMO）是美国一项极具声望的高中数学竞赛。它是美国数学竞赛（AMC）系列的最后一轮，用于选拔参加国际数学奥林匹克（IMO）的美国代表队成员。\n\n## 考试结构\n1. **题目数量**：6道题（通常每天3道）。\n2. **考试时长**：总计9小时（分两天进行，每天4.5小时）。\n3. **每年考试时间**：通常在4月举行。\n4. **考试形式**：为期两天的考试，题目均为证明题，学生需提交详细的解答过程。\n5. **往年分数线**：每年的分数线有所不同，但通常需要获得42分中的14-16分才能晋级下一阶段（如数学奥林匹克夏令营MOSP）。\n6. **主要知识点**：\n   - 代数（不等式、函数方程）\n   - 几何（综合几何与解析几何）\n   - 数论（整除性、丢番图方程）\n   - 组合数学（图论、计数原理）\n```"
+    },
+    "abbreviation": "USAMO"
+  },
+  {
+    "index": 17,
+    "country": "US",
+    "title": {
+      "en": "USA Junior Mathematical Olympiad (JMO)",
+      "cn": "美国少年数学奥林匹克"
+    },
+    "description": {
+      "en": "```markdown\n# USA Junior Mathematical Olympiad (JMO)\n\nThe **USA Junior Mathematical Olympiad (JMO)** is a prestigious mathematics competition for high school students in the United States, specifically targeting those in 10th grade or below. It serves as a qualifier for the **USA Mathematical Olympiad (USAMO)** and is designed to identify and nurture young mathematical talent.\n\n## Key Details\n1. **Number of Problems**: The JMO consists of **6 problems**, all of which are proof-based and require detailed written solutions.\n2. **Duration**: The competition lasts **9 hours**, divided into two sessions of **4.5 hours each**, typically held on consecutive days.\n3. **Annual Timing**: The JMO is usually held in **April**, following the American Mathematics Competitions (AMC) 10/12 and the American Invitational Mathematics Examination (AIME).\n4. **Format**: The JMO is a **single-round** competition, but it is part of a larger selection process that includes the AMC 10/12 and AIME. Top scorers on the AMC 10/12 and AIME are invited to take the JMO.\n5. **Cutoff Scores**: The qualifying scores for the JMO vary each year but generally require a combined AMC 10/12 and AIME score in the top 200-300 students nationwide. For example, in recent years, the cutoff has ranged between **210-230 points** (AMC 10 + AIME).\n6. **Main Topics**: The problems cover advanced topics in algebra, geometry, combinatorics, and number theory. Emphasis is placed on creative problem-solving and rigorous proof-writing.\n\n## Additional Notes\n- The JMO is administered by the **Mathematical Association of America (MAA)**.\n- High scorers on the JMO may be invited to the **Mathematical Olympiad Summer Program (MOSP)**, which trains students for international competitions like the International Mathematical Olympiad (IMO).\n```",
+      "cn": "```markdown\n# 美国少年数学奥林匹克 (JMO)\n\n**美国少年数学奥林匹克 (USA Junior Mathematical Olympiad, JMO)** 是美国一项面向高中生的顶级数学竞赛，主要针对**10年级及以下**的学生。它是**美国数学奥林匹克 (USAMO)** 的选拔赛之一，旨在发掘和培养年轻的数学人才。\n\n## 关键信息\n1. **题目数量**: JMO 包含 **6道证明题**，所有题目均需要详细的书面解答。\n2. **考试时长**: 总时长为 **9小时**，分为两天进行，每天 **4.5小时**。\n3. **每年考试时间**: JMO 通常在 **4月**举行，紧随美国数学竞赛 (AMC 10/12) 和美国数学邀请赛 (AIME) 之后。\n4. **考试形式**: JMO 是**单轮竞赛**，但它是 AMC 10/12 和 AIME 综合选拔过程的一部分。在 AMC 10/12 和 AIME 中表现优异的学生会被邀请参加 JMO。\n5. **往年分数线**: JMO 的入围分数每年不同，但通常需要 AMC 10/12 和 AIME 的综合分数在全国前 200-300 名。例如，近年来的分数线大约在 **210-230分**（AMC 10 + AIME）之间。\n6. **主要知识点**: 题目涵盖代数、几何、组合数学和数论等高级主题，重点考察创造性解题能力和严谨的证明写作。\n\n## 其他说明\n- JMO 由**美国数学协会 (MAA)** 主办。\n- 在 JMO 中表现优异的学生可能会被邀请参加**数学奥林匹克夏令营 (MOSP)**，为国际数学奥林匹克 (IMO) 等国际赛事做准备。\n```"
+    },
+    "abbreviation": "USAJMO"
+  },
+  {
+    "index": 18,
+    "country": "CA",
+    "title": {
+      "en": "Gauss Mathematics Contest",
+      "cn": "高斯数学竞赛"
+    },
+    "description": {
+      "en": "```markdown\n# Gauss Mathematics Contest\n\n## Overview\nThe Gauss Mathematics Contest is a prestigious mathematics competition designed for students in grades 7 and 8 (and sometimes younger students who are advanced in mathematics). It is organized by the Centre for Education in Mathematics and Computing (CEMC) at the University of Waterloo, Canada. The contest aims to encourage students to develop problem-solving skills and a love for mathematics.\n\n## Exam Structure\n- **Number of Questions**: The contest typically consists of 25 multiple-choice questions.\n- **Duration**: The time allotted for the contest is 60 minutes.\n- **Annual Schedule**: The Gauss Contest is usually held in May each year.\n- **Format**: The contest is a single-round competition with no preliminary or follow-up rounds.\n\n## Scoring and Cutoffs\n- **Scoring**: Each question is worth a certain number of points, and there is no penalty for incorrect answers.\n- **Cutoff Scores**: While official cutoff scores are not always published, participants are often recognized with certificates of distinction for scoring above a certain threshold (e.g., top 25% of participants).\n\n## Key Topics\nThe Gauss Contest covers a wide range of mathematical topics, including but not limited to:\n- Arithmetic and number theory\n- Algebra and equations\n- Geometry and measurement\n- Data analysis and probability\n- Problem-solving and logical reasoning\n\n## Preparation Tips\nStudents are encouraged to practice past contest papers, which are available on the CEMC website, to familiarize themselves with the question styles and difficulty levels.\n```",
+      "cn": "```markdown\n# 高斯数学竞赛\n\n## 概述\n高斯数学竞赛（Gauss Mathematics Contest）是一项面向7年级和8年级学生（有时也包括数学能力较强的低年级学生）的著名数学竞赛。该竞赛由加拿大滑铁卢大学数学与计算机教育中心（CEMC）组织，旨在激发学生对数学的兴趣并培养他们的解题能力。\n\n## 考试结构\n- **题目数量**：竞赛通常包含25道选择题。\n- **考试时长**：考试时间为60分钟。\n- **年度安排**：高斯竞赛通常在每年的5月举行。\n- **考试形式**：竞赛为单轮制，没有预赛或后续轮次。\n\n## 评分与分数线\n- **评分规则**：每道题的分值固定，答错不扣分。\n- **分数线**：虽然官方通常不公布具体的分数线，但成绩排名前25%的参赛者通常会获得优秀证书。\n\n## 主要知识点\n高斯竞赛涵盖广泛的数学主题，包括但不限于：\n- 算术与数论\n- 代数与方程\n- 几何与测量\n- 数据分析与概率\n- 问题解决与逻辑推理\n\n## 备考建议\n学生可以通过练习CEMC官网上提供的历年真题，熟悉题型和难度，为竞赛做好充分准备。\n```"
+    },
+    "abbreviation": "Gauss"
+  },
+  {
+    "index": 19,
+    "country": "CA",
+    "title": {
+      "en": "Fryer Mathematics Contest",
+      "cn": "弗莱尔数学竞赛"
+    },
+    "description": {
+      "en": "```markdown\n# Fryer Mathematics Contest\n\n## Overview\nThe Fryer Mathematics Contest is an annual mathematics competition organized by the University of Waterloo's Centre for Education in Mathematics and Computing (CEMC). It is designed for students in Grade 9 or below, providing them with an opportunity to challenge their problem-solving skills in mathematics.\n\n## Contest Details\n1. **Number of Questions**: The contest consists of 4 questions.\n2. **Duration**: Participants are given 75 minutes to complete the contest.\n3. **Annual Timing**: The Fryer Contest is typically held in April each year.\n4. **Format**: The contest is a single-round, written examination. There are no preliminary or follow-up rounds.\n5. **Past Cutoffs**: The cutoff scores for awards (such as certificates or medals) vary each year but generally range between 30-40 out of a possible 60 points.\n6. **Key Topics**: The contest covers a range of topics including algebra, geometry, number theory, and combinatorics. Problems often require creative thinking and application of fundamental mathematical concepts.\n\n## Preparation Tips\n- Practice past contest papers available on the CEMC website.\n- Focus on understanding core mathematical principles rather than rote memorization.\n- Develop problem-solving strategies for tackling non-routine questions.\n```",
+      "cn": "```markdown\n# Fryer数学竞赛\n\n## 概述\nFryer数学竞赛是由加拿大滑铁卢大学数学与计算教育中心（CEMC）每年举办的数学竞赛，主要面向9年级及以下的学生，旨在挑战他们的数学问题解决能力。\n\n## 竞赛详情\n1. **题目数量**: 竞赛共有4道题目。\n2. **考试时长**: 参赛者有75分钟的时间完成考试。\n3. **每年考试时间**: Fryer竞赛通常在每年的4月举行。\n4. **考试形式**: 竞赛为单轮笔试，没有预赛或后续轮次。\n5. **往年分数线**: 奖项（如证书或奖牌）的分数线每年有所不同，但通常在总分60分中，30-40分之间。\n6. **主要知识点**: 竞赛涵盖代数、几何、数论和组合数学等多个领域。题目通常需要创造性思维和基础数学概念的应用。\n\n## 备考建议\n- 练习CEMC官网上提供的历年真题。\n- 注重理解核心数学原理，而非死记硬背。\n- 培养解决非常规问题的策略。\n```"
+    },
+    "abbreviation": "Fryer"
+  },
+  {
+    "index": 20,
+    "country": "US",
+    "title": {
+      "en": "MathCounts School Competition",
+      "cn": "MathCounts校级竞赛"
+    },
+    "description": {
+      "en": "```markdown\n# MathCounts School Competition\n\n## Overview\nMathCounts is a prestigious middle school mathematics competition in the United States, designed to engage students in problem-solving and critical thinking. The School Competition is the first level of the MathCounts series, which progresses through Chapter, State, and National levels.\n\n## Exam Structure\n1. **Number of Problems**: The School Competition typically consists of 30 problems divided into three rounds:\n   - **Sprint Round**: 30 problems, 40 minutes (no calculator allowed).\n   - **Target Round**: 8 problems (4 pairs), 24 minutes (calculator allowed).\n   - **Team Round**: 10 problems, 20 minutes (calculator allowed, for teams of 4 students).\n\n2. **Duration**: The total duration varies by school but generally takes around 2 hours, including breaks.\n\n3. **Annual Schedule**: The School Competition is usually held in January or February, with exact dates determined by individual schools.\n\n4. **Format**: The competition is a single-round event at the school level, with top performers advancing to the Chapter Competition.\n\n5. **Cutoff Scores**: Cutoff scores vary by school and region, but typically, students scoring in the top 10-20% advance to the next level.\n\n6. **Key Topics**: The competition covers a broad range of middle school math topics, including:\n   - Algebra\n   - Geometry\n   - Number Theory\n   - Probability and Statistics\n   - Problem-Solving Strategies\n```",
+      "cn": "```markdown\n# MathCounts 学校竞赛\n\n## 概述\nMathCounts 是美国一项著名的初中数学竞赛，旨在培养学生的解决问题能力和批判性思维。学校竞赛是 MathCounts 系列的第一级，后续还包括地区、州和国家级别的比赛。\n\n## 考试结构\n1. **题目数量**：学校竞赛通常包括 30 道题目，分为三轮：\n   - **冲刺轮（Sprint Round）**：30 道题，40 分钟（不允许使用计算器）。\n   - **目标轮（Target Round）**：8 道题（4 对题目），24 分钟（允许使用计算器）。\n   - **团队轮（Team Round）**：10 道题，20 分钟（允许使用计算器，4 人团队合作）。\n\n2. **考试时长**：总时长因学校而异，通常约为 2 小时，包括休息时间。\n\n3. **每年考试时间**：学校竞赛通常在 1 月或 2 月举行，具体日期由各学校决定。\n\n4. **考试形式**：学校竞赛为单轮比赛，表现优异的学生将晋级到地区竞赛。\n\n5. **往年分数线**：分数线因学校和地区而异，但通常排名前 10%-20% 的学生可以晋级下一轮。\n\n6. **主要知识点**：竞赛涵盖广泛的初中数学知识点，包括：\n   - 代数\n   - 几何\n   - 数论\n   - 概率与统计\n   - 问题解决策略\n```"
+    },
+    "abbreviation": "MathCounts-School"
+  },
+  {
+    "index": 21,
+    "country": "US",
+    "title": {
+      "en": "MathCounts Chapter Competition",
+      "cn": "MathCounts地区赛"
+    },
+    "description": {
+      "en": "```markdown\n# MathCounts Chapter Competition\n\n## Overview\nThe MathCounts Chapter Competition is one of the preliminary rounds in the MathCounts competition series, which is designed to engage middle school students in mathematics. It serves as a stepping stone to the State and National competitions.\n\n## Exam Structure\n1. **Number of Problems**: The competition consists of four rounds:\n   - **Sprint Round**: 30 problems (individual, no calculators allowed)\n   - **Target Round**: 8 problems (individual, calculators allowed)\n   - **Team Round**: 10 problems (team-based, calculators allowed)\n   - **Countdown Round**: Top-scoring individuals compete head-to-head (oral, no calculators)\n\n2. **Duration**:\n   - Sprint Round: 40 minutes\n   - Target Round: 24 minutes (6 minutes per pair of problems)\n   - Team Round: 20 minutes\n   - Countdown Round: Varies based on participants\n\n3. **Annual Schedule**:\n   - Typically held in February or March, depending on the chapter.\n\n4. **Format**:\n   - The Chapter Competition is the second level (after School Competitions) and precedes State and National Competitions.\n\n5. **Cutoff Scores**:\n   - Varies by chapter, but generally, the top 2-4 individuals and top team advance to the State Competition.\n\n6. **Key Topics**:\n   - Algebra\n   - Geometry\n   - Number Theory\n   - Probability and Statistics\n   - Problem-Solving Strategies\n```",
+      "cn": "```markdown\n# MathCounts 章节赛\n\n## 概述\nMathCounts 章节赛是 MathCounts 竞赛系列的初赛之一，旨在激发初中生对数学的兴趣。它是晋级州赛和全国赛的重要环节。\n\n## 考试结构\n1. **题目数量**：比赛分为四轮：\n   - **冲刺轮**：30 道题（个人赛，不允许使用计算器）\n   - **目标轮**：8 道题（个人赛，允许使用计算器）\n   - **团队轮**：10 道题（团队赛，允许使用计算器）\n   - **倒计时轮**：高分选手一对一比拼（口答，不允许使用计算器）\n\n2. **考试时长**：\n   - 冲刺轮：40 分钟\n   - 目标轮：24 分钟（每两题 6 分钟）\n   - 团队轮：20 分钟\n   - 倒计时轮：时间根据参赛者而定\n\n3. **每年考试时间**：\n   - 通常在 2 月或 3 月举行，具体时间因章节而异。\n\n4. **考试形式**：\n   - 章节赛是第二级别（在校赛之后），之后是州赛和全国赛。\n\n5. **往年分数线**：\n   - 各章节分数线不同，但通常前 2-4 名个人和排名第一的团队晋级州赛。\n\n6. **主要知识点**：\n   - 代数\n   - 几何\n   - 数论\n   - 概率与统计\n   - 解题策略\n```"
+    },
+    "abbreviation": "MathCounts-Chapter"
+  },
+  {
+    "index": 22,
+    "country": "US",
+    "title": {
+      "en": "MathCounts State Competition",
+      "cn": "MathCounts州级竞赛"
+    },
+    "description": {
+      "en": "```markdown\n# MathCounts State Competition\n\n## Overview\nThe MathCounts State Competition is a prestigious middle school mathematics competition in the United States. It serves as the qualifying round for the national MathCounts competition, where top students from each state compete. The competition is designed to challenge students' problem-solving skills and mathematical knowledge.\n\n## Exam Structure\n1. **Number of Problems**: The competition consists of multiple rounds with varying numbers of problems:\n   - **Sprint Round**: 30 problems (individual, no calculators allowed).\n   - **Target Round**: 8 problems (individual, calculators allowed).\n   - **Team Round**: 10 problems (team-based, calculators allowed).\n   - **Countdown Round**: Top-scoring individuals compete head-to-head in a fast-paced oral round (optional at the state level).\n\n2. **Duration**:\n   - **Sprint Round**: 40 minutes.\n   - **Target Round**: Approximately 24 minutes (6 minutes per pair of problems).\n   - **Team Round**: 20 minutes.\n   - **Countdown Round**: Varies depending on the number of participants.\n\n3. **Annual Timing**: The State Competition is typically held in March, following the Chapter (local) competitions in February.\n\n4. **Format**: The competition is divided into multiple rounds, as described above. Students compete both individually and as part of a team.\n\n5. **Cutoff Scores**: The cutoff scores for advancing to the National Competition vary by state but generally require a high score in the individual rounds (Sprint and Target). For example, in some states, a combined score of 40+ (out of 46) in the Sprint and Target rounds may be necessary to qualify.\n\n6. **Key Topics**: The competition covers a wide range of middle school math topics, including but not limited to:\n   - Algebra\n   - Geometry\n   - Number Theory\n   - Probability and Statistics\n   - Combinatorics\n   - Problem-Solving Strategies\n```",
+      "cn": "```markdown\n# MathCounts州级竞赛\n\n## 概述\nMathCounts州级竞赛是美国一项著名的初中数学竞赛，也是晋级全国MathCounts竞赛的选拔赛。各州的顶尖学生将在此角逐，展示他们的问题解决能力和数学知识。\n\n## 考试结构\n1. **题目数量**：竞赛包含多轮，每轮题目数量不同：\n   - **冲刺轮（Sprint Round）**：30道题（个人赛，不允许使用计算器）。\n   - **目标轮（Target Round）**：8道题（个人赛，允许使用计算器）。\n   - **团队轮（Team Round）**：10道题（团队赛，允许使用计算器）。\n   - **倒计时轮（Countdown Round）**：高分选手进行一对一快速口答比赛（州级竞赛中可能为可选环节）。\n\n2. **考试时长**：\n   - **冲刺轮**：40分钟。\n   - **目标轮**：约24分钟（每2道题6分钟）。\n   - **团队轮**：20分钟。\n   - **倒计时轮**：时长根据参赛人数而定。\n\n3. **每年考试时间**：州级竞赛通常在3月举行，紧随2月的地区级（Chapter）竞赛之后。\n\n4. **考试形式**：竞赛分为多轮，如上所述。学生既参加个人赛，也参与团队赛。\n\n5. **分数线**：晋级全国竞赛的分数线因州而异，但通常需要在个人赛（冲刺轮和目标轮）中取得高分。例如，在某些州，冲刺轮和目标轮总分需达到40分以上（满分46分）才能晋级。\n\n6. **主要知识点**：竞赛涵盖广泛的初中数学内容，包括但不限于：\n   - 代数\n   - 几何\n   - 数论\n   - 概率与统计\n   - 组合数学\n   - 问题解决策略\n```"
+    },
+    "abbreviation": "MathCounts-State"
+  },
+  {
+    "index": 23,
+    "country": "US",
+    "title": {
+      "en": "MathCounts National Competition",
+      "cn": "MathCounts全国总决赛"
+    },
+    "description": {
+      "en": "```markdown\n# MathCounts National Competition\n\n## Overview\nMathCounts is a prestigious middle school mathematics competition in the United States, designed to foster excellence in problem-solving and mathematical reasoning. The National Competition is the culminating event of the MathCounts program, bringing together top students from across the country.\n\n## Exam Structure\n1. **Number of Problems**: The competition consists of multiple rounds with varying numbers of problems:\n   - **Sprint Round**: 30 problems (individual, no calculators)\n   - **Target Round**: 8 problems (individual, calculators allowed)\n   - **Team Round**: 10 problems (team-based, calculators allowed)\n   - **Countdown Round**: Head-to-head oral competition for top individuals (top 12 students)\n\n2. **Duration**:\n   - **Sprint Round**: 40 minutes\n   - **Target Round**: 6 minutes per pair of problems (24 minutes total)\n   - **Team Round**: 20 minutes\n   - **Countdown Round**: 45 seconds per problem (varies based on round progression)\n\n3. **Annual Timing**: The National Competition is typically held in May each year, following state-level competitions in February and March.\n\n4. **Format**:\n   - The competition progresses through school, chapter, state, and national levels.\n   - At the national level, students compete individually and in teams of 4.\n\n5. **Historical Cutoffs**:\n   - **Sprint Round**: Top scores often range between 40-46 out of 46 possible points.\n   - **Target Round**: High scorers typically achieve 32-36 out of 36 points.\n   - **Team Round**: Winning teams usually score 44-48 out of 48 points.\n\n6. **Key Topics**:\n   - Algebra\n   - Geometry\n   - Number Theory\n   - Probability and Statistics\n   - Combinatorics\n   - Problem-Solving Strategies\n```",
+      "cn": "```markdown\n# MathCounts 全美数学竞赛\n\n## 概述\nMathCounts 是美国一项著名的初中数学竞赛，旨在培养学生在问题解决和数学推理方面的卓越能力。全国竞赛是该项目的巅峰赛事，汇聚了来自全国各地的顶尖学生。\n\n## 考试结构\n1. **题目数量**：竞赛包含多轮，题目数量不一：\n   - **冲刺轮（Sprint Round）**：30道题（个人赛，禁用计算器）\n   - **目标轮（Target Round）**：8道题（个人赛，允许使用计算器）\n   - **团队轮（Team Round）**：10道题（团队赛，允许使用计算器）\n   - **倒计时轮（Countdown Round）**：前12名学生进行一对一口头竞赛\n\n2. **考试时长**：\n   - **冲刺轮**：40分钟\n   - **目标轮**：每对题6分钟（共24分钟）\n   - **团队轮**：20分钟\n   - **倒计时轮**：每题45秒（根据轮次进展有所变化）\n\n3. **每年考试时间**：全国竞赛通常在每年5月举行，州级竞赛则在2月和3月进行。\n\n4. **考试形式**：\n   - 竞赛分为学校、地区、州和全国四个级别。\n   - 在全国级别，学生以个人和4人团队形式参赛。\n\n5. **往年分数线**：\n   - **冲刺轮**：高分通常在40-46分之间（满分46分）。\n   - **目标轮**：高分通常在32-36分之间（满分36分）。\n   - **团队轮**：获胜团队通常在44-48分之间（满分48分）。\n\n6. **主要知识点**：\n   - 代数\n   - 几何\n   - 数论\n   - 概率与统计\n   - 组合数学\n   - 问题解决策略\n```"
+    },
+    "abbreviation": "MathCounts-National"
+  },
+  {
+    "index": 24,
+    "country": "GB",
+    "abbreviation": "JMC",
+    "title": {
+      "en": "Junior Mathematical Challenge",
+      "cn": "初级数学挑战赛"
+    },
+    "description": {
+      "en": "```markdown\n# Junior Mathematical Challenge (JMC)\n\n## Overview\nThe Junior Mathematical Challenge (JMC) is a prestigious mathematics competition organized by the United Kingdom Mathematics Trust (UKMT). It is designed for students in the UK and internationally, typically targeting those in Year 8 or below (ages 11-13). The JMC aims to encourage mathematical reasoning, precision of thought, and fluency in using basic mathematical techniques to solve interesting problems.\n\n## Exam Structure\n1. **Number of Questions**: The JMC consists of 25 multiple-choice questions.\n2. **Duration**: The time allotted for the exam is 60 minutes.\n3. **Annual Schedule**: The competition is usually held in late April or early May each year.\n4. **Format**: The JMC is a single-round competition. Students who perform exceptionally well may be invited to participate in follow-on rounds like the Junior Mathematical Olympiad (JMO) or the Kangaroo rounds.\n\n## Scoring and Cutoffs\n- Each question is worth 1 to 5 points, depending on difficulty (questions 1-15 are 1 point each, 16-20 are 2 points, 21-25 are 3 points).\n- **Bronze Certificate**: Typically awarded to the top 40-50% of participants.\n- **Silver Certificate**: Awarded to the top 20-25%.\n- **Gold Certificate**: Awarded to the top 6-8%.\n- **Qualification for JMO**: Usually requires a score in the top 1,200 participants.\n\n## Key Topics\nThe JMC covers a broad range of mathematical topics, including but not limited to:\n- Number theory (e.g., divisibility, primes)\n- Algebra (e.g., equations, sequences)\n- Geometry (e.g., angles, areas)\n- Combinatorics (e.g., counting, permutations)\n- Logical reasoning and problem-solving\n\nThe problems are designed to be accessible yet challenging, requiring creative thinking rather than rote memorization.\n```",
+      "cn": "```markdown\n# 初级数学挑战赛 (Junior Mathematical Challenge, JMC)\n\n## 概述\n初级数学挑战赛（JMC）是由英国数学信托（UKMT）组织的一项著名数学竞赛，面向英国及国际学生，主要针对8年级及以下的学生（年龄11-13岁）。JMC旨在鼓励学生进行数学推理、精确思考，并熟练运用基础数学技巧解决有趣的问题。\n\n## 考试结构\n1. **题目数量**：JMC包含25道选择题。\n2. **考试时长**：考试时间为60分钟。\n3. **年度时间**：竞赛通常在每年4月下旬或5月初举行。\n4. **形式**：JMC为单轮竞赛。表现优异的学生可能会被邀请参加后续轮次，如初级数学奥林匹克（JMO）或袋鼠竞赛（Kangaroo）。\n\n## 分数与分数线\n- 每道题的分值为1至5分，根据难度递增（第1-15题每题1分，16-20题每题2分，21-25题每题3分）。\n- **铜奖证书**：通常授予前40-50%的参赛者。\n- **银奖证书**：授予前20-25%的参赛者。\n- **金奖证书**：授予前6-8%的参赛者。\n- **晋级JMO**：通常需要进入前1,200名。\n\n## 主要知识点\nJMC涵盖广泛的数学主题，包括但不限于：\n- 数论（如整除性、质数）\n- 代数（如方程、数列）\n- 几何（如角度、面积）\n- 组合数学（如计数、排列）\n- 逻辑推理与问题解决\n\n题目设计既易于理解又富有挑战性，注重创造性思维而非死记硬背。\n```"
+    }
+  },
+  {
+    "index": 25,
+    "country": "GB",
+    "abbreviation": "IMC",
+    "title": {
+      "en": "Intermediate Mathematical Challenge",
+      "cn": "中级数学挑战赛"
+    },
+    "description": {
+      "en": "```markdown\n# Intermediate Mathematical Challenge (IMC)\n\n## Overview\nThe Intermediate Mathematical Challenge (IMC) is a prestigious mathematics competition organized by the United Kingdom Mathematics Trust (UKMT). It is designed for students in Year 11 or below in England and Wales, or equivalent grades in other countries. The IMC aims to encourage mathematical reasoning, precision of thought, and fluency in using basic mathematical techniques to solve interesting problems.\n\n## Exam Structure\n1. **Number of Questions**: 25 multiple-choice questions.\n2. **Duration**: 60 minutes.\n3. **Annual Timing**: Typically held in late January or early February each year.\n4. **Format**: Single-round competition. The top-scoring participants are invited to participate in follow-on rounds like the Intermediate Mathematical Olympiad (IMOK) or the Kangaroo rounds.\n\n## Scoring and Cutoffs\n- **Scoring**: Each question is worth 1-5 points, depending on difficulty. Incorrect answers deduct points (1 mark for questions 1-15, 2 marks for questions 16-25).\n- **Cutoffs**: The thresholds for awards vary yearly. For example:\n  - Gold Certificate: Top 6-7% of participants (~50-60 points).\n  - Silver Certificate: Next 13-14% (~40-50 points).\n  - Bronze Certificate: Next 21-22% (~30-40 points).\n\n## Key Topics\nThe IMC covers a broad range of topics, including:\n- Number theory (divisibility, primes).\n- Algebra (equations, sequences).\n- Geometry (angles, areas, Pythagoras' theorem).\n- Combinatorics (counting, permutations).\n- Logical reasoning and problem-solving.\n```",
+      "cn": "```markdown\n# 中级数学挑战赛 (IMC)\n\n## 概述\n中级数学挑战赛（Intermediate Mathematical Challenge，简称IMC）是由英国数学信托基金（UKMT）主办的一项知名数学竞赛。该竞赛面向英格兰和威尔士的11年级及以下学生，或其他国家的同等年级学生。IMC旨在鼓励学生进行数学推理、精确思考，并熟练运用基础数学技巧解决有趣的问题。\n\n## 考试结构\n1. **题目数量**：25道选择题。\n2. **考试时长**：60分钟。\n3. **每年考试时间**：通常在1月下旬或2月上旬举行。\n4. **考试形式**：单轮竞赛。高分参与者将受邀参加后续轮次，如中级数学奥林匹克（IMOK）或袋鼠竞赛（Kangaroo）。\n\n## 分数线与奖项\n- **评分规则**：每题分值1-5分（根据难度）。答错扣分（第1-15题扣1分，第16-25题扣2分）。\n- **分数线**（每年浮动示例）：\n  - 金奖证书：前6-7%的参赛者（约50-60分）。\n  - 银奖证书：接下来的13-14%（约40-50分）。\n  - 铜奖证书：再接下来的21-22%（约30-40分）。\n\n## 主要知识点\nIMC涵盖以下核心内容：\n- 数论（整除性、质数）。\n- 代数（方程、数列）。\n- 几何（角度、面积、勾股定理）。\n- 组合数学（计数、排列）。\n- 逻辑推理与问题解决能力。\n```"
+    }
+  },
+  {
+    "index": 26,
+    "country": "GB",
+    "abbreviation": "SMC",
+    "title": {
+      "en": "Senior Mathematical Challenge",
+      "cn": "高级数学挑战赛"
+    },
+    "description": {
+      "en": "```markdown\n# Senior Mathematical Challenge (SMC)\n\n## Overview\nThe Senior Mathematical Challenge (SMC) is a prestigious mathematics competition organized by the United Kingdom Mathematics Trust (UKMT). It is designed for students aged 16-19 in the UK and aims to promote problem-solving skills and mathematical thinking.\n\n## Exam Structure\n1. **Number of Questions**: The SMC consists of 25 multiple-choice questions.\n2. **Duration**: The competition lasts 90 minutes.\n3. **Annual Schedule**: The SMC is typically held in November each year.\n4. **Format**: It is a single-round competition. High scorers may qualify for further rounds like the British Mathematical Olympiad (BMO).\n\n## Scoring and Cutoffs\n- Each question is worth 4 marks for a correct answer, 0 marks for no answer, and a deduction of 1 mark for an incorrect answer (to discourage guessing).\n- **Cutoffs**: The top 60% of participants receive certificates (Gold, Silver, or Bronze). The exact cutoff varies yearly but generally:\n  - Gold: Top 6-8%\n  - Silver: Next 14-16%\n  - Bronze: Next 20-25%\n  - The highest scorers (usually around 1,000 students) qualify for the BMO Round 1.\n\n## Key Topics\nThe SMC covers a broad range of mathematical topics, including:\n- Algebra (equations, inequalities, sequences)\n- Geometry (properties of shapes, angles, areas)\n- Number Theory (divisibility, primes, modular arithmetic)\n- Combinatorics (counting, probability, permutations)\n- Logic and Problem-Solving (creative thinking, pattern recognition)\n\n## Preparation Tips\n- Practice past papers to familiarize yourself with the question style.\n- Focus on time management, as the 90-minute limit can be challenging.\n- Strengthen core topics like algebra and geometry, which frequently appear.\n```",
+      "cn": "```markdown\n# 高级数学挑战赛 (SMC)\n\n## 概述\n高级数学挑战赛（Senior Mathematical Challenge，简称SMC）是由英国数学信托基金（UKMT）组织的一项面向16-19岁学生的数学竞赛。其目的是培养学生的解决问题能力和数学思维。\n\n## 考试结构\n1. **题目数量**：SMC包含25道选择题。\n2. **考试时长**：竞赛时长为90分钟。\n3. **每年考试时间**：通常在每年的11月举行。\n4. **考试形式**：单轮竞赛。高分选手可能晋级后续轮次（如英国数学奥林匹克BMO）。\n\n## 分数线与奖项\n- 每题答对得4分，不答得0分，答错扣1分（防止猜题）。\n- **分数线**：前60%的参赛者获得证书（金、银、铜奖），具体比例每年略有变化：\n  - 金奖：前6-8%\n  - 银奖：接下来的14-16%\n  - 铜奖：接下来的20-25%\n  - 最高分选手（约1000人）可晋级BMO第一轮。\n\n## 主要知识点\nSMC涵盖广泛的数学主题，包括：\n- 代数（方程、不等式、数列）\n- 几何（图形性质、角度、面积）\n- 数论（整除性、素数、模运算）\n- 组合数学（计数、概率、排列）\n- 逻辑与问题解决（创造性思维、模式识别）\n\n## 备考建议\n- 通过历年真题熟悉题型。\n- 注重时间管理，90分钟内完成25题有一定难度。\n- 强化代数和几何等高频考点。\n```"
+    }
+  }
+]
