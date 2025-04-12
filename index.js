@@ -212,6 +212,10 @@ app.use('/', authenticate, knowledgeRoutes);
 const problemsRoutes = require('./routes/problemsRoutes');
 app.use('/', authenticate, problemsRoutes);
 
+// Import and use competition routes (no authentication)
+const competitionRoutes = require('./routes/competitionRoutes');
+app.use('/', competitionRoutes);
+
 // Payment endpoints
 app.post('/api/payment/create-intent', authenticate, async (req, res) => {
   try {
