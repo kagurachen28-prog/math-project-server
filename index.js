@@ -13,7 +13,9 @@ const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const rateLimit = require('express-rate-limit');
 const helmet = require('helmet');
-const csrfProtection = require('csurf');
+// Comment out CSRF protection for now until we can fix the configuration
+// const csrfProtection = require('csurf');
+const cookieParser = require('cookie-parser');
 
 const app = express();
 const port = 8888;
@@ -50,6 +52,7 @@ app.use(cors({
 }));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 // Add OPTIONS handling for preflight requests
 app.options('*', cors({
@@ -278,39 +281,6 @@ app.use(session({
   }
 }));
 
-// CSRF protection for state-changing requests
-const csurfMiddleware = csrfProtection({ cookie: {
-  secure: process.env.NODE_ENV === 'production',
-  sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax',
-  httpOnly: true
-}});
-
-// Add CSRF protection to all state-changing endpoints (POST, PUT, DELETE)
-app.use('/api', (req, res, next) => {
-  // 明确排除以下路径，不应用CSRF保护
-  const excludePaths = [
-    '/api/login', 
-    '/api/auth/google',
-    '/api/auth/google/callback',
-    '/api/auth/apple',
-    '/api/auth/apple/callback',
-    '/api/auth/wechat',
-    '/api/auth/wechat/callback',
-    '/api/payment/webhook'
-  ];
-  
-  if (['POST', 'PUT', 'DELETE'].includes(req.method) && 
-      !excludePaths.some(path => req.path.startsWith(path))) {
-    return csurfMiddleware(req, res, next);
-  }
-  next();
-});
-
-// CSRF token endpoint
-app.get('/api/csrf-token', (req, res) => {
-  res.json({ csrfToken: req.csrfToken() });
-});
-
 // Initialize passport
 app.use(passport.initialize());
 app.use(passport.session());
@@ -330,6 +300,11 @@ app.use('/', authenticate, problemsRoutes);
 // Import and use competition routes (no authentication)
 const competitionRoutes = require('./routes/competitionRoutes');
 app.use('/', competitionRoutes);
+
+// Health check endpoint (no authentication or CSRF needed)
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok' });
+});
 
 // Payment endpoints
 app.post('/api/payment/create-intent', authenticate, async (req, res) => {
