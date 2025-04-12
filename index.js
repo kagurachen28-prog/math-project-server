@@ -11,13 +11,52 @@ const auth = require('basic-auth');
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+const rateLimit = require('express-rate-limit');
+const helmet = require('helmet');
+const csrfProtection = require('csurf');
 
 const app = express();
 const port = 8888;
 
+// Security middleware
+app.use(helmet());
+
+// Rate limiting
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // limit each IP to 100 requests per windowMs
+  message: { error: 'Too many requests, please try again later.' }
+});
+
+// Apply rate limiting to all API routes
+app.use('/api/', apiLimiter);
+
+// Authentication rate limiter (more strict)
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10, // only 10 login attempts per 15 minutes
+  message: { error: 'Too many login attempts, please try again later.' }
+});
+
+// Apply authentication rate limiter
+app.use('/api/login', authLimiter);
+app.use('/api/auth/', authLimiter);
+
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : '*',
+  credentials: true,
+  exposedHeaders: ['Authorization']
+}));
 app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+
+// Add OPTIONS handling for preflight requests
+app.options('*', cors({
+  origin: process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : '*',
+  credentials: true,
+  exposedHeaders: ['Authorization']
+}));
 
 // Authentication middleware
 const authenticate = (req, res, next) => {
@@ -37,24 +76,22 @@ const authenticate = (req, res, next) => {
   
   if (token) {
     try {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'default-secret');
+      // Ensure JWT_SECRET is set, never use default
+      if (!process.env.JWT_SECRET) {
+        console.error('JWT_SECRET environment variable not set!');
+        return res.status(500).json({ error: 'Server authentication configuration error' });
+      }
+      
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
       req.user = decoded; // Attach decoded user to request
       return next();
     } catch (err) {
-      return res.status(403).json({ error: 'Invalid token' });
+      return res.status(403).json({ error: 'Invalid or expired token' });
     }
   }
   
-  // Fall back to Basic Auth
-  const credentials = auth(req);
-  console.log(credentials);
-  if (!credentials ||
-      credentials.username !== 'admin' ||
-      credentials.pass !== 'password') {
-    res.set('WWW-Authenticate', 'Basic realm="example"');
-    return res.status(401).send('Authentication required');
-  }
-  next();
+  // No valid authentication
+  return res.status(401).json({ error: 'Authentication required' });
 };
 
 // Create images directory if it doesn't exist
@@ -68,6 +105,7 @@ app.use('/images', express.static(imagesDir, {
   fallthrough: false,
   setHeaders: (res, path) => {
     res.set('Cache-Control', 'public, max-age=86400');
+    res.set('X-Content-Type-Options', 'nosniff');
   }
 }));
 
@@ -75,12 +113,17 @@ app.use('/images', express.static(imagesDir, {
 app.get('/api/images/*', authenticate, (req, res) => {
   const relativePath = req.params[0];
   
+  // Strict path validation
+  if (!relativePath || relativePath.includes('..') || relativePath.includes('\0')) {
+    return res.status(403).json({ error: 'Invalid path' });
+  }
+  
   // Normalize and validate the path
   const normalizedPath = path.normalize(relativePath).replace(/^(\.\.(\/|\\|$))+/, '');
   const fullPath = path.join(imagesDir, normalizedPath);
   
-  // Verify the path is within the images directory
-  if (!fullPath.startsWith(imagesDir + path.sep)) {
+  // Verify the path is within the images directory (add path.resolve for absolute path comparison)
+  if (!path.resolve(fullPath).startsWith(path.resolve(imagesDir))) {
     return res.status(403).json({ error: 'Invalid image path' });
   }
 
@@ -101,11 +144,23 @@ app.get('/api/images/*', authenticate, (req, res) => {
       '.svg': 'image/svg+xml'
     };
     
-    const contentType = mimeTypes[ext] || 'application/octet-stream';
+    // Only allow specific image extensions
+    if (!mimeTypes[ext]) {
+      return res.status(403).json({ error: 'Invalid file type' });
+    }
+    
+    const contentType = mimeTypes[ext];
     res.set('Content-Type', contentType);
+    res.set('X-Content-Type-Options', 'nosniff');
     
     // Stream the image file
     const stream = fs.createReadStream(fullPath);
+    stream.on('error', (err) => {
+      console.error('Error streaming file:', err);
+      if (!res.headersSent) {
+        res.status(500).json({ error: 'Error streaming file' });
+      }
+    });
     stream.pipe(res);
   });
 });
@@ -142,6 +197,7 @@ function initializeDatabase() {
     provider_id TEXT NOT NULL,
     email TEXT NOT NULL,
     name TEXT,
+    password TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE(provider, provider_id)
   )`, (err) => {
@@ -149,6 +205,24 @@ function initializeDatabase() {
       console.error('Error creating users table', err.message);
     } else {
       console.log('Users table ready');
+      
+      // 检查password列是否存在，如果不存在则添加
+      db.get("PRAGMA table_info(users)", (err, rows) => {
+        if (err) {
+          console.error('Error checking users table schema:', err);
+          return;
+        }
+        
+        if (rows && Array.isArray(rows) && !rows.some(row => row.name === 'password')) {
+          db.run('ALTER TABLE users ADD COLUMN password TEXT', (err) => {
+            if (err) {
+              console.error('Error adding password column to users table:', err);
+            } else {
+              console.log('Password column added to users table.');
+            }
+          });
+        }
+      });
     }
   });
 
@@ -190,11 +264,52 @@ function initializeDatabase() {
 
 // Configure session
 app.use(session({
-  secret: process.env.SESSION_SECRET,
+  secret: process.env.SESSION_SECRET || (function() {
+    console.error('WARNING: SESSION_SECRET environment variable not set!');
+    return require('crypto').randomBytes(64).toString('hex'); // Generate random for dev only
+  })(),
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: false } // Set to true in production with HTTPS
+  cookie: {
+    secure: process.env.NODE_ENV === 'production', // Only use secure cookies in production
+    httpOnly: true, // Prevents client-side JS from reading the cookie
+    sameSite: 'strict', // CSRF protection
+    maxAge: 24 * 60 * 60 * 1000 // 24 hours
+  }
 }));
+
+// CSRF protection for state-changing requests
+const csurfMiddleware = csrfProtection({ cookie: {
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax',
+  httpOnly: true
+}});
+
+// Add CSRF protection to all state-changing endpoints (POST, PUT, DELETE)
+app.use('/api', (req, res, next) => {
+  // 明确排除以下路径，不应用CSRF保护
+  const excludePaths = [
+    '/api/login', 
+    '/api/auth/google',
+    '/api/auth/google/callback',
+    '/api/auth/apple',
+    '/api/auth/apple/callback',
+    '/api/auth/wechat',
+    '/api/auth/wechat/callback',
+    '/api/payment/webhook'
+  ];
+  
+  if (['POST', 'PUT', 'DELETE'].includes(req.method) && 
+      !excludePaths.some(path => req.path.startsWith(path))) {
+    return csurfMiddleware(req, res, next);
+  }
+  next();
+});
+
+// CSRF token endpoint
+app.get('/api/csrf-token', (req, res) => {
+  res.json({ csrfToken: req.csrfToken() });
+});
 
 // Initialize passport
 app.use(passport.initialize());
@@ -282,7 +397,8 @@ app.post('/api/exam/submit', authenticate, (req, res) => {
   // Validate input types and format
   if (!Array.isArray(questions) || !Array.isArray(answers) ||
       questions.length !== answers.length || questions.length === 0 ||
-      questions.some(q => !Number.isInteger(q))) {
+      questions.some(q => !Number.isInteger(q)) ||
+      questions.length > 100) { // Limit max number of questions
     return res.status(400).json({ error: 'Invalid submission data format' });
   }
 
@@ -299,42 +415,8 @@ app.post('/api/exam/submit', authenticate, (req, res) => {
       (err, rows) => {
         if (err) {
           db.run('ROLLBACK');
-          return res.status(500).json({ error: err.message });
-        }
-
-        // Calculate score logic here
-        
-        db.run('COMMIT');
-      }
-    );
-  });
-});
-
-// Exam submission endpoint
-app.post('/api/exam/submit', authenticate, (req, res) => {
-  const { questions, answers } = req.body;
-  
-  // Validate input types and format
-  if (!Array.isArray(questions) || !Array.isArray(answers) ||
-      questions.length !== answers.length || questions.length === 0 ||
-      questions.some(q => !Number.isInteger(q))) {
-    return res.status(400).json({ error: 'Invalid submission data format' });
-  }
-
-  // Calculate score
-  db.serialize(() => {
-    db.run('BEGIN TRANSACTION');
-    
-    // Get correct answers using parameterized query
-    const placeholders = questions.map(() => '?').join(',');
-    db.all(
-      `SELECT problem_index, answer FROM problems
-       WHERE problem_index IN (${placeholders})`,
-      questions.map(q => parseInt(q, 10)),
-      (err, rows) => {
-        if (err) {
-          db.run('ROLLBACK');
-          return res.status(500).json({ error: err.message });
+          console.error('Database error:', err);
+          return res.status(500).json({ error: 'Database error' });
         }
 
         // Calculate score
@@ -344,6 +426,11 @@ app.post('/api/exam/submit', authenticate, (req, res) => {
         }, 0);
 
         // Store exam results
+        if (!req.user || !req.user.id) {
+          db.run('ROLLBACK');
+          return res.status(401).json({ error: 'User not authenticated' });
+        }
+        
         db.run(
           `INSERT INTO exams (user_id, questions, answers, score, total_questions)
            VALUES (?, ?, ?, ?, ?)`,
@@ -351,7 +438,8 @@ app.post('/api/exam/submit', authenticate, (req, res) => {
           (err) => {
             if (err) {
               db.run('ROLLBACK');
-              return res.status(500).json({ error: err.message });
+              console.error('Failed to save exam:', err);
+              return res.status(500).json({ error: 'Database error' });
             }
             db.run('COMMIT');
             res.json({

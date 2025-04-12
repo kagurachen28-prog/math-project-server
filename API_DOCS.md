@@ -385,6 +385,73 @@
   curl -u admin:password "http://localhost:8888/api/problems/category/problem/list?category=AMC10&from=0&to=2"
   ```
 
+### Competition Endpoints
+
+#### `GET /api/competitions/count`
+- **Description**: Get total number of competitions
+- **Output** (JSON):
+  ```json
+  {
+    "count": 5
+  }
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password http://localhost:8888/api/competitions/count
+  ```
+
+#### `GET /api/competitions/list`
+- **Description**: Get list of all competitions with basic info
+- **Output** (JSON):
+  ```json
+  [
+    {
+      "abbreviation": "AMC10",
+      "title_en": "American Mathematics Competition 10",
+      "title_cn": "美国数学竞赛10"
+    }
+  ]
+  ```
+- **Example**:
+  ```bash
+  curl -u admin:password http://localhost:8888/api/competitions/list
+  ```
+
+#### `GET /api/competitions/detail`
+- **Description**: Get full details for a specific competition
+- **Parameters**:
+  - `abbr` (required): Competition abbreviation (e.g. "AMC10")
+- **Output** (JSON):
+  ```json
+  {
+    "id": 1,
+    "abbreviation": "AMC10",
+    "title_en": "American Mathematics Competition 10",
+    "title_cn": "美国数学竞赛10",
+    "description_en": "Annual high school mathematics competition...",
+    "description_cn": "年度高中数学竞赛...",
+    "eligibility": "Students grade 10 and below",
+    "website": "https://www.maa.org/amc-10"
+  }
+  ```
+- **Errors**:
+  - 400 Bad Request: Missing abbr parameter
+    ```json
+    {
+      "error": "abbr parameter is required"
+    }
+    ```
+  - 404 Not Found: Competition not found
+    ```json
+    {
+      "error": "Competition not found"
+    }
+    ```
+- **Example**:
+  ```bash
+  curl -u admin:password "http://localhost:8888/api/competitions/detail?abbr=AMC10"
+  ```
+
 ### Payment Endpoints
 
 #### `POST /api/payment/create-intent`
