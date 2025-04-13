@@ -11,6 +11,25 @@ const sqlite3 = require('sqlite3').verbose();
 const crypto = require('crypto');
 const bcrypt = require('bcrypt');
 
+// Authentication middleware
+const authenticate = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+  
+  if (!authHeader) {
+    return res.status(401).json({ error: 'No token provided' });
+  }
+
+  const token = authHeader.split(' ')[1]; // Bearer TOKEN_STRING
+  
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = decoded;
+    next();
+  } catch (error) {
+    return res.status(401).json({ error: 'Invalid or expired token' });
+  }
+};
+
 // Passport serialization/deserialization
 passport.serializeUser((user, done) => {
   done(null, user.id);
@@ -75,62 +94,16 @@ db.serialize(() => {
       }
     });
 
-    // 检查admin用户是否存在
-    db.get('SELECT * FROM users WHERE provider = ? AND provider_id = ?', ['local', 'admin'], (err, user) => {
+    // 仅检查管理员用户是否存在，但不创建默认管理员
+    db.get('SELECT COUNT(*) as count FROM users', (err, result) => {
       if (err) {
-        console.error('Error checking for admin user:', err);
+        console.error('Error checking users table:', err);
         return;
       }
       
-      if (!user) {
-        // 从环境变量获取管理员凭据或使用默认值（仅用于开发）
-        const adminUsername = process.env.ADMIN_USERNAME || 'admin@example.com';
-        const adminPassword = process.env.ADMIN_PASSWORD || 'password123';
-        
-        console.log(`Creating admin user with username: ${adminUsername}`);
-        
-        // 对管理员密码进行哈希处理
-        bcrypt.hash(adminPassword, 10, (err, hash) => {
-          if (err) {
-            console.error('Error hashing admin password:', err);
-            return;
-          }
-          
-          // 创建管理员用户
-          db.run(
-            'INSERT INTO users (provider, provider_id, email, name, password) VALUES (?, ?, ?, ?, ?)',
-            ['local', 'admin', adminUsername, 'Administrator', hash],
-            function(err) {
-              if (err) {
-                console.error('Error creating admin user:', err);
-              } else {
-                console.log('Admin user created successfully with ID:', this.lastID);
-              }
-            }
-          );
-        });
-      } else if (!user.password) {
-        // 用户存在但没有密码，添加默认密码
-        const adminPassword = process.env.ADMIN_PASSWORD || 'password123';
-        
-        bcrypt.hash(adminPassword, 10, (err, hash) => {
-          if (err) {
-            console.error('Error hashing admin password:', err);
-            return;
-          }
-          
-          db.run(
-            'UPDATE users SET password = ? WHERE id = ?',
-            [hash, user.id],
-            function(err) {
-              if (err) {
-                console.error('Error updating admin password:', err);
-              } else {
-                console.log('Admin password set successfully for user ID:', user.id);
-              }
-            }
-          );
-        });
+      if (result.count === 0) {
+        console.log('No users found in database. Use the admin-tools.js script to create an administrator.');
+        console.log('Example: node admin-tools.js create-admin <email> <password>');
       }
     });
   });
@@ -140,46 +113,72 @@ db.serialize(() => {
 router.post('/api/login', async (req, res) => {
   const { email, password } = req.body;
   
+  // 验证必要的字段
+  if (!email || !password) {
+    console.error('Login attempt with missing credentials');
+    return res.status(400).json({ error: '请提供邮箱和密码' });
+  }
+  
+  console.log(`Login attempt with credentials: ${email}`);
+  
   try {
-    // 验证用户
-    db.get('SELECT * FROM users WHERE email = ?', [email], async (err, user) => {
+    // 验证用户 - 先检查email，如果找不到再检查provider_id
+    db.get('SELECT * FROM users WHERE email = ? OR provider_id = ?', [email, email], async (err, user) => {
       if (err) {
+        console.error('Database error during login:', err);
         return res.status(500).json({ error: 'Database error' });
       }
+      
+      console.log(`User lookup result: ${user ? 'Found user ID: ' + user.id : 'User not found'}`);
       
       if (!user) {
         return res.status(401).json({ error: 'Invalid credentials' });
       }
       
-      // 验证密码
-      const isValid = await bcrypt.compare(password, user.password);
-      if (!isValid) {
-        return res.status(401).json({ error: 'Invalid credentials' });
+      // 检查密码是否存在
+      if (!user.password) {
+        console.error(`User ${user.id} has no password set`);
+        return res.status(401).json({ error: 'Account requires password setup' });
       }
       
-      // 生成新的JWT token，设置7天过期
-      const token = jwt.sign(
-        { 
-          id: user.id, 
-          email: user.email 
-        },
-        process.env.JWT_SECRET,
-        { expiresIn: '7d' }
-      );
-      
-      // 设置session
-      req.session.userId = user.id;
-      req.session.email = user.email;
-      
-      // 返回token和用户信息
-      res.json({
-        token,
-        user: {
-          id: user.id,
-          email: user.email,
-          name: user.name
+      // 验证密码
+      try {
+        const isValid = await bcrypt.compare(password, user.password);
+        console.log(`Password validation for user ${user.id}: ${isValid ? 'Successful' : 'Failed'}`);
+        
+        if (!isValid) {
+          return res.status(401).json({ error: 'Invalid credentials' });
         }
-      });
+        
+        // 生成新的JWT token，设置7天过期
+        const token = jwt.sign(
+          { 
+            id: user.id, 
+            email: user.email 
+          },
+          process.env.JWT_SECRET,
+          { expiresIn: '7d' }
+        );
+        
+        console.log(`Login successful for user: ${user.id}`);
+        
+        // 设置session
+        req.session.userId = user.id;
+        req.session.email = user.email;
+        
+        // 返回token和用户信息
+        res.json({
+          token,
+          user: {
+            id: user.id,
+            email: user.email,
+            name: user.name
+          }
+        });
+      } catch (bcryptError) {
+        console.error('Bcrypt error during password validation:', bcryptError);
+        return res.status(500).json({ error: 'Error validating credentials' });
+      }
     });
   } catch (error) {
     console.error('Login error:', error);

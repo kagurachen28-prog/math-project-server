@@ -21,7 +21,19 @@ const app = express();
 const port = 8888;
 
 // Security middleware
-app.use(helmet());
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" }
+}));
+
+// 确保CORS在所有中间件之前配置
+// 预先处理OPTIONS请求
+app.options('*', (req, res) => {
+  res.header('Access-Control-Allow-Origin', process.env.ALLOWED_ORIGINS || 'http://localhost:3000');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+  res.header('Access-Control-Allow-Credentials', 'true');
+  res.status(200).end();
+});
 
 // Rate limiting
 const apiLimiter = rateLimit({
@@ -35,8 +47,8 @@ app.use('/api/', apiLimiter);
 
 // Authentication rate limiter (more strict)
 const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10, // only 10 login attempts per 15 minutes
+  windowMs: 5 * 60 * 1000, // 5 minutes instead of 15
+  max: 50, // 50 login attempts per 5 minutes instead of 10
   message: { error: 'Too many login attempts, please try again later.' }
 });
 
@@ -46,20 +58,17 @@ app.use('/api/auth/', authLimiter);
 
 // Middleware
 app.use(cors({
-  origin: process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : '*',
+  origin: process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : 'http://localhost:3000',
   credentials: true,
-  exposedHeaders: ['Authorization']
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Origin', 'Accept'],
+  exposedHeaders: ['Authorization'],
+  preflightContinue: false,
+  optionsSuccessStatus: 204
 }));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
-
-// Add OPTIONS handling for preflight requests
-app.options('*', cors({
-  origin: process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : '*',
-  credentials: true,
-  exposedHeaders: ['Authorization']
-}));
 
 // Authentication middleware
 const authenticate = (req, res, next) => {
@@ -317,8 +326,17 @@ app.use('/', authenticate, problemsRoutes);
 const competitionRoutes = require('./routes/competitionRoutes');
 app.use('/', competitionRoutes);
 
-// Health check endpoint (no authentication or CSRF needed)
-app.get('/api/health', (req, res) => {
+// 公共健康检查端点 - 不需要认证
+app.get('/api/public/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    message: 'Server is running',
+    timestamp: new Date().toISOString()
+  });
+});
+
+// 原来的健康检查端点(需要认证)
+app.get('/api/health', authenticate, (req, res) => {
   res.json({ status: 'ok' });
 });
 
