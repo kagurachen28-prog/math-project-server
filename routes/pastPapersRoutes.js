@@ -1,0 +1,286 @@
+const express = require('express');
+const router = express.Router();
+const sqlite3 = require('sqlite3').verbose();
+const db = new sqlite3.Database('./knowledge.db');
+
+// 1. 获取所有可用年份的试卷
+router.get('/api/papers/years', (req, res) => {
+  db.all('SELECT DISTINCT year FROM past_papers ORDER BY year DESC',
+    (err, rows) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      res.json(rows.map(row => row.year));
+  });
+});
+
+// 2. 获取特定年份的所有试卷
+router.get('/api/papers/list', (req, res) => {
+  const { year } = req.query;
+  
+  let query = 'SELECT * FROM past_papers';
+  let params = [];
+  
+  if (year) {
+    query += ' WHERE year = ?';
+    params.push(year);
+  }
+  
+  query += ' ORDER BY year DESC, title ASC';
+  
+  db.all(query, params, (err, rows) => {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    res.json(rows);
+  });
+});
+
+// 3. 获取特定试卷的详细信息及其所有题目
+router.get('/api/papers/detail', (req, res) => {
+  const { paperId } = req.query;
+  if (!paperId) {
+    return res.status(400).json({ error: 'paperId parameter is required' });
+  }
+  
+  // 先获取试卷信息
+  db.get('SELECT * FROM past_papers WHERE paper_id = ?', [paperId], (err, paperData) => {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    
+    if (!paperData) {
+      return res.status(404).json({ error: 'Paper not found' });
+    }
+    
+    // 再获取试卷包含的所有题目
+    db.all(
+      `SELECT p.*, pp.question_order, pp.points
+       FROM problems p
+       JOIN paper_problems pp ON p.id = pp.problem_id
+       WHERE pp.paper_id = ?
+       ORDER BY pp.question_order ASC`,
+      [paperId],
+      (err, problems) => {
+        if (err) {
+          return res.status(500).json({ error: err.message });
+        }
+        
+        // 解析每个问题的选项和解决方案
+        const parsedProblems = problems.map(problem => ({
+          ...problem,
+          options: JSON.parse(problem.options),
+          solution: JSON.parse(problem.solution)
+        }));
+        
+        // 构建响应对象
+        const response = {
+          ...paperData,
+          problems: parsedProblems
+        };
+        
+        res.json(response);
+      }
+    );
+  });
+});
+
+// 4. 提交用户的历年试卷答案
+router.post('/api/papers/submit', (req, res) => {
+  const { paperId, answers } = req.body;
+  
+  if (!paperId || !answers || !Array.isArray(answers)) {
+    return res.status(400).json({ error: 'Invalid submission data' });
+  }
+  
+  if (!req.user || !req.user.id) {
+    return res.status(401).json({ error: 'User not authenticated' });
+  }
+  
+  // 获取试卷的所有题目和正确答案
+  db.all(
+    `SELECT p.id, p.answer, pp.points
+     FROM problems p
+     JOIN paper_problems pp ON p.id = pp.problem_id
+     WHERE pp.paper_id = ?
+     ORDER BY pp.question_order ASC`,
+    [paperId],
+    (err, problems) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      
+      if (problems.length === 0) {
+        return res.status(404).json({ error: 'Paper not found or has no problems' });
+      }
+      
+      // 计算得分
+      let score = 0;
+      let totalPoints = 0;
+      
+      // 映射答案到题目ID
+      const userAnswers = {};
+      answers.forEach(ans => {
+        userAnswers[ans.problemId] = ans.answer;
+      });
+      
+      // 计算得分
+      problems.forEach(problem => {
+        totalPoints += problem.points;
+        if (userAnswers[problem.id] === problem.answer) {
+          score += problem.points;
+        }
+      });
+      
+      // 将做题记录保存到数据库
+      db.run(
+        `INSERT INTO user_paper_attempts 
+         (user_id, paper_id, answers, score, total_points)
+         VALUES (?, ?, ?, ?, ?)`,
+        [req.user.id, paperId, JSON.stringify(answers), score, totalPoints],
+        function(err) {
+          if (err) {
+            return res.status(500).json({ error: err.message });
+          }
+          
+          res.json({
+            success: true,
+            attemptId: this.lastID,
+            score,
+            totalPoints
+          });
+        }
+      );
+    }
+  );
+});
+
+// 5. 获取用户的历年试卷做题历史
+router.get('/api/papers/history', (req, res) => {
+  if (!req.user || !req.user.id) {
+    return res.status(401).json({ error: 'User not authenticated' });
+  }
+  
+  db.all(
+    `SELECT upa.*, pp.title, pp.year
+     FROM user_paper_attempts upa
+     JOIN past_papers pp ON upa.paper_id = pp.paper_id
+     WHERE upa.user_id = ?
+     ORDER BY upa.timestamp DESC
+     LIMIT 100`,
+    [req.user.id],
+    (err, rows) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      
+      res.json(rows.map(row => ({
+        attemptId: row.attempt_id,
+        paperId: row.paper_id,
+        title: row.title,
+        year: row.year,
+        score: row.score,
+        totalPoints: row.total_points,
+        timestamp: row.timestamp
+      })));
+    }
+  );
+});
+
+// 6. 获取特定做题记录的详细结果
+router.get('/api/papers/result/:attemptId', (req, res) => {
+  const { attemptId } = req.params;
+  
+  if (!req.user || !req.user.id) {
+    return res.status(401).json({ error: 'User not authenticated' });
+  }
+  
+  if (!attemptId) {
+    return res.status(400).json({ error: 'attemptId parameter is required' });
+  }
+  
+  db.get(
+    `SELECT upa.*, pp.* 
+     FROM user_paper_attempts upa
+     JOIN past_papers pp ON upa.paper_id = pp.paper_id
+     WHERE upa.attempt_id = ? AND upa.user_id = ?`,
+    [attemptId, req.user.id],
+    (err, attemptData) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      
+      if (!attemptData) {
+        return res.status(404).json({ error: 'Attempt not found or unauthorized' });
+      }
+      
+      // 获取试卷中的所有题目
+      db.all(
+        `SELECT p.id, p.problem_index, p.question, p.options, p.answer, pp.points
+         FROM problems p
+         JOIN paper_problems pp ON p.id = pp.problem_id
+         WHERE pp.paper_id = ?
+         ORDER BY pp.question_order ASC`,
+        [attemptData.paper_id],
+        (err, problems) => {
+          if (err) {
+            return res.status(500).json({ error: err.message });
+          }
+          
+          // 解析用户的答案
+          let userAnswers = {};
+          try {
+            userAnswers = JSON.parse(attemptData.answers);
+          } catch (e) {
+            console.error('Error parsing user answers:', e);
+            userAnswers = [];
+          }
+          
+          // 创建答案映射
+          const answerMap = {};
+          userAnswers.forEach(ans => {
+            answerMap[ans.problemId] = ans.answer;
+          });
+          
+          // 构建问题数组，包含用户答案
+          const problemsWithAnswers = problems.map(problem => {
+            // 解析选项
+            let options = [];
+            try {
+              options = JSON.parse(problem.options);
+            } catch (e) {
+              console.error(`Error parsing options for problem ${problem.id}:`, e);
+            }
+            
+            return {
+              id: problem.id,
+              problemIndex: problem.problem_index,
+              question: problem.question,
+              options: options,
+              userAnswer: answerMap[problem.id] || null,
+              correctAnswer: problem.answer,
+              points: problem.points
+            };
+          });
+          
+          // 构建响应对象
+          res.json({
+            paper: {
+              paperId: attemptData.paper_id,
+              title: attemptData.title,
+              year: attemptData.year,
+              description: attemptData.description
+            },
+            attemptId: parseInt(attemptId),
+            score: attemptData.score,
+            totalPoints: attemptData.total_points,
+            timestamp: attemptData.timestamp,
+            problems: problemsWithAnswers
+          });
+        }
+      );
+    }
+  );
+});
+
+module.exports = router; 
