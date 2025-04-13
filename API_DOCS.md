@@ -533,3 +533,18 @@ curl -u admin:password "http://localhost:8888/api/knowledge/category/formula/lis
 curl -u admin:password -X POST http://localhost:8888/api/payment/create-intent \
   -H "Content-Type: application/json" \
   -d '{"amount": 19.99}'
+
+# Seed all tables
+node seed/seed_main.js
+
+# Seed specific tables
+node seed/seed_main.js knowledge,competitions
+
+# Drop tables before seeding
+node seed/seed_main.js --drop problems
+
+# Include sample data where applicable
+node seed/seed_main.js --sample users
+
+# Show help message
+node seed/seed_main.js --help
