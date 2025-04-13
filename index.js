@@ -69,7 +69,7 @@ const authenticate = (req, res, next) => {
   }
   
   // Check for authenticated session first
-  if (req.isAuthenticated()) {
+  if (req.isAuthenticated && req.isAuthenticated()) {
     return next();
   }
   
@@ -87,9 +87,24 @@ const authenticate = (req, res, next) => {
       
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
       req.user = decoded; // Attach decoded user to request
+
+      // Check if token needs to be refreshed (if less than 24 hours remaining)
+      const timeUntilExpiry = decoded.exp - Math.floor(Date.now() / 1000);
+      if (timeUntilExpiry < 24 * 60 * 60) {
+        const newToken = jwt.sign(
+          { id: decoded.id, email: decoded.email },
+          process.env.JWT_SECRET,
+          { expiresIn: '7d' }
+        );
+        res.set('Authorization', `Bearer ${newToken}`);
+      }
+
       return next();
     } catch (err) {
-      return res.status(403).json({ error: 'Invalid or expired token' });
+      if (err.name === 'TokenExpiredError') {
+        return res.status(401).json({ error: 'Token expired', code: 'TOKEN_EXPIRED' });
+      }
+      return res.status(403).json({ error: 'Invalid token' });
     }
   }
   
@@ -273,11 +288,12 @@ app.use(session({
   })(),
   resave: false,
   saveUninitialized: false,
+  rolling: true, // Refresh session with each request
   cookie: {
     secure: process.env.NODE_ENV === 'production', // Only use secure cookies in production
     httpOnly: true, // Prevents client-side JS from reading the cookie
     sameSite: 'strict', // CSRF protection
-    maxAge: 24 * 60 * 60 * 1000 // 24 hours
+    maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
   }
 }));
 

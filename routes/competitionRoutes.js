@@ -16,7 +16,7 @@ router.get('/api/competitions/count', (req, res) => {
 
 // 2. Get competition list (abbreviation, title_en, title_cn)
 router.get('/api/competitions/list', (req, res) => {
-  db.all('SELECT abbreviation, title_en, title_cn FROM competitions',
+  db.all('SELECT abbreviation, country, title_en, title_cn FROM competitions',
     (err, rows) => {
       if (err) {
         return res.status(500).json({ error: err.message });
