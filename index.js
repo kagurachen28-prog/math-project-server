@@ -28,15 +28,56 @@ app.use(helmet({
   crossOriginResourcePolicy: { policy: "cross-origin" }
 }));
 
-// 确保CORS在所有中间件之前配置
-// 预先处理OPTIONS请求
-app.options('*', (req, res) => {
-  res.header('Access-Control-Allow-Origin', process.env.ALLOWED_ORIGINS || 'http://localhost:3000');
-  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
-  res.header('Access-Control-Allow-Credentials', 'true');
-  res.status(200).end();
+// Enhanced CORS configuration to prevent timeout issues
+const allowedOrigins = process.env.ALLOWED_ORIGINS 
+  ? process.env.ALLOWED_ORIGINS.split(',') 
+  : ['http://localhost:3000'];
+
+// Implement a more robust CORS handling
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+
+  // Allow specific origins or non-browser requests
+  if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+    // For browser requests, set appropriate headers
+    if (origin) {
+      res.header('Access-Control-Allow-Origin', origin);
+      res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+      res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+      res.header('Access-Control-Allow-Credentials', 'true');
+      res.header('Access-Control-Max-Age', '3600'); // Cache preflight request for 1 hour
+    }
+  }
+  
+  // Handle preflight requests
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+  
+  // Continue to the next middleware
+  return next();
 });
+
+// Keep the existing CORS middleware as a fallback
+app.use(cors({
+  origin: function(origin, callback) {
+    // Allow requests with no origin (like mobile apps, curl requests)
+    if (!origin) return callback(null, true);
+    
+    // Check if the origin is in the allowed list
+    if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+      return callback(null, true);
+    } else {
+      console.error(`Origin ${origin} not allowed by CORS policy`);
+      return callback(null, false);
+    }
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Origin', 'Accept'],
+  exposedHeaders: ['Authorization'],
+  maxAge: 3600
+}));
 
 // Rate limiting
 const apiLimiter = rateLimit({
@@ -60,15 +101,6 @@ app.use('/api/login', authLimiter);
 app.use('/api/auth/', authLimiter);
 
 // Middleware
-app.use(cors({
-  origin: process.env.ALLOWED_ORIGINS ? process.env.ALLOWED_ORIGINS.split(',') : 'http://localhost:3000',
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Origin', 'Accept'],
-  exposedHeaders: ['Authorization'],
-  preflightContinue: false,
-  optionsSuccessStatus: 204
-}));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -256,7 +288,7 @@ function initializeDatabase() {
     }
   });
 
-  db.run(`CREATE TABLE IF NOT EXISTS problems (
+  db.run(`CREATE TABLE IF NOT EXISTS mock_problems (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     category TEXT NOT NULL,
     problem_index INTEGER NOT NULL,
@@ -265,12 +297,37 @@ function initializeDatabase() {
     options TEXT NOT NULL,  -- JSON string
     answer TEXT,
     solution TEXT NOT NULL,  -- JSON string
+    image_1 TEXT,
+    image_2 TEXT,
+    image_3 TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
   )`, (err) => {
     if (err) {
-      console.error('Error creating problems table', err.message);
+      console.error('Error creating mock_problems table', err.message);
     } else {
-      console.log('Problems table ready');
+      console.log('Mock problems table ready');
+    }
+  });
+
+  db.run(`CREATE TABLE IF NOT EXISTS past_paper_problems (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    paper_id INTEGER NOT NULL,
+    question_number INTEGER NOT NULL,
+    question TEXT NOT NULL,
+    options TEXT,  -- JSON string (null for non-multiple choice)
+    answer TEXT NOT NULL,
+    solution TEXT NOT NULL,  -- JSON string
+    points INTEGER DEFAULT 1,
+    image_1 TEXT,
+    image_2 TEXT,
+    image_3 TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(paper_id) REFERENCES past_papers(paper_id)
+  )`, (err) => {
+    if (err) {
+      console.error('Error creating past_paper_problems table', err.message);
+    } else {
+      console.log('Past paper problems table ready');
     }
   });
 
@@ -312,11 +369,11 @@ function initializeDatabase() {
   db.run(`CREATE TABLE IF NOT EXISTS paper_problems (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     paper_id INTEGER NOT NULL,
+    problem_type TEXT NOT NULL,  -- "mock" or "past_paper"
     problem_id INTEGER NOT NULL,
     question_order INTEGER NOT NULL,
     points INTEGER DEFAULT 1,
-    FOREIGN KEY(paper_id) REFERENCES past_papers(paper_id),
-    FOREIGN KEY(problem_id) REFERENCES problems(id)
+    FOREIGN KEY(paper_id) REFERENCES past_papers(paper_id)
   )`, (err) => {
     if (err) {
       console.error('Error creating paper_problems table', err.message);
@@ -374,9 +431,13 @@ app.use('/', authRoutes);
 const knowledgeRoutes = require('./routes/knowledgeRoutes');
 app.use('/', authenticate, knowledgeRoutes);
 
-// Import and use problems routes
-const problemsRoutes = require('./routes/problemsRoutes');
-app.use('/', authenticate, problemsRoutes);
+// Import and use mock problems routes
+const mockProblemsRoutes = require('./routes/mockProblemsRoutes');
+app.use('/', authenticate, mockProblemsRoutes);
+
+// Import and use past paper problems routes
+const pastPaperProblemsRoutes = require('./routes/pastPaperProblemsRoutes');
+app.use('/', authenticate, pastPaperProblemsRoutes);
 
 // Import and use competition routes (no authentication)
 const competitionRoutes = require('./routes/competitionRoutes');
@@ -478,7 +539,7 @@ app.post('/api/exam/submit', authenticate, (req, res) => {
     // Get correct answers using parameterized query
     const placeholders = questions.map(() => '?').join(',');
     db.all(
-      `SELECT problem_index, answer FROM problems
+      `SELECT problem_index, answer FROM mock_problems
        WHERE problem_index IN (${placeholders})`,
       questions.map(q => parseInt(q, 10)), // Explicit type conversion
       (err, rows) => {
