@@ -285,7 +285,6 @@ async function seedPastPapers(db, dropTable = false) {
   });
 }
 
-// Export the function to be used by the main seed file
 module.exports = seedPastPapers;
 
 // Allow direct execution of this seed file
