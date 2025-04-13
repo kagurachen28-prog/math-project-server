@@ -18,17 +18,20 @@ router.get('/api/papers/years', (req, res) => {
 router.get('/api/papers/list', (req, res) => {
   const { year, competitionId } = req.query;
   
-  let query = 'SELECT * FROM past_papers';
+  let query = `SELECT pp.*, 
+               c.description_en, c.description_cn, c.title_en, c.title_cn 
+               FROM past_papers pp
+               LEFT JOIN competitions c ON pp.competition_id = c.id`;
   let params = [];
   let conditions = [];
   
   if (year) {
-    conditions.push('year = ?');
+    conditions.push('pp.year = ?');
     params.push(year);
   }
   
   if (competitionId) {
-    conditions.push('competition_id = ?');
+    conditions.push('pp.competition_id = ?');
     params.push(competitionId);
   }
   
@@ -36,7 +39,7 @@ router.get('/api/papers/list', (req, res) => {
     query += ' WHERE ' + conditions.join(' AND ');
   }
   
-  query += ' ORDER BY year DESC, title ASC';
+  query += ' ORDER BY pp.year DESC, pp.abbreviation ASC';
   
   db.all(query, params, (err, rows) => {
     if (err) {
@@ -53,8 +56,15 @@ router.get('/api/papers/detail', (req, res) => {
     return res.status(400).json({ error: 'paperId parameter is required' });
   }
   
-  // 先获取试卷信息
-  db.get('SELECT * FROM past_papers WHERE paper_id = ?', [paperId], (err, paperData) => {
+  // 先获取试卷信息，包含关联的竞赛信息
+  db.get(`
+    SELECT pp.*, 
+           c.description_en, c.description_cn, c.title_en, c.title_cn 
+    FROM past_papers pp
+    LEFT JOIN competitions c ON pp.competition_id = c.id
+    WHERE pp.id = ?`, 
+    [paperId], 
+    (err, paperData) => {
     if (err) {
       return res.status(500).json({ error: err.message });
     }
@@ -63,13 +73,11 @@ router.get('/api/papers/detail', (req, res) => {
       return res.status(404).json({ error: 'Paper not found' });
     }
     
-    // 再获取试卷包含的所有题目
+    // 获取试卷中所有的过去试卷问题
     db.all(
-      `SELECT p.*, pp.question_order, pp.points
-       FROM problems p
-       JOIN paper_problems pp ON p.id = pp.problem_id
-       WHERE pp.paper_id = ?
-       ORDER BY pp.question_order ASC`,
+      `SELECT * FROM past_paper_problems
+       WHERE paper_id = ?
+       ORDER BY question_number ASC`,
       [paperId],
       (err, problems) => {
         if (err) {
@@ -79,8 +87,8 @@ router.get('/api/papers/detail', (req, res) => {
         // 解析每个问题的选项和解决方案
         const parsedProblems = problems.map(problem => ({
           ...problem,
-          options: JSON.parse(problem.options),
-          solution: JSON.parse(problem.solution)
+          options: problem.options ? JSON.parse(problem.options) : null,
+          solution: problem.solution ? JSON.parse(problem.solution) : null
         }));
         
         // 构建响应对象
@@ -109,11 +117,10 @@ router.post('/api/papers/submit', (req, res) => {
   
   // 获取试卷的所有题目和正确答案
   db.all(
-    `SELECT p.id, p.answer, pp.points
-     FROM problems p
-     JOIN paper_problems pp ON p.id = pp.problem_id
-     WHERE pp.paper_id = ?
-     ORDER BY pp.question_order ASC`,
+    `SELECT id, question_number, answer, points
+     FROM past_paper_problems
+     WHERE paper_id = ?
+     ORDER BY question_number ASC`,
     [paperId],
     (err, problems) => {
       if (err) {
@@ -172,9 +179,9 @@ router.get('/api/papers/history', (req, res) => {
   }
   
   db.all(
-    `SELECT upa.*, pp.title, pp.year
+    `SELECT upa.*, pp.abbreviation, pp.year
      FROM user_paper_attempts upa
-     JOIN past_papers pp ON upa.paper_id = pp.paper_id
+     JOIN past_papers pp ON upa.paper_id = pp.id
      WHERE upa.user_id = ?
      ORDER BY upa.timestamp DESC
      LIMIT 100`,
@@ -187,7 +194,7 @@ router.get('/api/papers/history', (req, res) => {
       res.json(rows.map(row => ({
         attemptId: row.attempt_id,
         paperId: row.paper_id,
-        title: row.title,
+        title: row.abbreviation,
         year: row.year,
         score: row.score,
         totalPoints: row.total_points,
@@ -212,7 +219,7 @@ router.get('/api/papers/result/:attemptId', (req, res) => {
   db.get(
     `SELECT upa.*, pp.* 
      FROM user_paper_attempts upa
-     JOIN past_papers pp ON upa.paper_id = pp.paper_id
+     JOIN past_papers pp ON upa.paper_id = pp.id
      WHERE upa.attempt_id = ? AND upa.user_id = ?`,
     [attemptId, req.user.id],
     (err, attemptData) => {
@@ -226,11 +233,9 @@ router.get('/api/papers/result/:attemptId', (req, res) => {
       
       // 获取试卷中的所有题目
       db.all(
-        `SELECT p.id, p.problem_index, p.question, p.options, p.answer, pp.points
-         FROM problems p
-         JOIN paper_problems pp ON p.id = pp.problem_id
-         WHERE pp.paper_id = ?
-         ORDER BY pp.question_order ASC`,
+        `SELECT * FROM past_paper_problems
+         WHERE paper_id = ?
+         ORDER BY question_number ASC`,
         [attemptData.paper_id],
         (err, problems) => {
           if (err) {
@@ -240,52 +245,34 @@ router.get('/api/papers/result/:attemptId', (req, res) => {
           // 解析用户的答案
           let userAnswers = {};
           try {
-            userAnswers = JSON.parse(attemptData.answers);
+            const answersArray = JSON.parse(attemptData.answers);
+            answersArray.forEach(answer => {
+              userAnswers[answer.problemId] = answer.answer;
+            });
           } catch (e) {
             console.error('Error parsing user answers:', e);
-            userAnswers = [];
+            userAnswers = {};
           }
           
-          // 创建答案映射
-          const answerMap = {};
-          userAnswers.forEach(ans => {
-            answerMap[ans.problemId] = ans.answer;
-          });
+          // 解析每个问题并添加用户答案
+          const parsedProblems = problems.map(problem => ({
+            ...problem,
+            options: problem.options ? JSON.parse(problem.options) : null,
+            solution: problem.solution ? JSON.parse(problem.solution) : null,
+            userAnswer: userAnswers[problem.id] || null,
+            isCorrect: userAnswers[problem.id] === problem.answer
+          }));
           
-          // 构建问题数组，包含用户答案
-          const problemsWithAnswers = problems.map(problem => {
-            // 解析选项
-            let options = [];
-            try {
-              options = JSON.parse(problem.options);
-            } catch (e) {
-              console.error(`Error parsing options for problem ${problem.id}:`, e);
-            }
-            
-            return {
-              id: problem.id,
-              problemIndex: problem.problem_index,
-              question: problem.question,
-              options: options,
-              userAnswer: answerMap[problem.id] || null,
-              correctAnswer: problem.answer,
-              points: problem.points
-            };
-          });
-          
-          // 构建响应对象
+          // 构建响应
           res.json({
-            paper: {
-              paperId: attemptData.paper_id,
-              title: attemptData.title,
-              year: attemptData.year,
-              description: attemptData.description
-            },
-            attemptId: parseInt(attemptId),
+            attemptId: attemptData.attempt_id,
+            paperId: attemptData.paper_id,
+            title: attemptData.abbreviation,
+            year: attemptData.year,
             score: attemptData.score,
             totalPoints: attemptData.total_points,
             timestamp: attemptData.timestamp,
-            problems: problemsWithAnswers
+            problems: parsedProblems
           });
         }
       );
@@ -326,9 +313,11 @@ router.get('/api/papers/by-competition', (req, res) => {
         
         // 获取所有试卷
         db.all(
-          `SELECT * FROM past_papers
-           WHERE competition_id = ?
-           ORDER BY year DESC, title ASC`,
+          `SELECT pp.*, c.description_en, c.description_cn, c.title_en, c.title_cn
+           FROM past_papers pp
+           LEFT JOIN competitions c ON pp.competition_id = c.id
+           WHERE pp.competition_id = ?
+           ORDER BY pp.year DESC, pp.abbreviation ASC`,
           [competitionId],
           (err, papers) => {
             if (err) {
