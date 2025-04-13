@@ -3,12 +3,44 @@ const router = express.Router();
 const passport = require('passport');
 const jwt = require('jsonwebtoken');
 const auth = require('basic-auth');
+const LocalStrategy = require('passport-local').Strategy;
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const AppleStrategy = require('passport-apple');
 const WeChatStrategy = require('passport-wechat').Strategy;
 const sqlite3 = require('sqlite3').verbose();
 const crypto = require('crypto');
 const bcrypt = require('bcrypt');
+
+// Passport serialization/deserialization
+passport.serializeUser((user, done) => {
+  done(null, user.id);
+});
+
+passport.deserializeUser((id, done) => {
+  db.get('SELECT * FROM users WHERE id = ?', [id], (err, user) => {
+    done(err, user);
+  });
+});
+
+// Local strategy configuration
+passport.use(new LocalStrategy(
+  {
+    usernameField: 'email',
+    passwordField: 'password'
+  },
+  (email, password, done) => {
+    db.get('SELECT * FROM users WHERE email = ?', [email], (err, user) => {
+      if (err) return done(err);
+      if (!user) return done(null, false, { message: 'Incorrect email.' });
+      
+      bcrypt.compare(password, user.password, (err, isMatch) => {
+        if (err) return done(err);
+        if (!isMatch) return done(null, false, { message: 'Incorrect password.' });
+        return done(null, user);
+      });
+    });
+  }
+));
 
 // Get database instance from parent app
 const db = new sqlite3.Database('./knowledge.db');
@@ -106,99 +138,71 @@ db.serialize(() => {
 
 // Basic Auth login endpoint
 router.post('/api/login', async (req, res) => {
+  const { email, password } = req.body;
+  
   try {
-    // 同时支持Basic Auth和JSON请求体形式的凭据
-    const credentials = auth(req) || (req.body.username && req.body.password ? { 
-      name: req.body.username, 
-      pass: req.body.password 
-    } : null);
-    
-    console.log('Login attempt with credentials:', credentials ? credentials.name : 'none');
-    
-    if (!credentials || !credentials.name || !credentials.pass) {
-      return res.status(401).json({
-        error: 'Authentication failed',
-        message: 'Invalid credentials format'
-      });
-    }
-
-    // 获取用户
-    const user = await new Promise((resolve, reject) => {
-      db.get(
-        'SELECT * FROM users WHERE (email = ?) OR (provider_id = ? AND provider = "local")',
-        [credentials.name, credentials.name],
-        (err, user) => {
-          if (err) reject(err);
-          else resolve(user);
-        }
+    // 验证用户
+    db.get('SELECT * FROM users WHERE email = ?', [email], async (err, user) => {
+      if (err) {
+        return res.status(500).json({ error: 'Database error' });
+      }
+      
+      if (!user) {
+        return res.status(401).json({ error: 'Invalid credentials' });
+      }
+      
+      // 验证密码
+      const isValid = await bcrypt.compare(password, user.password);
+      if (!isValid) {
+        return res.status(401).json({ error: 'Invalid credentials' });
+      }
+      
+      // 生成新的JWT token，设置7天过期
+      const token = jwt.sign(
+        { 
+          id: user.id, 
+          email: user.email 
+        },
+        process.env.JWT_SECRET,
+        { expiresIn: '7d' }
       );
+      
+      // 设置session
+      req.session.userId = user.id;
+      req.session.email = user.email;
+      
+      // 返回token和用户信息
+      res.json({
+        token,
+        user: {
+          id: user.id,
+          email: user.email,
+          name: user.name
+        }
+      });
     });
-
-    console.log('User lookup result:', user ? `Found user ID: ${user.id}` : 'No user found');
-
-    if (!user) {
-      return res.status(401).json({
-        error: 'Authentication failed',
-        message: 'Invalid credentials'
-      });
-    }
-
-    if (!user.password) {
-      console.log('User found but has no password set:', user.id);
-      return res.status(401).json({
-        error: 'Authentication failed', 
-        message: 'Account not properly configured'
-      });
-    }
-
-    // 比较密码
-    const match = await bcrypt.compare(credentials.pass, user.password);
-    if (!match) {
-      return res.status(401).json({
-        error: 'Authentication failed',
-        message: 'Invalid credentials'
-      });
-    }
-
-    // 确保JWT_SECRET已设置
-    if (!process.env.JWT_SECRET) {
-      console.error('JWT_SECRET environment variable not set!');
-      return res.status(500).json({ 
-        error: 'Server configuration error',
-        message: 'JWT secret not configured' 
-      });
-    }
-
-    // 创建JWT令牌
-    const token = jwt.sign(
-      {
-        id: user.id,
-        email: user.email,
-        name: user.name
-      },
-      process.env.JWT_SECRET,
-      { expiresIn: '1h' }
-    );
-    
-    console.log('Login successful for user:', user.id);
-    
-    return res.json({
-      success: true,
-      user: {
-        id: user.id,
-        email: user.email,
-        name: user.name
-      },
-      token: token,
-      message: 'Login successful'
-    });
-
   } catch (error) {
     console.error('Login error:', error);
-    return res.status(500).json({ 
-      error: 'Authentication error',
-      message: 'An unexpected error occurred'
-    });
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// 添加token刷新端点
+router.post('/api/refresh-token', authenticate, (req, res) => {
+  try {
+    const newToken = jwt.sign(
+      { 
+        id: req.user.id, 
+        email: req.user.email 
+      },
+      process.env.JWT_SECRET,
+      { expiresIn: '7d' }
+    );
+    
+    res.json({ token: newToken });
+  } catch (error) {
+    console.error('Token refresh error:', error);
+    res.status(500).json({ error: 'Failed to refresh token' });
   }
 });
 
