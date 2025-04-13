@@ -16,14 +16,24 @@ router.get('/api/papers/years', (req, res) => {
 
 // 2. 获取特定年份的所有试卷
 router.get('/api/papers/list', (req, res) => {
-  const { year } = req.query;
+  const { year, competitionId } = req.query;
   
   let query = 'SELECT * FROM past_papers';
   let params = [];
+  let conditions = [];
   
   if (year) {
-    query += ' WHERE year = ?';
+    conditions.push('year = ?');
     params.push(year);
+  }
+  
+  if (competitionId) {
+    conditions.push('competition_id = ?');
+    params.push(competitionId);
+  }
+  
+  if (conditions.length > 0) {
+    query += ' WHERE ' + conditions.join(' AND ');
   }
   
   query += ' ORDER BY year DESC, title ASC';
@@ -281,6 +291,67 @@ router.get('/api/papers/result/:attemptId', (req, res) => {
       );
     }
   );
+});
+
+// 7. 获取特定竞赛的所有试卷，按年份分组
+router.get('/api/papers/by-competition', (req, res) => {
+  const { competitionId } = req.query;
+  
+  if (!competitionId) {
+    return res.status(400).json({ error: 'competitionId parameter is required' });
+  }
+  
+  // 先获取竞赛信息
+  db.get('SELECT * FROM competitions WHERE id = ?', [competitionId], (err, competition) => {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    
+    if (!competition) {
+      return res.status(404).json({ error: 'Competition not found' });
+    }
+    
+    // 获取该竞赛下的试卷，按年份分组
+    db.all(
+      `SELECT year, COUNT(*) as paper_count
+       FROM past_papers
+       WHERE competition_id = ?
+       GROUP BY year
+       ORDER BY year DESC`,
+      [competitionId],
+      (err, years) => {
+        if (err) {
+          return res.status(500).json({ error: err.message });
+        }
+        
+        // 获取所有试卷
+        db.all(
+          `SELECT * FROM past_papers
+           WHERE competition_id = ?
+           ORDER BY year DESC, title ASC`,
+          [competitionId],
+          (err, papers) => {
+            if (err) {
+              return res.status(500).json({ error: err.message });
+            }
+            
+            // 将试卷按年份分组
+            const papersByYear = {};
+            years.forEach(year => {
+              papersByYear[year.year] = papers.filter(paper => paper.year === year.year);
+            });
+            
+            // 构建响应
+            res.json({
+              competition,
+              years: years.map(y => y.year),
+              papersByYear
+            });
+          }
+        );
+      }
+    );
+  });
 });
 
 module.exports = router; 
