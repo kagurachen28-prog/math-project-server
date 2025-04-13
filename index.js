@@ -20,6 +20,9 @@ const cookieParser = require('cookie-parser');
 const app = express();
 const port = 8888;
 
+// Enable trust proxy setting for express-rate-limit behind proxies
+app.set('trust proxy', 1);
+
 // Security middleware
 app.use(helmet({
   crossOriginResourcePolicy: { policy: "cross-origin" }
@@ -295,7 +298,9 @@ function initializeDatabase() {
     description TEXT,
     difficulty REAL,
     duration INTEGER,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    competition_id INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(competition_id) REFERENCES competitions(id)
   )`, (err) => {
     if (err) {
       console.error('Error creating past_papers table', err.message);
