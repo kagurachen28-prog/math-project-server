@@ -68,19 +68,19 @@ async function dropProblemsTable() {
         });
       });
     });
+    
+    function performDrop() {
+      db.run('DROP TABLE IF EXISTS problems', (err) => {
+        if (err) {
+          console.error('Error dropping problems table:', err.message);
+          return reject(err);
+        }
+        
+        console.log('Successfully dropped problems table.');
+        resolve(true);
+      });
+    }
   });
-  
-  function performDrop() {
-    db.run('DROP TABLE IF EXISTS problems', (err) => {
-      if (err) {
-        console.error('Error dropping problems table:', err.message);
-        return reject(err);
-      }
-      
-      console.log('Successfully dropped problems table.');
-      resolve(true);
-    });
-  }
 }
 
 dropProblemsTable()
