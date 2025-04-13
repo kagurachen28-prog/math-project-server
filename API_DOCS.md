@@ -548,3 +548,231 @@ node seed/seed_main.js --sample users
 
 # Show help message
 node seed/seed_main.js --help
+```
+
+# Problem Tables Documentation
+
+## Migration from single problems table to dual-table approach
+
+The system now uses two separate tables for problems:
+
+1. `mock_problems` (renamed from the original `problems` table)
+2. `past_paper_problems` (new table specifically for past paper questions)
+
+This separation allows for:
+- Different question formats between practice problems and competition papers
+- Direct association between papers and their questions
+- More efficient querying for specific use cases
+
+## Mock Problems Table Schema
+
+```sql
+CREATE TABLE IF NOT EXISTS mock_problems (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  category TEXT NOT NULL,
+  problem_index INTEGER NOT NULL,
+  difficulty REAL,
+  question TEXT NOT NULL,
+  options TEXT NOT NULL,  -- JSON string
+  answer TEXT,
+  solution TEXT NOT NULL,  -- JSON string
+  image_1 TEXT,
+  image_2 TEXT,
+  image_3 TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)
+```
+
+## Past Paper Problems Table Schema
+
+```sql
+CREATE TABLE IF NOT EXISTS past_paper_problems (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  paper_id INTEGER NOT NULL,
+  question_number INTEGER NOT NULL,
+  question TEXT NOT NULL,
+  options TEXT,  -- JSON string (null for non-multiple choice)
+  answer TEXT NOT NULL,
+  solution TEXT NOT NULL,  -- JSON string
+  points INTEGER DEFAULT 1,
+  image_1 TEXT,
+  image_2 TEXT,
+  image_3 TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY(paper_id) REFERENCES past_papers(paper_id)
+)
+```
+
+## Paper Problems Junction Table Schema
+
+```sql
+CREATE TABLE IF NOT EXISTS paper_problems (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  paper_id INTEGER NOT NULL,
+  problem_type TEXT NOT NULL,  -- "mock" or "past_paper"
+  problem_id INTEGER NOT NULL,
+  question_order INTEGER NOT NULL,
+  points INTEGER DEFAULT 1,
+  FOREIGN KEY(paper_id) REFERENCES past_papers(paper_id)
+)
+```
+
+## API Endpoints for Mock Problems
+
+### `GET /api/mock-problems/category/count`
+- **Description**: Get count of problem categories
+- **Output** (JSON):
+  ```json
+  {
+    "count": 4
+  }
+  ```
+
+### `GET /api/mock-problems/category/list`
+- **Description**: Get list of problem categories
+- **Output** (JSON):
+  ```json
+  [
+    "algebra",
+    "numbers",
+    "counting and probability",
+    "geometry"
+  ]
+  ```
+
+### `GET /api/mock-problems/category/problem/count?category={category}`
+- **Description**: Get count of problems in a category
+- **Parameters**:
+  - `category` (required): Problem category (e.g. "algebra")
+- **Output** (JSON):
+  ```json
+  {
+    "count": 25
+  }
+  ```
+
+### `GET /api/mock-problems/category/problem/list?category={category}`
+- **Description**: Get all problems in a category
+- **Parameters**:
+  - `category` (required): Problem category
+- **Output** (JSON):
+  ```json
+  [
+    {
+      "id": 1,
+      "category": "algebra",
+      "problem_index": 1,
+      "difficulty": 2.5,
+      "question": "What is the value of 2 + 2?",
+      "options": ["3", "4", "5", "6", "7"],
+      "answer": "B",
+      "solution": {
+        "text": "Basic addition gives 2 + 2 = 4",
+        "steps": ["Identify operation", "Perform addition"]
+      }
+    }
+  ]
+  ```
+
+## API Endpoints for Past Paper Problems
+
+### `GET /api/past-paper-problems/list?paperId={paperId}`
+- **Description**: Get all problems for a specific past paper
+- **Parameters**:
+  - `paperId` (required): ID of the past paper
+- **Output** (JSON):
+  ```json
+  [
+    {
+      "id": 1,
+      "paper_id": 1,
+      "question_number": 1,
+      "question": "What is the value of 1/2 + 2/3 + 3/4 + 4/5?",
+      "options": ["73/60", "163/60", "193/60", "223/60", "233/60"],
+      "answer": "B",
+      "solution": {
+        "steps": [
+          "Convert to a common denominator of 60",
+          "1/2 = 30/60, 2/3 = 40/60, 3/4 = 45/60, 4/5 = 48/60",
+          "Add: (30 + 40 + 45 + 48)/60 = 163/60"
+        ]
+      },
+      "points": 1
+    }
+  ]
+  ```
+
+### `GET /api/past-paper-problems/detail/{id}`
+- **Description**: Get details of a specific past paper problem
+- **Parameters**:
+  - `id` (required): ID of the past paper problem
+- **Output** (JSON):
+  ```json
+  {
+    "id": 1,
+    "paper_id": 1,
+    "question_number": 1,
+    "question": "What is the value of 1/2 + 2/3 + 3/4 + 4/5?",
+    "options": ["73/60", "163/60", "193/60", "223/60", "233/60"],
+    "answer": "B",
+    "solution": {
+      "steps": [
+        "Convert to a common denominator of 60",
+        "1/2 = 30/60, 2/3 = 40/60, 3/4 = 45/60, 4/5 = 48/60",
+        "Add: (30 + 40 + 45 + 48)/60 = 163/60"
+      ]
+    },
+    "points": 1
+  }
+  ```
+
+### `POST /api/past-paper-problems`
+- **Description**: Create a new past paper problem
+- **Request Body**:
+  ```json
+  {
+    "paper_id": 1,
+    "question_number": 3,
+    "question": "Find the value of x in the equation 2x + 5 = 15",
+    "options": ["3", "5", "7", "10", "15"],
+    "answer": "B",
+    "solution": {
+      "steps": [
+        "Subtract 5 from both sides: 2x = 10",
+        "Divide both sides by 2: x = 5"
+      ]
+    },
+    "points": 1
+  }
+  ```
+- **Output** (JSON):
+  ```json
+  {
+    "id": 3,
+    "message": "Past paper problem created successfully"
+  }
+  ```
+
+### `PUT /api/past-paper-problems/{id}`
+- **Description**: Update a past paper problem
+- **Parameters**:
+  - `id` (required): ID of the past paper problem
+- **Request Body**: Any fields to update
+- **Output** (JSON):
+  ```json
+  {
+    "id": 3,
+    "message": "Past paper problem updated successfully"
+  }
+  ```
+
+### `DELETE /api/past-paper-problems/{id}`
+- **Description**: Delete a past paper problem
+- **Parameters**:
+  - `id` (required): ID of the past paper problem
+- **Output** (JSON):
+  ```json
+  {
+    "message": "Past paper problem deleted successfully"
+  }
+  ```

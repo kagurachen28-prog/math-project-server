@@ -4,8 +4,8 @@ const sqlite3 = require('sqlite3').verbose();
 const db = new sqlite3.Database('./knowledge.db');
 
 // 1. Get number of problem categories
-router.get('/api/problems/category/count', (req, res) => {
-  db.get('SELECT COUNT(DISTINCT category) as count FROM problems',
+router.get('/api/mock-problems/category/count', (req, res) => {
+  db.get('SELECT COUNT(DISTINCT category) as count FROM mock_problems',
     (err, row) => {
       if (err) {
         return res.status(500).json({ error: err.message });
@@ -15,8 +15,8 @@ router.get('/api/problems/category/count', (req, res) => {
 });
 
 // 2. Get problem category list
-router.get('/api/problems/category/list', (req, res) => {
-  db.all('SELECT DISTINCT category FROM problems ORDER BY category',
+router.get('/api/mock-problems/category/list', (req, res) => {
+  db.all('SELECT DISTINCT category FROM mock_problems ORDER BY category',
     (err, rows) => {
       if (err) {
         return res.status(500).json({ error: err.message });
@@ -33,7 +33,7 @@ router.get('/api/exam/random', (req, res) => {
   }
 
   db.all(
-    `SELECT * FROM problems
+    `SELECT * FROM mock_problems
      WHERE answer IS NOT NULL
      ORDER BY RANDOM()
      LIMIT ?`,
@@ -55,14 +55,14 @@ router.get('/api/exam/random', (req, res) => {
 });
 
 // 4. Get problem count for a category
-router.get('/api/problems/category/problem/count', (req, res) => {
+router.get('/api/mock-problems/category/problem/count', (req, res) => {
   const { category } = req.query;
   if (!category) {
     return res.status(400).json({ error: 'Category parameter is required' });
   }
 
   db.get(
-    'SELECT COUNT(*) as count FROM problems WHERE category = ?',
+    'SELECT COUNT(*) as count FROM mock_problems WHERE category = ?',
     [category],
     (err, row) => {
       if (err) {
@@ -74,14 +74,14 @@ router.get('/api/problems/category/problem/count', (req, res) => {
 });
 
 // 5. Get problem list for a category
-router.get('/api/problems/category/problem/list', (req, res) => {
+router.get('/api/mock-problems/category/problem/list', (req, res) => {
   const { category, from = 0, to = 100 } = req.query;
   if (!category) {
     return res.status(400).json({ error: 'Category parameter is required' });
   }
 
   db.all(
-    `SELECT * FROM problems
+    `SELECT * FROM mock_problems
      WHERE category = ?
      ORDER BY problem_index ASC
      LIMIT ? OFFSET ?`,
@@ -100,4 +100,4 @@ router.get('/api/problems/category/problem/list', (req, res) => {
   );
 });
 
-module.exports = router;
+module.exports = router; 

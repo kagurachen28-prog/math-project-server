@@ -45,14 +45,14 @@ async function downloadImage(url, filename) {
 }
 
 /**
- * Seeds the problems table
+ * Seeds the mock_problems table
  * @param {sqlite3.Database} db - Database connection
  * @param {boolean} dropTable - Whether to drop the table before seeding
  * @returns {Promise<number>} - Number of records inserted
  */
-async function seedProblems(db, dropTable = false) {
+async function seedMockProblems(db, dropTable = false) {
   return new Promise(async (resolve, reject) => {
-    console.log('Seeding problems table...');
+    console.log('Seeding mock_problems table...');
     
     // Read and validate problems from JSON file
     let problems;
@@ -81,16 +81,16 @@ async function seedProblems(db, dropTable = false) {
     db.serialize(() => {
       // Drop existing table if requested
       if (dropTable) {
-        db.run(`DROP TABLE IF EXISTS problems`, (err) => {
+        db.run(`DROP TABLE IF EXISTS mock_problems`, (err) => {
           if (err) {
-            console.error('Error dropping problems table:', err.message);
+            console.error('Error dropping mock_problems table:', err.message);
             return reject(err);
           }
         });
       }
       
       // Create table with schema
-      db.run(`CREATE TABLE IF NOT EXISTS problems (
+      db.run(`CREATE TABLE IF NOT EXISTS mock_problems (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         category TEXT NOT NULL,
         problem_index INTEGER NOT NULL,
@@ -105,12 +105,12 @@ async function seedProblems(db, dropTable = false) {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )`, async (err) => {
         if (err) {
-          console.error('Error creating problems table:', err.message);
+          console.error('Error creating mock_problems table:', err.message);
           return reject(err);
         }
 
         const stmt = db.prepare(
-          'INSERT INTO problems (category, problem_index, difficulty, question, options, answer, solution, image_1, image_2, image_3) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+          'INSERT INTO mock_problems (category, problem_index, difficulty, question, options, answer, solution, image_1, image_2, image_3) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
 
         // Process problems
@@ -155,17 +155,17 @@ async function seedProblems(db, dropTable = false) {
           stmt.finalize();
 
           // Verify count
-          db.get('SELECT COUNT(*) as count FROM problems', (err, row) => {
+          db.get('SELECT COUNT(*) as count FROM mock_problems', (err, row) => {
             if (err) {
-              console.error('Error counting problems:', err.message);
+              console.error('Error counting mock_problems:', err.message);
               return reject(err);
             } else {
-              console.log(`Successfully imported ${row.count} problems`);
+              console.log(`Successfully imported ${row.count} mock problems`);
               resolve(row.count);
             }
           });
         } catch (err) {
-          console.error('Error seeding problems:', err);
+          console.error('Error seeding mock_problems:', err);
           reject(err);
         }
       });
@@ -174,12 +174,12 @@ async function seedProblems(db, dropTable = false) {
 }
 
 // Export the function to be used by the main seed file
-module.exports = seedProblems;
+module.exports = seedMockProblems;
 
 // Allow direct execution of this seed file
 if (require.main === module) {
   const db = new sqlite3.Database(path.join(__dirname, '../knowledge.db'));
-  seedProblems(db, true)
+  seedMockProblems(db, true)
     .then(count => {
       console.log(`Direct execution completed: ${count} records`);
       db.close();
@@ -189,4 +189,4 @@ if (require.main === module) {
       db.close();
       process.exit(1);
     });
-}
+} 

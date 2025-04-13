@@ -7,17 +7,19 @@ const fs = require('fs');
 // Import all seeders
 const seedUsers = require('./seed_users');
 const seedKnowledgePoints = require('./seed_knowledge');
-const seedProblems = require('./seed_problems');
+const seedMockProblems = require('./seed_mock_problems');
 const seedCompetitions = require('./seed_competitions');
 const seedExams = require('./seed_exams');
+const seedPastPapers = require('./seed_past_papers');
 
 // Available seeders mapping
 const seeders = {
   'users': seedUsers,
   'knowledge': seedKnowledgePoints,
-  'problems': seedProblems,
+  'mock_problems': seedMockProblems,
   'competitions': seedCompetitions,
   'exams': seedExams,
+  'past_papers': seedPastPapers,
   'all': null // Special key to run all seeders
 };
 
@@ -34,15 +36,16 @@ Options:
 Tables (comma-separated, no spaces):
   users        Seed the users table
   knowledge    Seed the knowledge_points table
-  problems     Seed the problems table
+  mock_problems Seed the mock_problems table
   competitions Seed the competitions table
   exams        Seed the exams table
+  past_papers  Seed the past_papers table
   all          Seed all tables (default)
 
 Examples:
   node seed_main.js --drop all
   node seed_main.js --sample users,knowledge
-  node seed_main.js problems,competitions
+  node seed_main.js mock_problems,competitions
 `;
 
 // Show help and exit
