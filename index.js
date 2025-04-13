@@ -287,6 +287,57 @@ function initializeDatabase() {
       console.log('Exams table ready');
     }
   });
+
+  db.run(`CREATE TABLE IF NOT EXISTS past_papers (
+    paper_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    year INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT,
+    difficulty REAL,
+    duration INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  )`, (err) => {
+    if (err) {
+      console.error('Error creating past_papers table', err.message);
+    } else {
+      console.log('Past papers table ready');
+    }
+  });
+
+  db.run(`CREATE TABLE IF NOT EXISTS paper_problems (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    paper_id INTEGER NOT NULL,
+    problem_id INTEGER NOT NULL,
+    question_order INTEGER NOT NULL,
+    points INTEGER DEFAULT 1,
+    FOREIGN KEY(paper_id) REFERENCES past_papers(paper_id),
+    FOREIGN KEY(problem_id) REFERENCES problems(id)
+  )`, (err) => {
+    if (err) {
+      console.error('Error creating paper_problems table', err.message);
+    } else {
+      console.log('Paper problems table ready');
+    }
+  });
+
+  db.run(`CREATE TABLE IF NOT EXISTS user_paper_attempts (
+    attempt_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    paper_id INTEGER NOT NULL,
+    answers TEXT NOT NULL,
+    score INTEGER NOT NULL,
+    total_points INTEGER NOT NULL,
+    completed BOOLEAN DEFAULT 1,
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(user_id) REFERENCES users(id),
+    FOREIGN KEY(paper_id) REFERENCES past_papers(paper_id)
+  )`, (err) => {
+    if (err) {
+      console.error('Error creating user_paper_attempts table', err.message);
+    } else {
+      console.log('User paper attempts table ready');
+    }
+  });
 }
 
 // Configure session
@@ -325,6 +376,10 @@ app.use('/', authenticate, problemsRoutes);
 // Import and use competition routes (no authentication)
 const competitionRoutes = require('./routes/competitionRoutes');
 app.use('/', competitionRoutes);
+
+// Import and use past papers routes
+const pastPapersRoutes = require('./routes/pastPapersRoutes');
+app.use('/', authenticate, pastPapersRoutes);
 
 // 公共健康检查端点 - 不需要认证
 app.get('/api/public/health', (req, res) => {
