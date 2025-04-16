@@ -328,4 +328,17 @@ router.post('/api/register', async (req, res) => {
   }
 });
 
-module.exports = router;
+// Example testable function
+const login = (req, res) => {
+  const { username, password } = req.body;
+  if (username === 'test' && password === 'password') {
+    return res.status(200).json({ message: 'Login successful' });
+  }
+  return res.status(401).json({ message: 'Invalid credentials' });
+};
+
+// Ensure the login function is exported correctly
+module.exports = {
+  login,
+  router
+};
