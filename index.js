@@ -17,6 +17,9 @@ const helmet = require('helmet');
 // const csrfProtection = require('csurf');
 const cookieParser = require('cookie-parser');
 
+// Import anti-crawler middleware
+const { applyAntiCrawler } = require('./middleware/antiCrawler');
+
 // Import routers from the router directory instead of routes
 const authRoutes = require('./router/authRoutes');
 const knowledgeRoutes = require('./router/knowledgeRoutes');
@@ -30,6 +33,23 @@ const port = 8888;
 
 // Enable trust proxy setting for express-rate-limit behind proxies
 app.set('trust proxy', 1);
+
+// Apply anti-crawler protection BEFORE other middleware
+// Use a more lenient configuration during development
+const isDevelopment = process.env.NODE_ENV !== 'production';
+
+applyAntiCrawler(app, {
+  // In development mode, disable the more aggressive protections 
+  enableBlacklist: !isDevelopment,
+  enableTokenCheck: !isDevelopment,
+  enableHoneypots: !isDevelopment,
+  // Keep basic protections but with higher thresholds
+  enablePatternDetection: true,
+  enableUserAgentCheck: true,
+  enableReferrerCheck: true,
+  enableHeadersCheck: true,
+  enableRateLimiting: true
+});
 
 // Security middleware
 app.use(helmet({
@@ -51,9 +71,10 @@ app.use((req, res, next) => {
     if (origin) {
       res.header('Access-Control-Allow-Origin', origin);
       res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-      res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+      res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization, X-Access-Token');
       res.header('Access-Control-Allow-Credentials', 'true');
       res.header('Access-Control-Max-Age', '3600'); // Cache preflight request for 1 hour
+      res.header('Access-Control-Expose-Headers', 'X-Access-Token, Authorization');
     }
   }
   
@@ -82,31 +103,10 @@ app.use(cors({
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Origin', 'Accept'],
-  exposedHeaders: ['Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Origin', 'Accept', 'X-Access-Token'],
+  exposedHeaders: ['Authorization', 'X-Access-Token'],
   maxAge: 3600
 }));
-
-// Rate limiting
-const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per windowMs
-  message: { error: 'Too many requests, please try again later.' }
-});
-
-// Apply rate limiting to all API routes
-app.use('/api/', apiLimiter);
-
-// Authentication rate limiter (more strict)
-const authLimiter = rateLimit({
-  windowMs: 5 * 60 * 1000, // 5 minutes instead of 15
-  max: 50, // 50 login attempts per 5 minutes instead of 10
-  message: { error: 'Too many login attempts, please try again later.' }
-});
-
-// Apply authentication rate limiter
-app.use('/api/login', authLimiter);
-app.use('/api/auth/', authLimiter);
 
 // Middleware
 app.use(bodyParser.json());
