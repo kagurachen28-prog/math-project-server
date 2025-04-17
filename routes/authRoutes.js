@@ -147,7 +147,7 @@ db.serialize(() => {
 });
 
 // Basic Auth login endpoint
-router.post('/api/login', async (req, res) => {
+router.post('/login', async (req, res) => {
   const { email, password } = req.body;
   
   // Log the received credentials (redact password for security)
@@ -242,7 +242,7 @@ router.post('/api/login', async (req, res) => {
 });
 
 // 添加token刷新端点
-router.post('/api/refresh-token', authenticate, (req, res) => {
+router.post('/refresh-token', authenticate, (req, res) => {
   try {
     const newToken = jwt.sign(
       { 
@@ -261,7 +261,7 @@ router.post('/api/refresh-token', authenticate, (req, res) => {
 });
 
 // Register endpoint - No authentication required
-router.post('/api/register', async (req, res) => {
+router.post('/register', async (req, res) => {
   const { email, password, name } = req.body;
   
   // Validate input
@@ -337,8 +337,5 @@ const login = (req, res) => {
   return res.status(401).json({ message: 'Invalid credentials' });
 };
 
-// Ensure the login function is exported correctly
-module.exports = {
-  login,
-  router
-};
+// Export the router directly to match how Express middleware is expected to be registered
+module.exports = router;

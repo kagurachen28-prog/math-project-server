@@ -107,8 +107,8 @@ app.use(cookieParser());
 
 // Authentication middleware
 const authenticate = (req, res, next) => {
-  // Skip authentication for login endpoint
-  if (req.path === '/api/login') {
+  // Skip authentication for login/register endpoints
+  if (req.path === '/login' || req.path === '/register' || req.path.startsWith('/auth/') || req.path === '/public/health') {
     return next();
   }
   
@@ -423,29 +423,26 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 
-// Import and use auth routes
+// Import route modules
 const authRoutes = require('./routes/authRoutes');
-app.use('/', authRoutes);
-
-// Import and use knowledge routes
 const knowledgeRoutes = require('./routes/knowledgeRoutes');
-app.use('/', authenticate, knowledgeRoutes);
-
-// Import and use mock problems routes
 const mockProblemsRoutes = require('./routes/mockProblemsRoutes');
-app.use('/', authenticate, mockProblemsRoutes);
-
-// Import and use past paper problems routes
 const pastPaperProblemsRoutes = require('./routes/pastPaperProblemsRoutes');
-app.use('/', authenticate, pastPaperProblemsRoutes);
-
-// Import and use competition routes (no authentication)
 const competitionRoutes = require('./routes/competitionRoutes');
-app.use('/', competitionRoutes);
-
-// Import and use past papers routes
 const pastPapersRoutes = require('./routes/pastPapersRoutes');
-app.use('/', authenticate, pastPapersRoutes);
+
+// Apply routes with proper prefixes
+// Auth routes don't need authentication
+app.use('/api', authRoutes);
+
+// Protected routes with authentication
+app.use('/api', authenticate, knowledgeRoutes);
+app.use('/api', authenticate, mockProblemsRoutes);
+app.use('/api', authenticate, pastPaperProblemsRoutes);
+app.use('/api', authenticate, pastPapersRoutes);
+
+// Competition routes are public
+app.use('/api', competitionRoutes);
 
 // 公共健康检查端点 - 不需要认证
 app.get('/api/public/health', (req, res) => {
