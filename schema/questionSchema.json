@@ -1,0 +1,287 @@
+{
+  // ==================== 全局定义 ====================
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "标准化试题Schema",
+  "description": "支持选择题/填空题的双向答案验证结构",
+  "type": "object",
+  "required": ["core", "evaluation", "metadata"],
+
+  // ==================== 核心问题结构 ====================
+  "properties": {
+    "core": {
+      "type": "object",
+      "description": "问题的核心内容定义",
+      "required": ["question_type", "stem"],
+      "properties": {
+        // 问题类型分类
+        "question_type": {
+          "type": "object",
+          "description": "题型分类标识",
+          "required": ["main"],
+          "properties": {
+            "main": {
+              "enum": ["single_choice", "multi_choice", "true_false", "fill_in", "free_response"],
+              "description": "主题型：单选/多选/判断/填空/自由作答"
+            },
+            "sub_type": {
+              "enum": ["algebra", "numbers", "geometry", "counting_and_probability"],
+              "description": "子分类：代数/数字/几何/计数与概率"
+            }
+          }
+        },
+        
+        // 题干定义
+        "stem": {
+          "type": "object",
+          "description": "题干主体内容",
+          "required": ["text"],
+          "properties": {
+            "text": { 
+              "type": "string",
+              "description": "题干文本内容" 
+            },
+            "multimedia": {
+              "type": "object",
+              "description": "多媒体附件",
+              "properties": {
+                "images": {
+                  "type": "array",
+                  "description": "关联图片URL列表",
+                  "items": { 
+                    "type": "string", 
+                    "format": "uri" 
+                  }
+                },
+                "audio": { 
+                  "type": "string", 
+                  "format": "uri",
+                  "description": "音频讲解URL" 
+                }
+              }
+            }
+          }
+        },
+        
+        // 回答组件（与evaluation严格对应）
+        "response_components": {
+          "description": "根据题型动态定义的结构",
+          "oneOf": [
+            // 结构1：选择题选项
+            {
+              "type": "object",
+              "required": ["options"],
+              "properties": {
+                "options": {
+                  "type": "array",
+                  "minItems": 2,
+                  "description": "选择题选项列表",
+                  "items": {
+                    "type": "object",
+                    "required": ["key", "content"],
+                    "properties": {
+                      "key": { 
+                        "type": "string", 
+                        "pattern": "^[A-Z]$",
+                        "description": "选项标识（A-Z大写字母）" 
+                      },
+                      "content": { 
+                        "type": "string",
+                        "description": "选项详细内容" 
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            // 结构2：填空题空白
+            {
+              "type": "object",
+              "required": ["blanks"],
+              "properties": {
+                "blanks": {
+                  "type": "array",
+                  "description": "填空题空白位置定义",
+                  "items": {
+                    "type": "object",
+                    "required": ["position"],
+                    "properties": {
+                      "position": { 
+                        "type": "integer", 
+                        "minimum": 1,
+                        "description": "空白处序号（从1开始）" 
+                      },
+                      "hint": { 
+                        "type": "string",
+                        "description": "填空提示（如'请输入数字'）" 
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    
+    // ==================== 评分验证结构 ====================
+    "evaluation": {
+      "type": "object",
+      "description": "答案验证和评分规则",
+      "required": ["ground_truth"],
+      "properties": {
+        "ground_truth": {
+          "type": "object",
+          "description": "根据题型动态匹配的答案结构",
+          "oneOf": [
+            // 对应选择题
+            {
+              "required": ["options_truth"],
+              "properties": {
+                "options_truth": {
+                  "type": "array",
+                  "description": "选择题正确答案映射",
+                  "items": {
+                    "type": "object",
+                    "required": ["key", "expected"],
+                    "properties": {
+                      "key": { 
+                        "type": "string", 
+                        "pattern": "^[A-Z]$",
+                        "description": "需验证的选项标识" 
+                      },
+                      "expected": { 
+                        "type": "boolean",
+                        "description": "该选项是否正确" 
+                      },
+                      "score_weight": { 
+                        "type": "number",
+                        "minimum": 0,
+                        "description": "得分权重（用于部分得分）" 
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            // 对应填空题
+            {
+              "required": ["blanks_truth"],
+              "properties": {
+                "blanks_truth": {
+                  "type": "array",
+                  "description": "填空题标准答案",
+                  "items": {
+                    "type": "object",
+                    "required": ["position", "expected"],
+                    "properties": {
+                      "position": { 
+                        "type": "integer", 
+                        "minimum": 1,
+                        "description": "对应空白处序号" 
+                      },
+                      "expected": { 
+                        "type": "string",
+                        "description": "标准答案文本" 
+                      },
+                      "aliases": { 
+                        "type": "array",
+                        "description": "可接受的等效答案",
+                        "items": { "type": "string" } 
+                      },
+                      "fuzzy_match": { 
+                        "type": "boolean",
+                        "description": "是否启用模糊匹配" 
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        
+        // 答案解析（公共部分）
+        "solution": {
+          "type": "object",
+          "description": "答案解析内容",
+          "required": ["text_analysis"],
+          "properties": {
+            "text_analysis": { 
+              "type": "string",
+              "description": "文字版详细解析" 
+            }
+          }
+        }
+      }
+    },
+    
+    // ==================== 元数据 ====================
+    "metadata": {
+      "type": "object",
+      "description": "辅助管理信息",
+      "required": ["provenance", "pedagogical"],
+      "properties": {
+        "provenance": {
+          "type": "object",
+          "description": "题目来源信息",
+          "required": ["source"],
+          "properties": {
+            "source": {
+              "enum": ["past_paper", "ai_generated", "mock"],
+              "description": "来源类型：真题/AI生成/模拟题"
+            }
+          }
+        },
+        
+        "pedagogical": {
+          "type": "object",
+          "description": "教学相关数据",
+          "required": ["knowledge_points"],
+          "properties": {
+            "knowledge_points": {
+              "type": "array",
+              "description": "关联知识点列表",
+              "items": { 
+                "type": "string",
+                "pattern": "^[A-Za-z0-9-_]+$",
+                "description": "知识点ID（字母数字+连字符）" 
+              }
+            },
+            "difficulty_level": { 
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5,
+              "description": "预设难度等级（1-5）" 
+            }
+          }
+        },
+        
+        "performance": {
+          "type": "object",
+          "description": "运行时统计信息",
+          "properties": {
+            "item_statistics": {
+              "type": "object",
+              "description": "题目级统计数据",
+              "properties": {
+                "difficulty_index": { 
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "实际难度指数（答对率）" 
+                },
+                "discrimination_index": { 
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1,
+                  "description": "区分度指数" 
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

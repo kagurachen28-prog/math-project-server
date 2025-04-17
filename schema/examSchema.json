@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Exam Schema",
+  "type": "object",
+  "required": ["metadata", "structure", "scoring"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["exam_type", "subject"],
+      "properties": {
+        "exam_id": { "type": "string" },
+        "title": { "type": "string" },
+        "exam_type": { "enum": ["真题", "模拟卷", "AI生成卷"] },
+        "year": { 
+          "type": "integer",
+          "minimum": 2000,
+          "maximum": 2100
+        },
+        "subject": { "enum": ["数学", "物理", "化学", "综合"] },
+        "region": { "type": "string" },
+        "source_detail": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["original_exam"],
+              "properties": {
+                "original_exam": { 
+                  "type": "string",
+                  "examples": ["AMC10", "全国中学生物理竞赛"]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["simulation_publisher"],
+              "properties": {
+                "simulation_publisher": { "type": "string" }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["ai_model"],
+              "properties": {
+                "ai_model": { "type": "string" },
+                "generation_prompt": { "type": "string" }
+              }
+            }
+          ]
+        },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "required": ["sections"],
+      "properties": {
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["section_name", "question_ids"],
+            "properties": {
+              "section_name": { "type": "string" },
+              "question_ids": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "question_numbering": {
+                "type": "object",
+                "properties": {
+                  "start_from": { "type": "integer" },
+                  "prefix": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "required": ["global_rules"],
+      "properties": {
+        "global_rules": {
+          "type": "object",
+          "properties": {
+            "total_score_formula": { 
+              "type": "string",
+              "examples": ["sum(section_scores)", "section1 * 0.6 + section2 * 0.4"]
+            },
+            "cheating_penalty": {
+              "type": "object",
+              "properties": {
+                "detection_methods": { 
+                  "type": "array",
+                  "items": { "enum": ["答案雷同", "异常用时", "切屏次数"] }
+                },
+                "penalty_formula": { "type": "string" }
+              }
+            },
+            "time_bonus": {
+              "type": "object",
+              "properties": {
+                "enable": { "type": "boolean" },
+                "formula": { 
+                  "type": "string",
+                  "examples": ["bonus = (剩余时间/总时间) * 5"]
+                }
+              }
+            }
+          }
+        },
+        "section_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["section_name", "scoring_logic"],
+            "properties": {
+              "section_name": { "type": "string" },
+              "scoring_logic": {
+                "type": "object",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": { "const": "AMC10" },
+                      "question_groups": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "question_range": { 
+                              "type": "string",
+                              "pattern": "^\\d+-\\d+$"
+                            },
+                            "correct_score": { "type": "number" },
+                            "wrong_penalty": { "type": "number" },
+                            "blank_score": { "type": "number" }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": { "const": "AMC8" },
+                      "correct_per_question": { "type": "number" },
+                      "no_penalty_for_wrong": { "type": "boolean" }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
