@@ -4,7 +4,7 @@ const sqlite3 = require('sqlite3').verbose();
 const db = new sqlite3.Database('./knowledge.db');
 
 // 1. Get competition count
-router.get('/api/competitions/count', (req, res) => {
+router.get('/competitions/count', (req, res) => {
   db.get('SELECT COUNT(*) as count FROM competitions', 
     (err, row) => {
       if (err) {
@@ -15,7 +15,7 @@ router.get('/api/competitions/count', (req, res) => {
 });
 
 // 2. Get competition list (abbreviation, title_en, title_cn)
-router.get('/api/competitions/list', (req, res) => {
+router.get('/competitions/list', (req, res) => {
   db.all('SELECT abbreviation, country, title_en, title_cn FROM competitions',
     (err, rows) => {
       if (err) {
@@ -26,7 +26,7 @@ router.get('/api/competitions/list', (req, res) => {
 });
 
 // 3. Get competition details by abbreviation
-router.get('/api/competitions/detail', (req, res) => {
+router.get('/competitions/detail', (req, res) => {
   const { abbr } = req.query;
   if (!abbr) {
     return res.status(400).json({ error: 'abbr parameter is required' });

@@ -4,7 +4,7 @@ const sqlite3 = require('sqlite3').verbose();
 const db = new sqlite3.Database('./knowledge.db');
 
 // 1. 获取所有可用年份的试卷
-router.get('/api/papers/years', (req, res) => {
+router.get('/papers/years', (req, res) => {
   db.all('SELECT DISTINCT year FROM past_papers ORDER BY year DESC',
     (err, rows) => {
       if (err) {
@@ -15,7 +15,7 @@ router.get('/api/papers/years', (req, res) => {
 });
 
 // 2. 获取特定年份的所有试卷
-router.get('/api/papers/list', (req, res) => {
+router.get('/papers/list', (req, res) => {
   const { year, competitionId } = req.query;
   
   let query = `SELECT pp.*, 
@@ -50,7 +50,7 @@ router.get('/api/papers/list', (req, res) => {
 });
 
 // 3. 获取特定试卷的详细信息及其所有题目
-router.get('/api/papers/detail', (req, res) => {
+router.get('/papers/detail', (req, res) => {
   const { paperId } = req.query;
   if (!paperId) {
     return res.status(400).json({ error: 'paperId parameter is required' });
@@ -104,7 +104,7 @@ router.get('/api/papers/detail', (req, res) => {
 });
 
 // 4. 提交用户的历年试卷答案
-router.post('/api/papers/submit', (req, res) => {
+router.post('/papers/submit', (req, res) => {
   const { paperId, answers } = req.body;
   
   if (!paperId || !answers || !Array.isArray(answers)) {
@@ -173,7 +173,7 @@ router.post('/api/papers/submit', (req, res) => {
 });
 
 // 5. 获取用户的历年试卷做题历史
-router.get('/api/papers/history', (req, res) => {
+router.get('/papers/history', (req, res) => {
   if (!req.user || !req.user.id) {
     return res.status(401).json({ error: 'User not authenticated' });
   }
@@ -205,7 +205,7 @@ router.get('/api/papers/history', (req, res) => {
 });
 
 // 6. 获取特定做题记录的详细结果
-router.get('/api/papers/result/:attemptId', (req, res) => {
+router.get('/papers/result/:attemptId', (req, res) => {
   const { attemptId } = req.params;
   
   if (!req.user || !req.user.id) {
@@ -281,7 +281,7 @@ router.get('/api/papers/result/:attemptId', (req, res) => {
 });
 
 // 7. 获取特定竞赛的所有试卷，按年份分组
-router.get('/api/papers/by-competition', (req, res) => {
+router.get('/papers/by-competition', (req, res) => {
   const { competitionId } = req.query;
   
   if (!competitionId) {
@@ -343,4 +343,4 @@ router.get('/api/papers/by-competition', (req, res) => {
   });
 });
 
-module.exports = router; 
+module.exports = router;
