@@ -17,6 +17,14 @@ const helmet = require('helmet');
 // const csrfProtection = require('csurf');
 const cookieParser = require('cookie-parser');
 
+// Import routers from the router directory instead of routes
+const authRoutes = require('./router/authRoutes');
+const knowledgeRoutes = require('./router/knowledgeRoutes');
+const mockProblemsRoutes = require('./router/mockProblemsRoutes');
+const pastPaperProblemsRoutes = require('./router/pastPaperProblemsRoutes');
+const pastPapersRoutes = require('./router/pastPapersRoutes');
+const competitionRoutes = require('./router/competitionRoutes');
+
 const app = express();
 const port = 8888;
 
@@ -422,14 +430,6 @@ app.use(session({
 // Initialize passport
 app.use(passport.initialize());
 app.use(passport.session());
-
-// Import route modules
-const authRoutes = require('./routes/authRoutes');
-const knowledgeRoutes = require('./routes/knowledgeRoutes');
-const mockProblemsRoutes = require('./routes/mockProblemsRoutes');
-const pastPaperProblemsRoutes = require('./routes/pastPaperProblemsRoutes');
-const competitionRoutes = require('./routes/competitionRoutes');
-const pastPapersRoutes = require('./routes/pastPapersRoutes');
 
 // Apply routes with proper prefixes
 // Auth routes don't need authentication
