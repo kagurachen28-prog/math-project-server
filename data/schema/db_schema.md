@@ -56,30 +56,6 @@
 
 ## Support Tables
 
-### `exam_details` (Multilingual Exam Details)
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | INTEGER | Primary key (autoincrement) |
-| `exam_id` | TEXT | Reference to exam ID |
-| `exam_type` | TEXT | Type of exam ('official', 'mock', 'ai_generated') |
-| `language` | TEXT | Language code ('en', 'zh') |
-| `title` | TEXT | Localized title |
-| `description` | TEXT | Localized description |
-| `created_at` | TIMESTAMP | Creation timestamp |
-
-### `exam_sections` (Exam Sections)
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | INTEGER | Primary key (autoincrement) |
-| `exam_id` | TEXT | Reference to exam ID |
-| `exam_type` | TEXT | Type of exam ('official', 'mock', 'ai_generated') |
-| `section_index` | INTEGER | Order within exam |
-| `title` | TEXT | Section title |
-| `instructions` | TEXT | Section instructions |
-| `max_score` | INTEGER | Maximum score for this section |
-| `time_minutes` | INTEGER | Time allocation for section (if applicable) |
-| `created_at` | TIMESTAMP | Creation timestamp |
-
 ### `exam_problems` (Exam-Problem Relationships)
 | Column | Type | Description |
 |--------|------|-------------|

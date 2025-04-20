@@ -5,7 +5,7 @@ const db = new sqlite3.Database('./knowledge.db');
 
 // 1. Get number of categories
 router.get('/knowledge/category/count', (req, res) => {
-  db.get('SELECT COUNT(DISTINCT category) as count FROM knowledge_points',
+  db.get('SELECT COUNT(DISTINCT category_key) as count FROM knowledge_points',
     (err, row) => {
       if (err) {
         return res.status(500).json({ error: err.message });
@@ -16,12 +16,12 @@ router.get('/knowledge/category/count', (req, res) => {
 
 // 2. Get category list
 router.get('/knowledge/category/list', (req, res) => {
-  db.all('SELECT DISTINCT category FROM knowledge_points ORDER BY category',
+  db.all('SELECT DISTINCT category_key FROM knowledge_points ORDER BY category_key',
     (err, rows) => {
       if (err) {
         return res.status(500).json({ error: err.message });
       }
-      res.json(rows.map(row => row.category));
+      res.json(rows.map(row => row.category_key));
   });
 });
 
@@ -33,7 +33,7 @@ router.get('/knowledge/category/subcategory/count', (req, res) => {
   }
 
   db.get(
-    'SELECT COUNT(DISTINCT subcategory) as count FROM knowledge_points WHERE category = ?',
+    'SELECT COUNT(DISTINCT subcategory_key) as count FROM knowledge_points WHERE category_key = ?',
     [category],
     (err, row) => {
       if (err) {
@@ -52,13 +52,13 @@ router.get('/knowledge/category/subcategory/list', (req, res) => {
   }
 
   db.all(
-    'SELECT DISTINCT subcategory FROM knowledge_points WHERE category = ? ORDER BY subcategory',
+    'SELECT DISTINCT subcategory_key FROM knowledge_points WHERE category_key = ? ORDER BY subcategory_key',
     [category],
     (err, rows) => {
       if (err) {
         return res.status(500).json({ error: err.message });
       }
-      res.json(rows.map(row => row.subcategory));
+      res.json(rows.map(row => row.subcategory_key));
     }
   );
 });
@@ -72,7 +72,7 @@ router.get('/knowledge/points', (req, res) => {
 
   db.all(
     `SELECT * FROM knowledge_points
-     WHERE category = ?
+     WHERE category_key = ?
      ORDER BY id ASC
      LIMIT ? OFFSET ?`,
     [category, to - from, from],
@@ -93,7 +93,7 @@ router.get('/knowledge/category/formula/count', (req, res) => {
   }
 
   db.get(
-    'SELECT COUNT(*) as count FROM knowledge_points WHERE category = ?',
+    'SELECT COUNT(*) as count FROM knowledge_points WHERE category_key = ?',
     [category],
     (err, row) => {
       if (err) {
@@ -114,7 +114,7 @@ router.get('/knowledge/points/count', (req, res) => {
   }
 
   db.get(
-    'SELECT COUNT(*) as count FROM knowledge_points WHERE category = ? AND subcategory = ?',
+    'SELECT COUNT(*) as count FROM knowledge_points WHERE category_key = ? AND subcategory_key = ?',
     [category, subcategory],
     (err, row) => {
       if (err) {
@@ -134,7 +134,7 @@ router.get('/knowledge/category/formula/list', (req, res) => {
 
   db.all(
     `SELECT * FROM knowledge_points
-     WHERE category = ?
+     WHERE category_key = ?
      ORDER BY id ASC
      LIMIT ? OFFSET ?`,
     [category, to - from, from],
@@ -153,7 +153,7 @@ router.get('/knowledge/aggregate', (req, res) => {
   const queries = [
     // Get all category counts
     new Promise((resolve, reject) => {
-      db.get('SELECT COUNT(DISTINCT category) as count FROM knowledge_points',
+      db.get('SELECT COUNT(DISTINCT category_key) as count FROM knowledge_points',
         (err, row) => {
           if (err) reject(err);
           else resolve({ totalCategories: row.count });
@@ -161,21 +161,21 @@ router.get('/knowledge/aggregate', (req, res) => {
     }),
     // Get all categories
     new Promise((resolve, reject) => {
-      db.all('SELECT DISTINCT category FROM knowledge_points ORDER BY category',
+      db.all('SELECT DISTINCT category_key FROM knowledge_points ORDER BY category_key',
         (err, rows) => {
           if (err) reject(err);
-          else resolve({ categories: rows.map(row => row.category) });
+          else resolve({ categories: rows.map(row => row.category_key) });
         });
     }),
     // Get count per category
     new Promise((resolve, reject) => {
-      db.all('SELECT category, COUNT(*) as count FROM knowledge_points GROUP BY category',
+      db.all('SELECT category_key, COUNT(*) as count FROM knowledge_points GROUP BY category_key',
         (err, rows) => {
           if (err) reject(err);
           else {
             const categoryCounts = {};
             rows.forEach(row => {
-              categoryCounts[row.category] = row.count;
+              categoryCounts[row.category_key] = row.count;
             });
             resolve({ categoryCounts });
           }

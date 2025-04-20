@@ -1,4 +1,4 @@
-onst request = require('supertest');
+const request = require('supertest');
 const jwt = require('jsonwebtoken');
 const app = require('../index');
 require('dotenv').config();
