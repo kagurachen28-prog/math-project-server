@@ -26,6 +26,7 @@ const knowledgeRoutes = require('./router/knowledgeRoutes');
 const competitionRoutes = require('./router/competitionRoutes');
 const problemsRoutes = require('./router/problemsRoutes');
 const examRoutes = require('./router/exams');
+const knowledgeRoutesI18n = require('./router/knowledgeRoutesI18n'); // Import the new i18n router
 
 const app = express();
 const port = 8888;
@@ -300,6 +301,8 @@ app.use('/api', authenticate, knowledgeRoutes);
 app.use('/api', authenticate, competitionRoutes);
 app.use('/api', authenticate, problemsRoutes);
 app.use('/api/exams', examRoutes);
+// Register i18n knowledge routes with v2 prefix
+app.use('/api/v2', authenticate, knowledgeRoutesI18n);
 
 // 公共健康检查端点 - 不需要认证
 app.get('/api/public/health', (req, res) => {

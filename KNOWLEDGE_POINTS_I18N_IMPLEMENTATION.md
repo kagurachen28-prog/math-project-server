@@ -264,16 +264,16 @@ const LanguageSwitcher = () => {
 
 ### MVP 2: Server API Implementation
 
-1. [ ] Add new API endpoints alongside existing ones:
+1. [x] Add new API endpoints alongside existing ones:
    - GET `/api/v2/categories` - Return list of category keys
    - GET `/api/v2/subcategories/:categoryKey` - Return subcategories
    - GET `/api/v2/knowledge-points/:categoryKey/:subcategoryKey`
    - Keep original API working for backward compatibility
-2. [ ] Create data transformation layer to:
+2. [x] Create data transformation layer to:
    - Return language-neutral responses
    - Support feature-flag toggling between old/new system
    - Add comprehensive tests for new endpoints
-3. [ ] Update data synchronization mechanism to keep both systems in sync
+3. [x] Update data synchronization mechanism to keep both systems in sync
 
 ### MVP 3: Basic Client i18n Infrastructure
 
