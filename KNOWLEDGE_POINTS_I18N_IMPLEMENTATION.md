@@ -290,16 +290,16 @@ const LanguageSwitcher = () => {
 
 ### MVP 4: Client-Side Components (Behind Feature Flag)
 
-1. [ ] Create standalone UI components (not integrated yet):
+1. [x] Create standalone UI components (not integrated yet):
    - Language switcher component
    - Category selector component
    - Subcategory selector component
    - Write unit tests for these components
-2. [ ] Implement knowledge point display components:
+2. [x] Implement knowledge point display components:
    - Knowledge point list component
    - Knowledge point detail component with tabs
    - Write unit tests for these components
-3. [ ] Update API service layer to:
+3. [x] Update API service layer to:
    - Support both old and new API endpoints
    - Toggle between them based on feature flag
    - Handle i18n-specific data transformations
