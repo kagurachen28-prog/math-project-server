@@ -7,6 +7,25 @@ This document outlines the implementation plan for supporting multiple languages
 1. Server-side: Language-neutral tables with keys
 2. Client-side: Translation handling with i18n
 
+## MVPs (Minimum Viable Products)
+
+### MVP 1: Database Preparation & Parallel Structure
+- Create new language-neutral database tables
+- Implement database migration scripts
+- Set up the key-based structure for internationalization
+
+### MVP 2: Server API Implementation
+- Update API endpoints to work with the new schema
+- Modify server models to handle internationalized content
+- Implement language detection middleware
+
+### MVP 3: Client-side i18n Implementation
+- Expand and update the client's i18n configuration
+- Create translation files structure for multiple languages
+- Implement UI components with i18n support
+- Add language switcher component
+- Test internationalized components with multiple languages
+
 ## Database Schema Changes
 
 ### 1. Create New Tables
@@ -287,6 +306,29 @@ const LanguageSwitcher = () => {
    - Include existing content translations
    - Add tests for i18n configuration
 3. [x] Add feature flag system for toggling between old/new UI
+
+### MVP 3: Client-Side i18n Implementation
+
+1. [x] Update client i18n structure:
+   - Expand existing i18n folder structure in client project
+   - Create translation files for categories, subcategories, and knowledge points
+   - Add language resource files for both English and Chinese
+   - Implement proper organization of translation keys
+2. [x] Implement UI components for i18n:
+   - Update component rendering to use translation keys
+   - Implement the language switcher component
+   - Integrate with Ant Design components for proper localization
+   - Ensure all text content uses i18n translation functions
+3. [x] Test i18n implementation:
+   - Create tests to verify translations are loaded correctly
+   - Test language switching functionality
+   - Ensure proper fallback to default language
+   - Verify all UI components display correct translations
+4. [x] Documentation and deployment:
+   - Update documentation for client-side i18n usage
+   - Create example components showing i18n best practices
+   - Create deployment plan for i18n updates
+   - Provide translation guide for future content additions
 
 ### MVP 4: Client-Side Components (Behind Feature Flag)
 
