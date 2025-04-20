@@ -776,3 +776,806 @@ CREATE TABLE IF NOT EXISTS paper_problems (
     "message": "Past paper problem deleted successfully"
   }
   ```
+
+## 题目管理模块API
+
+以下是题目管理模块的API文档，基于新的数据库模型实现。
+
+### 获取题目数量
+
+```
+GET /api/problems/count
+```
+
+**可选查询参数**:
+
+- `difficulty`: 按难度过滤（如"3"）
+- `min_difficulty`: 最小难度值
+- `max_difficulty`: 最大难度值
+- `tag`: 按知识点标签过滤
+
+**响应示例**:
+
+```json
+{
+  "count": 254
+}
+```
+
+### 获取题目列表
+
+```
+GET /api/problems
+```
+
+**查询参数**:
+
+- `limit`: 每页数量，默认20
+- `offset`: 偏移量，用于分页
+- `order_by`: 排序字段，如"created_at"或"difficulty"
+- `order`: 排序方向，"asc"或"desc"（默认）
+- `difficulty`: 按难度过滤
+- `min_difficulty`: 最小难度值
+- `max_difficulty`: 最大难度值
+- `tag`: 按知识点标签过滤
+
+**响应示例**:
+
+```json
+[
+  {
+    "id": "f6e7d8c9-1a2b-3c4d-5e6f-7a8b9c0d1e2f",
+    "content": {
+      "statement": "求解方程 2x + 3 = 11",
+      "options": [
+        { "key": "A", "value": "2" },
+        { "key": "B", "value": "4" },
+        { "key": "C", "value": "5" }
+      ],
+      "answer": "B",
+      "solution": {
+        "text_analysis": "2x + 3 = 11\n2x = 8\nx = 4\n因此答案是B"
+      }
+    },
+    "knowledge_tags": ["algebra", "linear_equation"],
+    "difficulty": 2,
+    "created_at": "2024-04-10T15:30:45.000Z",
+    "updated_at": "2024-04-10T15:30:45.000Z"
+  }
+]
+```
+
+### 获取单个题目
+
+```
+GET /api/problems/:id
+```
+
+**路径参数**:
+
+- `id`: 题目ID（UUID格式）
+
+**响应示例**:
+
+```json
+{
+  "id": "f6e7d8c9-1a2b-3c4d-5e6f-7a8b9c0d1e2f",
+  "content": {
+    "statement": "求解方程 2x + 3 = 11",
+    "options": [
+      { "key": "A", "value": "2" },
+      { "key": "B", "value": "4" },
+      { "key": "C", "value": "5" }
+    ],
+    "answer": "B",
+    "solution": {
+      "text_analysis": "2x + 3 = 11\n2x = 8\nx = 4\n因此答案是B"
+    }
+  },
+  "knowledge_tags": ["algebra", "linear_equation"],
+  "difficulty": 2,
+  "created_at": "2024-04-10T15:30:45.000Z",
+  "updated_at": "2024-04-10T15:30:45.000Z"
+}
+```
+
+### 创建题目
+
+```
+POST /api/problems
+```
+
+**请求体**:
+
+```json
+{
+  "content": {
+    "statement": "计算 5 + 7 的值",
+    "options": [
+      { "key": "A", "value": "10" },
+      { "key": "B", "value": "12" },
+      { "key": "C", "value": "14" }
+    ],
+    "answer": "B",
+    "solution": {
+      "text_analysis": "5 + 7 = 12，所以选B"
+    }
+  },
+  "knowledge_tags": ["arithmetic", "addition"],
+  "difficulty": 1
+}
+```
+
+**响应示例**:
+
+```json
+{
+  "id": "a1b2c3d4-e5f6-7g8h-9i0j-k1l2m3n4o5p6",
+  "message": "题目创建成功"
+}
+```
+
+### 更新题目
+
+```
+PUT /api/problems/:id
+```
+
+**路径参数**:
+
+- `id`: 题目ID（UUID格式）
+
+**请求体**:
+
+```json
+{
+  "content": {
+    "statement": "计算 5 + 7 的值（更新后）",
+    "options": [
+      { "key": "A", "value": "10" },
+      { "key": "B", "value": "12" },
+      { "key": "C", "value": "14" }
+    ],
+    "answer": "B",
+    "solution": {
+      "text_analysis": "5 + 7 = 12，因此答案为12，选择B"
+    }
+  },
+  "knowledge_tags": ["arithmetic", "addition", "basic_math"],
+  "difficulty": 1
+}
+```
+
+**响应示例**:
+
+```json
+{
+  "id": "a1b2c3d4-e5f6-7g8h-9i0j-k1l2m3n4o5p6",
+  "message": "题目更新成功"
+}
+```
+
+### 删除题目
+
+```
+DELETE /api/problems/:id
+```
+
+**路径参数**:
+
+- `id`: 题目ID（UUID格式）
+
+**响应示例**:
+
+```json
+{
+  "message": "题目删除成功"
+}
+```
+
+### 批量获取题目
+
+```
+POST /api/problems/batch
+```
+
+**请求体**:
+
+```json
+{
+  "ids": [
+    "a1b2c3d4-e5f6-7g8h-9i0j-k1l2m3n4o5p6",
+    "b2c3d4e5-f6g7-8h9i-0j1k-l2m3n4o5p6q7"
+  ]
+}
+```
+
+**响应示例**:
+
+```json
+[
+  {
+    "id": "a1b2c3d4-e5f6-7g8h-9i0j-k1l2m3n4o5p6",
+    "content": { "statement": "..." },
+    "knowledge_tags": ["arithmetic", "addition"],
+    "difficulty": 1
+  },
+  {
+    "id": "b2c3d4e5-f6g7-8h9i-0j1k-l2m3n4o5p6q7",
+    "content": { "statement": "..." },
+    "knowledge_tags": ["geometry", "area"],
+    "difficulty": 3
+  }
+]
+```
+
+### 获取知识点标签列表
+
+```
+GET /api/problems/tags
+```
+
+**响应示例**:
+
+```json
+[
+  "algebra",
+  "linear_equation",
+  "arithmetic",
+  "addition",
+  "geometry",
+  "area"
+]
+```
+
+### 根据旧ID获取题目（兼容层）
+
+```
+GET /api/problems/legacy/:id?type=mock
+```
+
+**路径参数**:
+
+- `id`: 旧系统中的题目ID（数字）
+
+**查询参数**:
+
+- `type`: 题目类型，"mock"或"past_paper"，默认为"mock"
+
+**响应示例**:
+
+```json
+{
+  "id": "f6e7d8c9-1a2b-3c4d-5e6f-7a8b9c0d1e2f",
+  "content": {
+    "statement": "求解方程 2x + 3 = 11",
+    "options": [
+      { "key": "A", "value": "2" },
+      { "key": "B", "value": "4" },
+      { "key": "C", "value": "5" }
+    ],
+    "answer": "B",
+    "solution": {
+      "text_analysis": "2x + 3 = 11\n2x = 8\nx = 4\n因此答案是B"
+    }
+  },
+  "knowledge_tags": ["algebra", "linear_equation"],
+  "difficulty": 2
+}
+```
+
+## 考试管理模块 API
+
+### 获取考试数量 (Get Exam Count)
+
+#### `GET /api/exams/count`
+- **描述**: 获取考试总数，可以按类型、年份等过滤
+- **查询参数**:
+  - `type` (optional): 考试类型，值为 "official" 或 "mock"，默认为 "official"
+  - `year` (optional): 按年份过滤
+  - `competition_id` (optional): 按竞赛ID过滤
+- **响应** (JSON):
+  ```json
+  {
+    "count": 25
+  }
+  ```
+- **权限要求**: 需要身份验证
+- **示例**:
+  ```bash
+  curl -H "Authorization: Bearer {token}" http://localhost:8888/api/exams/count?type=official&year=2023
+  ```
+
+### 获取考试列表 (Get Exam List)
+
+#### `GET /api/exams`
+- **描述**: 获取考试列表，支持分页和过滤
+- **查询参数**:
+  - `type` (optional): 考试类型，值为 "official" 或 "mock"，默认为 "official"
+  - `page` (optional): 页码，默认为1
+  - `limit` (optional): 每页数量，默认为10
+  - `year` (optional): 按年份过滤
+  - `competition_id` (optional): 按竞赛ID过滤
+  - `lang` (optional): 返回的语言，值为 "en" 或 "zh"，默认为 "en"
+- **响应** (JSON):
+  ```json
+  {
+    "exams": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "competition_id": "123e4567-e89b-12d3-a456-426614174000",
+        "year": 2023,
+        "paper_type": "Regular",
+        "difficulty": 3,
+        "duration": 75,
+        "title": "AMC 8 2023",
+        "description": "American Mathematics Competition 8"
+      }
+    ],
+    "pagination": {
+      "total": 45,
+      "page": 1,
+      "limit": 10,
+      "pages": 5
+    }
+  }
+  ```
+- **权限要求**: 需要身份验证
+- **示例**:
+  ```bash
+  curl -H "Authorization: Bearer {token}" http://localhost:8888/api/exams?type=official&page=1&limit=10&lang=en
+  ```
+
+### 获取考试详情 (Get Exam Details)
+
+#### `GET /api/exams/:id`
+- **描述**: 获取特定考试的详细信息，包括段落和题目
+- **路径参数**:
+  - `id` (required): 考试ID
+- **查询参数**:
+  - `type` (optional): 考试类型，值为 "official" 或 "mock"，默认为 "official"
+  - `lang` (optional): 返回的语言，值为 "en" 或 "zh"，默认为 "en"
+- **响应** (JSON):
+  ```json
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "competition_id": "123e4567-e89b-12d3-a456-426614174000",
+    "year": 2023,
+    "paper_type": "Regular",
+    "difficulty": 3,
+    "duration": 75,
+    "title": "AMC 8 2023",
+    "description": "American Mathematics Competition 8",
+    "sections": [
+      {
+        "id": "98765432-e89b-12d3-a456-426614174000",
+        "title": "Section A",
+        "instructions": "Answer all questions in this section",
+        "max_score": 5,
+        "problems": [
+          {
+            "id": "12345678-e89b-12d3-a456-426614174000",
+            "problem_id": "abcdef12-e89b-12d3-a456-426614174000",
+            "problem_order": 1,
+            "points": 1
+          }
+        ]
+      }
+    ]
+  }
+  ```
+- **权限要求**: 需要身份验证
+- **示例**:
+  ```bash
+  curl -H "Authorization: Bearer {token}" http://localhost:8888/api/exams/550e8400-e29b-41d4-a716-446655440000?type=official&lang=en
+  ```
+
+### 创建考试 (Create Exam)
+
+#### `POST /api/exams`
+- **描述**: 创建一个新的考试记录
+- **查询参数**:
+  - `type` (optional): 考试类型，值为 "official" 或 "mock"，默认为 "official"
+- **请求体** (JSON):
+  ```json
+  {
+    "competition_id": "123e4567-e89b-12d3-a456-426614174000",
+    "year": 2023,
+    "paper_type": "Regular",
+    "difficulty": 3,
+    "duration": 75,
+    "title": {
+      "en": "AMC 8 2023",
+      "zh": "AMC 8 2023 中文"
+    },
+    "description": {
+      "en": "American Mathematics Competition 8",
+      "zh": "美国数学竞赛8年级组"
+    },
+    "sections": [
+      {
+        "title": "Section A",
+        "instructions": "Answer all questions in this section",
+        "max_score": 5,
+        "problems": [
+          {
+            "problem_id": null,
+            "points": 1
+          }
+        ]
+      }
+    ]
+  }
+  ```
+- **响应** (JSON):
+  ```json
+  {
+    "success": true,
+    "message": "Exam created successfully",
+    "data": {
+      "id": "550e8400-e29b-41d4-a716-446655440000"
+    }
+  }
+  ```
+- **权限要求**: 需要管理员身份验证
+- **示例**:
+  ```bash
+  curl -X POST -H "Authorization: Bearer {token}" -H "Content-Type: application/json" http://localhost:8888/api/exams?type=official -d '{...}'
+  ```
+
+### 更新考试 (Update Exam)
+
+#### `PUT /api/exams/:id`
+- **描述**: 更新现有考试的信息
+- **路径参数**:
+  - `id` (required): 考试ID
+- **查询参数**:
+  - `type` (optional): 考试类型，值为 "official" 或 "mock"，默认为 "official"
+- **请求体** (JSON): 与创建考试相同的格式，但字段是可选的
+- **响应** (JSON):
+  ```json
+  {
+    "success": true,
+    "message": "Exam updated successfully"
+  }
+  ```
+- **权限要求**: 需要管理员身份验证
+- **示例**:
+  ```bash
+  curl -X PUT -H "Authorization: Bearer {token}" -H "Content-Type: application/json" http://localhost:8888/api/exams/550e8400-e29b-41d4-a716-446655440000?type=official -d '{...}'
+  ```
+
+### 删除考试 (Delete Exam)
+
+#### `DELETE /api/exams/:id`
+- **描述**: 删除一个考试记录
+- **路径参数**:
+  - `id` (required): 考试ID
+- **查询参数**:
+  - `type` (optional): 考试类型，值为 "official" 或 "mock"，默认为 "official"
+- **响应** (JSON):
+  ```json
+  {
+    "success": true,
+    "message": "Exam deleted successfully"
+  }
+  ```
+- **权限要求**: 需要管理员身份验证
+- **示例**:
+  ```bash
+  curl -X DELETE -H "Authorization: Bearer {token}" http://localhost:8888/api/exams/550e8400-e29b-41d4-a716-446655440000?type=official
+  ```
+
+### 按竞赛获取考试 (Get Exams by Competition)
+
+#### `GET /api/exams/by-competition/:competition_id`
+- **描述**: 获取特定竞赛的所有考试
+- **路径参数**:
+  - `competition_id` (required): 竞赛ID
+- **查询参数**:
+  - `type` (optional): 考试类型，值为 "official" 或 "mock"，默认为 "official"
+  - `year` (optional): 按年份过滤
+  - `lang` (optional): 返回的语言，值为 "en" 或 "zh"，默认为 "en"
+- **响应** (JSON):
+  ```json
+  {
+    "data": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "year": 2023,
+        "paper_type": "Regular",
+        "difficulty": 3,
+        "title": "AMC 8 2023",
+        "description": "American Mathematics Competition 8"
+      }
+    ]
+  }
+  ```
+- **权限要求**: 需要身份验证
+- **示例**:
+  ```bash
+  curl -H "Authorization: Bearer {token}" http://localhost:8888/api/exams/by-competition/123e4567-e89b-12d3-a456-426614174000?type=official
+  ```
+
+### 添加考试段落 (Add Exam Section)
+
+#### `POST /api/exams/:id/sections`
+- **描述**: 为考试添加一个新的段落
+- **路径参数**:
+  - `id` (required): 考试ID
+- **请求体** (JSON):
+  ```json
+  {
+    "exam_type": "official",
+    "title": "Section B",
+    "description": "Advanced problems",
+    "section_order": 2
+  }
+  ```
+- **响应** (JSON):
+  ```json
+  {
+    "success": true,
+    "message": "Exam section created successfully",
+    "section": {
+      "id": "98765432-e89b-12d3-a456-426614174000",
+      "exam_id": "550e8400-e29b-41d4-a716-446655440000",
+      "exam_type": "official",
+      "title": "Section B",
+      "description": "Advanced problems",
+      "section_order": 2
+    }
+  }
+  ```
+- **权限要求**: 需要管理员身份验证
+- **示例**:
+  ```bash
+  curl -X POST -H "Authorization: Bearer {token}" -H "Content-Type: application/json" http://localhost:8888/api/exams/550e8400-e29b-41d4-a716-446655440000/sections -d '{...}'
+  ```
+
+### 添加考试题目 (Add Exam Problem)
+
+#### `POST /api/exams/:id/problems`
+- **描述**: 为考试添加一个题目
+- **路径参数**:
+  - `id` (required): 考试ID
+- **请求体** (JSON):
+  ```json
+  {
+    "exam_type": "official",
+    "section_id": "98765432-e89b-12d3-a456-426614174000",
+    "problem_id": "abcdef12-e89b-12d3-a456-426614174000",
+    "problem_order": 1,
+    "score": 1,
+    "solution": "Solution explanation"
+  }
+  ```
+- **响应** (JSON):
+  ```json
+  {
+    "success": true,
+    "message": "Problem added to exam successfully",
+    "exam_problem": {
+      "id": "12345678-e89b-12d3-a456-426614174000",
+      "exam_id": "550e8400-e29b-41d4-a716-446655440000",
+      "exam_type": "official",
+      "section_id": "98765432-e89b-12d3-a456-426614174000",
+      "problem_id": "abcdef12-e89b-12d3-a456-426614174000",
+      "problem_order": 1,
+      "score": 1,
+      "solution": "Solution explanation"
+    }
+  }
+  ```
+- **权限要求**: 需要管理员身份验证
+- **示例**:
+  ```bash
+  curl -X POST -H "Authorization: Bearer {token}" -H "Content-Type: application/json" http://localhost:8888/api/exams/550e8400-e29b-41d4-a716-446655440000/problems -d '{...}'
+  ```
+
+# 新考试类型 API 文档
+
+本部分APIs支持三种类型的考试：官方考试(official)、模拟考试(mock)和AI生成考试(ai)。
+
+## 获取考试列表
+
+### `GET /exam-types?type=<official|mock|ai>&page=<page>&limit=<limit>&sort=<field>&order=<asc|desc>`
+
+- **描述**: 分页获取指定类型的考试列表
+- **参数**:
+  - `type` (必需): 考试类型，可选值：`official`、`mock`、`ai`
+  - `page` (可选): 页码，默认值为1
+  - `limit` (可选): 每页数量，默认值为10
+  - `sort` (可选): 排序字段
+  - `order` (可选): 排序方向，可选值：`asc`、`desc`
+  - 类型特定参数:
+    - 官方考试 (official):
+      - `competition`: 竞赛ID
+      - `year`: 年份
+    - 模拟考试 (mock):
+      - `creator`: 创建者ID
+      - `is_public`: 是否公开
+    - AI生成考试 (ai):
+      - `difficulty`: 难度等级（1-5）
+- **响应** (JSON):
+  ```json
+  {
+    "success": true,
+    "data": [
+      {
+        "id": "uuid-string",
+        // 根据考试类型不同而有不同字段
+      }
+    ],
+    "pagination": {
+      "total": 100,
+      "page": 1,
+      "limit": 10,
+      "pages": 10
+    }
+  }
+  ```
+- **示例**:
+  ```bash
+  curl http://localhost:8888/exam-types?type=official&page=1&limit=10
+  ```
+
+## 获取单个考试详情
+
+### `GET /exam-types/:id?type=<official|mock|ai>`
+
+- **描述**: 获取指定类型的考试详情，包括题目列表
+- **参数**:
+  - `id` (路径参数): 考试ID
+  - `type` (查询参数，必需): 考试类型，可选值：`official`、`mock`、`ai`
+- **响应** (JSON):
+  ```json
+  {
+    "success": true,
+    "exam": {
+      "id": "uuid-string",
+      // 考试详细信息，根据类型不同而有不同字段
+    },
+    "problems": [
+      {
+        "exam_id": "uuid-string",
+        "exam_type": "official",
+        "problem_id": "uuid-string",
+        "question_order": 1,
+        "section": "代数",
+        "content": {
+          // 问题详细内容
+        }
+      }
+    ]
+  }
+  ```
+- **示例**:
+  ```bash
+  curl http://localhost:8888/exam-types/uuid-string?type=mock
+  ```
+
+## 创建考试
+
+### `POST /exam-types?type=<official|mock|ai>`
+
+- **描述**: 创建新考试，可同时添加题目
+- **参数**:
+  - `type` (查询参数，必需): 考试类型，可选值：`official`、`mock`、`ai`
+- **请求体** (JSON):
+  ```json
+  {
+    // 考试基本信息，字段根据类型不同而不同
+    // 官方考试 (official)
+    "competition_id": 1,
+    "year": 2024,
+    "paper_type": "A",
+    "duration_minutes": 75,
+    
+    // 或模拟考试 (mock)
+    "creator_id": "user_123",
+    "title": "模拟试卷1",
+    "description": "描述文本",
+    "is_public": true,
+    "tags": ["algebra", "hard"],
+    
+    // 或AI生成考试 (ai)
+    "base_exam_id": "uuid-string",
+    "model_name": "gpt-4",
+    "prompt": "生成内容的提示",
+    "difficulty_target": 3,
+    
+    // 通用字段
+    "metadata": {
+      // 自定义元数据
+    },
+    
+    // 可选的题目列表
+    "problems": [
+      {
+        "problem_id": "uuid-string",
+        "question_order": 1,
+        "section": "代数",
+        "custom_score_rule": {
+          "correct": 5,
+          "wrong": -1
+        }
+      }
+    ]
+  }
+  ```
+- **响应** (JSON):
+  ```json
+  {
+    "success": true,
+    "id": "新创建的考试ID",
+    "message": "考试及题目创建成功",
+    "problems_added": 10
+  }
+  ```
+- **示例**:
+  ```bash
+  curl -X POST http://localhost:8888/exam-types?type=mock \
+    -H "Content-Type: application/json" \
+    -d '{"title": "模拟试卷", "creator_id": "user_1", "duration_minutes": 60}'
+  ```
+
+## 更新考试
+
+### `PUT /exam-types/:id?type=<official|mock|ai>`
+
+- **描述**: 更新考试信息，可选择更新题目列表
+- **参数**:
+  - `id` (路径参数): 考试ID
+  - `type` (查询参数，必需): 考试类型，可选值：`official`、`mock`、`ai`
+- **请求体** (JSON):
+  ```json
+  {
+    // 要更新的考试字段
+    "title": "更新后的标题",
+    "is_public": true,
+    
+    // 可选，如提供则替换全部题目
+    "problems": [
+      {
+        "problem_id": "uuid-string",
+        "question_order": 1,
+        "section": "代数"
+      }
+    ]
+  }
+  ```
+- **响应** (JSON):
+  ```json
+  {
+    "success": true,
+    "message": "考试及题目更新成功",
+    "problems_added": 5
+  }
+  ```
+- **示例**:
+  ```bash
+  curl -X PUT http://localhost:8888/exam-types/uuid-string?type=mock \
+    -H "Content-Type: application/json" \
+    -d '{"title": "更新后的标题"}'
+  ```
+
+## 删除考试
+
+### `DELETE /exam-types/:id?type=<official|mock|ai>`
+
+- **描述**: 删除考试及关联题目
+- **参数**:
+  - `id` (路径参数): 考试ID
+  - `type` (查询参数，必需): 考试类型，可选值：`official`、`mock`、`ai`
+- **响应** (JSON):
+  ```json
+  {
+    "success": true,
+    "message": "考试删除成功"
+  }
+  ```
+- **示例**:
+  ```bash
+  curl -X DELETE http://localhost:8888/exam-types/uuid-string?type=ai
+  ```

@@ -1,0 +1,34 @@
+{
+  "competition_id": 2,
+  "year": 2025,
+  "question_scores": [
+    {"index": 1, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 2, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 3, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 4, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 5, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 6, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 7, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 8, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 9, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 10, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 11, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 12, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 13, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 14, "correct": 1, "wrong": 0, "empty": 0},
+    {"index": 15, "correct": 1, "wrong": 0, "empty": 0}
+  ],
+  "metadata": {
+    "author": "MAA",
+    "version": "1.0.0",
+    "rules": {
+      "exam_duration": 180,
+      "answer_range": [0, 999],
+      "scoring_notes": "每道题答案必须为0-999的整数，答对得1分，答错或空白不扣分"
+    },
+    "reference": [
+      "国际竞赛百科[2,5](@ref)",
+      "AIME数学邀请赛规则[3,7](@ref)"
+    ]
+  }
+}

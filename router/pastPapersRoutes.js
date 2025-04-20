@@ -343,4 +343,160 @@ router.get('/papers/by-competition', (req, res) => {
   });
 });
 
+// 8. 获取特定竞赛和年份的所有试卷
+router.get('/papers/by-competition-and-year', (req, res) => {
+  const { competitionId, year } = req.query;
+  
+  if (!competitionId) {
+    return res.status(400).json({ error: 'competitionId parameter is required' });
+  }
+  
+  if (!year) {
+    return res.status(400).json({ error: 'year parameter is required' });
+  }
+  
+  // 先获取竞赛信息
+  db.get('SELECT * FROM competitions WHERE id = ?', [competitionId], (err, competition) => {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    
+    if (!competition) {
+      return res.status(404).json({ error: 'Competition not found' });
+    }
+    
+    // 获取该竞赛和年份下的所有试卷
+    db.all(
+      `SELECT pp.*, c.description_en, c.description_cn, c.title_en, c.title_cn
+       FROM past_papers pp
+       LEFT JOIN competitions c ON pp.competition_id = c.id
+       WHERE pp.competition_id = ? AND pp.year = ?
+       ORDER BY pp.abbreviation ASC`,
+      [competitionId, year],
+      (err, papers) => {
+        if (err) {
+          return res.status(500).json({ error: err.message });
+        }
+        
+        // 构建响应
+        res.json({
+          competition,
+          year,
+          papers
+        });
+      }
+    );
+  });
+});
+
+// 9. 获取所有竞赛及其试卷计数
+router.get('/competitions', (req, res) => {
+  // 获取所有竞赛
+  db.all(
+    `SELECT c.*, 
+     (SELECT COUNT(*) FROM past_papers WHERE competition_id = c.id) AS paper_count,
+     (SELECT COUNT(DISTINCT year) FROM past_papers WHERE competition_id = c.id) AS year_count
+     FROM competitions c
+     ORDER BY c.id ASC`,
+    (err, competitions) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      
+      // 获取每个竞赛的年份列表
+      const promises = competitions.map(competition => {
+        return new Promise((resolve, reject) => {
+          db.all(
+            `SELECT DISTINCT year 
+             FROM past_papers 
+             WHERE competition_id = ? 
+             ORDER BY year DESC`,
+            [competition.id],
+            (err, years) => {
+              if (err) {
+                reject(err);
+                return;
+              }
+              
+              competition.years = years.map(y => y.year);
+              resolve(competition);
+            }
+          );
+        });
+      });
+      
+      Promise.all(promises)
+        .then(results => {
+          res.json(results);
+        })
+        .catch(error => {
+          res.status(500).json({ error: error.message });
+        });
+    }
+  );
+});
+
+// 10. 获取单个竞赛的详细信息
+router.get('/competition/:id', (req, res) => {
+  const { id } = req.params;
+  
+  if (!id) {
+    return res.status(400).json({ error: 'Competition ID is required' });
+  }
+  
+  // 获取竞赛信息
+  db.get(
+    `SELECT c.*, 
+     (SELECT COUNT(*) FROM past_papers WHERE competition_id = c.id) AS paper_count,
+     (SELECT COUNT(DISTINCT year) FROM past_papers WHERE competition_id = c.id) AS year_count
+     FROM competitions c
+     WHERE c.id = ?`,
+    [id],
+    (err, competition) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      
+      if (!competition) {
+        return res.status(404).json({ error: 'Competition not found' });
+      }
+      
+      // 获取竞赛的年份列表
+      db.all(
+        `SELECT DISTINCT year 
+         FROM past_papers 
+         WHERE competition_id = ? 
+         ORDER BY year DESC`,
+        [id],
+        (err, years) => {
+          if (err) {
+            return res.status(500).json({ error: err.message });
+          }
+          
+          competition.years = years.map(y => y.year);
+          
+          // 获取该竞赛下的试卷总数
+          db.all(
+            `SELECT year, COUNT(*) as count
+             FROM past_papers
+             WHERE competition_id = ?
+             GROUP BY year
+             ORDER BY year DESC`,
+            [id],
+            (err, yearStats) => {
+              if (err) {
+                return res.status(500).json({ error: err.message });
+              }
+              
+              competition.yearStats = yearStats;
+              
+              res.json(competition);
+            }
+          );
+        }
+      );
+    }
+  );
+});
+
 module.exports = router;

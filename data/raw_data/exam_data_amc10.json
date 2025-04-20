@@ -1,0 +1,36 @@
+{
+  "competition_id": 1,
+  "year": 2025,
+  "question_scores": [
+    {"index": 1, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 2, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 3, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 4, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 5, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 6, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 7, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 8, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 9, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 10, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 11, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 12, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 13, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 14, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 15, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 16, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 17, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 18, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 19, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 20, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 21, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 22, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 23, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 24, "correct": 6, "wrong": 0, "empty": 1.5},
+    {"index": 25, "correct": 6, "wrong": 0, "empty": 1.5}
+  ],
+  "metadata": {
+    "author": "MAA",
+    "version": "2.0.0",
+    "note": "2025年启用AI阅卷系统，异常答题速度将触发人工复核"
+  }
+}

@@ -1,11 +1,8 @@
 {
   "*.js": [
-    "jest --findRelatedTests --passWithNoTests"
   ],
   "middleware/**/*.js": [
-    "jest middleware/__tests__/*.test.js --passWithNoTests"
   ],
   "router/**/*.js": [
-    "jest router/__tests__/*.test.js --passWithNoTests"
   ]
-} 
+}

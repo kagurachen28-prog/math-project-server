@@ -1,0 +1,60 @@
+{
+  "competition_id": "AUS_AMC_A",
+  "year": 2025,
+  "question_scores": [
+    {"index": 1, "correct": 3, "wrong": 0, "empty": 0},
+    {"index": 2, "correct": 3, "wrong": 0, "empty": 0},
+    {"index": 3, "correct": 3, "wrong": 0, "empty": 0},
+    {"index": 4, "correct": 3, "wrong": 0, "empty": 0},
+    {"index": 5, "correct": 3, "wrong": 0, "empty": 0},
+    {"index": 6, "correct": 3, "wrong": 0, "empty": 0},
+    {"index": 7, "correct": 3, "wrong": 0, "empty": 0},
+    {"index": 8, "correct": 3, "wrong": 0, "empty": 0},
+    {"index": 9, "correct": 3, "wrong": 0, "empty": 0},
+    {"index": 10, "correct": 3, "wrong": 0, "empty": 0},
+    {"index": 11, "correct": 4, "wrong": 0, "empty": 0},
+    {"index": 12, "correct": 4, "wrong": 0, "empty": 0},
+    {"index": 13, "correct": 4, "wrong": 0, "empty": 0},
+    {"index": 14, "correct": 4, "wrong": 0, "empty": 0},
+    {"index": 15, "correct": 4, "wrong": 0, "empty": 0},
+    {"index": 16, "correct": 4, "wrong": 0, "empty": 0},
+    {"index": 17, "correct": 4, "wrong": 0, "empty": 0},
+    {"index": 18, "correct": 4, "wrong": 0, "empty": 0},
+    {"index": 19, "correct": 4, "wrong": 0, "empty": 0},
+    {"index": 20, "correct": 4, "wrong": 0, "empty": 0},
+    {"index": 21, "correct": 5, "wrong": 0, "empty": 0},
+    {"index": 22, "correct": 5, "wrong": 0, "empty": 0},
+    {"index": 23, "correct": 5, "wrong": 0, "empty": 0},
+    {"index": 24, "correct": 5, "wrong": 0, "empty": 0},
+    {"index": 25, "correct": 5, "wrong": 0, "empty": 0},
+    {"index": 26, "correct": 6, "wrong": 0, "empty": 0},
+    {"index": 27, "correct": 7, "wrong": 0, "empty": 0},
+    {"index": 28, "correct": 8, "wrong": 0, "empty": 0},
+    {"index": 29, "correct": 9, "wrong": 0, "empty": 0},
+    {"index": 30, "correct": 10, "wrong": 0, "empty": 0}
+  ],
+  "metadata": {
+    "author": "Australian Mathematics Trust (AMT)",
+    "version": "1.1.0",
+    "rules": {
+      "exam_duration": 60,
+      "answer_range": {
+        "1-25": "选择题（选项A-E）",
+        "26-30": "填空题（整数0-999）"
+      },
+      "scoring_notes": "总分135分，答错或空白不扣分",
+      "calculator": "允许使用计算器"
+    },
+    "award_criteria": {
+      "prize": "前0.3%",
+      "high_distinction": "前3%",
+      "distinction": "前20%",
+      "credit": "前55%",
+      "proficiency": "总分≥32分"
+    },
+    "reference": [
+      "2025年澳洲AMC官方指南",
+      "国际竞赛百科-澳洲AMC规则解析[6,9](@ref)"
+    ]
+  }
+}
