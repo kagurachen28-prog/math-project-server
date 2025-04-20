@@ -277,16 +277,16 @@ const LanguageSwitcher = () => {
 
 ### MVP 3: Basic Client i18n Infrastructure
 
-1. [ ] Set up client-side i18n infrastructure:
+1. [x] Set up client-side i18n infrastructure:
    - Configure i18next and react-i18next
    - Create language detection and switching mechanism
    - Add basic translation files structure
    - No UI changes yet, just infrastructure
-2. [ ] Create English translation files:
+2. [x] Create English translation files:
    - Add `categories.json`, `subcategories.json`, and `ui.json`
    - Include existing content translations
    - Add tests for i18n configuration
-3. [ ] Add feature flag system for toggling between old/new UI
+3. [x] Add feature flag system for toggling between old/new UI
 
 ### MVP 4: Client-Side Components (Behind Feature Flag)
 
