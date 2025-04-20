@@ -348,11 +348,11 @@ const LanguageSwitcher = () => {
 
 ### MVP 5: Chinese Language Support
 
-1. [ ] Add Chinese translation files:
+1. [x] Add Chinese translation files:
    - Create `cn/categories.json`, `cn/subcategories.json`, and `cn/ui.json`
    - Translate all existing content
    - Add tests for Chinese language rendering
-2. [ ] Implement language-specific formatting:
+2. [x] Implement language-specific formatting:
    - Date/time formats
    - Number formats
    - Handle RTL/LTR considerations if needed
