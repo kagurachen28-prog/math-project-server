@@ -1,0 +1,75 @@
+# 正式考试表结构定义
+components:
+  sql: |
+    CREATE TABLE exam_official (
+      id TEXT PRIMARY KEY,  # UUID格式
+      competition_id INTEGER NOT NULL,
+      year INTEGER NOT NULL CHECK(year BETWEEN 2000 AND 2100),
+      paper_type TEXT NOT NULL CHECK(paper_type IN ('A', 'B', 'Final')),
+      duration_minutes INTEGER CHECK(duration_minutes > 0),  # 考试时长（分钟）
+      is_archived BOOLEAN DEFAULT FALSE,
+      metadata JSONB,  # 扩展元数据
+      FOREIGN KEY (competition_id) REFERENCES competitions(id),
+      UNIQUE(competition_id, year, paper_type)  # 防止重复考试
+    );
+  jsonSchema:
+    type: object
+    required:
+      - id
+      - competition_id
+      - year
+      - paper_type
+    properties:
+      id:
+        type: string
+        format: uuid
+        description: 考试唯一标识
+      competition_id:
+        type: integer
+        minimum: 1
+        description: 关联的竞赛ID
+      year:
+        type: integer
+        minimum: 2000
+        maximum: 2100
+        description: 考试年份
+      paper_type:
+        type: string
+        enum: [A, B, Final]
+        description: 试卷类型（A卷/B卷/决赛卷）
+      duration_minutes:
+        type: integer
+        minimum: 1
+        description: 考试时长（分钟）
+      is_archived:
+        type: boolean
+        default: false
+        description: 是否已归档
+      metadata:
+        type: object
+        properties:
+          author:
+            type: string
+            description: 试卷创建者
+          cutoff_score:
+            type: number
+            description: 晋级分数线
+          notes:
+            type: string
+            description: 备注信息
+  examples:
+    - id: "e1a2b3c4-d5e6-7890-f1g2-h3i4j5k6l7m8"
+      competition_id: 1
+      year: 2024
+      paper_type: "A"
+      duration_minutes: 75
+      metadata:
+        author: "admin"
+        cutoff_score: 100
+        notes: "包含2024年新题型"
+    - id: "f2g3h4i5-j6k7-8901-l2m3-n4o5p6q7r8s9"
+      competition_id: 2
+      year: 2023
+      paper_type: "Final"
+      duration_minutes: 120
+      is_archived: true
