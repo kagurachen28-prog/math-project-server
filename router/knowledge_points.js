@@ -16,7 +16,31 @@ const detectLanguage = (req, res, next) => {
   next();
 };
 
+// Middleware to parse pagination parameters
+const parsePagination = (req, res, next) => {
+  // Parse start and limit from query params, with defaults
+  req.pagination = {
+    start: parseInt(req.query.start, 10) || 0,
+    limit: parseInt(req.query.limit, 10) || 20
+  };
+  
+  // Ensure start is non-negative
+  if (req.pagination.start < 0) {
+    req.pagination.start = 0;
+  }
+  
+  // Cap limit to prevent excessive queries
+  if (req.pagination.limit > 100) {
+    req.pagination.limit = 100;
+  } else if (req.pagination.limit < 1) {
+    req.pagination.limit = 20;
+  }
+  
+  next();
+};
+
 router.use(detectLanguage);
+router.use(parsePagination);
 
 // Get all categories
 router.get('/categories', async (req, res) => {
@@ -51,19 +75,61 @@ router.get('/knowledge-points/:category/:subcategory', async (req, res) => {
       req.langCode
     );
     
-    // Process examples if stored as JSON
-    const processedKnowledgePoints = knowledgePoints.map(kp => {
-      if (kp.examples && typeof kp.examples === 'string') {
-        try {
-          kp.examples = JSON.parse(kp.examples);
-        } catch (e) {
-          console.error('Error parsing examples JSON:', e);
-        }
-      }
-      return kp;
-    });
+    // No need to parse examples as JSON - it's now plain text
+    res.json({ knowledge_points: knowledgePoints });
+  } catch (error) {
+    console.error('Error fetching knowledge points:', error);
+    res.status(500).json({ error: 'Failed to fetch knowledge points' });
+  }
+});
+
+// New simplified route with pagination support
+router.get('/:category', async (req, res) => {
+  try {
+    const category = req.params.category;
+    const subcategory = req.query.subcategory;
+    const { start, limit } = req.pagination;
     
-    res.json({ knowledge_points: processedKnowledgePoints });
+    // Process example JSON helper function
+    const processExamples = (kp) => {
+      // No longer need to parse examples as JSON - it's now plain text
+      return kp;
+    };
+    
+    if (subcategory) {
+      // If subcategory is provided, use the subcategory-specific paginated method
+      const result = await KnowledgePoint.getKnowledgePointsBySubcategory(
+        category, 
+        subcategory,
+        req.langCode,
+        start,
+        limit
+      );
+      
+      // Process examples if stored as JSON
+      result.knowledge_points = result.knowledge_points.map(processExamples);
+      
+      res.json({
+        knowledge_points: result.knowledge_points,
+        pagination: result.pagination
+      });
+    } else {
+      // If no subcategory is provided, use the category paginated method
+      const result = await KnowledgePoint.getKnowledgePointsByCategory(
+        category,
+        req.langCode,
+        start,
+        limit
+      );
+      
+      // Process examples if stored as JSON
+      result.knowledge_points = result.knowledge_points.map(processExamples);
+      
+      res.json({
+        knowledge_points: result.knowledge_points,
+        pagination: result.pagination
+      });
+    }
   } catch (error) {
     console.error('Error fetching knowledge points:', error);
     res.status(500).json({ error: 'Failed to fetch knowledge points' });
@@ -72,6 +138,8 @@ router.get('/knowledge-points/:category/:subcategory', async (req, res) => {
 
 // Get knowledge points for a category with optional subcategory filter (new format)
 router.get('/knowledge-points/:category', async (req, res) => {
+  // This is now a legacy route - keeping for backward compatibility
+  // Same functionality as the /:category route above
   try {
     const category = req.params.category;
     const subcategory = req.query.subcategory;
@@ -84,19 +152,8 @@ router.get('/knowledge-points/:category', async (req, res) => {
         req.langCode
       );
       
-      // Process examples if stored as JSON
-      const processedKnowledgePoints = knowledgePoints.map(kp => {
-        if (kp.examples && typeof kp.examples === 'string') {
-          try {
-            kp.examples = JSON.parse(kp.examples);
-          } catch (e) {
-            console.error('Error parsing examples JSON:', e);
-          }
-        }
-        return kp;
-      });
-      
-      res.json({ knowledge_points: processedKnowledgePoints });
+      // No need to parse examples as JSON - it's now plain text
+      res.json({ knowledge_points: knowledgePoints });
     } else {
       // If no subcategory is provided, get all knowledge points for the category
       const subcategories = await KnowledgePoint.getSubcategoriesByCategory(category);
@@ -109,19 +166,8 @@ router.get('/knowledge-points/:category', async (req, res) => {
           req.langCode
         );
         
-        // Process examples if stored as JSON
-        const processedKnowledgePoints = knowledgePoints.map(kp => {
-          if (kp.examples && typeof kp.examples === 'string') {
-            try {
-              kp.examples = JSON.parse(kp.examples);
-            } catch (e) {
-              console.error('Error parsing examples JSON:', e);
-            }
-          }
-          return kp;
-        });
-        
-        result[subcat] = processedKnowledgePoints;
+        // No need to parse examples as JSON - it's now plain text
+        result[subcat] = knowledgePoints;
       }
       
       res.json({ 
@@ -147,74 +193,12 @@ router.get('/knowledge-point/:id', async (req, res) => {
       return res.status(404).json({ error: 'Knowledge point not found' });
     }
     
-    // Process examples if stored as JSON
-    if (knowledgePoint.examples && typeof knowledgePoint.examples === 'string') {
-      try {
-        knowledgePoint.examples = JSON.parse(knowledgePoint.examples);
-      } catch (e) {
-        console.error('Error parsing examples JSON:', e);
-      }
-    }
+    // No need to parse examples as JSON - it's now plain text
     
     res.json({ knowledge_point: knowledgePoint });
   } catch (error) {
     console.error('Error fetching knowledge point:', error);
     res.status(500).json({ error: 'Failed to fetch knowledge point' });
-  }
-});
-
-// Create a new knowledge point
-router.post('/knowledge-point', async (req, res) => {
-  try {
-    const { knowledgePoint, translations } = req.body;
-    
-    if (!knowledgePoint || !translations || Object.keys(translations).length === 0) {
-      return res.status(400).json({ error: 'Invalid request body' });
-    }
-    
-    const createdKnowledgePoint = await KnowledgePoint.create(knowledgePoint, translations);
-    res.status(201).json({ knowledge_point: createdKnowledgePoint });
-  } catch (error) {
-    console.error('Error creating knowledge point:', error);
-    res.status(500).json({ error: 'Failed to create knowledge point' });
-  }
-});
-
-// Update translations for a knowledge point
-router.put('/knowledge-point/:id/translations', async (req, res) => {
-  try {
-    const { translations } = req.body;
-    
-    if (!translations || Object.keys(translations).length === 0) {
-      return res.status(400).json({ error: 'Invalid request body' });
-    }
-    
-    const success = await KnowledgePoint.updateTranslations(req.params.id, translations);
-    
-    if (!success) {
-      return res.status(404).json({ error: 'Knowledge point not found' });
-    }
-    
-    res.json({ success: true });
-  } catch (error) {
-    console.error('Error updating knowledge point translations:', error);
-    res.status(500).json({ error: 'Failed to update knowledge point translations' });
-  }
-});
-
-// Delete a knowledge point
-router.delete('/knowledge-point/:id', async (req, res) => {
-  try {
-    const success = await KnowledgePoint.delete(req.params.id);
-    
-    if (!success) {
-      return res.status(404).json({ error: 'Knowledge point not found' });
-    }
-    
-    res.json({ success: true });
-  } catch (error) {
-    console.error('Error deleting knowledge point:', error);
-    res.status(500).json({ error: 'Failed to delete knowledge point' });
   }
 });
 
@@ -231,19 +215,8 @@ router.get('/category-knowledge-points/:category', async (req, res) => {
         req.langCode
       );
       
-      // Process examples if stored as JSON
-      const processedKnowledgePoints = knowledgePoints.map(kp => {
-        if (kp.examples && typeof kp.examples === 'string') {
-          try {
-            kp.examples = JSON.parse(kp.examples);
-          } catch (e) {
-            console.error('Error parsing examples JSON:', e);
-          }
-        }
-        return kp;
-      });
-      
-      result[subcategory] = processedKnowledgePoints;
+      // No need to parse examples as JSON - it's now plain text
+      result[subcategory] = knowledgePoints;
     }
     
     res.json({ category: req.params.category, knowledge_points_by_subcategory: result });

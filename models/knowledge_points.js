@@ -302,6 +302,121 @@ class KnowledgePoint {
       });
     });
   }
+
+  /**
+   * Get knowledge points by category with pagination
+   * @param {string} category - The category name
+   * @param {string} langCode - The language code (default: 'en')
+   * @param {number} start - Starting index for pagination (default: 0)
+   * @param {number} limit - Number of items to return (default: 20)
+   * @returns {Promise<Object>} Object containing knowledge points array and pagination info
+   */
+  static async getKnowledgePointsByCategory(category, langCode = 'en', start = 0, limit = 20) {
+    return new Promise((resolve, reject) => {
+      // First get the total count
+      db.get(
+        `SELECT COUNT(*) as total
+         FROM knowledge_points kp
+         WHERE kp.category_key = ?`,
+        [category],
+        (countErr, countRow) => {
+          if (countErr) {
+            console.error('Error counting knowledge points:', countErr.message);
+            return reject(countErr);
+          }
+          
+          const total = countRow.total;
+          
+          // Then get the paginated data
+          db.all(
+            `SELECT 
+              kp.id, kp.category_key, kp.subcategory_key,
+              i18n.title, i18n.description, i18n.detailed_description, i18n.examples
+             FROM knowledge_points kp
+             JOIN knowledge_points_i18n i18n ON kp.id = i18n.knowledge_point_id
+             WHERE kp.category_key = ? AND i18n.lang_code = ?
+             ORDER BY kp.id
+             LIMIT ? OFFSET ?`,
+            [category, langCode, limit, start],
+            (err, rows) => {
+              if (err) {
+                console.error('Error retrieving knowledge points:', err.message);
+                return reject(err);
+              }
+              
+              resolve({
+                knowledge_points: rows,
+                pagination: {
+                  total,
+                  start,
+                  limit,
+                  hasMore: start + rows.length < total
+                }
+              });
+            }
+          );
+        }
+      );
+    });
+  }
+  
+  /**
+   * Get knowledge points by category and subcategory with pagination
+   * @param {string} category - The category name
+   * @param {string} subcategory - The subcategory name
+   * @param {string} langCode - The language code (default: 'en')
+   * @param {number} start - Starting index for pagination (default: 0)
+   * @param {number} limit - Number of items to return (default: 20)
+   * @returns {Promise<Object>} Object containing knowledge points array and pagination info
+   */
+  static async getKnowledgePointsBySubcategory(category, subcategory, langCode = 'en', start = 0, limit = 20) {
+    return new Promise((resolve, reject) => {
+      // First get the total count
+      db.get(
+        `SELECT COUNT(*) as total
+         FROM knowledge_points kp
+         WHERE kp.category_key = ? AND kp.subcategory_key = ?`,
+        [category, subcategory],
+        (countErr, countRow) => {
+          if (countErr) {
+            console.error('Error counting knowledge points:', countErr.message);
+            return reject(countErr);
+          }
+          
+          const total = countRow.total;
+          
+          // Then get the paginated data
+          db.all(
+            `SELECT 
+              kp.id, kp.category_key, kp.subcategory_key,
+              i18n.title, i18n.description, i18n.detailed_description, i18n.examples
+             FROM knowledge_points kp
+             JOIN knowledge_points_i18n i18n ON kp.id = i18n.knowledge_point_id
+             WHERE kp.category_key = ? AND kp.subcategory_key = ? AND i18n.lang_code = ?
+             ORDER BY kp.id
+             LIMIT ? OFFSET ?`,
+            [category, subcategory, langCode, limit, start],
+            (err, rows) => {
+              if (err) {
+                console.error('Error retrieving knowledge points:', err.message);
+                return reject(err);
+              }
+              
+              resolve({
+                knowledge_points: rows,
+                pagination: {
+                  total,
+                  start,
+                  limit,
+                  hasMore: start + rows.length < total
+                }
+              });
+            }
+          );
+        }
+      );
+    });
+  }
 }
 
 module.exports = KnowledgePoint;
