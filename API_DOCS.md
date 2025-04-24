@@ -1346,6 +1346,60 @@ If no language is specified, the system will:
 1. Try to detect language from the `Accept-Language` header
 2. Fall back to English (`en`) if no language is detected or an unsupported language is requested
 
+## Schema 验证与数据库迁移工具
+
+系统提供了一套基于 JSON Schema 的数据验证和表结构迁移工具，可以确保数据完整性和数据库结构的一致性。
+
+### Schema 迁移命令
+
+```bash
+# 验证数据库结构（检查表与Schema的一致性）
+node data/migrate-schema.js validate
+
+# 创建缺失的表（仅创建Schema中定义但数据库中不存在的表）
+node data/migrate-schema.js create
+
+# 重建所有表（根据Schema重新创建所有表，会备份数据）
+node data/migrate-schema.js rebuild
+```
+
+### 数据验证工具
+
+数据库连接模块 (`data/db.js`) 提供了以下带验证功能的数据操作方法：
+
+- `insertWithValidation(tableName, data)` - 插入数据前验证
+- `updateWithValidation(tableName, data, whereClause, whereParams)` - 更新数据前验证
+- `bulkInsertWithValidation(tableName, dataArray, options)` - 批量插入前验证
+
+使用示例：
+
+```javascript
+const db = require('./data/db');
+
+// 插入数据并验证
+try {
+  const result = await db.insertWithValidation('exam_official', {
+    id: "e1a2b3c4-d5e6-7890-f1g2-h3i4j5k6l7m8", 
+    competition_id: 1,
+    year: 2024,
+    paper_type: "A",
+    duration_minutes: 75,
+    is_archived: false,
+    metadata: {
+      author: "admin",
+      cutoff_score: 100
+    }
+  });
+  console.log('插入成功:', result);
+} catch (error) {
+  if (error.code === 'SCHEMA_VALIDATION_ERROR') {
+    console.error('数据验证失败:', error.errors);
+  } else {
+    console.error('数据库错误:', error);
+  }
+}
+```
+
 ## Data Seeding
 
 ### Seed Script Commands
@@ -1365,4 +1419,598 @@ node seed/seed_main.js --sample users
 
 # Show help message
 node seed/seed_main.js --help
+```
+
+# Schema验证规则编辑器 API
+
+以下是Schema验证规则编辑器提供的API端点，用于管理和操作JSON Schema验证规则。
+
+## 端点概览
+
+| 方法   | 路径                                        | 描述                     | 权限     |
+|--------|---------------------------------------------|--------------------------|----------|
+| GET    | `/api/schema-editor/schemas`                | 获取可用Schema列表       | 管理员   |
+| GET    | `/api/schema-editor/schemas/:schemaName`    | 获取单个Schema详细信息   | 管理员   |
+| PATCH  | `/api/schema-editor/schemas/:schemaName/rules` | 更新Schema验证规则    | 管理员   |
+| POST   | `/api/schema-editor/schemas/:schemaName/rules` | 添加新的验证规则      | 管理员   |
+| DELETE | `/api/schema-editor/schemas/:schemaName/rules/:ruleId` | 删除验证规则 | 管理员   |
+| GET    | `/api/schema-editor/rule-types`             | 获取可用的规则类型       | 管理员   |
+| POST   | `/api/schema-editor/validate/:schemaName`   | 验证数据是否符合Schema   | 管理员   |
+
+## 详细说明
+
+### 获取Schema列表
+
+```
+GET /api/schema-editor/schemas
+```
+
+返回系统中所有可用的Schema列表，包括名称、标题和描述。
+
+**响应示例**:
+
+```json
+{
+  "status": "success",
+  "schemas": [
+    {
+      "name": "user_schema",
+      "title": "用户表结构定义",
+      "description": "用户表结构定义",
+      "path": "/schema-editor/schemas/user_schema"
+    },
+    {
+      "name": "exam_official_schema",
+      "title": "官方考试表结构",
+      "description": "官方考试表结构定义",
+      "path": "/schema-editor/schemas/exam_official_schema"
+    }
+  ]
+}
+```
+
+### 获取单个Schema详细信息
+
+```
+GET /api/schema-editor/schemas/:schemaName
+```
+
+获取指定Schema的详细信息，包括UI友好的模型结构。
+
+**URL参数**:
+
+- `schemaName`: Schema名称
+
+**响应示例**:
+
+```json
+{
+  "status": "success",
+  "name": "user_schema",
+  "title": "用户表结构定义",
+  "description": "用户表结构定义",
+  "originalSchema": { "type": "object", ... },
+  "uiSchema": {
+    "title": "用户表结构定义",
+    "description": "用户表结构定义",
+    "fields": [
+      {
+        "name": "id",
+        "path": "id",
+        "title": "用户ID",
+        "description": "用户ID",
+        "type": "integer",
+        "required": false,
+        "rules": []
+      },
+      {
+        "name": "email",
+        "path": "email",
+        "title": "用户电子邮箱",
+        "description": "用户电子邮箱",
+        "type": "string",
+        "format": "email",
+        "required": true,
+        "rules": [
+          {
+            "id": "email.type",
+            "type": "type",
+            "value": "string"
+          },
+          {
+            "id": "email.format",
+            "type": "format",
+            "value": "email"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### 更新Schema验证规则
+
+```
+PATCH /api/schema-editor/schemas/:schemaName/rules
+```
+
+更新指定Schema中字段的验证规则。
+
+**URL参数**:
+
+- `schemaName`: Schema名称
+
+**请求体**:
+
+```json
+{
+  "fieldPath": "email",
+  "rules": [
+    {
+      "type": "type",
+      "value": "string"
+    },
+    {
+      "type": "format",
+      "value": "email"
+    },
+    {
+      "type": "minLength",
+      "value": 5
+    }
+  ]
+}
+```
+
+**响应示例**:
+
+```json
+{
+  "status": "success",
+  "message": "成功更新 \"user_schema\" 的验证规则",
+  "fieldPath": "email"
+}
+```
+
+### 添加新的验证规则
+
+```
+POST /api/schema-editor/schemas/:schemaName/rules
+```
+
+向指定Schema中的字段添加新的验证规则。
+
+**URL参数**:
+
+- `schemaName`: Schema名称
+
+**请求体**:
+
+```json
+{
+  "fieldPath": "email",
+  "ruleType": "minLength",
+  "ruleValue": 5
+}
+```
+
+**响应示例**:
+
+```json
+{
+  "status": "success",
+  "message": "成功添加验证规则到 \"user_schema\"",
+  "fieldPath": "email",
+  "ruleType": "minLength"
+}
+```
+
+### 删除验证规则
+
+```
+DELETE /api/schema-editor/schemas/:schemaName/rules/:ruleId
+```
+
+从指定Schema的字段中删除验证规则。
+
+**URL参数**:
+
+- `schemaName`: Schema名称
+- `ruleId`: 规则ID（通常是规则类型，如 `minLength`）
+
+**请求体**:
+
+```json
+{
+  "fieldPath": "email"
+}
+```
+
+**响应示例**:
+
+```json
+{
+  "status": "success",
+  "message": "成功从 \"user_schema\" 删除验证规则",
+  "fieldPath": "email",
+  "ruleId": "minLength"
+}
+```
+
+### 获取规则类型
+
+```
+GET /api/schema-editor/rule-types
+```
+
+获取系统支持的所有验证规则类型和选项。
+
+**响应示例**:
+
+```json
+{
+  "status": "success",
+  "ruleTypes": {
+    "type": {
+      "label": "类型验证",
+      "options": [
+        { "value": "string", "label": "文本" },
+        { "value": "number", "label": "数字" },
+        { "value": "integer", "label": "整数" },
+        { "value": "boolean", "label": "布尔值" },
+        { "value": "array", "label": "数组" },
+        { "value": "object", "label": "对象" }
+      ]
+    },
+    "format": {
+      "label": "格式验证",
+      "options": [
+        { "value": "email", "label": "电子邮箱" },
+        { "value": "uri", "label": "网址" },
+        { "value": "date", "label": "日期" },
+        { "value": "date-time", "label": "日期时间" },
+        { "value": "time", "label": "时间" },
+        { "value": "uuid", "label": "UUID" },
+        { "value": "password", "label": "密码" }
+      ]
+    }
+    // ...其他规则类型
+  }
+}
+```
+
+### 验证数据
+
+```
+POST /api/schema-editor/validate/:schemaName
+```
+
+验证数据是否符合指定Schema的验证规则。
+
+**URL参数**:
+
+- `schemaName`: Schema名称
+
+**请求体**:
+
+```json
+{
+  "data": {
+    "email": "test@example.com",
+    "name": "Test User",
+    "role": "student"
+  }
+}
+```
+
+**响应示例 (成功)**:
+
+```json
+{
+  "status": "success",
+  "valid": true,
+  "message": "数据验证通过"
+}
+```
+
+**响应示例 (失败)**:
+
+```json
+{
+  "status": "success",
+  "valid": false,
+  "message": "数据验证失败",
+  "errors": [
+    {
+      "path": "email",
+      "message": "字段email格式错误, 应为: email",
+      "keyword": "format",
+      "params": {
+        "format": "email"
+      }
+    }
+  ]
+}
+```
+
+## 错误处理
+
+所有API端点在发生错误时都会返回标准的错误响应格式：
+
+```json
+{
+  "status": "error",
+  "message": "错误消息",
+  "error": "详细错误信息"
+}
+```
+
+常见HTTP状态码：
+
+- `400` - 请求参数错误
+- `401` - 未授权访问
+- `403` - 无权限访问
+- `404` - 资源不存在
+- `500` - 服务器内部错误
+
+## 安全和权限
+
+所有Schema编辑器API端点都受到身份验证保护，仅限管理员用户访问。请确保在调用API时包含有效的JWT令牌：
+
+```
+Authorization: Bearer <JWT_TOKEN>
+```
+
+# 验证监控系统 API
+
+以下是验证监控系统提供的API端点，用于监控和分析Schema验证错误和性能指标。这些API端点帮助您识别和解决数据验证问题，优化验证逻辑。
+
+## 端点概览
+
+| 方法   | 路径                                       | 描述                     | 权限     |
+|--------|-------------------------------------------|--------------------------|----------|
+| GET    | `/api/monitoring/validation/errors`       | 获取验证错误统计信息      | 管理员   |
+| GET    | `/api/monitoring/validation/performance`  | 获取验证性能指标          | 管理员   |
+| POST   | `/api/monitoring/validation/analyze`      | 运行验证分析并生成报告    | 管理员   |
+| GET    | `/api/monitoring/validation/reports`      | 获取可用验证报告列表      | 管理员   |
+| GET    | `/api/monitoring/validation/reports/:filename` | 获取特定验证报告      | 管理员   |
+
+## 详细说明
+
+### 获取验证错误统计信息
+
+```
+GET /api/monitoring/validation/errors
+```
+
+获取系统中Schema验证错误的统计信息，包括总错误数、按Schema分组的错误、按端点分组的错误和按错误类型分组的错误。
+
+**查询参数**:
+
+- `timeRange` (可选): 时间范围，可选值："24 hours", "7 days", "30 days", "90 days"，默认为"7 days"
+
+**响应示例**:
+
+```json
+{
+  "timeRange": "7 days",
+  "totalErrors": 157,
+  "bySchema": [
+    {
+      "schema_name": "exam_official_schema",
+      "error_count": 45,
+      "error_type_count": 3
+    },
+    {
+      "schema_name": "problem_schema",
+      "error_count": 38,
+      "error_type_count": 2
+    }
+  ],
+  "byEndpoint": [
+    {
+      "endpoint": "/api/exams",
+      "method": "POST",
+      "error_count": 32
+    },
+    {
+      "endpoint": "/api/problems",
+      "method": "POST",
+      "error_count": 28
+    }
+  ],
+  "byType": [
+    {
+      "error_type": "required",
+      "error_count": 65
+    },
+    {
+      "error_type": "type",
+      "error_count": 43
+    },
+    {
+      "error_type": "format",
+      "error_count": 29
+    }
+  ]
+}
+```
+
+### 获取验证性能指标
+
+```
+GET /api/monitoring/validation/performance
+```
+
+获取Schema验证性能指标，包括平均验证时间、验证操作数量和慢验证操作清单。
+
+**查询参数**:
+
+- `timeRange` (可选): 时间范围，可选值："24 hours", "7 days", "30 days", "90 days"，默认为"7 days"
+- `schema` (可选): 按Schema名称过滤结果
+- `threshold` (可选): 慢验证阈值（毫秒），默认为50ms
+- `limit` (可选): 返回的慢验证操作数量限制，默认为20
+
+**响应示例**:
+
+```json
+{
+  "timeRange": "7 days",
+  "performanceStats": {
+    "totalOperations": 12453,
+    "avgDuration": 12.6,
+    "maxDuration": 356.8,
+    "successRate": 99.2,
+    "bySchema": [
+      {
+        "schema_name": "problem_schema",
+        "operation_count": 5674,
+        "avg_duration": 15.7,
+        "max_duration": 356.8
+      },
+      {
+        "schema_name": "exam_official_schema",
+        "operation_count": 3241,
+        "avg_duration": 9.8,
+        "max_duration": 187.2
+      }
+    ]
+  },
+  "slowOperations": [
+    {
+      "schema_name": "problem_schema",
+      "operation": "validate",
+      "endpoint": "/api/problems/batch",
+      "duration_ms": 356.8,
+      "timestamp": "2025-04-22T15:30:45.000Z",
+      "data_size": 45672
+    },
+    {
+      "schema_name": "exam_official_schema",
+      "operation": "validate",
+      "endpoint": "/api/exams",
+      "duration_ms": 187.2,
+      "timestamp": "2025-04-21T10:12:33.000Z",
+      "data_size": 23456
+    }
+  ]
+}
+```
+
+### 运行验证分析
+
+```
+POST /api/monitoring/validation/analyze
+```
+
+运行验证分析并生成包含错误统计、性能分析和优化建议的详细报告。
+
+**响应示例**:
+
+```json
+{
+  "success": true,
+  "reportPath": "/api/monitoring/validation/reports/validation_analysis_2025-04-24T10-30-45.json",
+  "message": "Analysis completed successfully"
+}
+```
+
+### 获取验证报告列表
+
+```
+GET /api/monitoring/validation/reports
+```
+
+获取可用的验证分析报告列表。每个报告都提供JSON和HTML格式。
+
+**响应示例**:
+
+```json
+{
+  "reports": [
+    {
+      "baseName": "validation_analysis_2025-04-24T10-30-45",
+      "created": "2025-04-24T10:30:45.000Z",
+      "formats": {
+        "json": {
+          "path": "/api/monitoring/validation/reports/validation_analysis_2025-04-24T10-30-45.json",
+          "size": 24680
+        },
+        "html": {
+          "path": "/api/monitoring/validation/reports/validation_analysis_2025-04-24T10-30-45.html",
+          "size": 35792
+        }
+      }
+    },
+    {
+      "baseName": "validation_analysis_2025-04-17T09-15-20",
+      "created": "2025-04-17T09:15:20.000Z",
+      "formats": {
+        "json": {
+          "path": "/api/monitoring/validation/reports/validation_analysis_2025-04-17T09-15-20.json",
+          "size": 22460
+        },
+        "html": {
+          "path": "/api/monitoring/validation/reports/validation_analysis_2025-04-17T09-15-20.html",
+          "size": 33542
+        }
+      }
+    }
+  ]
+}
+```
+
+### 获取特定验证报告
+
+```
+GET /api/monitoring/validation/reports/:filename
+```
+
+获取特定的验证分析报告，可以是JSON或HTML格式。
+
+**URL参数**:
+
+- `filename`: 报告文件名，例如 `validation_analysis_2025-04-24T10-30-45.json`
+
+**响应**:
+
+报告内容，根据文件类型返回相应的Content-Type:
+- JSON报告: `application/json`
+- HTML报告: `text/html`
+
+HTML报告提供了可视化的验证分析结果，包括图表、错误趋势和优化建议。JSON报告包含完整的分析数据，适合进一步处理和分析。
+
+## 使用示例
+
+### 使用curl获取验证错误统计
+
+```bash
+curl -H "Authorization: Bearer {token}" "http://localhost:8888/api/monitoring/validation/errors?timeRange=7%20days"
+```
+
+### 使用curl获取验证性能指标
+
+```bash
+curl -H "Authorization: Bearer {token}" "http://localhost:8888/api/monitoring/validation/performance?schema=problem_schema&threshold=100"
+```
+
+### 使用curl运行验证分析
+
+```bash
+curl -X POST -H "Authorization: Bearer {token}" "http://localhost:8888/api/monitoring/validation/analyze"
+```
+
+### 使用curl获取报告列表
+
+```bash
+curl -H "Authorization: Bearer {token}" "http://localhost:8888/api/monitoring/validation/reports"
+```
+
+## 安全和权限
+
+所有验证监控系统API都受到身份验证保护，仅限管理员和开发人员用户访问。请确保在调用API时包含有效的JWT令牌：
+
+```
+Authorization: Bearer <JWT_TOKEN>
 ```

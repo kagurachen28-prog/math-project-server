@@ -1,0 +1,39 @@
+{
+  "schemaType": "user_schema",
+  "fromVersion": "1.0.0",
+  "toVersion": "1.1.0",
+  "date": "2025-04-23",
+  "author": "Development Team",
+  "requiresMigration": true,
+  "customMigrationScript": "user_schema_1.0.0_to_1.1.0.js",
+  "changes": [
+    {
+      "type": "add",
+      "field": "emailVerified",
+      "description": "Boolean flag indicating if the user's email has been verified",
+      "default": false,
+      "impact": "None - new optional field with default value"
+    },
+    {
+      "type": "add",
+      "field": "verificationToken",
+      "description": "Token used for email verification process",
+      "default": null,
+      "impact": "None - new optional field"
+    },
+    {
+      "type": "modify",
+      "field": "email",
+      "description": "Added format validation for email addresses",
+      "impact": "Low - validates email format but doesn't affect existing valid emails"
+    },
+    {
+      "type": "modify",
+      "field": "username",
+      "description": "Increased maximum length from 20 to 30 characters",
+      "impact": "None - relaxed constraint"
+    }
+  ],
+  "compatibilityNotes": "This version maintains backward compatibility with v1.0.0. All existing data will be valid against the new schema. The migration script will set emailVerified=true for existing accounts.",
+  "clientImpact": "Client applications should update to display email verification status and provide email verification functionality. Clients using the previous version will continue to function correctly."
+}

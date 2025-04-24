@@ -10,6 +10,7 @@ const WeChatStrategy = require('passport-wechat').Strategy;
 const sqlite3 = require('sqlite3').verbose();
 const crypto = require('crypto');
 const bcrypt = require('bcrypt');
+const { validateSchema } = require('../middleware/schemaValidation');
 
 // !IMPORTANT: DO NOT REMOVE - CORS Configuration
 // This is required to allow cross-origin requests from the frontend
@@ -261,10 +262,10 @@ router.post('/refresh-token', authenticate, (req, res) => {
 });
 
 // Register endpoint - No authentication required
-router.post('/register', async (req, res) => {
+router.post('/register', validateSchema('user'), async (req, res) => {
   const { email, password, name } = req.body;
   
-  // Validate input
+  // Additional validation (if needed beyond schema validation)
   if (!email || !password) {
     return res.status(400).json({ error: 'Email and password are required' });
   }

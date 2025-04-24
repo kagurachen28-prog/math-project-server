@@ -10,9 +10,14 @@
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 const fs = require('fs');
+const { v4: uuidv4 } = require('uuid');
+const { bulkInsertWithValidation, importWithTransaction } = require('../utils/import-validator');
 
 // 数据库路径配置
 const DB_PATH = path.join(__dirname, '../../knowledge.db');
+
+// 获取logger
+const logger = console;
 
 /**
  * 创建考试相关数据表
@@ -31,6 +36,7 @@ async function createExamTables(db, dropExisting = false) {
         db.run('DROP TABLE IF EXISTS exam_details');
         db.run('DROP TABLE IF EXISTS exam_sections');
         db.run('DROP TABLE IF EXISTS exam_problems');
+        db.run('DROP TABLE IF EXISTS exam_official');
       }
 
       // 创建主考试表
@@ -121,6 +127,25 @@ async function createExamTables(db, dropExisting = false) {
         console.log('✅ exam_problems表创建成功');
       });
 
+      // 创建官方考试表（基于Schema）
+      db.run(`CREATE TABLE IF NOT EXISTS exam_official (
+        id TEXT PRIMARY KEY,  -- UUID格式
+        competition_id INTEGER NOT NULL,
+        year INTEGER NOT NULL CHECK(year BETWEEN 2000 AND 2100),
+        paper_type TEXT NOT NULL CHECK(paper_type IN ('A', 'B', 'Final')),
+        duration_minutes INTEGER CHECK(duration_minutes > 0),  -- 考试时长（分钟）
+        is_archived BOOLEAN DEFAULT FALSE,
+        metadata JSONB,  -- 扩展元数据
+        FOREIGN KEY (competition_id) REFERENCES competitions(id),
+        UNIQUE(competition_id, year, paper_type)  -- 防止重复考试
+      )`, function(err) {
+        if (err) {
+          console.error('❌ 创建exam_official表失败:', err);
+          return reject(err);
+        }
+        console.log('✅ exam_official表创建成功');
+      });
+
       // 提交事务
       db.run('COMMIT', function(err) {
         if (err) {
@@ -170,7 +195,21 @@ const officialExams = [
           points: 6
         }))
       }
-    ]
+    ],
+    // 添加官方考试Schema数据
+    official_data: {
+      id: uuidv4(),
+      competition_id: 1,
+      year: 2024,
+      paper_type: 'A',
+      duration_minutes: 75,
+      is_archived: false,
+      metadata: {
+        author: 'admin',
+        cutoff_score: 100,
+        notes: '包含2024年新题型'
+      }
+    }
   },
   {
     competition_id: 1, // AMC-10
@@ -203,7 +242,20 @@ const officialExams = [
           points: 6
         }))
       }
-    ]
+    ],
+    // 添加官方考试Schema数据
+    official_data: {
+      id: uuidv4(),
+      competition_id: 1,
+      year: 2023,
+      paper_type: 'B',
+      duration_minutes: 75,
+      is_archived: false,
+      metadata: {
+        author: 'admin',
+        cutoff_score: 100
+      }
+    }
   },
   {
     competition_id: 2, // AIME
@@ -236,7 +288,21 @@ const officialExams = [
           points: 10
         }))
       }
-    ]
+    ],
+    // 添加官方考试Schema数据
+    official_data: {
+      id: uuidv4(),
+      competition_id: 2,
+      year: 2024,
+      paper_type: 'Final',
+      duration_minutes: 180,
+      is_archived: false,
+      metadata: {
+        author: 'admin',
+        cutoff_score: 120,
+        notes: 'AIME决赛考卷'
+      }
+    }
   }
 ];
 
@@ -412,6 +478,33 @@ async function seedExams(db, dropTables = false) {
       ...mockExams,
       ...aiGeneratedExams
     ];
+    
+    // 提取官方考试数据进行Schema验证
+    const officialExamData = allExams
+      .filter(exam => exam.type === 'official' && exam.official_data)
+      .map(exam => exam.official_data);
+      
+    // 使用带验证的批量插入官方考试数据
+    if (officialExamData.length > 0) {
+      try {
+        console.log('🔄 验证并插入官方考试数据...');
+        const result = await bulkInsertWithValidation(db, 'exam_official', officialExamData, {
+          stopOnError: true,
+          rollbackOnError: true,
+          logger
+        });
+        console.log(`✅ 成功插入 ${result.count} 条官方考试记录`);
+      } catch (error) {
+        if (error.code === 'SCHEMA_VALIDATION_ERROR') {
+          console.error('❌ 官方考试数据验证失败:', error.message);
+          console.error('❌ 验证错误详情:', JSON.stringify(error.errors, null, 2));
+          throw new Error('官方考试数据验证失败，导入终止');
+        } else {
+          console.error('❌ 插入官方考试数据失败:', error);
+          throw error;
+        }
+      }
+    }
     
     // 开始事务
     return new Promise((resolve, reject) => {
@@ -637,7 +730,8 @@ async function seedExams(db, dropTables = false) {
                       exams: examIndex,
                       details: detailsCount,
                       sections: sectionCount,
-                      problems: problemCount
+                      problems: problemCount,
+                      official_exams: officialExamData.length
                     });
                   });
                 });

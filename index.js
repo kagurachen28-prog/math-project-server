@@ -20,14 +20,22 @@ const cookieParser = require('cookie-parser');
 // Import anti-crawler middleware
 const { applyAntiCrawler } = require('./middleware/antiCrawler');
 
+// Import validation monitoring system
+const setupValidationMonitoring = require('./monitoring/validation/setup');
+
 // Import routers from the router directory instead of routes
 const authRoutes = require('./router/authRoutes');
 const knowledgeRoutes = require('./router/knowledgeRoutes');
 const competitionRoutes = require('./router/competitionRoutes');
 const problemsRoutes = require('./router/problemsRoutes');
 const examRoutes = require('./router/exams');
+const examResultsRoutes = require('./router/examResultsRoutes'); // Import exam results router
 const knowledgeRoutesI18n = require('./router/knowledgeRoutesI18n'); // Import the new i18n router
 const knowledgePointsRouter = require('./router/knowledge_points'); // Import our new internationalized knowledge points router
+// Import schema editor router
+const schemaEditorRouter = require('./router/schemaEditorRouter');
+// Import monitoring routes
+const monitoringRoutes = require('./router/monitoringRoutes');
 
 const app = express();
 const port = 8888;
@@ -293,6 +301,19 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 
+// Initialize validation monitoring system
+setupValidationMonitoring(app, {
+  enabled: process.env.ENABLE_VALIDATION_MONITORING !== 'false',
+  errorTracking: {
+    enabled: true,
+    sampleRate: process.env.NODE_ENV === 'production' ? 0.2 : 1.0
+  },
+  performanceMonitoring: {
+    enabled: true,
+    sampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0
+  }
+});
+
 // Apply routes with proper prefixes
 // Auth routes don't need authentication
 app.use('/api', authRoutes);
@@ -302,10 +323,15 @@ app.use('/api', authenticate, knowledgeRoutes);
 app.use('/api', authenticate, competitionRoutes);
 app.use('/api', authenticate, problemsRoutes);
 app.use('/api/exams', examRoutes);
+app.use('/api/exam-results', examResultsRoutes); // Register exam results routes
 // Register i18n knowledge routes with v2 prefix
 app.use('/api/v2', authenticate, knowledgeRoutesI18n);
 // Register our new internationalized knowledge points router
 app.use('/api/knowledge', authenticate, knowledgePointsRouter);
+// Register schema editor routes
+app.use('/api/schema-editor', authenticate, schemaEditorRouter);
+// Register monitoring routes
+app.use('/api/monitoring', authenticate, monitoringRoutes);
 
 // 公共健康检查端点 - 不需要认证
 app.get('/api/public/health', (req, res) => {
@@ -379,6 +405,10 @@ app.post('/api/payment/webhook',
     res.json({ received: true });
   }
 );
+
+// Centralized error handling middleware (must be after routes)
+const errorHandler = require('./middleware/errorHandler');
+app.use(errorHandler);
 
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
