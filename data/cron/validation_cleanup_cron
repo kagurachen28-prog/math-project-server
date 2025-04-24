@@ -1,0 +1,3 @@
+#!/bin/bash
+# Cleanup validation logs - runs weekly on Sunday at 3 AM
+0 3 * * 0 node /Users/touchskyer/Code/Jingxia/math-project/math-project-server/monitoring/validation/scheduledAnalysis.js --cleanup-only >> /Users/touchskyer/Code/Jingxia/math-project/math-project-server/data/logs/validation/cleanup.log 2>&1
