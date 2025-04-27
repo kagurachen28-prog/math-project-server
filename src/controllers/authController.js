@@ -1,218 +1,140 @@
 /**
- * 认证控制器 - 处理所有与用户认证相关的业务逻辑
+ * 认证控制器 - 处理用户认证相关请求
  */
+const authService = require('../services/authService');
 const jwt = require('jsonwebtoken');
-const bcrypt = require('bcrypt');
-const sqlite3 = require('sqlite3').verbose();
-const db = new sqlite3.Database('./knowledge.db');
 
+/**
+ * 认证控制器 - 处理用户登录、注册和令牌刷新等
+ */
 const authController = {
   /**
    * 用户登录
+   * @param {Object} req - 请求对象
+   * @param {Object} res - 响应对象
    */
-  login: async (req, res) => {
+  async login(req, res) {
     const { email, password } = req.body;
     
-    // Log the received credentials (redact password for security)
-    console.log(`Login attempt with email: ${email}, has password: ${!!password}`);
-    
-    // Validate required fields
     if (!email || !password) {
-      console.error('Login attempt with missing credentials');
-      return res.status(400).json({ error: '请提供邮箱和密码' });
+      return res.status(400).json({ error: '邮箱和密码必须提供' });
     }
     
     try {
-      // Validate user - check by email
-      db.get('SELECT * FROM users WHERE email = ?', [email], async (err, user) => {
-        if (err) {
-          console.error('Database error during login:', err);
-          return res.status(500).json({ error: 'Database error', details: err.message });
-        }
-        
-        console.log(`User lookup result: ${user ? 'Found user ID: ' + user.id : 'User not found'}`);
-        
-        if (!user) {
-          return res.status(401).json({ error: 'Invalid credentials' });
-        }
-        
-        // Check if password exists
-        if (!user.password) {
-          console.error(`User ${user.id} has no password set`);
-          return res.status(401).json({ error: 'Account requires password setup' });
-        }
-        
-        // Validate password
-        try {
-          // For security, add a fallback in case bcrypt is having issues
-          let isValid = false;
-          
-          try {
-            isValid = await bcrypt.compare(password, user.password);
-          } catch (bcryptError) {
-            console.error('Bcrypt compare error:', bcryptError);
-            // Temporary fallback for admin user - only if this is an emergency bypass
-            if (email === process.env.ADMIN_USERNAME && password === process.env.ADMIN_PASSWORD) {
-              console.log('Admin credentials matched using fallback');
-              isValid = true;
-            } else {
-              throw bcryptError; // Re-throw to be caught by outer catch
-            }
-          }
-          
-          console.log(`Password validation for user ${user.id}: ${isValid ? 'Successful' : 'Failed'}`);
-          
-          if (!isValid) {
-            return res.status(401).json({ error: 'Invalid credentials' });
-          }
-          
-          // Generate new JWT token with 7-day expiry
-          const token = jwt.sign(
-            { 
-              id: user.id, 
-              email: user.email 
-            },
-            process.env.JWT_SECRET || 'fallback_secret_do_not_use_in_production',
-            { expiresIn: '7d' }
-          );
-          
-          console.log(`Login successful for user: ${user.id}`);
-          
-          // Set session
-          if (req.session) {
-            req.session.userId = user.id;
-            req.session.email = user.email;
-          }
-          
-          // Return token and user info
-          return res.json({
-            token,
-            user: {
-              id: user.id,
-              email: user.email,
-              name: user.name
-            }
-          });
-        } catch (validationError) {
-          console.error('Error during password validation:', validationError);
-          return res.status(500).json({ error: 'Error validating credentials', details: validationError.message });
-        }
-      });
+      const result = await authService.validateCredentials(email, password);
+      res.json(result);
     } catch (error) {
-      console.error('Login error:', error);
-      return res.status(500).json({ error: 'Internal server error', details: error.message });
-    }
-  },
-
-  /**
-   * 刷新认证令牌
-   */
-  refreshToken: (req, res) => {
-    try {
-      const newToken = jwt.sign(
-        { 
-          id: req.user.id, 
-          email: req.user.email 
-        },
-        process.env.JWT_SECRET,
-        { expiresIn: '7d' }
-      );
+      console.error('登录错误:', error);
       
-      res.json({ token: newToken });
-    } catch (error) {
-      console.error('Token refresh error:', error);
-      res.status(500).json({ error: 'Failed to refresh token' });
+      // 根据错误类型返回适当的状态码和消息
+      if (error.message === 'Invalid credentials') {
+        return res.status(401).json({ error: '邮箱或密码不正确' });
+      } else if (error.message === 'Account requires password setup') {
+        return res.status(401).json({ error: '该账号需要设置密码', requirePasswordSetup: true });
+      } else {
+        return res.status(500).json({ error: '服务器内部错误' });
+      }
     }
   },
 
   /**
    * 用户注册
+   * @param {Object} req - 请求对象
+   * @param {Object} res - 响应对象
    */
-  register: async (req, res) => {
+  async register(req, res) {
     const { email, password, name } = req.body;
     
-    // Additional validation (if needed beyond schema validation)
     if (!email || !password) {
-      return res.status(400).json({ error: 'Email and password are required' });
+      return res.status(400).json({ error: '邮箱和密码必须提供' });
     }
-
+    
     try {
-      // Check if user already exists
-      db.get('SELECT * FROM users WHERE email = ?', [email], async (err, existingUser) => {
-        if (err) {
-          console.error('Database error during registration:', err);
-          return res.status(500).json({ error: 'Database error' });
-        }
-        
-        if (existingUser) {
-          return res.status(400).json({ error: 'Email already registered' });
-        }
-        
-        try {
-          // Hash password
-          const hashedPassword = await bcrypt.hash(password, 10);
-          
-          // Insert new user
-          db.run(
-            'INSERT INTO users (provider, provider_id, email, name, password) VALUES (?, ?, ?, ?, ?)',
-            ['local', email, email, name || email, hashedPassword],
-            function(err) {
-              if (err) {
-                console.error('Error creating user:', err);
-                return res.status(500).json({ error: 'Failed to create user' });
-              }
-              
-              // Generate JWT token
-              const token = jwt.sign(
-                { 
-                  id: this.lastID,
-                  email: email
-                },
-                process.env.JWT_SECRET || 'fallback_secret_do_not_use_in_production',
-                { expiresIn: '7d' }
-              );
-              
-              // Return success response
-              res.status(201).json({
-                message: 'User registered successfully',
-                token,
-                user: {
-                  id: this.lastID,
-                  email,
-                  name: name || email
-                }
-              });
-            }
-          );
-        } catch (hashError) {
-          console.error('Password hashing error:', hashError);
-          return res.status(500).json({ error: 'Error processing registration' });
-        }
-      });
+      const result = await authService.registerUser(email, password, name);
+      res.status(201).json(result);
     } catch (error) {
-      console.error('Registration error:', error);
-      res.status(500).json({ error: 'Internal server error' });
+      console.error('注册错误:', error);
+      
+      if (error.message === 'Email already registered') {
+        return res.status(409).json({ error: '该邮箱已注册' });
+      } else {
+        return res.status(500).json({ error: '服务器内部错误' });
+      }
     }
   },
 
   /**
-   * 认证中间件 - 验证用户令牌
+   * 认证中间件 - 验证用户令牌并在请求中添加用户信息
+   * @param {Object} req - 请求对象
+   * @param {Object} res - 响应对象
+   * @param {Function} next - 下一个中间件函数
    */
-  authenticate: (req, res, next) => {
+  authenticate(req, res, next) {
     const authHeader = req.headers.authorization;
     
-    if (!authHeader) {
-      return res.status(401).json({ error: 'No token provided' });
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({ error: '未提供令牌' });
     }
-
-    const token = authHeader.split(' ')[1]; // Bearer TOKEN_STRING
+    
+    const token = authHeader.split(' ')[1];
     
     try {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const decoded = authService.verifyToken(token);
+      
+      // 将用户信息添加到请求对象中
       req.user = decoded;
+      
+      // 继续下一个中间件或路由处理函数
       next();
     } catch (error) {
-      return res.status(401).json({ error: 'Invalid or expired token' });
+      console.error('认证错误:', error);
+      return res.status(401).json({ error: '无效或已过期的令牌' });
+    }
+  },
+
+  /**
+   * 刷新认证令牌
+   * @param {Object} req - 请求对象
+   * @param {Object} res - 响应对象
+   */
+  async refreshToken(req, res) {
+    const { userId, email } = req.user;
+    
+    if (!userId || !email) {
+      return res.status(400).json({ error: '无效的用户信息' });
+    }
+    
+    try {
+      // 生成新的令牌
+      const token = authService.generateToken(userId, email);
+      
+      res.json({ token });
+    } catch (error) {
+      console.error('刷新令牌错误:', error);
+      res.status(500).json({ error: '服务器内部错误' });
+    }
+  },
+
+  /**
+   * 验证令牌
+   * @param {Object} req - 请求对象
+   * @param {Object} res - 响应对象
+   */
+  async verifyToken(req, res) {
+    const authHeader = req.headers.authorization;
+    
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({ error: '未提供令牌' });
+    }
+    
+    const token = authHeader.split(' ')[1];
+    
+    try {
+      const decoded = authService.verifyToken(token);
+      res.json({ valid: true, user: decoded });
+    } catch (error) {
+      console.error('令牌验证错误:', error);
+      res.status(401).json({ valid: false, error: '无效或已过期的令牌' });
     }
   }
 };
