@@ -8,10 +8,10 @@
 
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
-const { validateData, validateBulkData } = require('./utils/schema-validator');
+const { validateData, validateBulkData } = require('../../data/utils/schema-validator');
 
 // Create the database connection
-const db = new sqlite3.Database(path.join(__dirname, '../knowledge.db'), (err) => {
+const db = new sqlite3.Database(path.join(__dirname, '../../knowledge.db'), (err) => {
   if (err) {
     console.error('Error connecting to database:', err.message);
   } else {
