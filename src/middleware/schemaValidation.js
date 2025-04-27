@@ -8,7 +8,7 @@
 
 const Ajv = require('ajv');
 const addFormats = require('ajv-formats');
-const { getSchema } = require('../data/utils/schema-loader');
+const { getSchema } = require('../../data/utils/schema-loader');
 
 // Initialize AJV with configuration
 const ajv = new Ajv({
