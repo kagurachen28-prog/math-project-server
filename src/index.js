@@ -23,18 +23,16 @@ const { applyAntiCrawler } = require('./middleware/antiCrawler');
 // Import validation monitoring system
 const setupValidationMonitoring = require('./monitoring/validation/setup');
 
-// Import routers from the router directory instead of routes
+// Import routers from the router directory
 const authRoutes = require('./router/authRoutes');
 const knowledgeRoutes = require('./router/knowledgeRoutes');
 const competitionRoutes = require('./router/competitionRoutes');
 const problemsRoutes = require('./router/problemsRoutes');
 const examRoutes = require('./router/exams');
-const examResultsRoutes = require('./router/examResultsRoutes'); // Import exam results router
-const knowledgeRoutesI18n = require('./router/knowledgeRoutesI18n'); // Import the new i18n router
-const knowledgePointsRouter = require('./router/knowledge_points'); // Import our new internationalized knowledge points router
-// Import schema editor router
+const examResultsRoutes = require('./router/examResultsRoutes'); 
+const knowledgeRoutesI18n = require('./router/knowledgeRoutesI18n');
+const knowledgePointsRouter = require('./router/knowledge_points'); 
 const schemaEditorRouter = require('./router/schemaEditorRouter');
-// Import monitoring routes
 const monitoringRoutes = require('./router/monitoringRoutes');
 // Temporarily comment out the userKnowledgeProgressRoutes due to missing model
 // const userKnowledgeProgressRoutes = require('./router/userKnowledgeProgressRoutes');
