@@ -8,7 +8,7 @@ def get_db_connection():
 
 def get_ai_translation(text: str, context: str = "") -> str:
     """Get Chinese translation from AI model"""
-    url = "http://192.168.110.88:11434/v1/chat/completions"
+    url = "http://192.168.110.180:11434/v1/chat/completions"
     
     system_content = "You are a professional translator specializing in translating mathematical concepts from English to Chinese."
     if context:
@@ -39,7 +39,7 @@ def get_ai_translation(text: str, context: str = "") -> str:
 
 def get_ai_content_generation(title: str, content_type: str) -> str:
     """Generate content using AI model"""
-    url = "http://192.168.110.88:11434/v1/chat/completions"
+    url = "http://192.168.110.180:11434/v1/chat/completions"
     
     instructions = {
         "detailed_description": "Generate a detailed mathematical description for this concept, explaining its key points, applications, and important properties.",

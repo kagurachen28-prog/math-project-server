@@ -24,12 +24,12 @@ class KnowledgeService {
       
       // 应用筛选条件
       if (filters.category) {
-        whereConditions.push('category = ?');
+        whereConditions.push('category_key = ?');
         params.push(filters.category);
       }
       
       if (filters.subcategory) {
-        whereConditions.push('subcategory = ?');
+        whereConditions.push('subcategory_key = ?');
         params.push(filters.subcategory);
       }
       
@@ -37,7 +37,7 @@ class KnowledgeService {
         query += ' WHERE ' + whereConditions.join(' AND ');
       }
       
-      query += ' ORDER BY category, subcategory, id';
+      query += ' ORDER BY category_key, subcategory_key, id';
       
       db.all(query, params, (err, rows) => {
         if (err) {
@@ -95,7 +95,7 @@ class KnowledgeService {
    */
   async getCategoriesAndSubcategories() {
     return new Promise((resolve, reject) => {
-      db.all('SELECT DISTINCT category, subcategory FROM knowledge_points ORDER BY category, subcategory', (err, rows) => {
+      db.all('SELECT DISTINCT category_key, subcategory_key FROM knowledge_points ORDER BY category_key, subcategory_key', (err, rows) => {
         if (err) {
           console.error('获取分类列表错误:', err);
           return reject(err);
@@ -104,12 +104,12 @@ class KnowledgeService {
         // 组织分类数据结构
         const categories = {};
         rows.forEach(row => {
-          if (!categories[row.category]) {
-            categories[row.category] = [];
+          if (!categories[row.category_key]) {
+            categories[row.category_key] = [];
           }
           
-          if (row.subcategory && !categories[row.category].includes(row.subcategory)) {
-            categories[row.category].push(row.subcategory);
+          if (row.subcategory_key && !categories[row.category_key].includes(row.subcategory_key)) {
+            categories[row.category_key].push(row.subcategory_key);
           }
         });
         
@@ -244,12 +244,12 @@ class KnowledgeService {
         
         // 只更新提供的字段
         if (knowledgePointData.category !== undefined) {
-          updateFields.push('category = ?');
+          updateFields.push('category_key = ?');
           params.push(knowledgePointData.category);
         }
         
         if (knowledgePointData.subcategory !== undefined) {
-          updateFields.push('subcategory = ?');
+          updateFields.push('subcategory_key = ?');
           params.push(knowledgePointData.subcategory || null);
         }
         
@@ -391,8 +391,8 @@ class KnowledgeService {
     return new Promise((resolve, reject) => {
       const query = `
         SELECT * FROM knowledge_points 
-        WHERE title LIKE ? OR content LIKE ? OR category LIKE ? OR subcategory LIKE ?
-        ORDER BY category, subcategory, id
+        WHERE title LIKE ? OR content LIKE ? OR category_key LIKE ? OR subcategory_key LIKE ?
+        ORDER BY category_key, subcategory_key, id
       `;
       
       db.all(query, [searchTerm, searchTerm, searchTerm, searchTerm], (err, rows) => {
@@ -456,9 +456,9 @@ class KnowledgeService {
           // 否则根据相同分类推荐
           db.all(`
             SELECT * FROM knowledge_points 
-            WHERE id != ? AND category = ? 
+            WHERE id != ? AND category_key = ? 
             ORDER BY RANDOM() LIMIT ?
-          `, [id, currentPoint.category, limit], (err, recommendations) => {
+          `, [id, currentPoint.category_key, limit], (err, recommendations) => {
             if (err) {
               console.error('获取推荐知识点错误:', err);
               return reject(err);

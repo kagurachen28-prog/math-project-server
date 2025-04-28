@@ -73,7 +73,7 @@ Notes:
   try {
     console.log('Sending prompt for:', title, langCode);
     
-    const response = await fetch('http://192.168.110.88:11434/v1/chat/completions', {
+    const response = await fetch('http://192.168.110.180:11434/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

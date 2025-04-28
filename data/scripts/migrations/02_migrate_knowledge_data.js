@@ -48,14 +48,14 @@ async function migrateKnowledgePointsData(db) {
     createI18nTables(db)
       .then(() => {
         // Get all unique categories and subcategories
-        db.all('SELECT DISTINCT category, subcategory FROM knowledge_points', [], (err, rows) => {
+        db.all('SELECT DISTINCT category_key, subcategory_key FROM knowledge_points', [], (err, rows) => {
           if (err) {
             console.error('Error retrieving categories and subcategories:', err.message);
             return reject(err);
           }
           
           // Extract unique categories
-          const categories = [...new Set(rows.map(row => row.category))];
+          const categories = [...new Set(rows.map(row => row.category_key))];
           console.log(`Found ${categories.length} unique categories`);
           
           // Create category key mappings
@@ -87,8 +87,8 @@ async function migrateKnowledgePointsData(db) {
             
             // For each category-subcategory pair
             rows.forEach(row => {
-              const categoryKey = categoryKeyMap[row.category];
-              const subcategoryKey = generateKey(row.subcategory);
+              const categoryKey = categoryKeyMap[row.category_key];
+              const subcategoryKey = generateKey(row.subcategory_key);
               
               // Insert subcategory
               insertSubcategory.run(subcategoryKey, categoryKey);
@@ -98,8 +98,8 @@ async function migrateKnowledgePointsData(db) {
               kpPromises.push(
                 new Promise((resolve, reject) => {
                   db.all(
-                    'SELECT id, title FROM knowledge_points WHERE category = ? AND subcategory = ?',
-                    [row.category, row.subcategory],
+                    'SELECT id, title FROM knowledge_points WHERE category_key = ? AND subcategory_key = ?',
+                    [row.category_key, row.subcategory_key],
                     (err, kpRows) => {
                       if (err) {
                         return reject(err);
