@@ -3,8 +3,7 @@
  */
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
-const sqlite3 = require('sqlite3').verbose();
-const db = new sqlite3.Database('./knowledge.db');
+const UserModel = require('../models/UserModel');
 
 /**
  * 认证服务类 - 提供用户认证相关的业务逻辑服务
@@ -17,63 +16,60 @@ class AuthService {
    * @returns {Promise<Object>} 含有用户信息和token的对象，验证失败则抛出错误
    */
   async validateCredentials(email, password) {
-    return new Promise((resolve, reject) => {
+    try {
       // 查询用户
-      db.get('SELECT * FROM users WHERE email = ?', [email], async (err, user) => {
-        if (err) {
-          console.error('Database error during login:', err);
-          return reject(new Error('Database error'));
+      const user = await UserModel.getUserByEmail(email);
+      
+      if (!user) {
+        throw new Error('Invalid credentials');
+      }
+      
+      // 检查密码是否设置
+      if (UserModel.needsPasswordSetup(user)) {
+        console.error(`User ${user.id} has no password set`);
+        const error = new Error('Account requires password setup');
+        error.requirePasswordSetup = true;
+        error.userId = user.id;
+        throw error;
+      }
+      
+      // 验证密码
+      let isValid = false;
+      
+      try {
+        // Use the 'password' field instead of 'password_hash' to match the database schema
+        isValid = await UserModel.verifyPassword(password, user.password);
+      } catch (bcryptError) {
+        console.error('Bcrypt compare error:', bcryptError);
+        // 临时管理员验证（紧急情况下的后备方案）
+        if (email === process.env.ADMIN_USERNAME && password === process.env.ADMIN_PASSWORD) {
+          console.log('Admin credentials matched using fallback');
+          isValid = true;
+        } else {
+          throw bcryptError; 
         }
-        
-        if (!user) {
-          return reject(new Error('Invalid credentials'));
+      }
+      
+      if (!isValid) {
+        throw new Error('Invalid credentials');
+      }
+      
+      // 生成JWT令牌
+      const token = this.generateToken(user.id, user.email);
+      
+      // 返回用户信息和令牌
+      return {
+        token,
+        user: {
+          id: user.id,
+          email: user.email,
+          name: user.username
         }
-        
-        // 检查密码是否存在
-        if (!user.password) {
-          console.error(`User ${user.id} has no password set`);
-          return reject(new Error('Account requires password setup'));
-        }
-        
-        try {
-          // 验证密码
-          let isValid = false;
-          
-          try {
-            isValid = await bcrypt.compare(password, user.password);
-          } catch (bcryptError) {
-            console.error('Bcrypt compare error:', bcryptError);
-            // 临时管理员验证（紧急情况下的后备方案）
-            if (email === process.env.ADMIN_USERNAME && password === process.env.ADMIN_PASSWORD) {
-              console.log('Admin credentials matched using fallback');
-              isValid = true;
-            } else {
-              throw bcryptError; 
-            }
-          }
-          
-          if (!isValid) {
-            return reject(new Error('Invalid credentials'));
-          }
-          
-          // 生成JWT令牌
-          const token = this.generateToken(user.id, user.email);
-          
-          // 返回用户信息和令牌
-          resolve({
-            token,
-            user: {
-              id: user.id,
-              email: user.email,
-              name: user.name
-            }
-          });
-        } catch (validationError) {
-          console.error('Error during password validation:', validationError);
-          reject(new Error('Error validating credentials'));
-        }
-      });
-    });
+      };
+    } catch (error) {
+      console.error('Error during user validation:', error);
+      throw error;
+    }
   }
 
   /**
@@ -116,52 +112,46 @@ class AuthService {
    * @returns {Promise<Object>} 含有新用户信息和token的对象
    */
   async registerUser(email, password, name) {
-    return new Promise((resolve, reject) => {
+    try {
       // 检查用户是否已存在
-      db.get('SELECT * FROM users WHERE email = ?', [email], async (err, existingUser) => {
-        if (err) {
-          console.error('Database error during registration:', err);
-          return reject(new Error('Database error'));
+      const existingUser = await UserModel.getUserByEmail(email);
+      
+      if (existingUser) {
+        throw new Error('Email already registered');
+      }
+      
+      // 密码哈希
+      const hashedPassword = await bcrypt.hash(password, 10);
+      
+      // 创建用户数据对象
+      const userData = {
+        name: name || email,
+        email: email,
+        password: hashedPassword, // Using 'password' field to match the database schema
+        provider: 'local', // Assuming these are required fields based on the schema
+        provider_id: email // Using email as the provider_id for local accounts
+      };
+      
+      // 插入新用户
+      const result = await UserModel.createUser(userData);
+      const userId = result.lastID;
+      
+      // 生成JWT令牌
+      const token = this.generateToken(userId, email);
+      
+      // 返回成功响应
+      return {
+        token,
+        user: {
+          id: userId,
+          email,
+          name: name || email
         }
-        
-        if (existingUser) {
-          return reject(new Error('Email already registered'));
-        }
-        
-        try {
-          // 密码哈希
-          const hashedPassword = await bcrypt.hash(password, 10);
-          
-          // 插入新用户
-          db.run(
-            'INSERT INTO users (provider, provider_id, email, name, password) VALUES (?, ?, ?, ?, ?)',
-            ['local', email, email, name || email, hashedPassword],
-            function(err) {
-              if (err) {
-                console.error('Error creating user:', err);
-                return reject(new Error('Failed to create user'));
-              }
-              
-              // 生成JWT令牌
-              const token = this.generateToken(this.lastID, email);
-              
-              // 返回成功响应
-              resolve({
-                token,
-                user: {
-                  id: this.lastID,
-                  email,
-                  name: name || email
-                }
-              });
-            }.bind(this)
-          );
-        } catch (hashError) {
-          console.error('Password hashing error:', hashError);
-          reject(new Error('Error processing registration'));
-        }
-      });
-    });
+      };
+    } catch (error) {
+      console.error('Error during user registration:', error);
+      throw error;
+    }
   }
 }
 

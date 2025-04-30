@@ -27,6 +27,7 @@
     "monitoring:install": "node -e \"require('./src/monitoring/validation/setup').setupMonitoring()\""
   },
   "dependencies": {
+    "@upstash/context7-mcp": "^1.0.6",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
     "basic-auth": "^2.0.1",

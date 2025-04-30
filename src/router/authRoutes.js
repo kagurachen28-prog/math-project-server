@@ -5,10 +5,10 @@ const LocalStrategy = require('passport-local').Strategy;
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const AppleStrategy = require('passport-apple');
 const WeChatStrategy = require('passport-wechat').Strategy;
-const sqlite3 = require('sqlite3').verbose();
 const bcrypt = require('bcrypt');
 const { validateSchema } = require('../middleware/schemaValidation');
 const authController = require('../controllers/authController');
+const UserModel = require('../models/UserModel');
 
 // !IMPORTANT: DO NOT REMOVE - CORS Configuration
 // This is required to allow cross-origin requests from the frontend
@@ -52,11 +52,13 @@ passport.serializeUser((user, done) => {
   done(null, user.id);
 });
 
-passport.deserializeUser((id, done) => {
-  const db = new sqlite3.Database('./knowledge.db');
-  db.get('SELECT * FROM users WHERE id = ?', [id], (err, user) => {
-    done(err, user);
-  });
+passport.deserializeUser(async (id, done) => {
+  try {
+    const user = await UserModel.getUserById(id);
+    done(null, user);
+  } catch (err) {
+    done(err, null);
+  }
 });
 
 // Local strategy configuration
@@ -65,67 +67,45 @@ passport.use(new LocalStrategy(
     usernameField: 'email',
     passwordField: 'password'
   },
-  (email, password, done) => {
-    const db = new sqlite3.Database('./knowledge.db');
-    db.get('SELECT * FROM users WHERE email = ?', [email], (err, user) => {
-      if (err) return done(err);
+  async (email, password, done) => {
+    try {
+      const user = await UserModel.getUserByEmail(email);
       if (!user) return done(null, false, { message: 'Incorrect email.' });
       
-      bcrypt.compare(password, user.password, (err, isMatch) => {
-        if (err) return done(err);
-        if (!isMatch) return done(null, false, { message: 'Incorrect password.' });
-        return done(null, user);
-      });
-    });
+      const isMatch = await UserModel.verifyPassword(password, user.password_hash);
+      if (!isMatch) return done(null, false, { message: 'Incorrect password.' });
+      
+      return done(null, user);
+    } catch (err) {
+      return done(err);
+    }
   }
 ));
 
 // 确保在Passport配置之前运行用户初始化
 // Initialize users table with admin if it doesn't exist already
-const db = new sqlite3.Database('./knowledge.db');
-db.serialize(() => {
-  // 确保users表有password字段
-  db.run("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT NOT NULL, provider_id TEXT NOT NULL, email TEXT NOT NULL, name TEXT, password TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, UNIQUE(provider, provider_id))", (err) => {
-    if (err) {
-      console.error('Error ensuring users table schema:', err);
-      return;
-    }
+const initializeUserTable = async () => {
+  try {
+    // 检查users表是否存在，如果不存在则抛出异常，让BaseRepository创建
+    const userCount = await UserModel.getTotalUserCount();
     
-    // 检查password列是否存在，如果不存在则添加
-    db.all("PRAGMA table_info(users)", (err, rows) => {
-      if (err) {
-        console.error('Error checking users table schema:', err);
-        return;
-      }
-      
-      if (!rows.some(row => row.name === 'password')) {
-        db.run('ALTER TABLE users ADD COLUMN password TEXT', (err) => {
-          if (err) {
-            console.error('Error adding password column to users table:', err);
-          } else {
-            console.log('Password column added to users table.');
-          }
-        });
-      }
-    });
+    if (userCount === 0) {
+      console.log('No users found in database. Use the admin-tools.js script to create an administrator.');
+      console.log('Example: node admin-tools.js create-admin <email> <password>');
+    }
+  } catch (err) {
+    console.error('Error initializing users table:', err);
+  }
+};
 
-    // 仅检查管理员用户是否存在，但不创建默认管理员
-    db.get('SELECT COUNT(*) as count FROM users', (err, result) => {
-      if (err) {
-        console.error('Error checking users table:', err);
-        return;
-      }
-      
-      if (result.count === 0) {
-        console.log('No users found in database. Use the admin-tools.js script to create an administrator.');
-        console.log('Example: node admin-tools.js create-admin <email> <password>');
-      }
-    });
-  });
-});
+// 调用初始化函数
+initializeUserTable();
 
 // Basic Auth login endpoint
 router.post('/login', authController.login);
+
+// Password setup endpoint for accounts without passwords
+router.post('/setup-password', authController.setupPassword);
 
 // 添加token刷新端点
 router.post('/refresh-token', authController.authenticate, authController.refreshToken);

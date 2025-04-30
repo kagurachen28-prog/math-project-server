@@ -2,8 +2,7 @@
  * 题目管理控制器 - 处理所有与数学题目相关的请求
  */
 const problemService = require('../services/problemService');
-const sqlite3 = require('sqlite3').verbose();
-const db = new sqlite3.Database('./knowledge.db');
+const { ProblemRepository } = require('../data/repositories');
 
 /**
  * 题目管理控制器 - 处理与数学题目相关的HTTP请求
@@ -176,33 +175,9 @@ const problemsController = {
    */
   async getProblemTags(req, res) {
     try {
-      // 提取所有不同的标签
-      const allTags = new Set();
-      
-      // 获取所有题目的知识点标签
-      const rows = await new Promise((resolve, reject) => {
-        db.all('SELECT DISTINCT knowledge_tags FROM problems', (err, rows) => {
-          if (err) reject(err);
-          else resolve(rows);
-        });
-      });
-      
-      rows.forEach(row => {
-        try {
-          if (row.knowledge_tags) {
-            const tags = typeof row.knowledge_tags === 'string' ? JSON.parse(row.knowledge_tags) : row.knowledge_tags;
-            if (Array.isArray(tags)) {
-              tags.forEach(tag => {
-                if (tag) allTags.add(tag);
-              });
-            }
-          }
-        } catch (e) {
-          console.warn(`解析知识点标签出错:`, e.message);
-        }
-      });
-      
-      res.json(Array.from(allTags));
+      // 使用仓库类获取所有知识点标签
+      const tags = await ProblemRepository.getAllKnowledgeTags();
+      res.json(tags);
     } catch (error) {
       console.error('获取题目标签错误:', error);
       res.status(500).json({ error: '服务器内部错误' });
@@ -217,24 +192,15 @@ const problemsController = {
     const type = req.query.type || 'mock'; // 默认为模拟问题类型
     
     try {
-      // 从ID映射表获取新ID
-      const row = await new Promise((resolve, reject) => {
-        db.get(
-          'SELECT new_id FROM problem_id_mappings WHERE old_id = ? AND type = ?',
-          [legacyId, type],
-          (err, row) => {
-            if (err) reject(err);
-            else resolve(row);
-          }
-        );
-      });
+      // 使用仓库类获取ID映射
+      const mapping = await ProblemRepository.getProblemIdMapping(legacyId, type);
       
-      if (!row || !row.new_id) {
+      if (!mapping || !mapping.new_id) {
         return res.status(404).json({ error: '找不到对应的题目' });
       }
       
       // 使用新ID获取题目
-      const problem = await problemService.getProblemById(row.new_id);
+      const problem = await problemService.getProblemById(mapping.new_id);
       
       // 为保持兼容性，我们添加旧ID相关信息
       res.json({
