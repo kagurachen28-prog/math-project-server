@@ -169,75 +169,126 @@ const isLocalForwarded = (req) => {
 
 // User agent verification to block known crawler agents
 const userAgentCheck = (req, res, next) => {
-  // 添加调试日志
-  console.log('User Agent Check - IP:', req.ip);
-  console.log('X-Forwarded-For:', req.headers['x-forwarded-for']);
-  console.log('User-Agent:', req.headers['user-agent']);
-  
-  // 检查公共端点，无论用户代理如何都允许访问
+  // Skip checks for public endpoints
   if (req.path.startsWith('/api/public/')) {
-    console.log('Public endpoint detected, allowing request');
     return next();
   }
   
-  // 检查是否为本地IP，如果是则直接放行
+  // Skip checks for localhost/development
   if (isLocalIP(req.ip) || isLocalForwarded(req)) {
-    console.log('Localhost detected, allowing request');
     return next();
   }
   
   const userAgent = req.headers['user-agent'] || '';
-  const isCrawlerRequest = req.path === '/api/protected' && 
-                          (userAgent.includes('curl') || 
-                           userAgent.includes('python-requests') || 
-                           userAgent.includes('wget'));
   
-  // For test purposes - in E2E testing, detect crawler user agents for protected endpoints
-  if (isCrawlerRequest) {
-    console.log('Crawler detected for protected endpoint, blocking');
-    return res.status(403).json({ error: 'Access denied for automated tools' });
-  }
-  
-  // 空用户代理被视为可疑，但不是localhost或公共端点则拒绝
+  // Block empty user agents (most legitimate browsers always send this)
   if (userAgent === '') {
-    console.log('Empty user agent rejected');
     return res.status(403).json({ error: 'Invalid user agent' });
   }
   
-  // 用户代理过短，但不是localhost或公共端点则拒绝
+  // Block suspiciously short user agents
   if (userAgent.length < 5) {
     return res.status(403).json({ error: 'Invalid user agent' });
   }
   
   const lowercaseUA = userAgent.toLowerCase();
   
-  // List of suspicious keywords in user agents - made more specific
+  // Extended list of suspicious user agent keywords
   const suspiciousKeywords = [
-    'headless', 'scrapy', 'phantomjs', 'webdriver', 'python-requests', 
-    'go-http-client', 'python-urllib', 'wget', 'curl', 'crawl'
+    // Basic automation tools
+    'headless', 'scrapy', 'phantomjs', 'webdriver', 'selenium', 'puppeteer',
+    'playwright', 'casperjs', 'nightmarejs', 'mechanize',
+    
+    // HTTP libraries commonly used by scrapers
+    'python-requests', 'go-http-client', 'python-urllib', 'httpclient', 'java-http-client',
+    'apache-httpclient', 'okhttp', 'aiohttp', 'axios/', 'urllib', 'libcurl',
+    
+    // Command line tools
+    'wget', 'curl', 'httpie',
+    
+    // Crawler related
+    'crawl', 'spider', 'bot', 'scrape', 'harvest', 'grab',
+    
+    // Automation frameworks
+    'beautifulsoup', 'jsoup', 'cheerio', 'httrack', 'browsermob',
+    
+    // Headless browsers
+    'phantomjs', 'headless', 'chrome-headless',
+    
+    // Other suspicious keywords
+    'dataextraction', 'libwww-perl', 'zgrab', 'sitechecker', 'semrushbot'
   ];
   
-  // More precise check for suspicious patterns in user agents
-  // Avoid flagging normal browsers that may contain words like "bot" in their user agent
-  const isSuspicious = suspiciousKeywords.some(keyword => {
-    // Check for exact matches or specific patterns
-    if (lowercaseUA === keyword) return true;
-    if (keyword.length > 4 && lowercaseUA.includes(` ${keyword}`)) return true;
-    if (keyword.length > 4 && lowercaseUA.includes(`${keyword}/`)) return true;
-    return false;
-  });
+  // Allowlist of legitimate bots - these should be permitted
+  const allowlistedBots = [
+    'googlebot', 'bingbot', 'baiduspider', 'yandexbot', 'applebot',
+    'facebookexternalhit', 'twitterbot', 'linkedinbot', 'slackbot',
+    'pinterestbot', 'duckduckbot'
+  ];
   
-  // Skip checking for browsers with Mozilla in their UA (which is most legitimate browsers)
-  if (lowercaseUA.includes('mozilla/') || lowercaseUA.includes('chrome/') || lowercaseUA.includes('safari/')) {
+  // Check if it's a legitimate crawler we want to allow
+  const isAllowlistedBot = allowlistedBots.some(botName => lowercaseUA.includes(botName));
+  if (isAllowlistedBot) {
     return next();
   }
   
-  // Block obvious crawlers but allow legitimate bots like Google
-  if (isSuspicious && 
-      !lowercaseUA.includes('googlebot') && 
-      !lowercaseUA.includes('bingbot') && 
-      !lowercaseUA.includes('baiduspider')) {
+  // Browser fingerprinting - most browsers have these characteristics
+  const hasConsistentBrowserSignature = (ua) => {
+    // Most legitimate browsers include Mozilla/ at the beginning
+    if (!ua.includes('mozilla/')) {
+      return false;
+    }
+    
+    // Most browsers include these key identifiers
+    const browserIdentifiers = ['chrome', 'safari', 'firefox', 'edge', 'opera'];
+    const hasBrowserIdentifier = browserIdentifiers.some(id => ua.includes(id));
+    
+    // Most browsers mention the OS/platform
+    const platformIdentifiers = ['windows', 'macintosh', 'linux', 'android', 'ios', 'iphone', 'ipad'];
+    const hasPlatformIdentifier = platformIdentifiers.some(id => ua.includes(id));
+    
+    return hasBrowserIdentifier && hasPlatformIdentifier;
+  };
+  
+  // Allow normal browsers based on their signature
+  if (hasConsistentBrowserSignature(lowercaseUA)) {
+    return next();
+  }
+  
+  // Determine if the user agent is suspicious
+  const isSuspicious = suspiciousKeywords.some(keyword => {
+    // More precise matching to avoid false positives
+    if (lowercaseUA === keyword) return true;
+    if (keyword.length > 4 && lowercaseUA.includes(` ${keyword}`)) return true;
+    if (keyword.length > 4 && lowercaseUA.includes(`${keyword}/`)) return true;
+    if (keyword.length > 4 && lowercaseUA.includes(`-${keyword}`)) return true;
+    return false;
+  });
+  
+  // Block suspicious user agents
+  if (isSuspicious) {
+    // Log suspicious activity
+    console.log(`Blocked suspicious user agent: ${userAgent} from IP: ${req.ip}`);
+    
+    // Add to pattern detection for heightened monitoring
+    if (requestPatterns[req.ip]) {
+      requestPatterns[req.ip].suspiciousCount += 2;
+    }
+    
     return res.status(403).json({ error: 'Access denied for automated tools' });
+  }
+  
+  // Check for inconsistent Accept headers (browsers typically send consistent Accept headers)
+  const acceptHeader = req.headers['accept'] || '';
+  if (!acceptHeader.includes('text/html') && 
+      !acceptHeader.includes('application/json') && 
+      !acceptHeader.includes('*/*') &&
+      req.path.startsWith('/api/')) {
+    
+    // Not blocking but increasing suspicion score
+    if (requestPatterns[req.ip]) {
+      requestPatterns[req.ip].suspiciousCount++;
+    }
   }
   
   next();
