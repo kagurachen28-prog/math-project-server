@@ -12,6 +12,19 @@
 - 支付集成
 - Schema验证规则编辑系统（支持技术和非技术用户）
 
+## 文档
+
+详细的项目文档已整理归类在 [/docs](/docs) 目录中，包括：
+
+- [API 文档](/docs/api/API_DOCS.md) - 所有API端点详细说明
+- [考试API文档](/docs/api/README_EXAMS.md) - 考试系统相关API
+- [架构文档](/docs/architecture/project-structure.md) - 项目结构与设计
+- [实现文档](/docs/implementation) - 功能实现细节
+- [测试文档](/docs/testing) - 测试计划与策略
+- [数据库文档](/docs/schema/db_schema.md) - 数据库结构说明
+
+请访问 [文档中心](/docs/README.md) 获取完整的文档导航。
+
 ## 安装步骤
 
 1. 克隆仓库
@@ -83,18 +96,6 @@ node admin-tools.js update-user 1 name "新名称"
 
 首次安装后可以使用这些账户登录系统。出于安全考虑，建议在生产环境中更改这些默认密码。
 
-## API文档
-
-主要API端点：
-
-- `POST /api/login`: 用户登录
-- `GET /api/knowledge`: 获取知识点列表
-- `GET /api/problems`: 获取问题列表
-- `POST /api/exam/submit`: 提交考试答案
-- `GET /api/exam/history`: 获取考试历史
-
-更多API文档请参考 [API_DOCS.md](API_DOCS.md)
-
 ## 数据库模式
 
 系统使用SQLite数据库，主要表结构：
@@ -118,9 +119,11 @@ node admin-tools.js update-user 1 name "新名称"
 
 ### 代码结构
 
-- `/routes`: API路由
-- `/seed`: 数据库初始化脚本
-- `/images`: 存储上传的图片
+- `/src/controllers`: 控制器 - 处理HTTP请求/响应
+- `/src/services`: 服务 - 包含业务逻辑
+- `/src/data/repositories`: 仓库 - 管理数据库操作
+- `/src/models`: 模型 - 定义数据结构 
+- `/src/data/db.js`: 集中式数据库连接
 
 ### 运行测试
 
@@ -134,3 +137,4 @@ npm test
 - 认证使用JWT令牌
 - 实现了速率限制防止暴力攻击
 - 使用helmet中间件增强安全性
+- 实施了反爬虫机制和IP黑名单
