@@ -4,12 +4,15 @@
  * 此文件包含题目API模块的单元测试，测试各个API端点的功能
  */
 
+// Set NODE_ENV to test to prevent server from listening during tests
+process.env.NODE_ENV = 'test';
+
 const request = require('supertest');
 const sinon = require('sinon');
 const jwt = require('jsonwebtoken');
 
-// 导入应用实例以进行API测试
-const app = require('../index');
+// 导入应用实例以进行API测试 - 直接从src/index导入以避免启动服务器
+const app = require('../src/index');
 require('dotenv').config();
 const TEST_JWT_SECRET = process.env.JWT_SECRET || 'test_secret_key';
 
