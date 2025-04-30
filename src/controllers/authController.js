@@ -30,7 +30,11 @@ const authController = {
       if (error.message === 'Invalid credentials') {
         return res.status(401).json({ error: '邮箱或密码不正确' });
       } else if (error.message === 'Account requires password setup') {
-        return res.status(401).json({ error: '该账号需要设置密码', requirePasswordSetup: true });
+        return res.status(401).json({ 
+          error: '该账号需要设置密码', 
+          requirePasswordSetup: true,
+          userId: error.userId || null 
+        });
       } else {
         return res.status(500).json({ error: '服务器内部错误' });
       }
@@ -136,7 +140,53 @@ const authController = {
       console.error('令牌验证错误:', error);
       res.status(401).json({ valid: false, error: '无效或已过期的令牌' });
     }
-  }
+  },
+
+  /**
+   * 为无密码账号设置初始密码
+   * @param {Object} req - 请求对象
+   * @param {Object} res - 响应对象
+   */
+  async setupPassword(req, res) {
+    const { userId, password } = req.body;
+    
+    if (!userId || !password) {
+      return res.status(400).json({ error: '用户ID和密码必须提供' });
+    }
+    
+    try {
+      // 获取用户
+      const user = await UserModel.getUserById(userId);
+      
+      if (!user) {
+        return res.status(404).json({ error: '用户不存在' });
+      }
+      
+      // 验证用户是否需要设置密码
+      if (!UserModel.needsPasswordSetup(user)) {
+        return res.status(400).json({ error: '该用户已设置密码' });
+      }
+      
+      // 设置密码
+      await UserModel.setInitialPassword(userId, password);
+      
+      // 生成令牌
+      const token = this.generateToken(user.id, user.email);
+      
+      // 返回成功响应
+      return res.json({
+        token,
+        user: {
+          id: user.id,
+          email: user.email,
+          name: user.username
+        }
+      });
+    } catch (error) {
+      console.error('密码设置错误:', error);
+      return res.status(500).json({ error: '服务器内部错误' });
+    }
+  },
 };
 
 module.exports = authController;

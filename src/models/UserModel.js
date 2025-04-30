@@ -1,193 +1,130 @@
 /**
- * User Model
- * 
- * This model handles database operations for the users table
- * with schema validation for all operations.
+ * UserModel.js - User domain model that encapsulates user-related business logic
+ * and provides an interface to the user repository.
  */
 
-const BaseModel = require('./BaseModel');
+const UserRepository = require('../data/repositories/UserRepository');
 const bcrypt = require('bcrypt');
-const db = require('../data/db');
 
-class UserModel extends BaseModel {
+/**
+ * User Model class - handles all user-related operations and business logic
+ */
+class UserModel {
   /**
-   * Create a new UserModel instance
+   * Get a user by their email address
+   * @param {string} email - The email address of the user
+   * @returns {Promise<Object|null>} The user object if found, null otherwise
    */
-  constructor() {
-    super('users', 'user'); // tableName = 'users', schemaName = 'user'
+  static async getUserByEmail(email) {
+    return UserRepository.getUserByEmail(email);
   }
 
   /**
-   * Create a new user with password hashing
-   * 
-   * @param {Object} userData - User data to create
-   * @param {string} userData.email - User email
-   * @param {string} userData.password - User plain text password
-   * @returns {Promise<Object>} Created user (without password)
+   * Get a user by their ID
+   * @param {number} id - The user ID
+   * @returns {Promise<Object|null>} The user object if found, null otherwise
    */
-  async createUser(userData) {
-    // Clone userData to avoid modifying the original
-    const data = { ...userData };
-    
-    // Hash password if provided
-    if (data.password) {
-      data.password = await this.hashPassword(data.password);
-    }
-    
-    // Ensure provider and provider_id are set for local accounts
-    if (!data.provider) {
-      data.provider = 'local';
-    }
-    
-    if (!data.provider_id && data.provider === 'local') {
-      data.provider_id = data.email;
-    }
-    
-    // Default role if not provided
-    if (!data.role) {
-      data.role = 'student';
-    }
-    
-    // Set created_at timestamp if not provided
-    if (!data.created_at) {
-      data.created_at = new Date().toISOString();
-    }
-    
-    // Create the user
-    const user = await this.create(data);
-    
-    // Don't return the password
-    delete user.password;
-    return user;
+  static async getUserById(id) {
+    return UserRepository.getUserById(id);
   }
 
   /**
-   * Find a user by email
-   * 
-   * @param {string} email - User email
-   * @returns {Promise<Object>} Found user or null
+   * Create a new user
+   * @param {Object} userData - User data including email, password, etc.
+   * @returns {Promise<Object>} The created user object
    */
-  async findByEmail(email) {
-    return new Promise((resolve, reject) => {
-      const sql = `SELECT * FROM ${this.tableName} WHERE email = ?`;
-      db.get(sql, [email], (err, row) => {
-        if (err) {
-          reject(err);
-        } else {
-          resolve(row || null);
-        }
-      });
-    });
-  }
-
-  /**
-   * Find a user by provider and provider_id
-   * 
-   * @param {string} provider - Auth provider ('google', 'apple', etc.)
-   * @param {string} providerId - Provider's user ID
-   * @returns {Promise<Object>} Found user or null
-   */
-  async findByProvider(provider, providerId) {
-    return new Promise((resolve, reject) => {
-      const sql = `SELECT * FROM ${this.tableName} WHERE provider = ? AND provider_id = ?`;
-      db.get(sql, [provider, providerId], (err, row) => {
-        if (err) {
-          reject(err);
-        } else {
-          resolve(row || null);
-        }
-      });
-    });
-  }
-
-  /**
-   * Update a user's profile data
-   * 
-   * @param {number} id - User ID
-   * @param {Object} profileData - Profile data to update
-   * @returns {Promise<Object>} Updated user
-   */
-  async updateProfile(id, profileData) {
-    // Don't allow updating sensitive fields via this method
-    const allowedFields = [
-      'name', 'avatar_url', 'metadata'
-    ];
-    
-    const filteredData = Object.keys(profileData)
-      .filter(key => allowedFields.includes(key))
-      .reduce((obj, key) => {
-        obj[key] = profileData[key];
-        return obj;
-      }, {});
-    
-    return await this.update(id, filteredData);
-  }
-
-  /**
-   * Update a user's password
-   * 
-   * @param {number} id - User ID
-   * @param {string} password - New plain text password
-   * @returns {Promise<Object>} Success status
-   */
-  async updatePassword(id, password) {
-    const hashedPassword = await this.hashPassword(password);
-    return await this.update(id, { password: hashedPassword });
-  }
-
-  /**
-   * Validate user credentials
-   * 
-   * @param {string} email - User email
-   * @param {string} password - Plain text password to verify
-   * @returns {Promise<Object>} User if valid, null if invalid
-   */
-  async validateCredentials(email, password) {
-    const user = await this.findByEmail(email);
-    
-    if (!user || !user.password) {
-      return null;
+  static async createUser(userData) {
+    // Hash password if provided as plain text
+    if (userData.plainPassword) {
+      userData.password = await bcrypt.hash(userData.plainPassword, 10);
+      delete userData.plainPassword; // Don't store plain password
     }
     
-    const isValid = await bcrypt.compare(password, user.password);
-    
-    if (!isValid) {
-      return null;
-    }
-    
-    // Don't return the password
-    delete user.password;
-    return user;
+    return UserRepository.createUser(userData);
   }
 
   /**
-   * Update a user's status
-   * 
-   * @param {number} id - User ID
-   * @param {string} status - New status ('active', 'inactive', 'suspended')
-   * @returns {Promise<Object>} Updated user
+   * Update a user
+   * @param {number} id - The user ID
+   * @param {Object} userData - Updated user data
+   * @returns {Promise<Object>} The updated user object
    */
-  async updateStatus(id, status) {
-    const validStatuses = ['active', 'inactive', 'suspended'];
-    
-    if (!validStatuses.includes(status)) {
-      throw new Error(`Invalid status: ${status}. Must be one of: ${validStatuses.join(', ')}`);
+  static async updateUser(id, userData) {
+    // Hash password if provided as plain text
+    if (userData.plainPassword) {
+      userData.password = await bcrypt.hash(userData.plainPassword, 10);
+      delete userData.plainPassword; // Don't store plain password
     }
     
-    return await this.update(id, { account_status: status });
+    return UserRepository.updateUser(id, userData);
   }
 
   /**
-   * Hash a password
-   * 
-   * @private
+   * Verify a password against a hash
    * @param {string} password - Plain text password
-   * @returns {Promise<string>} Hashed password
+   * @param {string} hash - Password hash to compare against
+   * @returns {Promise<boolean>} True if password matches, false otherwise
    */
-  async hashPassword(password) {
-    const saltRounds = 10;
-    return await bcrypt.hash(password, saltRounds);
+  static async verifyPassword(password, hash) {
+    return bcrypt.compare(password, hash);
+  }
+
+  /**
+   * Check if user table exists, create it if it doesn't
+   * @returns {Promise<void>}
+   */
+  static async initializeUserTable() {
+    return UserRepository.initializeUserTable();
+  }
+
+  /**
+   * Get all users
+   * @returns {Promise<Array>} Array of user objects
+   */
+  static async getAllUsers() {
+    return UserRepository.getAllUsers();
+  }
+
+  /**
+   * Delete a user
+   * @param {number} id - The user ID to delete
+   * @returns {Promise<boolean>} Success status
+   */
+  static async deleteUser(id) {
+    return UserRepository.deleteUser(id);
+  }
+
+  /**
+   * Get the total count of users in the database
+   * @returns {Promise<number>} The total number of users
+   */
+  static async getTotalUserCount() {
+    return UserRepository.getTotalUserCount();
+  }
+
+  /**
+   * Check if a user needs to set up their password
+   * @param {Object} user - User object retrieved from database
+   * @returns {boolean} True if password setup is required
+   */
+  static needsPasswordSetup(user) {
+    // Return true if user exists but has no password or password is empty
+    // Note: Using 'password' field to match the database schema instead of 'password_hash'
+    return user && (!user.password || user.password.trim() === '');
+  }
+
+  /**
+   * Set initial password for a user who doesn't have one
+   * @param {number} userId - The user ID
+   * @param {string} password - New password to set
+   * @returns {Promise<Object>} The updated user object
+   */
+  static async setInitialPassword(userId, password) {
+    // Use bcrypt to hash the password
+    const hashedPassword = await bcrypt.hash(password, 10);
+    // Update using 'password' field to match the database schema
+    return UserRepository.updateUser(userId, { password: hashedPassword });
   }
 }
 
-module.exports = new UserModel();
+module.exports = UserModel;

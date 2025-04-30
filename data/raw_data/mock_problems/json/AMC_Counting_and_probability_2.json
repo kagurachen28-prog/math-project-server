@@ -1,0 +1,382 @@
+[
+  {
+    "id": "a8f3c5e2-b7d9-4e68-9f12-d4e6a1c8b7f3",
+    "content": {
+      "core": {
+        "question_type": {
+          "type": "fill_in",
+          "category": "counting_and_probability"
+        },
+        "stem": {
+          "content": "A gardener plants three maple trees, four oaks, and five birch trees in a row. He plants them in random order, each arrangement being equally likely. Let $\\frac{m}{n}$ in lowest terms be the probability that no two birch trees are next to one another. Find $m+n$."
+        }
+      },
+      "evaluation": {
+        "ground_truth": {
+          "blanks_truth": [
+            {
+              "position": 1,
+              "expected": "The answer can be calculated by finding the probability where no two birch trees are adjacent."
+            }
+          ]
+        },
+        "solution": {
+          "text_analysis": "To solve this problem, we need to find the probability that no two birch trees are adjacent. The total number of ways to arrange 3 maple, 4 oak, and 5 birch trees is $\\frac{12!}{3!4!5!}$. For arrangements where no two birch trees are adjacent, we can think of placing the 5 birch trees in the 8 spaces between/around the 7 other trees. The number of ways to do this is $\\binom{8}{5}$, then arrange the 7 remaining trees in $\\frac{7!}{3!4!}$ ways."
+        }
+      }
+    },
+    "metadata": {
+      "provenance": {
+        "source": "past_paper",
+        "original_id": "AMC/Problem239"
+      },
+      "pedagogical": {
+        "knowledge_points": ["combinatorics", "probability", "arrangements"],
+        "difficulty_level": 5
+      }
+    },
+    "knowledge_tags": ["counting_and_probability", "amc", "advanced"]
+  },
+  {
+    "id": "b9e4d6f3-c8a0-5f79-0e23-f5a7b6c9d8e0",
+    "content": {
+      "core": {
+        "question_type": {
+          "type": "fill_in",
+          "category": "counting_and_probability"
+        },
+        "stem": {
+          "content": "Let $A, B, C$ and $D$ be the vertices of a regular tetrahedron each of whose edges measures 1 meter. A bug, starting from vertex A, observes the following rule: at each vertex it chooses one of the three edges meeting at that vertex, each edge being equally likely to be chosen, and crawls along that edge to the vertex at its opposite end. Let $p=\\frac{n}{729}$ be the probability that the bug is at vertex A when it has crawled exactly 7 meters. Find the value of $n$."
+        }
+      },
+      "evaluation": {
+        "ground_truth": {
+          "blanks_truth": [
+            {
+              "position": 1,
+              "expected": "The answer requires finding the probability of returning to vertex A after exactly 7 steps."
+            }
+          ]
+        },
+        "solution": {
+          "text_analysis": "This problem involves Markov chains on a tetrahedron. At each vertex, the bug has a 1/3 probability of choosing each of the three possible edges. We need to find the probability of being at vertex A after exactly 7 moves. This can be computed using matrix powers or recursive probability calculations."
+        }
+      }
+    },
+    "metadata": {
+      "provenance": {
+        "source": "past_paper",
+        "original_id": "AMC/Problem240"
+      },
+      "pedagogical": {
+        "knowledge_points": ["markov_chains", "probability", "geometric_probability"],
+        "difficulty_level": 5
+      }
+    },
+    "knowledge_tags": ["counting_and_probability", "amc", "advanced"]
+  },
+  {
+    "id": "c0f5e7d9-a1b2-6e80-1f34-g5h6i7j8k9l0",
+    "content": {
+      "core": {
+        "question_type": {
+          "type": "fill_in",
+          "category": "counting_and_probability"
+        },
+        "stem": {
+          "content": "Let $S$ be a set of positive integers, none greater than 15. Suppose no two disjoint subsets of $S$ have the same sum. What is the largest sum a set $S$ with these properties can have?"
+        }
+      },
+      "evaluation": {
+        "ground_truth": {
+          "blanks_truth": [
+            {
+              "position": 1,
+              "expected": "The answer requires finding the maximum possible sum of elements in a set where no two disjoint subsets sum to the same value."
+            }
+          ]
+        },
+        "solution": {
+          "text_analysis": "This is a challenging problem related to distinct subset sums. We need to find a set S of positive integers ≤ 15 such that no two disjoint subsets have the same sum, and the sum of all elements in S is maximized."
+        }
+      }
+    },
+    "metadata": {
+      "provenance": {
+        "source": "past_paper",
+        "original_id": "AMC/Problem241"
+      },
+      "pedagogical": {
+        "knowledge_points": ["subset_sums", "combinatorics", "optimization"],
+        "difficulty_level": 5
+      }
+    },
+    "knowledge_tags": ["counting_and_probability", "amc", "advanced"]
+  },
+  {
+    "id": "d1g6h8i0-j2k3-7l90-2m34-n5o6p7q8r9s0",
+    "content": {
+      "core": {
+        "question_type": {
+          "type": "fill_in",
+          "category": "counting_and_probability"
+        },
+        "stem": {
+          "content": "Ninety-four bricks, each measuring $4\" \\times 10\" \\times 19\"$, are to be stacked one on top of another to form a tower 94 bricks tall. Each brick can be oriented so it contributes 4\" or 10\" or 19\" to the total height of the tower. How many different tower heights can be achieved using all ninety-four of the bricks?"
+        }
+      },
+      "evaluation": {
+        "ground_truth": {
+          "blanks_truth": [
+            {
+              "position": 1,
+              "expected": "The answer requires counting the number of possible heights when each brick can contribute one of three possible heights."
+            }
+          ]
+        },
+        "solution": {
+          "text_analysis": "Let x, y, and z be the number of bricks contributing 4\", 10\", and 19\" to the height respectively. We have x + y + z = 94 and the height is 4x + 10y + 19z. For different possible heights, we need to count the number of solutions where x, y, z are non-negative integers."
+        }
+      }
+    },
+    "metadata": {
+      "provenance": {
+        "source": "past_paper",
+        "original_id": "AMC/Problem242"
+      },
+      "pedagogical": {
+        "knowledge_points": ["combinatorics", "linear_diophantine_equations", "counting"],
+        "difficulty_level": 5
+      }
+    },
+    "knowledge_tags": ["counting_and_probability", "amc", "advanced"]
+  },
+  {
+    "id": "e2h7i9j1-k3l4-8m01-3n45-o6p7q8r9s0t1",
+    "content": {
+      "core": {
+        "question_type": {
+          "type": "fill_in",
+          "category": "counting_and_probability"
+        },
+        "stem": {
+          "content": "For each permutation $a_1, a_2, a_3, \\ldots, a_{10}$ of the integers $1, 2, 3, \\ldots, 10$, form the sum $|a_1-a_2|+|a_3-a_4|+|a_5-a_6|+|a_7-a_8|+|a_9-a_{10}|$. The average value of all such sums can be written in the form $\\frac{p}{q}$, where p and q are relatively prime positive integers. Find $p+q$."
+        }
+      },
+      "evaluation": {
+        "ground_truth": {
+          "blanks_truth": [
+            {
+              "position": 1,
+              "expected": "The answer requires finding the average value of the sum of differences across all permutations."
+            }
+          ]
+        },
+        "solution": {
+          "text_analysis": "This problem involves finding the expected value of the sum of absolute differences between pairs of elements in all permutations of (1,2,...,10). We can use linearity of expectation to compute the average value of each term |a_i - a_{i+1}|."
+        }
+      }
+    },
+    "metadata": {
+      "provenance": {
+        "source": "past_paper",
+        "original_id": "AMC/Problem243"
+      },
+      "pedagogical": {
+        "knowledge_points": ["expectation", "permutations", "probability"],
+        "difficulty_level": 5
+      }
+    },
+    "knowledge_tags": ["counting_and_probability", "amc", "advanced"]
+  },
+  {
+    "id": "f3i8j0k2-l4m5-9n12-4o56-p7q8r9s0t1u2",
+    "content": {
+      "core": {
+        "question_type": {
+          "type": "fill_in",
+          "category": "counting_and_probability"
+        },
+        "stem": {
+          "content": "Club Truncator is in a soccer league with six other teams, each of which it plays once. In any of its 6 matches, the probabilities that Club Truncator will win, lose, or tie are each $\\frac{1}{3}$. The probability that Club Truncator will finish the season with more wins than losses is $\\frac{m}{n}$, where m and n are relatively prime positive integers. Find $m+n$."
+        }
+      },
+      "evaluation": {
+        "ground_truth": {
+          "blanks_truth": [
+            {
+              "position": 1,
+              "expected": "The answer requires finding the probability of having more wins than losses in 6 matches with equal probabilities of win, loss, or tie."
+            }
+          ]
+        },
+        "solution": {
+          "text_analysis": "Let X be the number of wins and Y be the number of losses. We need to find P(X > Y). Each outcome (win, loss, tie) has probability 1/3, and we need to count the number of ways to have more wins than losses out of 6 games."
+        }
+      }
+    },
+    "metadata": {
+      "provenance": {
+        "source": "past_paper",
+        "original_id": "AMC/Problem244"
+      },
+      "pedagogical": {
+        "knowledge_points": ["probability", "counting", "multinomial_coefficients"],
+        "difficulty_level": 5
+      }
+    },
+    "knowledge_tags": ["counting_and_probability", "amc", "advanced"]
+  },
+  {
+    "id": "g4j9k1l3-m5n6-0o23-5p67-q8r9s0t1u2v3",
+    "content": {
+      "core": {
+        "question_type": {
+          "type": "fill_in",
+          "category": "counting_and_probability"
+        },
+        "stem": {
+          "content": "A basketball player has a constant probability of .4 of making any given shot, independent of previous shots. Let $a_n$ be the ratio of shots made to shots attempted after $n$ shots. The probability that $a_{10} = .4$ and $a_n \\leq .4$ for all $n$ such that $1 \\leq n \\leq 9$ is given to be $p^a q^b r^c/(s!)$ where $p, q, r$, and $s$ are primes, and $a, b$, and $c$ are positive integers. Find $(p+q+r+s)(a+b+c)$."
+        }
+      },
+      "evaluation": {
+        "ground_truth": {
+          "blanks_truth": [
+            {
+              "position": 1,
+              "expected": "The answer requires finding a probability involving a sequence of Bernoulli trials with conditional constraints."
+            }
+          ]
+        },
+        "solution": {
+          "text_analysis": "This is a problem in probability involving Bernoulli trials and conditional probability. We need to find the probability that exactly 4 out of 10 shots are made (for a_{10} = 0.4) AND that the success ratio never exceeds 0.4 in the first 9 shots."
+        }
+      }
+    },
+    "metadata": {
+      "provenance": {
+        "source": "past_paper",
+        "original_id": "AMC/Problem245"
+      },
+      "pedagogical": {
+        "knowledge_points": ["bernoulli_trials", "conditional_probability", "random_walks"],
+        "difficulty_level": 5
+      }
+    },
+    "knowledge_tags": ["counting_and_probability", "amc", "advanced"]
+  },
+  {
+    "id": "h5k0l2m4-n6o7-1p34-6q78-r9s0t1u2v3w4",
+    "content": {
+      "core": {
+        "question_type": {
+          "type": "fill_in",
+          "category": "counting_and_probability"
+        },
+        "stem": {
+          "content": "A collection of 8 cubes consists of one cube with edge-length $k$ for each integer $k, 1 \\leq k \\leq 8$. A tower is to be built using all 8 cubes according to the rules:\n- Any cube may be the bottom cube in the tower.\n- The cube immediately on top of a cube with edge-length k must have edge-length at most $k+2$.\n\nLet T be the number of different towers than can be constructed. What is the remainder when T is divided by 1000?"
+        }
+      },
+      "evaluation": {
+        "ground_truth": {
+          "blanks_truth": [
+            {
+              "position": 1,
+              "expected": "The answer requires counting valid tower arrangements with constraints on adjacent cube sizes."
+            }
+          ]
+        },
+        "solution": {
+          "text_analysis": "This problem involves counting permutations with constraints. We need to count arrangements of cubes 1 through 8 where each cube can only have a cube with edge length at most k+2 on top of it. We can use recursion or dynamic programming to solve this."
+        }
+      }
+    },
+    "metadata": {
+      "provenance": {
+        "source": "past_paper",
+        "original_id": "AMC/Problem246"
+      },
+      "pedagogical": {
+        "knowledge_points": ["permutations", "constrained_counting", "dynamic_programming"],
+        "difficulty_level": 5
+      }
+    },
+    "knowledge_tags": ["counting_and_probability", "amc", "advanced"]
+  },
+  {
+    "id": "i6l1m3n5-o7p8-2q45-7r89-s0t1u2v3w4x5",
+    "content": {
+      "core": {
+        "question_type": {
+          "type": "fill_in",
+          "category": "counting_and_probability"
+        },
+        "stem": {
+          "content": "Consider sequences that consist entirely of A's and B's and that have the property that every run of consecutive A's has even length, and every run of consecutive B's has odd length. Examples of such sequences are $AA, B$, and $AABAA$, while $BBAB$ is not such a sequence. How many such sequences have length 14?"
+        }
+      },
+      "evaluation": {
+        "ground_truth": {
+          "blanks_truth": [
+            {
+              "position": 1,
+              "expected": "The answer requires counting binary sequences with constraints on run lengths."
+            }
+          ]
+        },
+        "solution": {
+          "text_analysis": "This problem involves counting sequences with constraints on run lengths. We need to find the number of sequences of length 14 consisting of A's and B's where runs of A's have even length and runs of B's have odd length. We can approach this using recursion or generating functions."
+        }
+      }
+    },
+    "metadata": {
+      "provenance": {
+        "source": "past_paper",
+        "original_id": "AMC/Problem247"
+      },
+      "pedagogical": {
+        "knowledge_points": ["combinatorics", "recurrence_relations", "binary_sequences"],
+        "difficulty_level": 5
+      }
+    },
+    "knowledge_tags": ["counting_and_probability", "amc", "advanced"]
+  },
+  {
+    "id": "j7m2n4o6-p8q9-3r56-8s90-t1u2v3w4x5y6",
+    "content": {
+      "core": {
+        "question_type": {
+          "type": "fill_in",
+          "category": "counting_and_probability"
+        },
+        "stem": {
+          "content": "There are two distinguishable flagpoles, and there are 19 flags, of which 10 are identical blue flags, and 9 are identical green flags. Let N be the number of distinguishable arrangements using all of the flags in which each flagpole has at least one flag and no two green flags on either pole are adjacent. Find the remainder when N is divided by 1000."
+        }
+      },
+      "evaluation": {
+        "ground_truth": {
+          "blanks_truth": [
+            {
+              "position": 1,
+              "expected": "The answer requires counting flag arrangements with constraints on adjacent flags."
+            }
+          ]
+        },
+        "solution": {
+          "text_analysis": "This problem involves counting distinguishable arrangements with constraints. We have 10 identical blue flags and 9 identical green flags to be placed on two distinguishable flagpoles. Each pole must have at least one flag, and no two green flags can be adjacent on either pole."
+        }
+      }
+    },
+    "metadata": {
+      "provenance": {
+        "source": "past_paper",
+        "original_id": "AMC/Problem248"
+      },
+      "pedagogical": {
+        "knowledge_points": ["combinatorics", "arrangements", "stars_and_bars"],
+        "difficulty_level": 5
+      }
+    },
+    "knowledge_tags": ["counting_and_probability", "amc", "advanced"]
+  }
+]
