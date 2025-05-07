@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "模拟考试表结构定义",
+  "components": {
+    "sql": "CREATE TABLE exam_mock (\n  id TEXT PRIMARY KEY,  -- UUID格式\n  creator_id TEXT NOT NULL,  -- 创建者ID（关联用户表）\n  title TEXT NOT NULL CHECK(length(title) <= 100),\n  description TEXT,\n  is_public BOOLEAN DEFAULT FALSE,  -- 是否公开\n  is_template BOOLEAN DEFAULT FALSE,  -- 是否作为模板复用\n  tags TEXT[],  -- 标签数组（如[\"algebra\", \"hard\"]）\n  duration_minutes INTEGER CHECK(duration_minutes > 0),  -- 考试时长\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  metadata JSONB  -- 扩展元数据\n);",
+    "jsonSchema": {
+      "type": "object",
+      "required": [
+        "id",
+        "creator_id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "模拟考试唯一标识"
+        },
+        "creator_id": {
+          "type": "string",
+          "description": "创建者用户ID"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "考试标题"
+        },
+        "description": {
+          "type": "string",
+          "description": "考试描述"
+        },
+        "is_public": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否公开可见"
+        },
+        "is_template": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否作为模板复用"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "description": "标签（小写字母+数字+下划线）"
+          }
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "考试时长（分钟）"
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "source_exam_id": {
+              "type": "string",
+              "description": "基于哪次正式考试生成"
+            },
+            "difficulty": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5,
+              "description": "自定义难度评级"
+            }
+          }
+        }
+      }
+    },
+    "examples": [
+      {
+        "id": "m1n2o3p4-q5r6-7890-s1t2-u3v4w5x6y7z8",
+        "creator_id": "user_123",
+        "title": "AMC10 2024 模拟卷（代数专项）",
+        "description": "重点训练代数题型，难度接近真题",
+        "is_public": true,
+        "tags": [
+          "algebra",
+          "amc10"
+        ],
+        "duration_minutes": 75,
+        "metadata": {
+          "source_exam_id": "e1a2b3c4-d5e6-7890-f1g2-h3i4j5k6l7m8",
+          "difficulty": 4
+        }
+      },
+      {
+        "id": "n2o3p4q5-r6s7-8901-t2u3-v4w5x6y7z8a9",
+        "creator_id": "user_456",
+        "title": "几何高阶训练模板",
+        "is_template": true,
+        "tags": [
+          "geometry",
+          "advanced"
+        ],
+        "duration_minutes": 90
+      }
+    ]
+  },
+  "version": "1.0.0"
+}

@@ -11,7 +11,7 @@ const path = require('path');
 const { execSync } = require('child_process');
 
 // Configuration
-const serverSchemaDir = path.resolve(__dirname, '../../math-project-server/data/schema');
+const serverSchemaDir = path.join(__dirname, '../../src/data/schema/current');
 const clientSchemaDir = path.resolve(__dirname, '../../math-project-client/src/schemas');
 const schemaExtension = '.json';
 

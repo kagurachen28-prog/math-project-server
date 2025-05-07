@@ -1,0 +1,52 @@
+{
+  "competition-details": {
+    "hash": "0c4d4245",
+    "lastUpdated": "2025-05-07T12:52:36.328Z",
+    "category": "composite"
+  },
+  "competition-rule": {
+    "hash": "a7bb8b19",
+    "lastUpdated": "2025-05-07T12:52:36.329Z",
+    "category": "composite"
+  },
+  "exam-ai-generated": {
+    "hash": "aa1ad99a",
+    "lastUpdated": "2025-05-07T12:52:36.329Z",
+    "category": "composite"
+  },
+  "exam-mock": {
+    "hash": "2b962596",
+    "lastUpdated": "2025-05-07T12:52:36.329Z",
+    "category": "composite"
+  },
+  "exam-official": {
+    "hash": "08b90301",
+    "lastUpdated": "2025-05-07T12:52:36.329Z",
+    "category": "composite"
+  },
+  "exam-problems": {
+    "hash": "0b9d9800",
+    "lastUpdated": "2025-05-07T12:52:36.329Z",
+    "category": "base"
+  },
+  "problems": {
+    "hash": "c123c0b2",
+    "lastUpdated": "2025-05-07T12:52:36.329Z",
+    "category": "base"
+  },
+  "competition-tables": {
+    "hash": "fd10ccda",
+    "lastUpdated": "2025-05-07T12:52:36.329Z",
+    "category": "composite"
+  },
+  "exam-result": {
+    "hash": "dd5c9c61",
+    "lastUpdated": "2025-05-07T12:52:36.329Z",
+    "category": "composite"
+  },
+  "user": {
+    "hash": "06f452ec",
+    "lastUpdated": "2025-05-07T12:52:36.329Z",
+    "category": "base"
+  }
+}

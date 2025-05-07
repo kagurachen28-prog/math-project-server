@@ -16,7 +16,9 @@ const handlebars = require('handlebars');
 const CONFIG = {
   // Schema source directories
   schemaDirs: [
-    path.join(__dirname, '../data/schema'),
+    path.join(__dirname, '../src/data/schema/current/base'),
+    path.join(__dirname, '../src/data/schema/current/composite'),
+    path.join(__dirname, '../src/data/schema/current/request_response'),
     path.join(__dirname, '../data/schema/versions')
   ],
   // Output directory for documentation
