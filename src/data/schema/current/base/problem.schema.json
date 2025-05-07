@@ -1,0 +1,393 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "增强型题目库表结构（完全兼容标准化试题Schema）",
+  "components": {
+    "sql": "CREATE TABLE problems (\n  id TEXT PRIMARY KEY,  -- UUID格式\n  content JSONB NOT NULL CHECK(jsonb_valid(content)),\n  metadata JSONB NOT NULL,\n  knowledge_tags TEXT[] CHECK(array_length(knowledge_tags,1) <= 10),\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- 创建GIN索引优化JSON查询\nCREATE INDEX idx_problems_content ON problems USING GIN (content);\nCREATE INDEX idx_problems_metadata ON problems USING GIN (metadata);",
+    "jsonSchema": {
+      "type": "object",
+      "required": [
+        "id",
+        "content",
+        "metadata"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "题目唯一标识"
+        },
+        "content": {
+          "$ref": "#/definitions/fullQuestionSchema"
+        },
+        "metadata": {
+          "type": "object",
+          "required": [
+            "provenance",
+            "pedagogical"
+          ],
+          "properties": {
+            "provenance": {
+              "type": "object",
+              "required": [
+                "source"
+              ],
+              "properties": {
+                "source": {
+                  "enum": [
+                    "past_paper",
+                    "ai_generated",
+                    "mock"
+                  ],
+                  "description": "来源类型"
+                },
+                "original_id": {
+                  "type": "string",
+                  "description": "原始题目ID（如AMC10/2024-A-15）"
+                }
+              }
+            },
+            "pedagogical": {
+              "type": "object",
+              "required": [
+                "knowledge_points"
+              ],
+              "properties": {
+                "knowledge_points": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9-_]+$"
+                  }
+                },
+                "difficulty_level": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            },
+            "performance": {
+              "type": "object",
+              "properties": {
+                "item_statistics": {
+                  "type": "object",
+                  "properties": {
+                    "difficulty_index": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "discrimination_index": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "knowledge_tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          }
+        }
+      },
+      "definitions": {
+        "fullQuestionSchema": {
+          "type": "object",
+          "required": [
+            "core",
+            "evaluation"
+          ],
+          "properties": {
+            "core": {
+              "type": "object",
+              "required": [
+                "question_type",
+                "stem"
+              ],
+              "properties": {
+                "question_type": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "single_choice",
+                        "multi_choice",
+                        "true_false",
+                        "fill_in",
+                        "free_response"
+                      ]
+                    },
+                    "category": {
+                      "enum": [
+                        "algebra",
+                        "numbers",
+                        "geometry",
+                        "counting_and_probability"
+                      ]
+                    }
+                  }
+                },
+                "stem": {
+                  "type": "object",
+                  "required": [
+                    "content"
+                  ],
+                  "properties": {
+                    "content": {
+                      "type": "string"
+                    },
+                    "multimedia": {
+                      "type": "object",
+                      "properties": {
+                        "images": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "response_components": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "options"
+                      ],
+                      "properties": {
+                        "options": {
+                          "type": "array",
+                          "minItems": 2,
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "key",
+                              "content"
+                            ],
+                            "properties": {
+                              "key": {
+                                "type": "string",
+                                "pattern": "^[A-Z]$"
+                              },
+                              "content": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "blanks"
+                      ],
+                      "properties": {
+                        "blanks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "position"
+                            ],
+                            "properties": {
+                              "position": {
+                                "type": "integer",
+                                "minimum": 1
+                              },
+                              "hint": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "evaluation": {
+              "type": "object",
+              "required": [
+                "ground_truth"
+              ],
+              "properties": {
+                "ground_truth": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "options_truth"
+                      ],
+                      "properties": {
+                        "options_truth": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "key",
+                              "expected"
+                            ],
+                            "properties": {
+                              "key": {
+                                "type": "string",
+                                "pattern": "^[A-Z]$"
+                              },
+                              "expected": {
+                                "type": "boolean"
+                              },
+                              "score_weight": {
+                                "type": "number",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "blanks_truth"
+                      ],
+                      "properties": {
+                        "blanks_truth": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "position",
+                              "expected"
+                            ],
+                            "properties": {
+                              "position": {
+                                "type": "integer",
+                                "minimum": 1
+                              },
+                              "expected": {
+                                "type": "string"
+                              },
+                              "aliases": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "fuzzy_match": {
+                                "type": "boolean"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "solution": {
+                  "type": "object",
+                  "required": [
+                    "text_analysis"
+                  ],
+                  "properties": {
+                    "text_analysis": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "examples": [
+      {
+        "id": "a1b2c3d4-e5f6-7890-g1h2-i3j4k5l6m7n8",
+        "content": {
+          "core": {
+            "question_type": {
+              "type": "single_choice",
+              "category": "algebra"
+            },
+            "stem": {
+              "content": "解方程：$2x + 5 = 15$",
+              "multimedia": {
+                "images": [
+                  "https://example.com/equation.png"
+                ]
+              }
+            },
+            "response_components": {
+              "options": [
+                {
+                  "key": "A",
+                  "content": "5"
+                },
+                {
+                  "key": "B",
+                  "content": "6"
+                },
+                {
+                  "key": "C",
+                  "content": "7"
+                }
+              ]
+            }
+          },
+          "evaluation": {
+            "ground_truth": {
+              "options_truth": [
+                {
+                  "key": "A",
+                  "expected": false
+                },
+                {
+                  "key": "B",
+                  "expected": false
+                },
+                {
+                  "key": "C",
+                  "expected": true,
+                  "score_weight": 5
+                }
+              ]
+            },
+            "solution": {
+              "text_analysis": "移项得 $2x = 10$，解得 $x = 5$，但选项中没有5，检查发现题目可能有误。"
+            }
+          }
+        },
+        "metadata": {
+          "provenance": {
+            "source": "past_paper",
+            "original_id": "AMC8/2023-Problem15"
+          },
+          "pedagogical": {
+            "knowledge_points": [
+              "linear_equation"
+            ],
+            "difficulty_level": 3
+          }
+        },
+        "knowledge_tags": [
+          "algebra",
+          "amc8"
+        ]
+      }
+    ]
+  },
+  "version": "1.0.0"
+}
