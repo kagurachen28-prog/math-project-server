@@ -91,6 +91,13 @@ app.use(cors({
   maxAge: 3600
 }));
 
+// Import the dedicated CORS middleware
+const { corsMiddleware, corsErrorHandler } = require('./middleware/cors');
+
+// Apply CORS middleware explicitly to ensure consistent handling
+app.use(corsMiddleware);
+app.use(corsErrorHandler);
+
 // Middleware
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
