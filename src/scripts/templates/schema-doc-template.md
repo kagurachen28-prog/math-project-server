@@ -67,7 +67,7 @@ const Ajv = require('ajv');
 const ajv = new Ajv({ allErrors: true });
 
 // Load the schema
-const schema = require('../data/schema/{{schemaName}}.json');
+const schema = require('../data/schema').{{schemaName}};
 const validate = ajv.compile(schema);
 
 // Example data object

@@ -1,19 +1,42 @@
 /**
- * Schema 主索引文件
+ * Schema Main Index
  * 
- * 此文件自动生成，提供对所有 schema 的集中访问
- * 生成时间: 2025-05-07T12:52:36.330Z
+ * This file provides centralized access to all schemas in the application.
+ * Schemas are organized by category: base, composite, and request_response.
+ * 
+ * @module schemas
  */
 
 const baseSchemas = require('./current/base/index');
 const compositeSchemas = require('./current/composite/index');
+const requestResponseSchemas = require('./current/request_response/index');
 
-// 导出所有 schema
+/**
+ * Combined schema exports by type
+ * 
+ * @example
+ * // Import all schemas
+ * const schemas = require('../data/schema');
+ * 
+ * // Access base schemas
+ * const { userSchema } = schemas;
+ * // OR through category
+ * const { userSchema } = schemas.base;
+ * 
+ * // Access composite schemas
+ * const { examResultSchema } = schemas.composite;
+ * 
+ * // Access request/response schemas
+ * const { loginRequestSchema } = schemas.requestResponse;
+ */
 module.exports = {
+  // Spread all schemas for direct access
   ...baseSchemas,
   ...compositeSchemas,
+  ...requestResponseSchemas,
   
-  // 提供按类别访问的方式
+  // Provide access by category
   base: baseSchemas,
-  composite: compositeSchemas
+  composite: compositeSchemas,
+  requestResponse: requestResponseSchemas
 };
