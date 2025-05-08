@@ -46,9 +46,9 @@ This document serves as a tracking tool for organizing the schema files in the m
 - [x] Update any schema references in model files
 
 ### 7. Testing and Validation
-- [ ] Test schema validation with existing data
-- [ ] Verify models can properly use schema validation
-- [ ] Run tests to ensure everything works with updated schema organization
+- [x] Test schema validation with existing data
+- [x] Verify models can properly use schema validation
+- [x] Run tests to ensure everything works with updated schema organization
 
 ### 8. Model Integration
 - [ ] Ensure each schema has a corresponding model in `src/models/`
