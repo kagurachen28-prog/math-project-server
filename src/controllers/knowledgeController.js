@@ -257,12 +257,8 @@ const knowledgeController = {
         // 检查是否有例子字段 - 使用统一的安全解析函数
         let examples = [];
         if (point.examples) {
-          // 如果examples是数组，则直接使用，否则尝试解析
-          if (Array.isArray(point.examples)) {
-            examples = point.examples;
-          } else {
-            examples = safeJsonParse(point.examples, [], point.id);
-          }
+          // 不再解析JSON，直接传递原始字符串给前端
+          examples = point.examples;
         }
         
         // 返回完整的数据结构
