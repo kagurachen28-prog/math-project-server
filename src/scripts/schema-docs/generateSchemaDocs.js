@@ -3,6 +3,7 @@
  * 
  * This script reads JSON schema files and generates comprehensive documentation
  * with markdown format for easier understanding of validation rules.
+ * Updated to work with the new schema organization structure.
  */
 
 const fs = require('fs');
@@ -11,9 +12,16 @@ const Ajv = require('ajv');
 const addFormats = require('ajv-formats');
 
 // Schema directory paths
-const SERVER_SCHEMA_DIR = path.resolve(__dirname, '../../data/schema');
-const CLIENT_SCHEMA_DIR = path.resolve(__dirname, '../../../math-project-client/src/schemas');
-const DOCS_OUTPUT_DIR = path.resolve(__dirname, '../../../docs/schema-docs');
+const BASE_DIR = path.resolve(__dirname, '../..');
+const SERVER_SCHEMA_DIR = path.join(BASE_DIR, 'src/data/schema/current');
+const DOCS_OUTPUT_DIR = path.join(BASE_DIR, 'docs/schema-docs');
+
+// Schema categories
+const SCHEMA_CATEGORIES = [
+  { name: 'base', path: path.join(SERVER_SCHEMA_DIR, 'base') },
+  { name: 'composite', path: path.join(SERVER_SCHEMA_DIR, 'composite') },
+  { name: 'request_response', path: path.join(SERVER_SCHEMA_DIR, 'request_response') }
+];
 
 // Output file paths
 const SCHEMA_INDEX_PATH = path.join(DOCS_OUTPUT_DIR, 'schema-index.md');
@@ -38,12 +46,12 @@ async function generateSchemaDocs() {
   // Ensure output directories exist
   ensureDirectoriesExist();
   
-  // Get all schema files
-  const serverSchemaFiles = getSchemaFiles(SERVER_SCHEMA_DIR);
-  console.log(`Found ${serverSchemaFiles.length} schema files in server directory`);
+  // Get all schema files from all categories
+  const schemaFiles = getAllSchemaFiles();
+  console.log(`Found ${schemaFiles.length} schema files in server directory`);
   
   // Process each schema file
-  const schemaDetails = await processSchemaFiles(serverSchemaFiles);
+  const schemaDetails = await processSchemaFiles(schemaFiles);
   
   // Generate documentation
   generateSchemaIndex(schemaDetails);
@@ -68,22 +76,79 @@ function ensureDirectoriesExist() {
 }
 
 /**
- * Get all schema files from a directory
- * @param {string} directory - Directory to search for schema files
+ * Get all schema files from all categories
  * @returns {Array} Array of file paths
  */
-function getSchemaFiles(directory) {
+function getAllSchemaFiles() {
+  const schemaFiles = [];
+  
+  // Process each category
+  for (const category of SCHEMA_CATEGORIES) {
+    const files = getSchemaFilesFromCategory(category);
+    schemaFiles.push(...files);
+  }
+  
+  return schemaFiles;
+}
+
+/**
+ * Get schema files from a specific category
+ * @param {Object} category - Category object with name and path
+ * @returns {Array} Array of schema file objects
+ */
+function getSchemaFilesFromCategory(category) {
+  const schemaFiles = [];
+  
+  // Check if the category directory exists
+  if (!fs.existsSync(category.path)) {
+    console.warn(`Warning: Category directory not found: ${category.path}`);
+    return schemaFiles;
+  }
+  
+  // Handle request_response category which has subdirectories
+  if (category.name === 'request_response') {
+    // Get subdirectories
+    const subdirs = fs.readdirSync(category.path, { withFileTypes: true })
+      .filter(dirent => dirent.isDirectory())
+      .map(dirent => dirent.name);
+    
+    // Process each subdirectory
+    for (const subdir of subdirs) {
+      const subdirPath = path.join(category.path, subdir);
+      const files = getSchemaFilesFromDirectory(subdirPath, `${category.name}/${subdir}`);
+      schemaFiles.push(...files);
+    }
+    
+    // Also process files directly in the request_response directory
+    const mainDirFiles = getSchemaFilesFromDirectory(category.path, category.name);
+    schemaFiles.push(...mainDirFiles);
+  } else {
+    // For base and composite categories, process the directory directly
+    const files = getSchemaFilesFromDirectory(category.path, category.name);
+    schemaFiles.push(...files);
+  }
+  
+  return schemaFiles;
+}
+
+/**
+ * Get schema files from a specific directory
+ * @param {string} directory - Directory path
+ * @param {string} category - Category name
+ * @returns {Array} Array of schema file objects
+ */
+function getSchemaFilesFromDirectory(directory, category) {
   if (!fs.existsSync(directory)) {
     console.warn(`Warning: Directory not found: ${directory}`);
     return [];
   }
   
   return fs.readdirSync(directory)
-    .filter(file => file.endsWith('.json') && !file.startsWith('.'))
+    .filter(file => file.endsWith('.schema.json') && !file.startsWith('.'))
     .map(file => ({
       path: path.join(directory, file),
-      name: file.replace('.json', ''),
-      isServer: directory === SERVER_SCHEMA_DIR
+      name: file.replace('.schema.json', ''),
+      category: category
     }));
 }
 
@@ -113,7 +178,7 @@ async function processSchemaFiles(schemaFiles) {
         title: schema.title || formatTitle(file.name),
         description: schema.description || 'No description provided',
         path: file.path,
-        isServer: file.isServer,
+        category: file.category,
         properties: extractProperties(schema),
         requiredFields: schema.required || [],
         version: extractVersion(schema),
@@ -151,7 +216,7 @@ function extractVersion(schema) {
  */
 function formatTitle(name) {
   return name
-    .split('_')
+    .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 }
@@ -242,21 +307,49 @@ function generateSchemaIndex(schemaDetails) {
   let content = `# Schema Documentation Index\n\n`;
   content += `*Generated on: ${new Date().toISOString().split('T')[0]}*\n\n`;
   
-  content += `## Available Schemas\n\n`;
-  content += `| Schema Name | Description | Required Fields | Details |\n`;
-  content += `|-------------|-------------|-----------------|--------|\n`;
-  
+  // Group schemas by category
+  const schemasByCategory = {};
   for (const schema of schemaDetails) {
-    const requiredFields = schema.requiredFields.length > 0 
-      ? schema.requiredFields.join(', ')
-      : 'None';
-      
-    const detailsLink = `[View Details](./details/${schema.name}.md)`;
-    
-    content += `| ${schema.title} | ${schema.description} | ${requiredFields} | ${detailsLink} |\n`;
+    const category = schema.category.split('/')[0]; // Get top-level category
+    if (!schemasByCategory[category]) {
+      schemasByCategory[category] = [];
+    }
+    schemasByCategory[category].push(schema);
   }
   
-  content += `\n## Using Schemas for Validation\n\n`;
+  // Generate TOC
+  content += `## Table of Contents\n\n`;
+  for (const category in schemasByCategory) {
+    const displayCategory = category.charAt(0).toUpperCase() + category.slice(1);
+    content += `- [${displayCategory} Schemas](#${category}-schemas)\n`;
+  }
+  content += `- [Using Schemas for Validation](#using-schemas-for-validation)\n\n`;
+  
+  // Generate schema tables by category
+  for (const category in schemasByCategory) {
+    const displayCategory = category.charAt(0).toUpperCase() + category.slice(1);
+    content += `## ${displayCategory} Schemas\n\n`;
+    
+    content += `| Schema Name | Description | Required Fields | Details |\n`;
+    content += `|-------------|-------------|-----------------|--------|\n`;
+    
+    // Sort schemas alphabetically within each category
+    const sortedSchemas = schemasByCategory[category].sort((a, b) => a.name.localeCompare(b.name));
+    
+    for (const schema of sortedSchemas) {
+      const requiredFields = schema.requiredFields.length > 0 
+        ? schema.requiredFields.join(', ')
+        : 'None';
+        
+      const detailsLink = `[View Details](./details/${schema.name}.md)`;
+      
+      content += `| ${schema.title} | ${schema.description} | ${requiredFields} | ${detailsLink} |\n`;
+    }
+    
+    content += `\n`;
+  }
+  
+  content += `## Using Schemas for Validation\n\n`;
   
   // Add server-side validation example
   content += `### Server-side Validation\n\n`;
@@ -264,8 +357,8 @@ function generateSchemaIndex(schemaDetails) {
   content += `const Ajv = require('ajv');\n`;
   content += `const ajv = new Ajv({ allErrors: true });\n\n`;
   content += `// Load the schema\n`;
-  content += `const schema = require('./path/to/schema.json');\n`;
-  content += `const validate = ajv.compile(schema);\n\n`;
+  content += `const { userSchema } = require('../data/schema').base;\n`;
+  content += `const validate = ajv.compile(userSchema);\n\n`;
   content += `// Validate data\n`;
   content += `function validateData(data) {\n`;
   content += `  const isValid = validate(data);\n`;
@@ -283,9 +376,9 @@ function generateSchemaIndex(schemaDetails) {
   content += `### Client-side Validation\n\n`;
   content += '```javascript\n';
   content += `import Ajv from 'ajv';\n`;
-  content += `import schema from '../schemas/example_schema.json';\n\n`;
+  content += `import { userSchema } from '../schemas';\n\n`;
   content += `const ajv = new Ajv({ allErrors: true });\n`;
-  content += `const validate = ajv.compile(schema);\n\n`;
+  content += `const validate = ajv.compile(userSchema);\n\n`;
   content += `// In a React component\n`;
   content += `function validateForm(formData) {\n`;
   content += `  const isValid = validate(formData);\n`;
@@ -293,7 +386,7 @@ function generateSchemaIndex(schemaDetails) {
   content += `    return {\n`;
   content += `      valid: false,\n`;
   content += `      errors: validate.errors.map(err => ({\n`;
-  content += `        field: err.dataPath.replace(/^\\\./, ''),\n`;
+  content += `        field: err.instancePath.replace(/^\\\//, ''),\n`;
   content += `        message: err.message\n`;
   content += `      }))\n`;
   content += `    };\n`;
@@ -307,10 +400,10 @@ function generateSchemaIndex(schemaDetails) {
   content += '```javascript\n';
   content += `import { useForm } from 'react-hook-form';\n`;
   content += `import * as SchemaValidation from '../utils/schemaValidation';\n`;
-  content += `import exampleSchema from '../schemas/example_schema.json';\n\n`;
-  content += `function ExampleForm() {\n`;
-  content += `  const resolver = SchemaValidation.createSchemaResolver(exampleSchema);\n`;
-  content += `  const { register, handleSubmit, errors } = useForm({ resolver });\n\n`;
+  content += `import { userSchema } from '../schemas/base';\n\n`;
+  content += `function UserForm() {\n`;
+  content += `  const resolver = SchemaValidation.createSchemaResolver(userSchema);\n`;
+  content += `  const { register, handleSubmit, formState: { errors } } = useForm({ resolver });\n\n`;
   content += `  const onSubmit = (data) => {\n`;
   content += `    // Form data is validated against the schema\n`;
   content += `    console.log('Valid data:', data);\n`;

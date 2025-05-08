@@ -40,10 +40,10 @@ This document serves as a tracking tool for organizing the schema files in the m
 - [x] Update DB schema documentation in `docs/schema/db_schema.md`
 
 ### 6. Script Updates
-- [ ] Update schema generation scripts paths:
-  - [ ] `src/scripts/schema-docs/generateSchemaDocs.js`
-  - [ ] `src/scripts/schema-sync/sync-schemas.js`
-- [ ] Update any schema references in model files
+- [x] Update schema generation scripts paths:
+  - [x] `src/scripts/schema-docs/generateSchemaDocs.js`
+  - [x] `src/scripts/schema-sync/sync-schemas.js`
+- [x] Update any schema references in model files
 
 ### 7. Testing and Validation
 - [ ] Test schema validation with existing data
