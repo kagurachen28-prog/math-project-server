@@ -65,33 +65,8 @@ app.use(helmet({
   crossOriginResourcePolicy: { policy: "cross-origin" }
 }));
 
-// Simplify CORS configuration to ensure it works reliably
-const allowedOrigins = process.env.ALLOWED_ORIGINS 
-  ? process.env.ALLOWED_ORIGINS.split(',') 
-  : ['http://localhost:3000'];
-
-// Use a single, clear CORS configuration approach
-app.use(cors({
-  origin: function(origin, callback) {
-    // Allow requests with no origin (like mobile apps, curl requests)
-    if (!origin) return callback(null, true);
-    
-    // Check if the origin is in the allowed list
-    if (allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
-      return callback(null, true);
-    } else {
-      console.log(`CORS blocked request from origin: ${origin}`);
-      return callback(new Error('CORS policy violation'), false);
-    }
-  },
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Origin', 'Accept', 'X-Access-Token'],
-  exposedHeaders: ['Authorization', 'X-Access-Token'],
-  maxAge: 3600
-}));
-
-// Import the dedicated CORS middleware
+// Use ONLY our custom CORS middleware to avoid configuration conflicts
+// Remove the generic cors() middleware that might be interfering
 const { corsMiddleware, corsErrorHandler } = require('./middleware/cors');
 
 // Apply CORS middleware explicitly to ensure consistent handling

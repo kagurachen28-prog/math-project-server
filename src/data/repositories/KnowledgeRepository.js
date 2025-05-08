@@ -10,31 +10,65 @@ class KnowledgeRepository extends BaseRepository {
    * @param {Object} filters - 筛选条件
    * @param {string} filters.category - 按类别筛选
    * @param {string} filters.subcategory - 按子类别筛选
+   * @param {string} filters.language - 按语言筛选
    * @returns {Promise<Array>} - 知识点列表
    */
   async getKnowledgePoints(filters = {}) {
-    let query = 'SELECT * FROM knowledge_points';
-    const params = [];
-    const whereConditions = [];
-    
-    // 应用筛选条件
-    if (filters.category) {
-      whereConditions.push('category_key = ?');
-      params.push(filters.category);
+    // 如果指定了语言，使用JOIN查询获取多语言内容
+    if (filters.language) {
+      let query = `
+        SELECT kp.id, kp.category_key, kp.subcategory_key, 
+               kpi.title, kpi.description, kpi.detailed_description, kpi.examples,
+               kp.created_at, kp.updated_at
+        FROM knowledge_points kp
+        LEFT JOIN knowledge_points_i18n kpi ON kp.id = kpi.knowledge_point_id AND kpi.lang_code = ?
+      `;
+      
+      const params = [filters.language];
+      const whereConditions = [];
+      
+      if (filters.category) {
+        whereConditions.push('kp.category_key = ?');
+        params.push(filters.category);
+      }
+      
+      if (filters.subcategory) {
+        whereConditions.push('kp.subcategory_key = ?');
+        params.push(filters.subcategory);
+      }
+      
+      if (whereConditions.length > 0) {
+        query += ' WHERE ' + whereConditions.join(' AND ');
+      }
+      
+      query += ' ORDER BY kp.category_key, kp.subcategory_key, kp.id';
+      
+      return this.all(query, params);
+    } else {
+      // 原有的查询逻辑（不指定语言）
+      let query = 'SELECT * FROM knowledge_points';
+      const params = [];
+      const whereConditions = [];
+      
+      // 应用筛选条件
+      if (filters.category) {
+        whereConditions.push('category_key = ?');
+        params.push(filters.category);
+      }
+      
+      if (filters.subcategory) {
+        whereConditions.push('subcategory_key = ?');
+        params.push(filters.subcategory);
+      }
+      
+      if (whereConditions.length > 0) {
+        query += ' WHERE ' + whereConditions.join(' AND ');
+      }
+      
+      query += ' ORDER BY category_key, subcategory_key, id';
+      
+      return this.all(query, params);
     }
-    
-    if (filters.subcategory) {
-      whereConditions.push('subcategory_key = ?');
-      params.push(filters.subcategory);
-    }
-    
-    if (whereConditions.length > 0) {
-      query += ' WHERE ' + whereConditions.join(' AND ');
-    }
-    
-    query += ' ORDER BY category_key, subcategory_key, id';
-    
-    return this.all(query, params);
   }
 
   /**

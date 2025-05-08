@@ -9,10 +9,10 @@ class ExamModel {
    */
   static async getOfficialExams(filters = {}) {
     let query = `
-      SELECT o.*, c.name as competition_name, d.title, d.description 
+      SELECT o.*, cd.title as competition_name, cd.description 
       FROM exam_official o
       LEFT JOIN competitions c ON o.competition_id = c.id
-      LEFT JOIN exam_details d ON o.id = d.exam_id AND d.exam_type = 'official'
+      LEFT JOIN competitions_details cd ON o.competition_id = cd.competition_id 
     `;
     
     const whereConditions = [];
@@ -34,10 +34,10 @@ class ExamModel {
     }
     
     if (filters.language) {
-      whereConditions.push('d.language = ?');
+      whereConditions.push('cd.lang_code = ?');
       params.push(filters.language);
     } else {
-      whereConditions.push('d.language = ?');
+      whereConditions.push('cd.lang_code = ?');
       params.push('en');
     }
     
@@ -63,10 +63,10 @@ class ExamModel {
    */
   static async getOfficialExamById(id, language = 'en') {
     const query = `
-      SELECT o.*, c.name as competition_name, d.title, d.description 
+      SELECT o.*, cd.title as competition_name, cd.description 
       FROM exam_official o
       LEFT JOIN competitions c ON o.competition_id = c.id
-      LEFT JOIN exam_details d ON o.id = d.exam_id AND d.exam_type = 'official' AND d.language = ?
+      LEFT JOIN competitions_details cd ON o.competition_id = cd.competition_id AND cd.lang_code = ?
       WHERE o.id = ?
     `;
     
