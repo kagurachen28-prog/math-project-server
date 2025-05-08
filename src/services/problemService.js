@@ -41,7 +41,14 @@ class ProblemService {
         
         // 构建查询
         const query = `
-          SELECT id, content, metadata, knowledge_tags, created_at, updated_at
+          SELECT id, 
+                 json_extract(content, '$.core.stem') AS stem,
+                 json_extract(content, '$.core.question_type.category') AS category,
+                 json_extract(content, '$.core.question_type.type') AS type,
+                 json_extract(metadata, '$.pedagogical.difficulty_level') AS difficulty_level,
+                 json_extract(metadata, '$.provenance.source') AS source,
+                 json_extract(metadata, '$.provenance.year') AS year,
+                 knowledge_tags, created_at, updated_at
           FROM problems
           ${whereClause}
           ORDER BY ${orderByClause} ${orderDirection}
@@ -57,7 +64,21 @@ class ProblemService {
           }
           
           // 处理JSON字段
-          const formattedProblems = rows.map(row => this.formatProblemData(row));
+          const formattedProblems = rows.map(row => {
+            // 为列表视图格式化简化的问题数据
+            return {
+              id: row.id,
+              stem: row.stem,
+              category: row.category,
+              type: row.type,
+              difficulty_level: row.difficulty_level || 3,
+              source: row.source,
+              year: row.year,
+              knowledge_tags: typeof row.knowledge_tags === 'string' ? JSON.parse(row.knowledge_tags) : row.knowledge_tags || [],
+              created_at: row.created_at,
+              updated_at: row.updated_at
+            };
+          });
           
           resolve({
             problems: formattedProblems,

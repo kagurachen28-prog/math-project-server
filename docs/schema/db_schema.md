@@ -1,94 +1,156 @@
-# Exam Module Database Schema
+# Math Project Database Schema
+
+## Overview
+
+This document describes the database tables and their relationships in the math-project application.
+The database structure is derived from the JSON schemas in `src/data/schema/current/`.
 
 ## Core Tables
 
-### `exam_official` (Official Exams)
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | TEXT | Primary key (UUID) |
-| `competition_id` | INTEGER | Reference to competitions table |
-| `year` | INTEGER | Exam year |
-| `paper_type` | TEXT | Type identifier (e.g., "A", "B") |
-| `duration_minutes` | INTEGER | Exam duration in minutes |
-| `question_count` | INTEGER | Number of questions |
-| `total_score` | INTEGER | Maximum possible score (default: 100) |
-| `pass_score` | INTEGER | Minimum score to pass |
-| `is_archived` | BOOLEAN | Whether this exam is archived |
-| `metadata` | JSON | Additional flexible properties |
-| `created_at` | TIMESTAMP | Creation timestamp |
-| `updated_at` | TIMESTAMP | Last update timestamp |
+### Users
+Stores user account information.
 
-### `exam_mock` (Mock Exams)
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | TEXT | Primary key (UUID) |
-| `competition_id` | INTEGER | Reference to competitions table |
-| `year` | INTEGER | Exam year |
-| `title` | TEXT | Descriptive title |
-| `duration_minutes` | INTEGER | Exam duration in minutes |
-| `question_count` | INTEGER | Number of questions |
-| `total_score` | INTEGER | Maximum possible score (default: 100) |
-| `pass_score` | INTEGER | Minimum score to pass |
-| `user_id` | INTEGER | Creator reference |
-| `is_public` | BOOLEAN | Whether this exam is publicly accessible |
-| `metadata` | JSON | Additional flexible properties |
-| `created_at` | TIMESTAMP | Creation timestamp |
-| `updated_at` | TIMESTAMP | Last update timestamp |
+| Column          | Type      | Description                   |
+|-----------------|-----------|-------------------------------|
+| id              | INTEGER   | Primary key                   |
+| username        | TEXT      | Unique username               |
+| email           | TEXT      | User's email address          |
+| password_hash   | TEXT      | Hashed password               |
+| role            | TEXT      | User role (student/teacher)   |
+| created_at      | TIMESTAMP | Account creation timestamp    |
+| updated_at      | TIMESTAMP | Last update timestamp         |
 
-### `exam_ai_generated` (AI-Generated Exams)
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | TEXT | Primary key (UUID) |
-| `competition_id` | INTEGER | Reference to competitions table |
-| `year` | INTEGER | Exam year |
-| `title` | TEXT | Descriptive title |
-| `duration_minutes` | INTEGER | Exam duration in minutes |
-| `question_count` | INTEGER | Number of questions |
-| `total_score` | INTEGER | Maximum possible score (default: 100) |
-| `pass_score` | INTEGER | Minimum score to pass |
-| `prompt` | TEXT | AI generation prompt |
-| `model_version` | TEXT | AI model identifier |
-| `user_id` | INTEGER | Creator reference |
-| `is_public` | BOOLEAN | Whether this exam is publicly accessible |
-| `metadata` | JSON | Additional flexible properties |
-| `created_at` | TIMESTAMP | Creation timestamp |
-| `updated_at` | TIMESTAMP | Last update timestamp |
+### Problems
+Stores math problems.
 
-## Support Tables
+| Column           | Type      | Description                   |
+|------------------|-----------|-------------------------------|
+| id               | INTEGER   | Primary key                   |
+| title            | TEXT      | Problem title                 |
+| content          | TEXT      | Problem content (markdown)    |
+| difficulty       | INTEGER   | Difficulty level (1-5)        |
+| topic            | TEXT      | Math topic                    |
+| solution         | TEXT      | Solution text (markdown)      |
+| created_at       | TIMESTAMP | Creation timestamp            |
+| updated_at       | TIMESTAMP | Last update timestamp         |
 
-### `exam_problems` (Exam-Problem Relationships)
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | INTEGER | Primary key (autoincrement) |
-| `exam_id` | TEXT | Reference to exam ID |
-| `exam_type` | TEXT | Type of exam ('official', 'mock', 'ai_generated') |
-| `section_id` | INTEGER | Reference to section (if applicable) |
-| `problem_id` | INTEGER | Reference to problems table |
-| `problem_index` | INTEGER | Order within exam or section |
-| `points` | INTEGER | Points value for this problem |
-| `is_bonus` | BOOLEAN | Whether this is a bonus problem |
-| `created_at` | TIMESTAMP | Creation timestamp |
+### Knowledge_Points
+Stores mathematical knowledge points.
 
-## Schema Design Notes
+| Column           | Type      | Description                   |
+|------------------|-----------|-------------------------------|
+| id               | INTEGER   | Primary key                   |
+| name             | TEXT      | Knowledge point name          |
+| description      | TEXT      | Detailed description          |
+| topic_id         | INTEGER   | Reference to Topics table     |
+| parent_id        | INTEGER   | Parent knowledge point        |
+| level            | INTEGER   | Difficulty level              |
+| created_at       | TIMESTAMP | Creation timestamp            |
+| updated_at       | TIMESTAMP | Last update timestamp         |
 
-1. The three exam types (official, mock, AI-generated) have distinct tables to reflect their different purposes and characteristics.
+## Relationship Tables
 
-2. Official exams use `paper_type` to distinguish between different papers (A/B versions).
+### Problem_Knowledge_Points
+Maps problems to knowledge points.
 
-3. Mock and AI-generated exams use `title` for user-friendly identification.
+| Column             | Type      | Description                |
+|--------------------|-----------|----------------------------|
+| id                 | INTEGER   | Primary key                |
+| problem_id         | INTEGER   | Reference to Problems      |
+| knowledge_point_id | INTEGER   | Reference to Knowledge_Points |
+| relevance          | REAL      | Relevance score (0-1)      |
 
-4. All tables include a `metadata` JSON field to allow for future extensibility without schema changes.
+### User_Problem_Attempts
+Records user attempts at problems.
 
-5. The `exam_problems` table maps problems to exams, maintaining the problem ordering and point values.
+| Column           | Type      | Description                     |
+|------------------|-----------|---------------------------------|
+| id               | INTEGER   | Primary key                     |
+| user_id          | INTEGER   | Reference to Users              |
+| problem_id       | INTEGER   | Reference to Problems           |
+| is_correct       | BOOLEAN   | Whether the attempt was correct |
+| attempt_count    | INTEGER   | Number of attempts              |
+| last_attempt_at  | TIMESTAMP | Timestamp of last attempt       |
 
-| 主体表              | 关系类型 | 目标表               | 业务含义                         |
-|---------------------|----------|----------------------|----------------------------------|
-| `competitions`      | 1:N      | `competition_rules`  | 一个竞赛有多套评分规则           |
-| `competitions`      | 1:N      | `competition_details`| 一个竞赛有多语言描述             |
-| `competitions`      | 1:N      | `exam_official`      | 一个竞赛有多场正式考试           |
-| `competitions`      | 1:N      | `exam_mock`         | 一个竞赛有多场模拟考试           |
-| `competitions`      | 1:N      | `exam_ai_generated` | 一个竞赛有多场AI生成考试         |
-| `problems`          | 1:N      | `exam_problems`      | 一道题可被多份考试引用           |
-| `exam_official`     | 1:N      | `exam_problems`      | 一份正式考试包含多道题           |
-| `exam_mock`        | 1:N      | `exam_problems`      | 一份模拟考试包含多道题           |
-| `exam_ai_generated` | 1:N      | `exam_problems`      | 一份AI考试包含多道题             |
+## Exam Tables
+
+### Exams
+Stores exam definitions.
+
+| Column           | Type      | Description                     |
+|------------------|-----------|---------------------------------|
+| id               | INTEGER   | Primary key                     |
+| title            | TEXT      | Exam title                      |
+| description      | TEXT      | Exam description                |
+| duration_minutes | INTEGER   | Exam duration in minutes        |
+| difficulty       | INTEGER   | Overall difficulty (1-5)        |
+| is_official      | BOOLEAN   | Whether it's an official exam   |
+| created_at       | TIMESTAMP | Creation timestamp              |
+| updated_at       | TIMESTAMP | Last update timestamp           |
+
+### Exam_Problems
+Maps exams to problems.
+
+| Column           | Type      | Description                     |
+|------------------|-----------|---------------------------------|
+| id               | INTEGER   | Primary key                     |
+| exam_id          | INTEGER   | Reference to Exams              |
+| problem_id       | INTEGER   | Reference to Problems           |
+| position         | INTEGER   | Problem position in exam        |
+| points           | INTEGER   | Points for this problem         |
+
+### Exam_Results
+Stores users' exam results.
+
+| Column           | Type      | Description                     |
+|------------------|-----------|---------------------------------|
+| id               | INTEGER   | Primary key                     |
+| user_id          | INTEGER   | Reference to Users              |
+| exam_id          | INTEGER   | Reference to Exams              |
+| score            | REAL      | Total score achieved            |
+| completed        | BOOLEAN   | Whether exam was completed      |
+| start_time       | TIMESTAMP | When user started the exam      |
+| end_time         | TIMESTAMP | When user finished the exam     |
+
+## Competition Tables
+
+### Competitions
+Stores math competitions.
+
+| Column           | Type      | Description                     |
+|------------------|-----------|---------------------------------|
+| id               | INTEGER   | Primary key                     |
+| title            | TEXT      | Competition title               |
+| description      | TEXT      | Competition description         |
+| start_date       | TIMESTAMP | Start date and time             |
+| end_date         | TIMESTAMP | End date and time               |
+| status           | TEXT      | Status (upcoming/active/ended)  |
+| created_at       | TIMESTAMP | Creation timestamp              |
+| updated_at       | TIMESTAMP | Last update timestamp           |
+
+### Competition_Rules
+Stores rules for competitions.
+
+| Column           | Type      | Description                     |
+|------------------|-----------|---------------------------------|
+| id               | INTEGER   | Primary key                     |
+| competition_id   | INTEGER   | Reference to Competitions       |
+| rule_type        | TEXT      | Type of rule                    |
+| rule_value       | TEXT      | Rule value/settings             |
+| description      | TEXT      | Rule description                |
+
+## Schema Validation and Migrations
+
+The database schema is maintained in sync with JSON Schema definitions through:
+
+1. Schema-to-SQL migration utilities
+2. Version control of database migrations
+3. Validation of database structure against schema definitions
+
+When schema definitions change, migrations are automatically generated and applied.
+
+For more information on schema validation, see [Schema Validation Plan](../schema-validation-plan.md).
+
+---
+
+*This documentation is maintained alongside schema changes. Last updated: 2025-05-08*
