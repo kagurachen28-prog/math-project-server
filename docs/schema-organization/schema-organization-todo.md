@@ -22,9 +22,9 @@ This document serves as a tracking tool for organizing the schema files in the m
   - [x] Move any useful content from `scripts/archive/*` to `src/data/schema/archive/`
 
 ### 3. Cleanup - Duplicate Files Removal
-- [ ] Standardize on kebab-case for schema files:
-  - [ ] Fix versioning inconsistencies in `versions/` directory
-  - [ ] Remove duplicate version directories like `exam_result_schema` vs. `exam-result-schema`
+- [x] Standardize on kebab-case for schema files:
+  - [x] Fix versioning inconsistencies in `versions/` directory
+  - [x] Remove duplicate version directories like `exam_result_schema` vs. `exam-result-schema`
   - [ ] Ensure all schema file references are updated
 
 ### 4. Structure Consolidation
