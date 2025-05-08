@@ -25,13 +25,13 @@ This document serves as a tracking tool for organizing the schema files in the m
 - [x] Standardize on kebab-case for schema files:
   - [x] Fix versioning inconsistencies in `versions/` directory
   - [x] Remove duplicate version directories like `exam_result_schema` vs. `exam-result-schema`
-  - [ ] Ensure all schema file references are updated
+  - [x] Ensure all schema file references are updated
 
 ### 4. Structure Consolidation
-- [ ] Ensure all schemas follow the target architecture (see below)
-- [ ] Update `src/data/schema/index.js` to properly export all schemas
-- [ ] Create any missing index.js files in subdirectories
-- [ ] Add proper JSDoc documentation to schema exports
+- [x] Ensure all schemas follow the target architecture (see below)
+- [x] Update `src/data/schema/index.js` to properly export all schemas
+- [x] Create any missing index.js files in subdirectories
+- [x] Add proper JSDoc documentation to schema exports
 
 ### 5. Documentation Update
 - [ ] Update/enhance `src/data/schema/README.md` with complete documentation
