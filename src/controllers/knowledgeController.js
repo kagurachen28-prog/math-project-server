@@ -246,28 +246,14 @@ const knowledgeController = {
           description = point.content;
         }
         
-        // 检查是否有详细描述字段
-        let detailedDescription = '';
-        if (point.detailed_description) {
-          detailedDescription = point.detailed_description;
-        } else if (point.content_details) {
-          detailedDescription = point.content_details;
-        }
-        
-        // 检查是否有例子字段 - 使用统一的安全解析函数
-        let examples = [];
-        if (point.examples) {
-          // 不再解析JSON，直接传递原始字符串给前端
-          examples = point.examples;
-        }
-        
-        // 返回完整的数据结构
+        // 返回精简的数据结构，只包含列表页需要的字段
         return {
           id: point.id,
           title: point.title || '',
           description: description,
-          detailed_description: detailedDescription,
-          examples: examples
+          // 移除detailed_description和examples字段，列表页不需要显示
+          category_key: point.category_key,
+          subcategory_key: point.subcategory_key
         };
       });
       

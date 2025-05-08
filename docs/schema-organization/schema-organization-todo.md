@@ -34,10 +34,10 @@ This document serves as a tracking tool for organizing the schema files in the m
 - [x] Add proper JSDoc documentation to schema exports
 
 ### 5. Documentation Update
-- [ ] Update/enhance `src/data/schema/README.md` with complete documentation
-- [ ] Move relevant content from `docs/schema*` to `src/data/schema/README.md`
-- [ ] Generate updated documentation with `src/scripts/schema-docs`
-- [ ] Update DB schema documentation in `docs/schema/db_schema.md`
+- [x] Update/enhance `src/data/schema/README.md` with complete documentation
+- [x] Move relevant content from `docs/schema*` to `src/data/schema/README.md`
+- [x] Generate updated documentation with `src/scripts/schema-docs`
+- [x] Update DB schema documentation in `docs/schema/db_schema.md`
 
 ### 6. Script Updates
 - [ ] Update schema generation scripts paths:
