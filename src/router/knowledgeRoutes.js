@@ -23,8 +23,11 @@ router.get('/knowledge/category/formula/count', knowledgeController.getFormulaCo
 // 7. 获取特定分类和子分类的知识点数量
 router.get('/knowledge/points/count', knowledgeController.getKnowledgePointsCount);
 
-// 8. 获取特定分类的公式列表（带分页）
+// 8. 获取特定分类的公式列表（带分页）- 使用查询参数方式
 router.get('/knowledge/category/formula/list', knowledgeController.getFormulaList);
+
+// 9. 获取特定分类的公式列表（带分页）- 使用路径参数方式，匹配客户端调用
+router.get('/knowledge/category/:category/formula/list', knowledgeController.getFormulaList);
 
 // 新的聚合端点，一次调用返回所有分类数量和列表
 router.get('/knowledge/aggregate', knowledgeController.getAggregateData);

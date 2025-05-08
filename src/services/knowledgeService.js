@@ -4,6 +4,55 @@
 const { KnowledgeRepository } = require('../data/repositories');
 
 /**
+ * 安全解析JSON字符串
+ * @param {string} jsonString - 要解析的JSON字符串
+ * @param {Array|Object} defaultValue - 解析失败时的默认值
+ * @param {number} id - 记录ID，用于调试
+ * @returns {Array|Object} 解析结果或默认值
+ */
+function safeJsonParse(jsonString, defaultValue = [], id = 0) {
+  if (!jsonString) return defaultValue;
+  if (typeof jsonString !== 'string') return jsonString;
+
+  // 如果以"以下是"开头，这不是有效的JSON
+  if (jsonString.startsWith('以下是')) {
+    console.warn(`ID: ${id} 的examples不是有效的JSON格式，而是纯文本`);
+    return defaultValue;
+  }
+
+  try {
+    // 修复常见的LaTeX转义问题
+    let fixedJsonStr = jsonString;
+    
+    // 1. 修复 \sqrt{\1 这样的错误格式
+    fixedJsonStr = fixedJsonStr.replace(/\\sqrt{\\(\d)/g, '\\\\sqrt{$1');
+    
+    // 2. 修复 \left(\frac 中错误的转义
+    fixedJsonStr = fixedJsonStr.replace(/\\left\(/g, '\\\\left(');
+    
+    // 3. 修复 \right) 中错误的转义
+    fixedJsonStr = fixedJsonStr.replace(/\\right\)/g, '\\\\right)');
+    
+    // 4. 修复 \} 错误的花括号转义
+    fixedJsonStr = fixedJsonStr.replace(/\\}/g, '}');
+    
+    // 5. 修复 \{ 错误的花括号转义
+    fixedJsonStr = fixedJsonStr.replace(/\\{/g, '{');
+    
+    // 6. 修复 \1, \2 等错误的数字转义
+    fixedJsonStr = fixedJsonStr.replace(/\\(\d)/g, '$1');
+    
+    // 7. 修复 \\ 后跟非法转义字符的情况
+    fixedJsonStr = fixedJsonStr.replace(/\\\\([^\\nrt"'/bfv])/g, '\\\\\\\\$1');
+
+    return JSON.parse(fixedJsonStr);
+  } catch (e) {
+    console.warn(`解析examples失败，ID: ${id}`, e);
+    return defaultValue;
+  }
+}
+
+/**
  * 知识点服务类 - 提供知识点相关的业务逻辑服务
  */
 class KnowledgeService {
@@ -17,18 +66,17 @@ class KnowledgeService {
    */
   async getKnowledgePoints(filters = {}) {
     try {
-      // 获取知识点
-      const knowledgePoints = await KnowledgeRepository.getKnowledgePoints({
-        category: filters.category,
-        subcategory: filters.subcategory
+      // 获取知识点 - 由于KnowledgeRepository已经支持语言筛选，直接传递filters
+      const knowledgePoints = await KnowledgeRepository.getKnowledgePoints(filters);
+      
+      // 不再在服务器端解析examples字段，而是将原始字符串传递给客户端
+      return knowledgePoints.map(point => {
+        // 标记examples字段未被解析，以便客户端知道需要解析它
+        if (point.examples && typeof point.examples === 'string') {
+          point._examplesNeedsParsing = true;
+        }
+        return point;
       });
-      
-      // 如果指定了语言，过滤多语言内容
-      if (filters.language) {
-        return this.filterKnowledgePointsByLanguage(knowledgePoints, filters.language);
-      }
-      
-      return knowledgePoints;
     } catch (error) {
       console.error('获取知识点列表错误:', error);
       throw error;
@@ -43,30 +91,8 @@ class KnowledgeService {
    * @private
    */
   filterKnowledgePointsByLanguage(knowledgePoints, language) {
-    return knowledgePoints.map(point => {
-      // 如果没有多语言内容，直接返回原始数据
-      if (!point.content_i18n) {
-        return point;
-      }
-      
-      try {
-        // 解析多语言内容
-        const contentI18n = typeof point.content_i18n === 'string' 
-          ? JSON.parse(point.content_i18n) 
-          : point.content_i18n;
-        
-        // 获取指定语言的内容
-        if (contentI18n[language]) {
-          const filteredPoint = { ...point };
-          Object.assign(filteredPoint, contentI18n[language]);
-          return filteredPoint;
-        }
-      } catch (e) {
-        console.warn('解析多语言内容出错:', e);
-      }
-      
-      return point;
-    });
+    // 简化实现，因为现在KnowledgeRepository.getKnowledgePoints已经支持语言筛选
+    return knowledgePoints;
   }
   
   /**
@@ -124,6 +150,11 @@ class KnowledgeService {
         } catch (e) {
           console.warn('解析多语言内容出错:', e);
         }
+      }
+      
+      // 标记examples字段未被解析，以便客户端知道需要解析它
+      if (row.examples && typeof row.examples === 'string') {
+        row._examplesNeedsParsing = true;
       }
       
       return row;

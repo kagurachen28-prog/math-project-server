@@ -1,5 +1,7 @@
 # GitHub Copilot Instructions
 
+0. 读/写数据库的时候，always请先查看我的数据库结构
+
 ## Project Architecture
 
 1. Follow layered architecture pattern:
