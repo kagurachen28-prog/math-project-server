@@ -13,24 +13,22 @@ Stores user account information.
 | Column          | Type      | Description                   |
 |-----------------|-----------|-------------------------------|
 | id              | INTEGER   | Primary key                   |
-| username        | TEXT      | Unique username               |
+| provider        | TEXT      | Authentication provider       |
+| provider_id     | TEXT      | Unique ID from provider       |
 | email           | TEXT      | User's email address          |
-| password_hash   | TEXT      | Hashed password               |
-| role            | TEXT      | User role (student/teacher)   |
+| name            | TEXT      | User's full name              |
 | created_at      | TIMESTAMP | Account creation timestamp    |
-| updated_at      | TIMESTAMP | Last update timestamp         |
+| password        | TEXT      | Password (for local provider) |
 
 ### Problems
 Stores math problems.
 
 | Column           | Type      | Description                   |
 |------------------|-----------|-------------------------------|
-| id               | INTEGER   | Primary key                   |
-| title            | TEXT      | Problem title                 |
-| content          | TEXT      | Problem content (markdown)    |
-| difficulty       | INTEGER   | Difficulty level (1-5)        |
-| topic            | TEXT      | Math topic                    |
-| solution         | TEXT      | Solution text (markdown)      |
+| id               | TEXT      | Primary key (UUID format)     |
+| content          | JSON      | Problem content (JSON format) |
+| metadata         | JSON      | Metadata information          |
+| knowledge_tags   | TEXT      | Knowledge point tags (JSON)   |
 | created_at       | TIMESTAMP | Creation timestamp            |
 | updated_at       | TIMESTAMP | Last update timestamp         |
 
@@ -40,77 +38,25 @@ Stores mathematical knowledge points.
 | Column           | Type      | Description                   |
 |------------------|-----------|-------------------------------|
 | id               | INTEGER   | Primary key                   |
-| name             | TEXT      | Knowledge point name          |
-| description      | TEXT      | Detailed description          |
-| topic_id         | INTEGER   | Reference to Topics table     |
-| parent_id        | INTEGER   | Parent knowledge point        |
-| level            | INTEGER   | Difficulty level              |
+| category_key     | VARCHAR   | Category key                  |
+| subcategory_key  | VARCHAR   | Subcategory key               |
 | created_at       | TIMESTAMP | Creation timestamp            |
 | updated_at       | TIMESTAMP | Last update timestamp         |
 
-## Relationship Tables
+### Knowledge_Points_I18n
+Stores localized knowledge point content.
 
-### Problem_Knowledge_Points
-Maps problems to knowledge points.
-
-| Column             | Type      | Description                |
-|--------------------|-----------|----------------------------|
-| id                 | INTEGER   | Primary key                |
-| problem_id         | INTEGER   | Reference to Problems      |
-| knowledge_point_id | INTEGER   | Reference to Knowledge_Points |
-| relevance          | REAL      | Relevance score (0-1)      |
-
-### User_Problem_Attempts
-Records user attempts at problems.
-
-| Column           | Type      | Description                     |
-|------------------|-----------|---------------------------------|
-| id               | INTEGER   | Primary key                     |
-| user_id          | INTEGER   | Reference to Users              |
-| problem_id       | INTEGER   | Reference to Problems           |
-| is_correct       | BOOLEAN   | Whether the attempt was correct |
-| attempt_count    | INTEGER   | Number of attempts              |
-| last_attempt_at  | TIMESTAMP | Timestamp of last attempt       |
-
-## Exam Tables
-
-### Exams
-Stores exam definitions.
-
-| Column           | Type      | Description                     |
-|------------------|-----------|---------------------------------|
-| id               | INTEGER   | Primary key                     |
-| title            | TEXT      | Exam title                      |
-| description      | TEXT      | Exam description                |
-| duration_minutes | INTEGER   | Exam duration in minutes        |
-| difficulty       | INTEGER   | Overall difficulty (1-5)        |
-| is_official      | BOOLEAN   | Whether it's an official exam   |
-| created_at       | TIMESTAMP | Creation timestamp              |
-| updated_at       | TIMESTAMP | Last update timestamp           |
-
-### Exam_Problems
-Maps exams to problems.
-
-| Column           | Type      | Description                     |
-|------------------|-----------|---------------------------------|
-| id               | INTEGER   | Primary key                     |
-| exam_id          | INTEGER   | Reference to Exams              |
-| problem_id       | INTEGER   | Reference to Problems           |
-| position         | INTEGER   | Problem position in exam        |
-| points           | INTEGER   | Points for this problem         |
-
-### Exam_Results
-Stores users' exam results.
-
-| Column           | Type      | Description                     |
-|------------------|-----------|---------------------------------|
-| id               | INTEGER   | Primary key                     |
-| user_id          | INTEGER   | Reference to Users              |
-| exam_id          | INTEGER   | Reference to Exams              |
-| score            | REAL      | Total score achieved            |
-| completed        | BOOLEAN   | Whether exam was completed      |
-| start_time       | TIMESTAMP | When user started the exam      |
-| end_time         | TIMESTAMP | When user finished the exam     |
+| Column               | Type      | Description                   |
+|----------------------|-----------|-------------------------------|
+| id                   | INTEGER   | Primary key                   |
+| knowledge_point_id   | INTEGER   | Reference to Knowledge_Points |
+| lang_code            | VARCHAR   | Language code (en, zh, etc.)  |
+| title                | TEXT      | Localized title               |
+| description          | TEXT      | Basic description             |
+| detailed_description | TEXT      | Detailed content              |
+| examples             | TEXT      | Examples (JSON format)        |
+| created_at           | TIMESTAMP | Creation timestamp            |
+| updated_at           | TIMESTAMP | Last update timestamp         |
 
 ## Competition Tables
 
@@ -120,13 +66,20 @@ Stores math competitions.
 | Column           | Type      | Description                     |
 |------------------|-----------|---------------------------------|
 | id               | INTEGER   | Primary key                     |
-| title            | TEXT      | Competition title               |
-| description      | TEXT      | Competition description         |
-| start_date       | TIMESTAMP | Start date and time             |
-| end_date         | TIMESTAMP | End date and time               |
-| status           | TEXT      | Status (upcoming/active/ended)  |
+| abbreviation     | TEXT      | Competition abbreviation (unique) |
+| country          | TEXT      | Country code (2 chars)          |
 | created_at       | TIMESTAMP | Creation timestamp              |
-| updated_at       | TIMESTAMP | Last update timestamp           |
+
+### Competitions_Details
+Stores localized competition details.
+
+| Column           | Type      | Description                     |
+|------------------|-----------|---------------------------------|
+| id               | INTEGER   | Primary key                     |
+| competition_id   | INTEGER   | Reference to Competitions       |
+| lang_code        | TEXT      | Language code (en, zh)          |
+| title            | TEXT      | Localized competition title     |
+| description      | TEXT      | Localized description           |
 
 ### Competition_Rules
 Stores rules for competitions.
@@ -135,9 +88,119 @@ Stores rules for competitions.
 |------------------|-----------|---------------------------------|
 | id               | INTEGER   | Primary key                     |
 | competition_id   | INTEGER   | Reference to Competitions       |
-| rule_type        | TEXT      | Type of rule                    |
-| rule_value       | TEXT      | Rule value/settings             |
-| description      | TEXT      | Rule description                |
+| year             | INTEGER   | Competition year                |
+| question_scores  | JSON      | Scoring rules as JSON           |
+| metadata         | JSON      | Additional metadata             |
+
+## Exam Tables
+
+### Exam_Official
+Stores official exam definitions.
+
+| Column           | Type      | Description                     |
+|------------------|-----------|---------------------------------|
+| id               | TEXT      | Primary key (UUID format)       |
+| competition_id   | INTEGER   | Reference to Competitions       |
+| year             | INTEGER   | Exam year                       |
+| paper_type       | TEXT      | Paper type (A, B, Final)        |
+| duration_minutes | INTEGER   | Exam duration in minutes        |
+| is_archived      | BOOLEAN   | Whether exam is archived        |
+| metadata         | JSON      | Additional metadata             |
+
+### Exam_Mock
+Stores mock exam definitions.
+
+| Column           | Type      | Description                     |
+|------------------|-----------|---------------------------------|
+| id               | TEXT      | Primary key (UUID format)       |
+| creator_id       | TEXT      | Creator's user ID               |
+| title            | TEXT      | Exam title                      |
+| description      | TEXT      | Exam description                |
+| is_public        | BOOLEAN   | Whether exam is public          |
+| is_template      | BOOLEAN   | Whether it can be used as template |
+| tags             | TEXT      | Tags (JSON array)               |
+| duration_minutes | INTEGER   | Exam duration in minutes        |
+| created_at       | TIMESTAMP | Creation timestamp              |
+| updated_at       | TIMESTAMP | Last update timestamp           |
+| metadata         | JSON      | Additional metadata             |
+
+### Exam_AI_Generated
+Stores AI-generated exam definitions.
+
+| Column            | Type      | Description                    |
+|-------------------|-----------|--------------------------------|
+| id                | TEXT      | Primary key (UUID format)      |
+| base_exam_id      | TEXT      | Original exam ID (optional)    |
+| model_name        | TEXT      | AI model identifier            |
+| prompt            | TEXT      | Generation prompt              |
+| difficulty_target | INTEGER   | Target difficulty (1-5)        |
+| question_count    | INTEGER   | Number of questions            |
+| cost_credits      | INTEGER   | Computation credits used       |
+| generated_at      | TIMESTAMP | Generation timestamp           |
+| metadata          | JSON      | Additional metadata            |
+
+### Exam_Problems
+Maps exams to problems.
+
+| Column           | Type      | Description                     |
+|------------------|-----------|---------------------------------|
+| exam_id          | TEXT      | Reference to exam tables        |
+| exam_type        | TEXT      | Exam type (official, mock, ai)  |
+| problem_id       | TEXT      | Reference to Problems           |
+| question_order   | INTEGER   | Problem position in exam        |
+| section          | TEXT      | Section (e.g., algebra, geometry) |
+| custom_score_rule| JSON      | Custom scoring rule             |
+
+## Validation Tables
+
+### Validation_Errors
+Tracks schema validation errors.
+
+| Column           | Type      | Description                     |
+|------------------|-----------|---------------------------------|
+| id               | INTEGER   | Primary key                     |
+| endpoint         | TEXT      | API endpoint                    |
+| method           | TEXT      | HTTP method                     |
+| schema_name      | TEXT      | Schema name                     |
+| error_type       | TEXT      | Error type                      |
+| error_path       | TEXT      | Error path in data              |
+| error_message    | TEXT      | Error message                   |
+| ip_address       | TEXT      | Client IP address               |
+| user_agent       | TEXT      | Client user agent               |
+| request_body     | TEXT      | Request body                    |
+| timestamp        | DATETIME  | Error timestamp                 |
+
+### Validation_Performance
+Tracks schema validation performance.
+
+| Column           | Type      | Description                     |
+|------------------|-----------|---------------------------------|
+| id               | INTEGER   | Primary key                     |
+| schema_name      | TEXT      | Schema name                     |
+| operation        | TEXT      | Operation type                  |
+| duration_ms      | INTEGER   | Duration in milliseconds        |
+| endpoint         | TEXT      | API endpoint                    |
+| method           | TEXT      | HTTP method                     |
+| data_size        | INTEGER   | Data size                       |
+| success          | BOOLEAN   | Validation success              |
+| system_load      | TEXT      | System load                     |
+| memory_usage_mb  | INTEGER   | Memory usage in MB              |
+| timestamp        | DATETIME  | Performance record timestamp    |
+
+## Backup Tables
+
+### Knowledge_Points_Backup
+Backup table for knowledge points.
+
+| Column             | Type      | Description                   |
+|--------------------|-----------|-------------------------------|
+| id                 | INTEGER   | Knowledge point ID            |
+| category           | TEXT      | Category                      |
+| subcategory        | TEXT      | Subcategory                   |
+| title              | TEXT      | Title                         |
+| description        | TEXT      | Description                   |
+| detailedDescription| TEXT      | Detailed description          |
+| examples           | TEXT      | Examples                      |
 
 ## Schema Validation and Migrations
 
@@ -153,4 +216,4 @@ For more information on schema validation, see [Schema Validation Plan](../schem
 
 ---
 
-*This documentation is maintained alongside schema changes. Last updated: 2025-05-08*
+*This documentation is maintained alongside schema changes. Last updated: 2025-05-10*
