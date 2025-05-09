@@ -16,14 +16,17 @@
 
 详细的项目文档已整理归类在 [/docs](/docs) 目录中，包括：
 
-- [API 文档](/docs/api/API_DOCS.md) - 所有API端点详细说明
-- [考试API文档](/docs/api/README_EXAMS.md) - 考试系统相关API
+- [API 文档](/docs/api/index.md) - 所有API端点详细说明
 - [架构文档](/docs/architecture/project-structure.md) - 项目结构与设计
 - [实现文档](/docs/implementation) - 功能实现细节
+- [Schema文档](/docs/schema) - Schema设计与验证
 - [测试文档](/docs/testing) - 测试计划与策略
-- [数据库文档](/docs/schema/db_schema.md) - 数据库结构说明
+- [管理员指南](/docs/admin) - 管理功能使用说明
+- [部署指南](/docs/deployment) - 部署与扩展文档
+- [贡献指南](/docs/contributing) - 代码规范与流程
+- [开发教程](/docs/tutorials) - 常见开发场景指南
 
-请访问 [文档中心](/docs/README.md) 获取完整的文档导航。
+请访问 [文档中心](/docs/index.md) 获取完整的文档导航。
 
 ## 开发文档
 
