@@ -2,11 +2,9 @@
 
 *Generated on: 2025-05-08*
 
-## Available Schemas
+## Table of Contents
 
-| Schema Name | Description | Required Fields | Details |
-|-------------|-------------|-----------------|--------|
-| Schema-versions | No description provided | None | [View Details](./details/schema-versions.md) |
+- [Using Schemas for Validation](#using-schemas-for-validation)
 
 ## Using Schemas for Validation
 
@@ -17,8 +15,8 @@ const Ajv = require('ajv');
 const ajv = new Ajv({ allErrors: true });
 
 // Load the schema
-const schema = require('./path/to/schema.json');
-const validate = ajv.compile(schema);
+const { userSchema } = require('../data/schema').base;
+const validate = ajv.compile(userSchema);
 
 // Validate data
 function validateData(data) {
@@ -37,10 +35,10 @@ function validateData(data) {
 
 ```javascript
 import Ajv from 'ajv';
-import schema from '../schemas/example_schema.json';
+import { userSchema } from '../schemas';
 
 const ajv = new Ajv({ allErrors: true });
-const validate = ajv.compile(schema);
+const validate = ajv.compile(userSchema);
 
 // In a React component
 function validateForm(formData) {
@@ -49,7 +47,7 @@ function validateForm(formData) {
     return {
       valid: false,
       errors: validate.errors.map(err => ({
-        field: err.dataPath.replace(/^\./, ''),
+        field: err.instancePath.replace(/^\//, ''),
         message: err.message
       }))
     };
@@ -63,11 +61,11 @@ function validateForm(formData) {
 ```javascript
 import { useForm } from 'react-hook-form';
 import * as SchemaValidation from '../utils/schemaValidation';
-import exampleSchema from '../schemas/example_schema.json';
+import { userSchema } from '../schemas/base';
 
-function ExampleForm() {
-  const resolver = SchemaValidation.createSchemaResolver(exampleSchema);
-  const { register, handleSubmit, errors } = useForm({ resolver });
+function UserForm() {
+  const resolver = SchemaValidation.createSchemaResolver(userSchema);
+  const { register, handleSubmit, formState: { errors } } = useForm({ resolver });
 
   const onSubmit = (data) => {
     // Form data is validated against the schema

@@ -10,7 +10,7 @@ const Ajv = require('ajv');
 const ajv = new Ajv({ allErrors: true });
 
 // Schema文件存储路径
-const SCHEMAS_DIR = path.join(__dirname, '../../data/schema');
+const SCHEMAS_DIR = path.join(__dirname, '../../../src/data/schema/current');
 
 // 获取所有可用的Schema列表
 exports.getAllSchemas = async (req, res) => {
