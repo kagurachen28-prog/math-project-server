@@ -9,6 +9,7 @@ node_modules/
 
 # testing
 /coverage
+__tests__/coverage/
 
 # production
 /build
@@ -16,12 +17,17 @@ node_modules/
 
 # misc
 .DS_Store
+**/.DS_Store
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 *.swp
+**/*.swp
 .cursor/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
 
 # logs
 npm-debug.log*
@@ -41,10 +47,13 @@ logs/
 *.sqlite
 *.sqlite3
 *.db
+/data/backup/*.bak
+/data/backup/*.sql
 
 # Validation analysis logs
 /data/logs/validation/reports/validation_analysis_*.html
 /data/logs/validation/reports/validation_analysis_*.json
+/data/logs/**/*.log
 
 # Backup files
 *.bak
