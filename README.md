@@ -25,6 +25,10 @@
 
 请访问 [文档中心](/docs/README.md) 获取完整的文档导航。
 
+## 开发文档
+
+查看我们的[开发文档导航](dev-tools/docs/development_readme.md)获取详细的指南和文档链接。
+
 ## 安装步骤
 
 1. 克隆仓库

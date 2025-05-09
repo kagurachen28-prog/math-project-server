@@ -2,6 +2,38 @@
 
 This document outlines the RESTful API endpoints for the Math Project application.
 
+## 数据验证架构
+
+所有API端点都使用JSON Schema进行请求和响应数据验证。我们的Schema系统采用以下分层结构：
+
+- **基础Schema (Base)**: 定义基本数据类型，如用户、问题、考试等
+- **复合Schema (Composite)**: 组合多个基础Schema，例如考试结果、竞赛规则等
+- **请求/响应Schema (Request/Response)**: 专门用于验证API的输入和输出数据
+
+所有Schema文件存储在 `src/data/schema/current/` 目录下，按用途分类存放。我们使用Ajv库实现验证逻辑，配置为返回所有错误并提供详细错误信息。
+
+示例错误响应：
+```json
+{
+  "status": "error",
+  "code": "VALIDATION_ERROR",
+  "message": "Data validation failed",
+  "details": [
+    {
+      "field": "email",
+      "message": "Invalid format for field 'email'. Expected email format",
+      "code": "FORMAT"
+    },
+    {
+      "field": "password",
+      "message": "String too short for field 'password'. Minimum length: 8",
+      "code": "MINLENGTH"
+    }
+  ],
+  "path": "/api/login"
+}
+```
+
 ## Authentication
 
 The API supports three authentication methods:
@@ -17,14 +49,16 @@ All endpoints except for authentication-related ones require a valid JWT token.
 #### `POST /api/login`
 
 - **Description**: Basic authentication login endpoint
+- **Schema Validation**: Uses `login-request.schema.json`
 - **Request**:
   - Headers:
     - `Content-Type: application/json`
   - Body:
     ```json
     {
-      "username": "admin",
-      "password": "password"
+      "username": "admin", 
+      "password": "password",
+      "rememberMe": false
     }
     ```
 - **Response**:
@@ -706,14 +740,15 @@ The users table stores:
 
 ### `GET /api/exams/count`
 
-- **Description**: Get total count of exams with optional filters
+- **Description**: 获取考试总数，支持可选过滤条件
+- **Schema Validation**: 不适用（查询参数验证）
 - **Request**:
   - Headers:
     - `Authorization: Bearer {token}`
   - Query Parameters:
-    - `type` (optional): Exam type, "official" or "mock", default "official"
-    - `year` (optional): Filter by year
-    - `competition_id` (optional): Filter by competition ID
+    - `type` (optional): 考试类型，可选值 "official"、"mock" 或 "ai-generated"，默认为 "official"
+    - `year` (optional): 按年份过滤
+    - `competition_id` (optional): 按竞赛ID过滤
 - **Response**:
   - Status: 200 OK
     ```json
@@ -723,22 +758,23 @@ The users table stores:
     ```
 - **Example**:
   ```bash
-  curl -H "Authorization: Bearer {token}" "http://localhost:8888/api/exams/count?type=official&year=2023"
+  curl -H "Authorization: Bearer {token}" "http://localhost:8374/api/exams/count?type=official&year=2023"
   ```
 
-### `GET /api/exams`
+### `GET /api/exams/official`
 
-- **Description**: Get paginated list of exams with optional filters
+- **Description**: 获取官方考试列表，支持分页和过滤
+- **Schema Validation**: 不适用（查询参数验证）
 - **Request**:
   - Headers:
     - `Authorization: Bearer {token}`
   - Query Parameters:
-    - `type` (optional): Exam type, "official" or "mock", default "official"
-    - `page` (optional): Page number, default 1
-    - `limit` (optional): Items per page, default 10
-    - `year` (optional): Filter by year
-    - `competition_id` (optional): Filter by competition ID
-    - `lang` (optional): Response language, "en" or "zh", default "en"
+    - `page` (optional): 页码，默认为1
+    - `limit` (optional): 每页条目数，默认为10
+    - `competition_id` (optional): 按竞赛ID过滤
+    - `year` (optional): 按年份过滤
+    - `language` (optional): 响应语言，可选值 "en" 或 "zh"，默认为 "en"
+    - `is_archived` (optional): 是否已归档，可选值 "true" 或 "false"
 - **Response**:
   - Status: 200 OK
     ```json
@@ -746,13 +782,16 @@ The users table stores:
       "exams": [
         {
           "id": "550e8400-e29b-41d4-a716-446655440000",
-          "competition_id": "123e4567-e89b-12d3-a456-426614174000",
+          "competition_id": 1,
           "year": 2023,
-          "paper_type": "Regular",
-          "difficulty": 3,
-          "duration": 75,
-          "title": "AMC 8 2023",
-          "description": "American Mathematics Competition 8"
+          "paper_type": "A",
+          "duration_minutes": 75,
+          "question_count": 25,
+          "total_score": 100,
+          "pass_score": 60,
+          "title": "AMC 10A 2023",
+          "description": "American Mathematics Competition 10A",
+          "language": "en"
         }
       ],
       "pagination": {
@@ -765,46 +804,46 @@ The users table stores:
     ```
 - **Example**:
   ```bash
-  curl -H "Authorization: Bearer {token}" "http://localhost:8888/api/exams?type=official&page=1&limit=10&lang=en"
+  curl -H "Authorization: Bearer {token}" "http://localhost:8374/api/exams/official?page=1&limit=10&language=en"
   ```
 
-### `GET /api/exams/:id`
+### `GET /api/exams/official/:id`
 
-- **Description**: Get detailed information about a specific exam
+- **Description**: 获取特定官方考试的详细信息
+- **Schema Validation**: 不适用（路径参数验证）
 - **Request**:
   - Headers:
     - `Authorization: Bearer {token}`
   - Path Parameters:
-    - `id` (required): Exam ID
+    - `id` (required): 考试ID
   - Query Parameters:
-    - `type` (optional): Exam type, "official" or "mock", default "official"
-    - `lang` (optional): Response language, "en" or "zh", default "en"
+    - `language` (optional): 响应语言，可选值 "en" 或 "zh"，默认为 "en"
 - **Response**:
   - Status: 200 OK
     ```json
     {
       "id": "550e8400-e29b-41d4-a716-446655440000",
-      "competition_id": "123e4567-e89b-12d3-a456-426614174000",
+      "competition_id": 1,
       "year": 2023,
-      "paper_type": "Regular",
-      "difficulty": 3,
-      "duration": 75,
-      "title": "AMC 8 2023",
-      "description": "American Mathematics Competition 8",
-      "sections": [
+      "paper_type": "A",
+      "duration_minutes": 75,
+      "question_count": 25,
+      "total_score": 100,
+      "pass_score": 60,
+      "title": "AMC 10A 2023",
+      "description": "American Mathematics Competition 10A",
+      "language": "en",
+      "problems": [
         {
-          "id": "98765432-e89b-12d3-a456-426614174000",
-          "title": "Section A",
-          "instructions": "Answer all questions in this section",
-          "max_score": 5,
-          "problems": [
-            {
-              "id": "12345678-e89b-12d3-a456-426614174000",
-              "problem_id": "abcdef12-e89b-12d3-a456-426614174000",
-              "problem_order": 1,
-              "points": 1
-            }
-          ]
+          "id": "12345678-e89b-12d3-a456-426614174000",
+          "problem_id": 101,
+          "problem_index": 1,
+          "points": 4,
+          "content": {
+            "statement": "...",
+            "options": [...],
+            "answer": "B"
+          }
         }
       ]
     }
@@ -812,179 +851,269 @@ The users table stores:
   - Status: 404 Not Found
     ```json
     {
-      "error": "Exam not found"
+      "message": "Exam not found"
     }
     ```
 - **Example**:
   ```bash
-  curl -H "Authorization: Bearer {token}" "http://localhost:8888/api/exams/550e8400-e29b-41d4-a716-446655440000?type=official&lang=en"
+  curl -H "Authorization: Bearer {token}" "http://localhost:8374/api/exams/official/550e8400-e29b-41d4-a716-446655440000?language=en"
   ```
 
-### `POST /api/exams`
+### `POST /api/exams/official`
 
-- **Description**: Create a new exam
+- **Description**: 创建新的官方考试（仅管理员）
+- **Schema Validation**: 使用 `official_exam_schema.json`
 - **Request**:
   - Headers:
     - `Authorization: Bearer {token}`
     - `Content-Type: application/json`
-  - Query Parameters:
-    - `type` (optional): Exam type, "official" or "mock", default "official"
   - Body:
     ```json
     {
-      "competition_id": "123e4567-e89b-12d3-a456-426614174000",
-      "year": 2023,
-      "paper_type": "Regular",
-      "difficulty": 3,
-      "duration": 75,
-      "title": {
-        "en": "AMC 8 2023",
-        "zh": "AMC 8 2023 中文"
-      },
-      "description": {
-        "en": "American Mathematics Competition 8",
-        "zh": "美国数学竞赛8年级组"
-      },
-      "sections": [
-        {
-          "title": "Section A",
-          "instructions": "Answer all questions in this section",
-          "max_score": 5,
-          "problems": [
-            {
-              "problem_id": null,
-              "points": 1
-            }
-          ]
-        }
-      ]
+      "competition_id": 1,
+      "year": 2025,
+      "paper_type": "A",
+      "duration_minutes": 75,
+      "question_count": 25,
+      "total_score": 100,
+      "pass_score": 60,
+      "title": "AMC 10A 2025",
+      "description": "American Mathematics Competition 10A",
+      "language": "en",
+      "metadata": {
+        "difficulty_level": 3,
+        "target_grade": "10-12"
+      }
     }
     ```
 - **Response**:
   - Status: 201 Created
     ```json
     {
-      "success": true,
-      "message": "Exam created successfully",
-      "data": {
-        "id": "550e8400-e29b-41d4-a716-446655440000"
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "competition_id": 1,
+      "year": 2025,
+      "paper_type": "A",
+      "duration_minutes": 75,
+      "question_count": 25,
+      "total_score": 100,
+      "pass_score": 60,
+      "title": "AMC 10A 2025",
+      "description": "American Mathematics Competition 10A",
+      "language": "en",
+      "metadata": {
+        "difficulty_level": 3,
+        "target_grade": "10-12"
       }
     }
     ```
 - **Example**:
   ```bash
-  curl -X POST -H "Authorization: Bearer {token}" -H "Content-Type: application/json" "http://localhost:8888/api/exams?type=official" -d '{...}'
+  curl -X POST -H "Authorization: Bearer {token}" -H "Content-Type: application/json" "http://localhost:8374/api/exams/official" -d '{...}'
   ```
 
-### `PUT /api/exams/:id`
+### `GET /api/exams/mock`
 
-- **Description**: Update an existing exam
+- **Description**: 获取模拟考试列表，支持分页和过滤
+- **Schema Validation**: 不适用（查询参数验证）
+- **Request**:
+  - Headers:
+    - `Authorization: Bearer {token}`
+  - Query Parameters:
+    - `competition_id` (optional): 按竞赛ID过滤
+    - `year` (optional): 按年份过滤
+    - `language` (optional): 响应语言，可选值 "en" 或 "zh"，默认为 "en"
+    - `user_id` (optional): 按创建者ID过滤（需要身份验证）
+- **Response**:
+  - Status: 200 OK
+    ```json
+    [
+      {
+        "id": "661f9511-f39c-52e5-b822-557766551111",
+        "user_id": 42,
+        "competition_id": 1,
+        "year": 2025,
+        "title": "AMC 10 Practice Exam",
+        "duration_minutes": 75,
+        "question_count": 25,
+        "total_score": 100,
+        "pass_score": 60,
+        "description": "Practice exam for AMC 10",
+        "is_public": true,
+        "language": "en"
+      }
+    ]
+    ```
+- **Example**:
+  ```bash
+  curl -H "Authorization: Bearer {token}" "http://localhost:8374/api/exams/mock?user_id=42"
+  ```
+
+### `POST /api/exams/mock`
+
+- **Description**: 创建新的模拟考试（需要身份验证）
+- **Schema Validation**: 使用 `mock_exam_schema.json`
 - **Request**:
   - Headers:
     - `Authorization: Bearer {token}`
     - `Content-Type: application/json`
-  - Path Parameters:
-    - `id` (required): Exam ID
-  - Query Parameters:
-    - `type` (optional): Exam type, "official" or "mock", default "official"
-  - Body: Same format as POST but fields are optional
-- **Response**:
-  - Status: 200 OK
-    ```json
-    {
-      "success": true,
-      "message": "Exam updated successfully"
-    }
-    ```
-  - Status: 404 Not Found
-    ```json
-    {
-      "error": "Exam not found"
-    }
-    ```
-- **Example**:
-  ```bash
-  curl -X PUT -H "Authorization: Bearer {token}" -H "Content-Type: application/json" "http://localhost:8888/api/exams/550e8400-e29b-41d4-a716-446655440000?type=official" -d '{...}'
-  ```
-
-### `DELETE /api/exams/:id`
-
-- **Description**: Delete an exam
-- **Request**:
-  - Headers:
-    - `Authorization: Bearer {token}`
-  - Path Parameters:
-    - `id` (required): Exam ID
-  - Query Parameters:
-    - `type` (optional): Exam type, "official" or "mock", default "official"
-- **Response**:
-  - Status: 200 OK
-    ```json
-    {
-      "success": true,
-      "message": "Exam deleted successfully"
-    }
-    ```
-  - Status: 404 Not Found
-    ```json
-    {
-      "error": "Exam not found"
-    }
-    ```
-- **Example**:
-  ```bash
-  curl -X DELETE -H "Authorization: Bearer {token}" "http://localhost:8888/api/exams/550e8400-e29b-41d4-a716-446655440000?type=official"
-  ```
-
-### `GET /api/exams/by-competition/:competition_id`
-
-- **Description**: Get all exams for a specific competition
-- **Request**:
-  - Headers:
-    - `Authorization: Bearer {token}`
-  - Path Parameters:
-    - `competition_id` (required): Competition ID
-  - Query Parameters:
-    - `type` (optional): Exam type, "official" or "mock", default "official"
-    - `year` (optional): Filter by year
-    - `lang` (optional): Response language, "en" or "zh", default "en"
-- **Response**:
-  - Status: 200 OK
-    ```json
-    {
-      "data": [
-        {
-          "id": "550e8400-e29b-41d4-a716-446655440000",
-          "year": 2023,
-          "paper_type": "Regular",
-          "difficulty": 3,
-          "title": "AMC 8 2023",
-          "description": "American Mathematics Competition 8"
-        }
-      ]
-    }
-    ```
-- **Example**:
-  ```bash
-  curl -H "Authorization: Bearer {token}" "http://localhost:8888/api/exams/by-competition/123e4567-e89b-12d3-a456-426614174000?type=official"
-  ```
-
-### `POST /api/exams/:id/sections`
-
-- **Description**: Add a new section to an exam
-- **Request**:
-  - Headers:
-    - `Authorization: Bearer {token}`
-    - `Content-Type: application/json`
-  - Path Parameters:
-    - `id` (required): Exam ID
   - Body:
     ```json
     {
-      "exam_type": "official",
-      "title": "Section B",
-      "description": "Advanced problems",
-      "section_order": 2
+      "competition_id": 1,
+      "year": 2025,
+      "title": "AMC 10 Practice Exam",
+      "duration_minutes": 75,
+      "question_count": 25,
+      "total_score": 100,
+      "pass_score": 60,
+      "description": "Practice exam for AMC 10",
+      "is_public": true,
+      "language": "en",
+      "metadata": {
+        "focus_topics": ["geometry", "algebra"]
+      }
+    }
+    ```
+- **Response**:
+  - Status: 201 Created
+    ```json
+    {
+      "id": "661f9511-f39c-52e5-b822-557766551111",
+      "user_id": 42,
+      "competition_id": 1,
+      "year": 2025,
+      "title": "AMC 10 Practice Exam",
+      "duration_minutes": 75,
+      "question_count": 25,
+      "total_score": 100,
+      "pass_score": 60,
+      "description": "Practice exam for AMC 10",
+      "is_public": true,
+      "language": "en",
+      "metadata": {
+        "focus_topics": ["geometry", "algebra"]
+      }
+    }
+    ```
+- **Example**:
+  ```bash
+  curl -X POST -H "Authorization: Bearer {token}" -H "Content-Type: application/json" "http://localhost:8374/api/exams/mock" -d '{...}'
+  ```
+
+### `GET /api/exams/ai-generated`
+
+- **Description**: 获取AI生成的考试列表
+- **Schema Validation**: 不适用（查询参数验证）
+- **Request**:
+  - Headers:
+    - `Authorization: Bearer {token}`
+  - Query Parameters:
+    - 与 `GET /api/exams/mock` 相同
+- **Response**:
+  - Status: 200 OK
+    ```json
+    [
+      {
+        "id": "772a0622-g40d-63f6-c933-668877662222",
+        "user_id": 42,
+        "competition_id": 1,
+        "year": 2025,
+        "title": "AI-Generated AMC 10 Practice",
+        "duration_minutes": 75,
+        "question_count": 25,
+        "prompt": "Create an AMC 10 style exam with geometry focus",
+        "model_version": "GPT-4",
+        "is_public": true
+      }
+    ]
+    ```
+- **Example**:
+  ```bash
+  curl -H "Authorization: Bearer {token}" "http://localhost:8374/api/exams/ai-generated"
+  ```
+
+### `POST /api/exams/ai-generated`
+
+- **Description**: 创建新的AI生成考试
+- **Schema Validation**: 使用 `ai_exam_schema.json`
+- **Request**:
+  - Headers:
+    - `Authorization: Bearer {token}`
+    - `Content-Type: application/json`
+  - Body:
+    ```json
+    {
+      "competition_id": 1,
+      "year": 2025,
+      "title": "AI-Generated AMC 10 Practice",
+      "duration_minutes": 75,
+      "question_count": 25,
+      "total_score": 100,
+      "pass_score": 60,
+      "prompt": "Create an AMC 10 style exam with geometry focus",
+      "model_version": "GPT-4",
+      "is_public": true,
+      "language": "en",
+      "metadata": {
+        "difficulty": 3,
+        "generation_params": {
+          "temperature": 0.7,
+          "focus_topics": ["geometry"]
+        }
+      }
+    }
+    ```
+- **Response**:
+  - Status: 201 Created
+    ```json
+    {
+      "id": "772a0622-g40d-63f6-c933-668877662222",
+      "user_id": 42,
+      "competition_id": 1,
+      "year": 2025,
+      "title": "AI-Generated AMC 10 Practice",
+      "duration_minutes": 75,
+      "question_count": 25,
+      "total_score": 100,
+      "pass_score": 60,
+      "prompt": "Create an AMC 10 style exam with geometry focus",
+      "model_version": "GPT-4",
+      "is_public": true,
+      "language": "en",
+      "metadata": {
+        "difficulty": 3,
+        "generation_params": {
+          "temperature": 0.7,
+          "focus_topics": ["geometry"]
+        }
+      }
+    }
+    ```
+- **Example**:
+  ```bash
+  curl -X POST -H "Authorization: Bearer {token}" -H "Content-Type: application/json" "http://localhost:8374/api/exams/ai-generated" -d '{...}'
+  ```
+
+### `POST /api/exams/:type/:id/problems`
+
+- **Description**: 向考试添加题目
+- **Schema Validation**: 使用 `exam_problems_schema.json`
+- **Request**:
+  - Headers:
+    - `Authorization: Bearer {token}`
+    - `Content-Type: application/json`
+  - Path Parameters:
+    - `type` (required): 考试类型，可选值 "official"、"mock" 或 "ai-generated"
+    - `id` (required): 考试ID
+  - Body:
+    ```json
+    {
+      "problems": [
+        { "problem_id": 101, "problem_index": 1, "points": 4 },
+        { "problem_id": 102, "problem_index": 2, "points": 4 },
+        { "problem_id": 103, "problem_index": 3, "points": 4 }
+      ]
     }
     ```
 - **Response**:
@@ -992,63 +1121,100 @@ The users table stores:
     ```json
     {
       "success": true,
-      "message": "Exam section created successfully",
-      "section": {
-        "id": "98765432-e89b-12d3-a456-426614174000",
+      "message": "题目已成功添加到考试",
+      "added_problems": [
+        {
+          "id": "12345678-e89b-12d3-a456-426614174000",
+          "exam_id": "550e8400-e29b-41d4-a716-446655440000",
+          "exam_type": "official",
+          "problem_id": 101,
+          "problem_index": 1,
+          "points": 4
+        },
+        // ...更多添加的题目
+      ]
+    }
+    ```
+- **Example**:
+  ```bash
+  curl -X POST -H "Authorization: Bearer {token}" -H "Content-Type: application/json" "http://localhost:8374/api/exams/official/550e8400-e29b-41d4-a716-446655440000/problems" -d '{...}'
+  ```
+
+## 考试结果 API
+
+### `GET /api/exam-results`
+
+- **Description**: 获取考试结果列表
+- **Schema Validation**: 不适用（查询参数验证）
+- **Request**:
+  - Headers:
+    - `Authorization: Bearer {token}`
+  - Query Parameters:
+    - `user_id` (optional): 用户ID（管理员可查询任何用户，普通用户只能查询自己）
+    - `exam_id` (optional): 考试ID
+    - `status` (optional): 考试状态
+- **Response**:
+  - Status: 200 OK
+    ```json
+    [
+      {
+        "id": "883b1733-h51e-74g7-d044-779988773333",
+        "user_id": 42,
         "exam_id": "550e8400-e29b-41d4-a716-446655440000",
-        "exam_type": "official",
-        "title": "Section B",
-        "description": "Advanced problems",
-        "section_order": 2
+        "status": "completed",
+        "start_time": "2025-05-10T13:00:00.000Z",
+        "submit_time": "2025-05-10T14:15:00.000Z",
+        "total_score": 8,
+        "passing_score": 6,
+        "is_passed": true
       }
-    }
+    ]
     ```
 - **Example**:
   ```bash
-  curl -X POST -H "Authorization: Bearer {token}" -H "Content-Type: application/json" "http://localhost:8888/api/exams/550e8400-e29b-41d4-a716-446655440000/sections" -d '{...}'
+  curl -H "Authorization: Bearer {token}" "http://localhost:8374/api/exam-results?user_id=42"
   ```
 
-### `POST /api/exams/:id/problems`
+### `POST /api/exam-results`
 
-- **Description**: Add a problem to an exam
+- **Description**: 提交新的考试结果
+- **Schema Validation**: 使用 `exam_result_schema.json`
 - **Request**:
   - Headers:
     - `Authorization: Bearer {token}`
     - `Content-Type: application/json`
-  - Path Parameters:
-    - `id` (required): Exam ID
   - Body:
     ```json
     {
-      "exam_type": "official",
-      "section_id": "98765432-e89b-12d3-a456-426614174000",
-      "problem_id": "abcdef12-e89b-12d3-a456-426614174000",
-      "problem_order": 1,
-      "score": 1,
-      "solution": "Solution explanation"
+      "exam_id": "550e8400-e29b-41d4-a716-446655440000", 
+      "status": "completed",
+      "start_time": "2025-05-10T13:00:00.000Z",
+      "submit_time": "2025-05-10T14:15:00.000Z",
+      "answers": [
+        { "problem_id": 101, "answer": "B", "points_earned": 4 },
+        { "problem_id": 102, "answer": "C", "points_earned": 4 },
+        { "problem_id": 103, "answer": "A", "points_earned": 0 }
+      ]
     }
     ```
 - **Response**:
   - Status: 201 Created
     ```json
     {
-      "success": true,
-      "message": "Problem added to exam successfully",
-      "exam_problem": {
-        "id": "12345678-e89b-12d3-a456-426614174000",
-        "exam_id": "550e8400-e29b-41d4-a716-446655440000",
-        "exam_type": "official",
-        "section_id": "98765432-e89b-12d3-a456-426614174000",
-        "problem_id": "abcdef12-e89b-12d3-a456-426614174000",
-        "problem_order": 1,
-        "score": 1,
-        "solution": "Solution explanation"
-      }
+      "id": "883b1733-h51e-74g7-d044-779988773333",
+      "user_id": 42,
+      "exam_id": "550e8400-e29b-41d4-a716-446655440000",
+      "status": "completed",
+      "start_time": "2025-05-10T13:00:00.000Z",
+      "submit_time": "2025-05-10T14:15:00.000Z",
+      "total_score": 8,
+      "passing_score": 6,
+      "is_passed": true
     }
     ```
 - **Example**:
   ```bash
-  curl -X POST -H "Authorization: Bearer {token}" -H "Content-Type: application/json" "http://localhost:8888/api/exams/550e8400-e29b-41d4-a716-446655440000/problems" -d '{...}'
+  curl -X POST -H "Authorization: Bearer {token}" -H "Content-Type: application/json" "http://localhost:8374/api/exam-results" -d '{...}'
   ```
 
 ## Unified Exam Types API
@@ -1757,259 +1923,6 @@ POST /api/schema-editor/validate/:schemaName
 ## 安全和权限
 
 所有Schema编辑器API端点都受到身份验证保护，仅限管理员用户访问。请确保在调用API时包含有效的JWT令牌：
-
-```
-Authorization: Bearer <JWT_TOKEN>
-```
-
-# 验证监控系统 API
-
-以下是验证监控系统提供的API端点，用于监控和分析Schema验证错误和性能指标。这些API端点帮助您识别和解决数据验证问题，优化验证逻辑。
-
-## 端点概览
-
-| 方法   | 路径                                       | 描述                     | 权限     |
-|--------|-------------------------------------------|--------------------------|----------|
-| GET    | `/api/monitoring/validation/errors`       | 获取验证错误统计信息      | 管理员   |
-| GET    | `/api/monitoring/validation/performance`  | 获取验证性能指标          | 管理员   |
-| POST   | `/api/monitoring/validation/analyze`      | 运行验证分析并生成报告    | 管理员   |
-| GET    | `/api/monitoring/validation/reports`      | 获取可用验证报告列表      | 管理员   |
-| GET    | `/api/monitoring/validation/reports/:filename` | 获取特定验证报告      | 管理员   |
-
-## 详细说明
-
-### 获取验证错误统计信息
-
-```
-GET /api/monitoring/validation/errors
-```
-
-获取系统中Schema验证错误的统计信息，包括总错误数、按Schema分组的错误、按端点分组的错误和按错误类型分组的错误。
-
-**查询参数**:
-
-- `timeRange` (可选): 时间范围，可选值："24 hours", "7 days", "30 days", "90 days"，默认为"7 days"
-
-**响应示例**:
-
-```json
-{
-  "timeRange": "7 days",
-  "totalErrors": 157,
-  "bySchema": [
-    {
-      "schema_name": "exam_official_schema",
-      "error_count": 45,
-      "error_type_count": 3
-    },
-    {
-      "schema_name": "problem_schema",
-      "error_count": 38,
-      "error_type_count": 2
-    }
-  ],
-  "byEndpoint": [
-    {
-      "endpoint": "/api/exams",
-      "method": "POST",
-      "error_count": 32
-    },
-    {
-      "endpoint": "/api/problems",
-      "method": "POST",
-      "error_count": 28
-    }
-  ],
-  "byType": [
-    {
-      "error_type": "required",
-      "error_count": 65
-    },
-    {
-      "error_type": "type",
-      "error_count": 43
-    },
-    {
-      "error_type": "format",
-      "error_count": 29
-    }
-  ]
-}
-```
-
-### 获取验证性能指标
-
-```
-GET /api/monitoring/validation/performance
-```
-
-获取Schema验证性能指标，包括平均验证时间、验证操作数量和慢验证操作清单。
-
-**查询参数**:
-
-- `timeRange` (可选): 时间范围，可选值："24 hours", "7 days", "30 days", "90 days"，默认为"7 days"
-- `schema` (可选): 按Schema名称过滤结果
-- `threshold` (可选): 慢验证阈值（毫秒），默认为50ms
-- `limit` (可选): 返回的慢验证操作数量限制，默认为20
-
-**响应示例**:
-
-```json
-{
-  "timeRange": "7 days",
-  "performanceStats": {
-    "totalOperations": 12453,
-    "avgDuration": 12.6,
-    "maxDuration": 356.8,
-    "successRate": 99.2,
-    "bySchema": [
-      {
-        "schema_name": "problem_schema",
-        "operation_count": 5674,
-        "avg_duration": 15.7,
-        "max_duration": 356.8
-      },
-      {
-        "schema_name": "exam_official_schema",
-        "operation_count": 3241,
-        "avg_duration": 9.8,
-        "max_duration": 187.2
-      }
-    ]
-  },
-  "slowOperations": [
-    {
-      "schema_name": "problem_schema",
-      "operation": "validate",
-      "endpoint": "/api/problems/batch",
-      "duration_ms": 356.8,
-      "timestamp": "2025-04-22T15:30:45.000Z",
-      "data_size": 45672
-    },
-    {
-      "schema_name": "exam_official_schema",
-      "operation": "validate",
-      "endpoint": "/api/exams",
-      "duration_ms": 187.2,
-      "timestamp": "2025-04-21T10:12:33.000Z",
-      "data_size": 23456
-    }
-  ]
-}
-```
-
-### 运行验证分析
-
-```
-POST /api/monitoring/validation/analyze
-```
-
-运行验证分析并生成包含错误统计、性能分析和优化建议的详细报告。
-
-**响应示例**:
-
-```json
-{
-  "success": true,
-  "reportPath": "/api/monitoring/validation/reports/validation_analysis_2025-04-24T10-30-45.json",
-  "message": "Analysis completed successfully"
-}
-```
-
-### 获取验证报告列表
-
-```
-GET /api/monitoring/validation/reports
-```
-
-获取可用的验证分析报告列表。每个报告都提供JSON和HTML格式。
-
-**响应示例**:
-
-```json
-{
-  "reports": [
-    {
-      "baseName": "validation_analysis_2025-04-24T10-30-45",
-      "created": "2025-04-24T10:30:45.000Z",
-      "formats": {
-        "json": {
-          "path": "/api/monitoring/validation/reports/validation_analysis_2025-04-24T10-30-45.json",
-          "size": 24680
-        },
-        "html": {
-          "path": "/api/monitoring/validation/reports/validation_analysis_2025-04-24T10-30-45.html",
-          "size": 35792
-        }
-      }
-    },
-    {
-      "baseName": "validation_analysis_2025-04-17T09-15-20",
-      "created": "2025-04-17T09:15:20.000Z",
-      "formats": {
-        "json": {
-          "path": "/api/monitoring/validation/reports/validation_analysis_2025-04-17T09-15-20.json",
-          "size": 22460
-        },
-        "html": {
-          "path": "/api/monitoring/validation/reports/validation_analysis_2025-04-17T09-15-20.html",
-          "size": 33542
-        }
-      }
-    }
-  ]
-}
-```
-
-### 获取特定验证报告
-
-```
-GET /api/monitoring/validation/reports/:filename
-```
-
-获取特定的验证分析报告，可以是JSON或HTML格式。
-
-**URL参数**:
-
-- `filename`: 报告文件名，例如 `validation_analysis_2025-04-24T10-30-45.json`
-
-**响应**:
-
-报告内容，根据文件类型返回相应的Content-Type:
-- JSON报告: `application/json`
-- HTML报告: `text/html`
-
-HTML报告提供了可视化的验证分析结果，包括图表、错误趋势和优化建议。JSON报告包含完整的分析数据，适合进一步处理和分析。
-
-## 使用示例
-
-### 使用curl获取验证错误统计
-
-```bash
-curl -H "Authorization: Bearer {token}" "http://localhost:8888/api/monitoring/validation/errors?timeRange=7%20days"
-```
-
-### 使用curl获取验证性能指标
-
-```bash
-curl -H "Authorization: Bearer {token}" "http://localhost:8888/api/monitoring/validation/performance?schema=problem_schema&threshold=100"
-```
-
-### 使用curl运行验证分析
-
-```bash
-curl -X POST -H "Authorization: Bearer {token}" "http://localhost:8888/api/monitoring/validation/analyze"
-```
-
-### 使用curl获取报告列表
-
-```bash
-curl -H "Authorization: Bearer {token}" "http://localhost:8888/api/monitoring/validation/reports"
-```
-
-## 安全和权限
-
-所有验证监控系统API都受到身份验证保护，仅限管理员和开发人员用户访问。请确保在调用API时包含有效的JWT令牌：
 
 ```
 Authorization: Bearer <JWT_TOKEN>
