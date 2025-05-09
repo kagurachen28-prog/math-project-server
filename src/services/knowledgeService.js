@@ -21,31 +21,8 @@ function safeJsonParse(jsonString, defaultValue = [], id = 0) {
   }
 
   try {
-    // 修复常见的LaTeX转义问题
-    let fixedJsonStr = jsonString;
-    
-    // 1. 修复 \sqrt{\1 这样的错误格式
-    fixedJsonStr = fixedJsonStr.replace(/\\sqrt{\\(\d)/g, '\\\\sqrt{$1');
-    
-    // 2. 修复 \left(\frac 中错误的转义
-    fixedJsonStr = fixedJsonStr.replace(/\\left\(/g, '\\\\left(');
-    
-    // 3. 修复 \right) 中错误的转义
-    fixedJsonStr = fixedJsonStr.replace(/\\right\)/g, '\\\\right)');
-    
-    // 4. 修复 \} 错误的花括号转义
-    fixedJsonStr = fixedJsonStr.replace(/\\}/g, '}');
-    
-    // 5. 修复 \{ 错误的花括号转义
-    fixedJsonStr = fixedJsonStr.replace(/\\{/g, '{');
-    
-    // 6. 修复 \1, \2 等错误的数字转义
-    fixedJsonStr = fixedJsonStr.replace(/\\(\d)/g, '$1');
-    
-    // 7. 修复 \\ 后跟非法转义字符的情况
-    fixedJsonStr = fixedJsonStr.replace(/\\\\([^\\nrt"'/bfv])/g, '\\\\\\\\$1');
-
-    return JSON.parse(fixedJsonStr);
+    // 不再处理转义，直接解析
+    return JSON.parse(jsonString);
   } catch (e) {
     console.warn(`解析examples失败，ID: ${id}`, e);
     return defaultValue;

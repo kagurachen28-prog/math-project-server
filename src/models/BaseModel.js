@@ -7,17 +7,64 @@
 
 const db = require('../data/db');
 const { validateData, validateWithFriendlyErrors } = require('../../data/utils/schema-validator');
+const { getSchema } = require('../../data/utils/schema-loader');
+const schemas = require('../data/schema');
 
 class BaseModel {
   /**
    * Create a new BaseModel instance
    * 
    * @param {string} tableName - The database table name associated with this model
-   * @param {string} schemaName - The name of the schema file (without extension)
+   * @param {string|Object} schema - Either the schema name (string) or the actual schema object
    */
-  constructor(tableName, schemaName) {
+  constructor(tableName, schema) {
     this.tableName = tableName;
-    this.schemaName = schemaName || tableName;
+    
+    // Schema can be either a string name or an actual schema object
+    if (typeof schema === 'string') {
+      this.schemaName = schema;
+      this.schema = null; // Will be loaded on demand
+    } else if (schema && typeof schema === 'object') {
+      this.schema = schema;
+      this.schemaName = null; // Not using schema by name
+    } else {
+      this.schemaName = tableName; // Default to tableName if no schema provided
+      this.schema = null;
+    }
+  }
+
+  /**
+   * Get the schema for this model
+   * 
+   * @returns {Object} The schema object
+   * @private
+   */
+  _getSchema() {
+    // If we already have a schema object, use it
+    if (this.schema) {
+      return this.schema;
+    }
+    
+    // Otherwise try to get it from the schemas module
+    if (this.schemaName) {
+      // Try to get from the new organized schemas first
+      if (schemas[this.schemaName]) {
+        return schemas[this.schemaName];
+      }
+      
+      // Try from each schema category
+      const categories = ['base', 'composite', 'requestResponse'];
+      for (const category of categories) {
+        if (schemas[category] && schemas[category][this.schemaName]) {
+          return schemas[category][this.schemaName];
+        }
+      }
+      
+      // Fall back to the schema loader (legacy)
+      return getSchema(this.schemaName);
+    }
+    
+    return null;
   }
 
   /**
@@ -29,6 +76,16 @@ class BaseModel {
    * @returns {Object} Validation result with {valid, errors} properties
    */
   validate(data, options = {}) {
+    const schema = this._getSchema();
+    
+    if (schema) {
+      // If we have a direct schema object, use it for validation
+      if (typeof schema.validate === 'function') {
+        return schema.validate(data, options);
+      }
+    }
+    
+    // Fall back to using the string-based validation
     return validateWithFriendlyErrors(this.schemaName, data, options);
   }
 

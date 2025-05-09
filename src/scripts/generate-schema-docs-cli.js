@@ -76,8 +76,8 @@ async function main() {
       
       // Schema directories to watch
       const schemaDirectories = [
-        path.resolve(__dirname, '../data/schema'),
-        path.resolve(__dirname, '../data/schema/versions')
+        path.resolve(__dirname, '../src/data/schema'),
+        path.resolve(__dirname, '../src/data/schema/versions')
       ];
       
       // Set up file watcher

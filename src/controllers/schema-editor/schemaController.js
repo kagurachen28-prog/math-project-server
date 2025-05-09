@@ -9,7 +9,7 @@ const ajv = new Ajv({ allErrors: true });
 const { db } = require('../../data/db');
 
 // Schema storage path
-const SCHEMA_DIR = path.join(__dirname, '../../data/schema');
+const SCHEMA_DIR = path.join(__dirname, '../../../src/data/schema/current');
 
 // Ensure schema directory exists
 async function ensureSchemaDir() {

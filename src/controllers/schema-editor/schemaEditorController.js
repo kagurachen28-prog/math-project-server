@@ -12,9 +12,9 @@ const addFormats = require('ajv-formats');
 addFormats(ajv);
 
 // Schema files directory
-const SCHEMA_DIR = path.join(__dirname, '../../data/schema');
+const SCHEMA_DIR = path.join(__dirname, '../../../src/data/schema/current');
 // Schema history directory
-const SCHEMA_HISTORY_DIR = path.join(__dirname, '../../data/schema/history');
+const SCHEMA_HISTORY_DIR = path.join(__dirname, '../../../src/data/schema/history');
 
 // Ensure history directory exists
 if (!fs.existsSync(SCHEMA_HISTORY_DIR)) {

@@ -9,9 +9,9 @@ const fs = require('fs');
 const path = require('path');
 
 // Schema目录路径
-const SCHEMA_DIR = path.join(__dirname, '../schema');
+const SCHEMA_DIR = path.join(__dirname, '../../src/data/schema/current');
 // Schema版本存储文件
-const SCHEMA_VERSION_FILE = path.join(__dirname, '../schema/.schema_versions.json');
+const SCHEMA_VERSION_FILE = path.join(__dirname, '../../src/data/schema/.schema_versions.json');
 
 // 保存所有加载的schema
 const schemas = {};
@@ -77,9 +77,29 @@ function loadAllSchemas() {
     // 加载现有版本信息
     loadSchemaVersions();
     
-    // 读取所有schema文件
-    const schemaFiles = fs.readdirSync(SCHEMA_DIR)
-      .filter(file => file.endsWith('_schema.json'));
+    // 读取schema目录结构 (base, composite, request_response)
+    const schemaCategories = ['base', 'composite', 'request_response'];
+    let schemaFiles = [];
+    
+    // 遍历每个类别目录
+    schemaCategories.forEach(category => {
+      const categoryDir = path.join(SCHEMA_DIR, category);
+      
+      if (fs.existsSync(categoryDir)) {
+        // 获取该类别下的所有schema文件
+        const categoryFiles = fs.readdirSync(categoryDir)
+          .filter(file => file.endsWith('.schema.json') && !file.startsWith('index'));
+        
+        // 记录文件及其类别
+        categoryFiles.forEach(file => {
+          schemaFiles.push({
+            category,
+            file,
+            path: path.join(categoryDir, file)
+          });
+        });
+      }
+    });
     
     if (schemaFiles.length === 0) {
       console.warn('未找到schema文件');
@@ -90,14 +110,14 @@ function loadAllSchemas() {
     Object.keys(schemas).forEach(key => delete schemas[key]);
     
     // 加载每个schema文件
-    schemaFiles.forEach(file => {
+    schemaFiles.forEach(schemaInfo => {
       try {
-        const schemaPath = path.join(SCHEMA_DIR, file);
-        const content = fs.readFileSync(schemaPath, 'utf8');
+        // 从文件加载schema JSON内容
+        const content = fs.readFileSync(schemaInfo.path, 'utf8');
         const schema = JSON.parse(content);
         
         // 从文件名提取表名
-        const tableName = file.replace('_schema.json', '');
+        const tableName = schemaInfo.file.replace('.schema.json', '');
         
         // 计算schema哈希值
         const schemaHash = calculateSchemaHash(schema);
@@ -111,17 +131,18 @@ function loadAllSchemas() {
         // 保存schema
         schemas[tableName] = {
           raw: schema,
-          jsonSchema: schema.components.jsonSchema,
-          sqlSchema: schema.components.sql,
-          examples: schema.components.examples || [],
+          jsonSchema: schema.components?.jsonSchema || schema,
+          sqlSchema: schema.components?.sql,
+          examples: schema.components?.examples || [],
           hash: schemaHash,
           hasChanged,
+          category: schemaInfo.category,
           loadedAt: new Date().toISOString()
         };
         
         console.log(`已加载schema: ${tableName}${hasChanged ? ' (已更新)' : ''}`);
       } catch (error) {
-        console.error(`加载schema文件失败: ${file}`, error);
+        console.error(`加载schema文件失败: ${schemaInfo.path}`, error);
       }
     });
     
