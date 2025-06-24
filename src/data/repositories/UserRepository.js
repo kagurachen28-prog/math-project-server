@@ -42,19 +42,29 @@ class UserRepository extends BaseRepository {
    */
   async createUser(userData) {
     const {
+      provider = 'local',
+      provider_id,
+      name,
       username,
       email,
-      password_hash,
-      role = 'user'
+      password,
+      is_admin = false
     } = userData;
 
     const sql = `
       INSERT INTO users (
-        username, email, password_hash, role, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, datetime('now'), datetime('now'))
+        provider, provider_id, name, email, password, is_admin, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
     `;
 
-    const params = [username, email, password_hash, role];
+    const params = [
+      provider, 
+      provider_id || email, 
+      name || username || email, 
+      email, 
+      password, 
+      is_admin ? 1 : 0
+    ];
     return this.run(sql, params);
   }
 
@@ -65,7 +75,7 @@ class UserRepository extends BaseRepository {
    * @returns {Promise<Object>} - 更新结果
    */
   async updateUser(userId, userData) {
-    const allowedFields = ['username', 'email', 'password_hash', 'role'];
+    const allowedFields = ['name', 'email', 'password', 'is_admin'];
 
     // 构建更新SQL
     const updateFields = [];
@@ -164,6 +174,22 @@ class UserRepository extends BaseRepository {
   async getTotalUserCount() {
     const result = await this.get('SELECT COUNT(*) as count FROM users');
     return result ? result.count : 0;
+  }
+
+  /**
+   * Get user roles from user_roles table
+   * @param {number} userId - User ID
+   * @returns {Promise<Array>} Array of role objects
+   */
+  async getUserRoles(userId) {
+    const sql = 'SELECT role_name FROM user_roles WHERE user_id = ?';
+    try {
+      const roles = await this.all(sql, [userId]);
+      return roles || [];
+    } catch (error) {
+      console.error('Error getting user roles:', error);
+      return [];
+    }
   }
 }
 

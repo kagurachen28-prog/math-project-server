@@ -125,6 +125,21 @@ class UserModel {
     // Update using 'password' field to match the database schema
     return UserRepository.updateUser(userId, { password: hashedPassword });
   }
+
+  /**
+   * Get user roles
+   * @param {number} userId - The user ID
+   * @returns {Promise<Array>} Array of role names
+   */
+  static async getUserRoles(userId) {
+    try {
+      const user = await UserRepository.getUserById(userId);
+      return user && user.role ? [user.role] : ['student'];
+    } catch (error) {
+      console.error('Error fetching user roles:', error);
+      return ['student']; // Default role
+    }
+  }
 }
 
 module.exports = UserModel;

@@ -54,8 +54,8 @@ class AuthService {
         throw new Error('Invalid credentials');
       }
       
-      // 生成JWT令牌
-      const token = this.generateToken(user.id, user.email);
+      // 生成JWT令牌 - include admin status in token
+      const token = this.generateToken(user.id, user.email, user.is_admin);
       
       // 返回用户信息和令牌
       return {
@@ -63,7 +63,9 @@ class AuthService {
         user: {
           id: user.id,
           email: user.email,
-          name: user.username
+          name: user.username || user.name,
+          // Use is_admin field to determine admin role
+          roles: user.is_admin ? ['admin'] : ['student']
         }
       };
     } catch (error) {
@@ -76,14 +78,17 @@ class AuthService {
    * 生成JWT令牌
    * @param {number} userId - 用户ID
    * @param {string} email - 用户邮箱
+   * @param {boolean} isAdmin - 是否是管理员
    * @param {string} expiresIn - 过期时间，默认7天
    * @returns {string} JWT令牌
    */
-  generateToken(userId, email, expiresIn = '7d') {
+  generateToken(userId, email, isAdmin = false, expiresIn = '7d') {
     return jwt.sign(
       { 
         id: userId, 
-        email: email 
+        email: email,
+        is_admin: isAdmin,
+        roles: isAdmin ? ['admin'] : ['student']
       },
       process.env.JWT_SECRET || 'fallback_secret_do_not_use_in_production',
       { expiresIn }
@@ -136,8 +141,8 @@ class AuthService {
       const result = await UserModel.createUser(userData);
       const userId = result.lastID;
       
-      // 生成JWT令牌
-      const token = this.generateToken(userId, email);
+      // 生成JWT令牌 - new users are not admin by default
+      const token = this.generateToken(userId, email, false);
       
       // 返回成功响应
       return {
@@ -145,7 +150,8 @@ class AuthService {
         user: {
           id: userId,
           email,
-          name: name || email
+          name: name || email,
+          roles: ['student']
         }
       };
     } catch (error) {
