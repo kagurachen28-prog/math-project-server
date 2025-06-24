@@ -29,11 +29,17 @@ const knowledgeRoutes = require('./router/knowledgeRoutes');
 const competitionRoutes = require('./router/competitionRoutes');
 const problemsRoutes = require('./router/problemsRoutes');
 const examRoutes = require('./router/exams');
+const examsNewRoutes = require('./router/examsNewRoutes');
 const examResultsRoutes = require('./router/examResultsRoutes'); 
+const examTemplateRoutes = require('./router/examTemplateRoutes');
+const examGeneratorRoutes = require('./router/examGeneratorRoutes');
 const knowledgeRoutesI18n = require('./router/knowledgeRoutesI18n');
 const knowledgePointsRouter = require('./router/knowledge_points'); 
 const schemaEditorRouter = require('./router/schemaEditorRouter');
 const monitoringRoutes = require('./router/monitoringRoutes');
+const dashboardRoutes = require('./router/dashboardRoutes');
+const adminRoutes = require('./router/adminRoutes');
+const userProgressRoutes = require('./router/userProgressRoutes');
 // Temporarily comment out the userKnowledgeProgressRoutes due to missing model
 // const userKnowledgeProgressRoutes = require('./router/userKnowledgeProgressRoutes');
 
@@ -304,8 +310,14 @@ app.use('/api', authRoutes);
 app.use('/api', authenticate, knowledgeRoutes);
 app.use('/api', authenticate, competitionRoutes);
 app.use('/api', authenticate, problemsRoutes);
-app.use('/api/exams', examRoutes);
+// Use only the new exam routes to avoid conflicts
+app.use('/api', authenticate, examsNewRoutes); // New exam routes with problem management
 app.use('/api/exam-results', examResultsRoutes); // Register exam results routes
+app.use('/api', authenticate, examTemplateRoutes); // Exam template routes
+app.use('/api/exam-generator', authenticate, examGeneratorRoutes); // AI exam generator routes
+app.use('/api', authenticate, dashboardRoutes); // Dashboard routes
+app.use('/api/admin', authenticate, adminRoutes); // Admin routes
+app.use('/api/user-progress', authenticate, userProgressRoutes); // User progress routes
 // Register i18n knowledge routes with v2 prefix
 app.use('/api/v2', authenticate, knowledgeRoutesI18n);
 // Register our new internationalized knowledge points router

@@ -22,6 +22,9 @@ const authController = {
     
     try {
       const result = await authService.validateCredentials(email, password);
+      console.log('Login successful for:', email);
+      console.log('User data being sent:', result.user);
+      console.log('User roles:', result.user.roles);
       res.json(result);
     } catch (error) {
       console.error('登录错误:', error);

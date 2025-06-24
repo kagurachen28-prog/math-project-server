@@ -840,5 +840,226 @@ router.get('/exams/years', (req, res) => {
   });
 });
 
+/**
+ * 获取考试的题目列表
+ * GET /api/exams/:id/problems?type=<official|mock|ai_generated>
+ */
+router.get('/exams/:id/problems', (req, res) => {
+  const { id } = req.params;
+  const { type = 'official' } = req.query;
+  
+  const db = new sqlite3.Database(DB_PATH);
+  
+  const sql = `
+    SELECT 
+      ep.id as exam_problem_id,
+      ep.problem_id,
+      ep.section_id,
+      ep.problem_index,
+      ep.points,
+      ep.is_bonus,
+      p.title,
+      p.competition_id,
+      p.year,
+      p.difficulty,
+      c.name as competition_name
+    FROM exam_problems ep
+    JOIN problems p ON ep.problem_id = p.id
+    LEFT JOIN competitions c ON p.competition_id = c.id
+    WHERE ep.exam_id = ? AND ep.exam_type = ?
+    ORDER BY ep.problem_index
+  `;
+  
+  db.all(sql, [id, type], (err, problems) => {
+    db.close();
+    if (err) return handleError(res, err, '获取考试题目失败');
+    
+    res.json({
+      success: true,
+      data: problems
+    });
+  });
+});
+
+/**
+ * 更新考试的题目列表
+ * PUT /api/exams/:id/problems?type=<official|mock|ai_generated>
+ * Body: { problems: [{ problem_id, order_index, points }] }
+ */
+router.put('/exams/:id/problems', (req, res) => {
+  const { id } = req.params;
+  const { type = 'official' } = req.query;
+  const { problems } = req.body;
+  
+  if (!problems || !Array.isArray(problems)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Problems array is required'
+    });
+  }
+  
+  const db = new sqlite3.Database(DB_PATH);
+  
+  db.serialize(() => {
+    db.run('BEGIN TRANSACTION');
+    
+    // 先删除现有的题目
+    db.run(
+      'DELETE FROM exam_problems WHERE exam_id = ? AND exam_type = ?',
+      [id, type],
+      (err) => {
+        if (err) {
+          db.run('ROLLBACK');
+          db.close();
+          return handleError(res, err, '删除现有题目失败');
+        }
+        
+        // 插入新的题目
+        const insertPromises = problems.map((problem, index) => {
+          return new Promise((resolve, reject) => {
+            db.run(
+              `INSERT INTO exam_problems 
+              (exam_id, exam_type, problem_id, problem_index, points, is_bonus)
+              VALUES (?, ?, ?, ?, ?, ?)`,
+              [
+                id,
+                type,
+                problem.problem_id,
+                problem.order_index || index + 1,
+                problem.points || 1,
+                problem.is_bonus || 0
+              ],
+              (err) => err ? reject(err) : resolve()
+            );
+          });
+        });
+        
+        Promise.all(insertPromises)
+          .then(() => {
+            db.run('COMMIT');
+            db.close();
+            res.json({
+              success: true,
+              message: '考试题目更新成功'
+            });
+          })
+          .catch((err) => {
+            db.run('ROLLBACK');
+            db.close();
+            handleError(res, err, '插入题目失败');
+          });
+      }
+    );
+  });
+});
+
+/**
+ * 添加题目到考试
+ * POST /api/exams/:id/problems?type=<official|mock|ai_generated>
+ * Body: { problem_id, points, is_bonus }
+ */
+router.post('/exams/:id/problems', (req, res) => {
+  const { id } = req.params;
+  const { type = 'official' } = req.query;
+  const { problem_id, points = 1, is_bonus = false } = req.body;
+  
+  if (!problem_id) {
+    return res.status(400).json({
+      success: false,
+      message: 'Problem ID is required'
+    });
+  }
+  
+  const db = new sqlite3.Database(DB_PATH);
+  
+  // 获取当前最大的problem_index
+  db.get(
+    `SELECT MAX(problem_index) as max_index 
+     FROM exam_problems 
+     WHERE exam_id = ? AND exam_type = ?`,
+    [id, type],
+    (err, row) => {
+      if (err) {
+        db.close();
+        return handleError(res, err, '获取题目索引失败');
+      }
+      
+      const newIndex = (row.max_index || 0) + 1;
+      
+      db.run(
+        `INSERT INTO exam_problems 
+        (exam_id, exam_type, problem_id, problem_index, points, is_bonus)
+        VALUES (?, ?, ?, ?, ?, ?)`,
+        [id, type, problem_id, newIndex, points, is_bonus ? 1 : 0],
+        function(err) {
+          db.close();
+          if (err) return handleError(res, err, '添加题目失败');
+          
+          res.json({
+            success: true,
+            message: '题目添加成功',
+            data: {
+              id: this.lastID,
+              problem_index: newIndex
+            }
+          });
+        }
+      );
+    }
+  );
+});
+
+/**
+ * 从考试中删除题目
+ * DELETE /api/exams/:id/problems/:problemId?type=<official|mock|ai_generated>
+ */
+router.delete('/exams/:id/problems/:problemId', (req, res) => {
+  const { id, problemId } = req.params;
+  const { type = 'official' } = req.query;
+  
+  const db = new sqlite3.Database(DB_PATH);
+  
+  db.run(
+    `DELETE FROM exam_problems 
+     WHERE exam_id = ? AND exam_type = ? AND problem_id = ?`,
+    [id, type, problemId],
+    function(err) {
+      db.close();
+      if (err) return handleError(res, err, '删除题目失败');
+      
+      if (this.changes === 0) {
+        return res.status(404).json({
+          success: false,
+          message: '题目未找到'
+        });
+      }
+      
+      res.json({
+        success: true,
+        message: '题目删除成功'
+      });
+    }
+  );
+});
+
 // 导出路由
+/**
+ * Get available exam topics
+ * GET /api/topics
+ */
+router.get('/topics', (req, res) => {
+  const topics = [
+    { id: 'algebra', name: 'Algebra' },
+    { id: 'geometry', name: 'Geometry' },
+    { id: 'number_theory', name: 'Number Theory' },
+    { id: 'counting', name: 'Counting & Combinatorics' },
+    { id: 'probability', name: 'Probability' },
+    { id: 'trigonometry', name: 'Trigonometry' },
+    { id: 'calculus', name: 'Calculus' },
+    { id: 'statistics', name: 'Statistics' }
+  ];
+  
+  res.json(topics);
+});
+
 module.exports = router;
