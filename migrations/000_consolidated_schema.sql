@@ -137,7 +137,53 @@ CREATE TABLE IF NOT EXISTS exam_mock (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   is_public BOOLEAN DEFAULT 1,
   time_limit_minutes INTEGER DEFAULT 75,
+  paper_type VARCHAR(50) DEFAULT 'standard',
+  total_score INTEGER DEFAULT 125,
+  pass_score INTEGER DEFAULT 75,
   FOREIGN KEY (created_by) REFERENCES users(id)
+);
+
+-- AI Generated exams
+CREATE TABLE IF NOT EXISTS exam_ai_generated (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  competition_id INTEGER NOT NULL,
+  competition_rule_id INTEGER,
+  year INTEGER NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  paper_type VARCHAR(50) DEFAULT 'ai_generated',
+  duration_minutes INTEGER NOT NULL DEFAULT 75,
+  total_score INTEGER DEFAULT 125,
+  pass_score INTEGER DEFAULT 75,
+  user_id VARCHAR(255) NOT NULL,
+  is_public BOOLEAN DEFAULT 0,
+  target_difficulty INTEGER DEFAULT 3,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (competition_id) REFERENCES competitions(id),
+  FOREIGN KEY (competition_rule_id) REFERENCES competition_rules(id),
+  CHECK (year >= 2000 AND year <= 2100),
+  CHECK (duration_minutes > 0),
+  CHECK (target_difficulty >= 1 AND target_difficulty <= 5)
+);
+
+-- Official exams
+CREATE TABLE IF NOT EXISTS exam_official (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  competition_id INTEGER NOT NULL,
+  year INTEGER NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  paper_type VARCHAR(50) DEFAULT 'official',
+  duration_minutes INTEGER NOT NULL DEFAULT 75,
+  total_score INTEGER DEFAULT 125,
+  pass_score INTEGER DEFAULT 75,
+  is_public BOOLEAN DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (competition_id) REFERENCES competitions(id),
+  CHECK (year >= 2000 AND year <= 2100),
+  CHECK (duration_minutes > 0)
 );
 
 -- Multilingual exam details
