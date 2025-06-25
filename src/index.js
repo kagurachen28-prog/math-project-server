@@ -33,13 +33,17 @@ const examsNewRoutes = require('./router/examsNewRoutes');
 const examResultsRoutes = require('./router/examResultsRoutes'); 
 const examTemplateRoutes = require('./router/examTemplateRoutes');
 const examGeneratorRoutes = require('./router/examGeneratorRoutes');
+const examAIGeneratorRoutes = require('./router/examAIGeneratorRouter');
 const knowledgeRoutesI18n = require('./router/knowledgeRoutesI18n');
 const knowledgePointsRouter = require('./router/knowledge_points'); 
 const schemaEditorRouter = require('./router/schemaEditorRouter');
 const monitoringRoutes = require('./router/monitoringRoutes');
 const dashboardRoutes = require('./router/dashboardRoutes');
+const welcomeDashboardRoutes = require('./router/welcomeDashboardRoutes');
+const formulaProgressRoutes = require('./router/formulaProgressRoutes');
 const adminRoutes = require('./router/adminRoutes');
 const userProgressRoutes = require('./router/userProgressRoutes');
+const pastPapersRoutes = require('./router/pastPapersRoutes');
 // Temporarily comment out the userKnowledgeProgressRoutes due to missing model
 // const userKnowledgeProgressRoutes = require('./router/userKnowledgeProgressRoutes');
 
@@ -314,10 +318,14 @@ app.use('/api', authenticate, problemsRoutes);
 app.use('/api', authenticate, examsNewRoutes); // New exam routes with problem management
 app.use('/api/exam-results', examResultsRoutes); // Register exam results routes
 app.use('/api', authenticate, examTemplateRoutes); // Exam template routes
-app.use('/api/exam-generator', authenticate, examGeneratorRoutes); // AI exam generator routes
+app.use('/api/exam-generator', authenticate, examGeneratorRoutes); // Original exam generator routes
+app.use('/api/exam-ai-generator', authenticate, examAIGeneratorRoutes); // New AI exam generator routes with competition rules
 app.use('/api', authenticate, dashboardRoutes); // Dashboard routes
+app.use('/api', authenticate, welcomeDashboardRoutes); // Welcome dashboard routes
+app.use('/api', authenticate, formulaProgressRoutes); // Formula progress routes
 app.use('/api/admin', authenticate, adminRoutes); // Admin routes
 app.use('/api/user-progress', authenticate, userProgressRoutes); // User progress routes
+app.use('/api/past-papers', authenticate, pastPapersRoutes); // Past papers routes
 // Register i18n knowledge routes with v2 prefix
 app.use('/api/v2', authenticate, knowledgeRoutesI18n);
 // Register our new internationalized knowledge points router
