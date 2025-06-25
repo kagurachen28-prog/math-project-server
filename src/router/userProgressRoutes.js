@@ -3,6 +3,7 @@ const router = express.Router();
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 const Database = require('better-sqlite3');
+const { updateUserCategoryProgress } = require('../utils/updateCategoryProgress');
 
 const DB_PATH = path.join(__dirname, '..', '..', 'knowledge.db');
 const db = new Database(DB_PATH);
@@ -176,6 +177,16 @@ router.post('/knowledge/progress', (req, res) => {
         (user_id, knowledge_point_id, status, progress_percentage, time_spent_minutes, notes)
         VALUES (?, ?, ?, ?, ?, ?)
       `).run(userId, knowledgePointId, status, progressPercentage, timeSpentMinutes || 0, notes);
+    }
+
+    // Get category key for this knowledge point
+    const knowledgePoint = db.prepare(`
+      SELECT category_key FROM knowledge_points WHERE id = ?
+    `).get(knowledgePointId);
+
+    // Update category progress
+    if (knowledgePoint) {
+      updateUserCategoryProgress(userId, knowledgePoint.category_key);
     }
 
     res.json({ success: true });

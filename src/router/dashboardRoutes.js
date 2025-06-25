@@ -9,7 +9,7 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
 // Database connection
-const DB_PATH = path.join(__dirname, '..', 'knowledge.db');
+const DB_PATH = path.join(__dirname, '..', '..', 'knowledge.db');
 
 // Helper function for error handling
 const handleError = (res, err, message = 'Database error') => {
