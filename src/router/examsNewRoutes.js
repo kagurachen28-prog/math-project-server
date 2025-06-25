@@ -11,7 +11,7 @@ const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 
 // 数据库连接
-const DB_PATH = path.join(__dirname, '..', 'knowledge.db');
+const DB_PATH = path.join(__dirname, '..', '..', 'knowledge.db');
 
 // 错误处理函数
 const handleError = (res, err, message = 'Database error') => {
