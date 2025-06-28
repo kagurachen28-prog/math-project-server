@@ -32,7 +32,7 @@ class ExamResultRepository extends BaseRepository {
       params.push(filters.exam_id);
     }
     
-    query += ' ORDER BY er.submitted_at DESC';
+    query += ' ORDER BY er.completed_at DESC';
     
     return this.all(query, params);
   }
@@ -109,7 +109,7 @@ class ExamResultRepository extends BaseRepository {
       
       // 确保状态和时间戳
       mainData.status = mainData.status || 'submitted';
-      mainData.submitted_at = mainData.submitted_at || new Date().toISOString();
+      mainData.completed_at = mainData.completed_at || new Date().toISOString();
       
       // 准备SQL参数
       const insertFields = Object.keys(mainData).join(', ');
@@ -275,7 +275,7 @@ class ExamResultRepository extends BaseRepository {
       FROM exam_results er
       JOIN users u ON er.user_id = u.id
       WHERE er.exam_id = ?
-      ORDER BY er.submitted_at DESC
+      ORDER BY er.completed_at DESC
     `;
     
     return this.all(query, [examId]);
