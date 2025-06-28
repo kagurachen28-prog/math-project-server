@@ -57,7 +57,7 @@ router.get('/exam-dashboard', async (req, res) => {
     let dateFilter = '';
     const params = [];
     if (start_date && end_date) {
-      dateFilter = ' AND er.submit_time BETWEEN ? AND ?';
+      dateFilter = ' AND er.completed_at BETWEEN ? AND ?';
       params.push(start_date, end_date);
     }
 
@@ -99,10 +99,10 @@ router.get('/exam-dashboard', async (req, res) => {
             em.duration_minutes,
             em.is_public,
             ed.title,
-            c.name as competition_name,
+            c.abbreviation as competition_name,
             COUNT(DISTINCT er.user_id) as student_count,
             AVG(er.score) as avg_score,
-            AVG(CASE WHEN er.is_passed THEN 1.0 ELSE 0.0 END) * 100 as pass_rate
+            AVG(CASE WHEN er.percentage >= 60 THEN 1.0 ELSE 0.0 END) * 100 as pass_rate
           FROM exam_mock em
           LEFT JOIN exam_details ed ON em.id = ed.exam_id AND ed.exam_type = 'mock' AND ed.language = 'en'
           LEFT JOIN competitions c ON em.competition_id = c.id
@@ -126,7 +126,7 @@ router.get('/exam-dashboard', async (req, res) => {
             COUNT(DISTINCT er.exam_id) as exams_taken,
             AVG(er.score) as avg_score,
             MAX(er.score) - MIN(er.score) as improvement,
-            MAX(er.submit_time) as last_active
+            MAX(er.completed_at) as last_active
           FROM users u
           JOIN exam_results er ON u.id = er.user_id
           JOIN exam_mock em ON er.exam_id = em.id AND er.exam_type = 'mock'
@@ -149,8 +149,8 @@ router.get('/exam-dashboard', async (req, res) => {
           SELECT 
             COUNT(DISTINCT er.exam_id) as totalExamsTaken,
             AVG(er.score) as averageScore,
-            AVG(CASE WHEN er.is_passed THEN 1.0 ELSE 0.0 END) * 100 as passRate,
-            COUNT(DISTINCT DATE(er.submit_time)) as studyStreak
+            AVG(CASE WHEN er.percentage >= 60 THEN 1.0 ELSE 0.0 END) * 100 as passRate,
+            COUNT(DISTINCT DATE(er.completed_at)) as studyStreak
           FROM exam_results er
           WHERE er.user_id = ?${dateFilter}
         `, [userId, ...params], (err, row) => {
@@ -175,7 +175,7 @@ router.get('/exam-dashboard', async (req, res) => {
             e.year,
             e.duration_minutes,
             ed.title,
-            c.name as competition_name,
+            c.abbreviation as competition_name,
             'mock' as type,
             COUNT(er.id) as attempt_count,
             MAX(er.score) as best_score,
@@ -201,14 +201,14 @@ router.get('/exam-dashboard', async (req, res) => {
             er.id,
             er.exam_id,
             er.score,
-            er.is_passed as passed,
-            er.duration_minutes,
-            er.submit_time,
+            CASE WHEN er.percentage >= 60 THEN 1 ELSE 0 END as passed,
+            ROUND(er.time_spent_seconds / 60.0, 2) as duration_minutes,
+            er.completed_at,
             ed.title as exam_title
           FROM exam_results er
           LEFT JOIN exam_details ed ON er.exam_id = ed.exam_id AND er.exam_type = ed.exam_type AND ed.language = 'en'
           WHERE er.user_id = ?${dateFilter}
-          ORDER BY er.submit_time DESC
+          ORDER BY er.completed_at DESC
           LIMIT 10
         `, [userId, ...params], (err, rows) => {
           if (err) reject(err);
@@ -220,11 +220,11 @@ router.get('/exam-dashboard', async (req, res) => {
       dashboardData.performanceData = await new Promise((resolve, reject) => {
         db.all(`
           SELECT 
-            DATE(submit_time) as date,
+            DATE(completed_at) as date,
             AVG(score) as score
           FROM exam_results
           WHERE user_id = ?${dateFilter}
-          GROUP BY DATE(submit_time)
+          GROUP BY DATE(completed_at)
           ORDER BY date
           LIMIT 30
         `, [userId, ...params], (err, rows) => {

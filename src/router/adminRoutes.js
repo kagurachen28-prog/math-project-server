@@ -104,7 +104,7 @@ router.get('/dashboard', async (req, res) => {
     // Get overview statistics
     const totalUsers = await runQuery('SELECT COUNT(*) as count FROM users');
     const activeUsers = await runQuery(
-      'SELECT COUNT(DISTINCT user_id) as count FROM exam_results WHERE submit_time > ?',
+      'SELECT COUNT(DISTINCT user_id) as count FROM exam_results WHERE completed_at > ?',
       [dateFilter]
     );
     
@@ -165,11 +165,11 @@ router.get('/dashboard', async (req, res) => {
       SELECT 
         u.name as username,
         'Completed exam' as action,
-        er.submit_time as timestamp
+        er.completed_at as timestamp
       FROM exam_results er
       JOIN users u ON er.user_id = u.id
-      WHERE er.submit_time > ?
-      ORDER BY er.submit_time DESC
+      WHERE er.completed_at > ?
+      ORDER BY er.completed_at DESC
       LIMIT 10
     `, [dateFilter]);
     

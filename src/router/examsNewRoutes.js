@@ -85,28 +85,65 @@ router.get('/exams', (req, res) => {
   
   const db = new sqlite3.Database(DB_PATH);
   
-  let sql = `
-    SELECT e.id, e.competition_id, e.year, e.paper_type, e.duration_minutes,
-           e.total_score, e.pass_score, e.created_at, e.updated_at,
-           ed.title, ed.description
-    FROM ${examTable} e
-    LEFT JOIN exam_details ed ON e.id = ed.exam_id AND ed.exam_type = ? AND ed.language = ?
-    WHERE 1=1
-  `;
+  let sql;
+  const params = (type === 'ai_generated' || type === 'mock') ? [] : [type, lang];
   
-  const params = [type, lang];
+  // Different table structures for different exam types
+  if (type === 'mock') {
+    sql = `
+      SELECT e.id, NULL as competition_name, NULL as year, 'mock' as paper_type, 
+             e.duration_minutes,
+             NULL as total_score, NULL as pass_score, e.created_at, e.updated_at,
+             e.title, e.description
+      FROM ${examTable} e
+      WHERE 1=1
+    `;
+  } else if (type === 'ai_generated') {
+    // For ai_generated table which has different columns
+    sql = `
+      SELECT e.id, e.competition_rule_id, NULL as year, 'ai_generated' as paper_type, 
+             e.estimated_duration_minutes as duration_minutes,
+             e.total_points as total_score, NULL as pass_score, e.generated_at as created_at, 
+             e.generated_at as updated_at,
+             e.title, e.description
+      FROM ${examTable} e
+      WHERE 1=1
+    `;
+  } else {
+    // For official table
+    sql = `
+      SELECT e.id, e.competition_id, e.year, e.paper_type, e.duration_minutes,
+             e.total_score, e.pass_score, e.created_at, e.updated_at,
+             ed.title, ed.description
+      FROM ${examTable} e
+      LEFT JOIN exam_details ed ON e.id = ed.exam_id AND ed.exam_type = ? AND ed.language = ?
+      WHERE 1=1
+    `;
+  }
   
-  if (year) {
+  if (year && type !== 'ai_generated') {
     sql += ' AND e.year = ?';
     params.push(year);
   }
   
   if (competitionId) {
-    sql += ' AND e.competition_id = ?';
-    params.push(competitionId);
+    if (type === 'mock') {
+      // For mock exams, we can't filter by competition_id directly
+      // We would need to join with competitions table to match by name
+    } else if (type === 'ai_generated') {
+      sql += ' AND e.competition_rule_id = ?';
+      params.push(competitionId);
+    } else {
+      sql += ' AND e.competition_id = ?';
+      params.push(competitionId);
+    }
   }
   
-  sql += ' ORDER BY e.year DESC, e.created_at DESC LIMIT ? OFFSET ?';
+  if (type === 'ai_generated') {
+    sql += ' ORDER BY e.generated_at DESC LIMIT ? OFFSET ?';
+  } else {
+    sql += ' ORDER BY e.year DESC, e.created_at DESC LIMIT ? OFFSET ?';
+  }
   params.push(parseInt(limit), parseInt(offset));
   
   db.all(sql, params, (err, rows) => {
@@ -119,14 +156,21 @@ router.get('/exams', (req, res) => {
     let countSql = `SELECT COUNT(*) as count FROM ${examTable} WHERE 1=1`;
     const countParams = [];
     
-    if (year) {
+    if (year && type !== 'ai_generated') {
       countSql += ' AND year = ?';
       countParams.push(year);
     }
     
     if (competitionId) {
-      countSql += ' AND competition_id = ?';
-      countParams.push(competitionId);
+      if (type === 'mock') {
+        // Skip for mock
+      } else if (type === 'ai_generated') {
+        countSql += ' AND competition_rule_id = ?';
+        countParams.push(competitionId);
+      } else {
+        countSql += ' AND competition_id = ?';
+        countParams.push(competitionId);
+      }
     }
     
     db.get(countSql, countParams, (err, countRow) => {
