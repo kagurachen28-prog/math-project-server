@@ -58,3 +58,13 @@ logs/
 # Backup files
 *.bak
 /db-backups/
+
+# Script outputs and temporary data
+/scripts/bmmt-extracted/
+/scripts/bmmt-auto-import/
+/scripts/test-*.js
+test-token.js
+
+# Temporary extracted data
+*.extracted.json
+*-complete.json
