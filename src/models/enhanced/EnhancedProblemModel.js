@@ -26,7 +26,8 @@ class EnhancedProblemModel extends BaseModel {
    * @returns {Promise<Array>} 问题列表
    */
   async findByDifficulty(difficultyLevel, options = { limit: 10 }) {
-    return this.findAll('difficulty = ? LIMIT ?', [difficultyLevel, options.limit]);
+    // Updated to use new difficulty_level column name
+    return this.findAll('difficulty_level = ? LIMIT ?', [difficultyLevel, options.limit]);
   }
 
   /**
@@ -38,7 +39,8 @@ class EnhancedProblemModel extends BaseModel {
    * @returns {Promise<Array>} 问题列表
    */
   async findByTopic(topic, options = { limit: 20 }) {
-    return this.findAll('topic = ? LIMIT ?', [topic, options.limit]);
+    // Updated to use new category column name instead of topic
+    return this.findAll('category = ? LIMIT ?', [topic, options.limit]);
   }
 
   /**

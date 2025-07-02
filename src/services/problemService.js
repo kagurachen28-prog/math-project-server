@@ -20,7 +20,13 @@ class ProblemService {
    * @returns {Promise<Object>} 题目列表和总数
    */
   async getProblems(filters = {}, limit = 20, offset = 0, orderBy = 'created_at', order = 'DESC') {
+    // Debug: Log service method parameters for troubleshooting
+    console.log('ProblemService.getProblems called with:', { filters, limit, offset, orderBy, order });
+    
     const { whereClause, params } = this.buildFilterQuery(filters);
+    // Debug: Log generated SQL components for query verification
+    console.log('Generated WHERE clause:', whereClause);
+    console.log('Query params:', params);
     
     // 处理排序
     let orderByClause = orderBy;
@@ -42,7 +48,8 @@ class ProblemService {
         // 构建查询
         const query = `
           SELECT id, 
-                 json_extract(content, '$.core.stem') AS stem,
+                 json_extract(content, '$.core.stem.content') AS stem_content,      -- Extract text content
+                 json_extract(content, '$.core.stem.multimedia') AS stem_multimedia,  -- Extract multimedia data
                  json_extract(content, '$.core.question_type.category') AS category,
                  json_extract(content, '$.core.question_type.type') AS type,
                  json_extract(metadata, '$.pedagogical.difficulty_level') AS difficulty_level,
@@ -65,12 +72,47 @@ class ProblemService {
           
           // 处理JSON字段
           const formattedProblems = rows.map(row => {
-            // 为列表视图格式化简化的问题数据
+            // Extract actual problem content from JSON structure
+            let actualContent = '';
+            
+            // Priority 1: Get text content from stem_content field
+            if (row.stem_content && typeof row.stem_content === 'string' && row.stem_content.trim()) {
+              actualContent = row.stem_content;
+            } else {
+              // Priority 2: Check for multimedia content (images)
+              let multimedia = row.stem_multimedia;
+              try {
+                if (typeof multimedia === 'string') {
+                  multimedia = JSON.parse(multimedia);
+                }
+              } catch (e) {
+                multimedia = null;
+              }
+              
+              if (multimedia && multimedia.images && multimedia.images.length > 0) {
+                actualContent = `[包含图片: ${multimedia.images[0]}]`;
+              } else {
+                actualContent = '题目内容暂无文字描述';
+              }
+            }
+
+            // Format simplified problem data for list view with enhanced content structure
             return {
               id: row.id,
-              stem: row.stem,
+              content: {
+                core: {
+                  stem: {
+                    content: row.stem_content || '',
+                    multimedia: row.stem_multimedia
+                  }
+                },
+                statement: actualContent
+              },
+              stem_content: row.stem_content,
+              stem_multimedia: row.stem_multimedia,
               category: row.category,
               type: row.type,
+              difficulty: row.difficulty_level || 3,
               difficulty_level: row.difficulty_level || 3,
               source: row.source,
               year: row.year,

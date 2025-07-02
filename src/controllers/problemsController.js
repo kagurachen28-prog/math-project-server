@@ -42,6 +42,9 @@ const problemsController = {
    */
   async getProblems(req, res) {
     try {
+      // Debug: Log incoming request parameters for troubleshooting
+      console.log('ProblemsController.getProblems called with query:', req.query);
+      
       // 解析分页参数
       const limit = req.query.limit ? parseInt(req.query.limit, 10) : 20;
       const offset = req.query.offset ? parseInt(req.query.offset, 10) : 0;
@@ -49,6 +52,9 @@ const problemsController = {
       // 排序参数
       const orderBy = req.query.order_by || 'created_at';
       const order = req.query.order === 'asc' ? 'ASC' : 'DESC';
+      
+      // Debug: Log parsed pagination and sorting parameters
+      console.log('Parsed parameters:', { limit, offset, orderBy, order });
       
       // 使用服务获取题目列表
       const result = await problemService.getProblems(
@@ -58,6 +64,9 @@ const problemsController = {
         orderBy,
         order
       );
+      
+      // Debug: Log service response metadata for verification
+      console.log('Service returned:', { total: result.total, problemsCount: result.problems?.length });
       
       res.json(result);
     } catch (error) {

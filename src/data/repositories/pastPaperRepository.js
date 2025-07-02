@@ -9,7 +9,12 @@ class PastPaperRepository extends BaseRepository {
    * @returns {Promise<Array>} 年份列表
    */
   async getYears() {
-    const query = 'SELECT DISTINCT year FROM past_papers ORDER BY year DESC';
+    // Migration: Query years from exam_official table instead of deprecated past_papers table
+    const query = `
+      SELECT DISTINCT year 
+      FROM exam_official
+      ORDER BY year DESC
+    `;
     const rows = await this.all(query);
     return rows.map(row => row.year);
   }
@@ -20,28 +25,46 @@ class PastPaperRepository extends BaseRepository {
    * @returns {Promise<Array>} 试卷列表
    */
   async getPapers(filters = {}) {
-    let query = `SELECT pp.*, 
-                c.description_en, c.description_cn, c.title_en, c.title_cn 
-                FROM past_papers pp
-                LEFT JOIN competitions c ON pp.competition_id = c.id`;
+    // Migration: Query papers from exam_official table with enhanced competition details
     let params = [];
-    let conditions = [];
+    let yearCondition = '';
+    let compCondition = '';
     
     if (filters.year) {
-      conditions.push('pp.year = ?');
+      yearCondition = ' AND eo.year = ?';
       params.push(filters.year);
     }
     
     if (filters.competitionId) {
-      conditions.push('pp.competition_id = ?');
+      compCondition = ' AND eo.competition_id = ?';
       params.push(filters.competitionId);
     }
     
-    if (conditions.length > 0) {
-      query += ' WHERE ' + conditions.join(' AND ');
-    }
-    
-    query += ' ORDER BY pp.year DESC, pp.abbreviation ASC';
+    const query = `
+      SELECT 
+        eo.id as paper_id,
+        eo.competition_id,
+        eo.year,
+        COALESCE((
+          SELECT AVG(p.difficulty_level)
+          FROM exam_problems ep
+          JOIN problems p ON ep.problem_id = p.id
+          WHERE ep.exam_id = eo.id AND ep.exam_type = 'official'
+        ), 3.0) as difficulty,
+        eo.duration_minutes as duration,
+        c.abbreviation as competition_abbr,
+        COALESCE(ed_en.title, cd_en.title, c.abbreviation || ' ' || eo.year) as description_en,
+        COALESCE(ed_zh.title, cd_zh.title, c.abbreviation || ' ' || eo.year) as description_cn,
+        'exam_official' as source_type
+      FROM exam_official eo
+      LEFT JOIN competitions c ON eo.competition_id = c.id
+      LEFT JOIN competitions_details cd_en ON c.id = cd_en.competition_id AND cd_en.lang_code = 'en'
+      LEFT JOIN competitions_details cd_zh ON c.id = cd_zh.competition_id AND cd_zh.lang_code = 'zh'
+      LEFT JOIN exam_details ed_en ON eo.id = ed_en.exam_id AND ed_en.exam_type = 'official' AND ed_en.language = 'en'
+      LEFT JOIN exam_details ed_zh ON eo.id = ed_zh.exam_id AND ed_zh.exam_type = 'official' AND ed_zh.language = 'zh'
+      WHERE 1=1 ${yearCondition} ${compCondition}
+      ORDER BY eo.year DESC, c.abbreviation ASC
+    `;
     
     return this.all(query, params);
   }
@@ -52,13 +75,27 @@ class PastPaperRepository extends BaseRepository {
    * @returns {Promise<Object>} 试卷详情
    */
   async getPaperDetail(paperId) {
-    // 先获取试卷信息，包含关联的竞赛信息
+    // Migration: Get paper details from exam_official table with localized competition info
+    // Enhanced query with competition details in multiple languages
     const paperQuery = `
-      SELECT pp.*, 
-            c.description_en, c.description_cn, c.title_en, c.title_cn 
-      FROM past_papers pp
-      LEFT JOIN competitions c ON pp.competition_id = c.id
-      WHERE pp.id = ?`;
+      SELECT 
+        eo.id,
+        eo.competition_id,
+        eo.year,
+        eo.duration_minutes as duration,
+        c.abbreviation,
+        COALESCE(ed_en.title, c.abbreviation || ' ' || eo.year) as description_en,
+        COALESCE(ed_zh.title, c.abbreviation || ' ' || eo.year) as description_cn,
+        cd_en.title as title_en,
+        cd_zh.title as title_zh,
+        'exam_official' as source_type
+      FROM exam_official eo
+      LEFT JOIN competitions c ON eo.competition_id = c.id
+      LEFT JOIN competitions_details cd_en ON c.id = cd_en.competition_id AND cd_en.lang_code = 'en'
+      LEFT JOIN competitions_details cd_zh ON c.id = cd_zh.competition_id AND cd_zh.lang_code = 'zh'
+      LEFT JOIN exam_details ed_en ON eo.id = ed_en.exam_id AND ed_en.exam_type = 'official' AND ed_en.language = 'en'
+      LEFT JOIN exam_details ed_zh ON eo.id = ed_zh.exam_id AND ed_zh.exam_type = 'official' AND ed_zh.language = 'zh'
+      WHERE eo.id = ?`;
     
     const paperData = await this.get(paperQuery, [paperId]);
     
@@ -66,25 +103,54 @@ class PastPaperRepository extends BaseRepository {
       return null;
     }
     
-    // 获取试卷中所有的过去试卷问题
-    const problemsQuery = `
-      SELECT * FROM past_paper_problems
-      WHERE paper_id = ?
-      ORDER BY question_number ASC`;
+    let problems = [];
     
-    const problems = await this.all(problemsQuery, [paperId]);
-    
-    // 解析每个问题的选项和解决方案
-    const parsedProblems = problems.map(problem => ({
-      ...problem,
-      options: problem.options ? JSON.parse(problem.options) : null,
-      solution: problem.solution ? JSON.parse(problem.solution) : null
-    }));
+    // Migration: Fetch problems from exam_official->exam_problems->problems relationship
+    if (paperData) {
+      // 获取exam_problems和problems表的数据
+      const problemsQuery = `
+        SELECT 
+          p.id,
+          p.content,
+          p.metadata,
+          ep.question_order as question_number,
+          ep.section,
+          p.difficulty_level as difficulty
+        FROM exam_problems ep
+        JOIN problems p ON ep.problem_id = p.id
+        WHERE ep.exam_id = ? AND ep.exam_type = 'official'
+        ORDER BY ep.question_order ASC`;
+      
+      const rawProblems = await this.all(problemsQuery, [paperId]);
+      
+      // Parse JSON content and metadata from problems table structure
+      problems = rawProblems.map(problem => {
+        const content = JSON.parse(problem.content);
+        const metadata = JSON.parse(problem.metadata);
+        
+        return {
+          id: problem.id,
+          question_number: problem.question_number,
+          question_text: content.problem.description,
+          type: content.problem.type,
+          options: content.problem.options || null,
+          answer: content.solution.answer,
+          solution: {
+            answer: content.solution.answer,
+            explanation: content.solution.explanation,
+            steps: content.solution.steps
+          },
+          difficulty: problem.difficulty,
+          section: problem.section,
+          metadata: metadata
+        };
+      });
+    }
     
     // 构建响应对象
     return {
       ...paperData,
-      problems: parsedProblems
+      problems: problems
     };
   }
   
@@ -94,10 +160,16 @@ class PastPaperRepository extends BaseRepository {
    * @returns {Promise<Array>} 题目列表
    */
   async getPaperProblems(paperId) {
+    // Migration: Get paper problems from new exam_official structure
     const query = `
-      SELECT id, question_number, answer, points
-      FROM past_paper_problems
-      WHERE paper_id = ?
+      SELECT 
+        p.id,
+        ep.question_order as question_number,
+        JSON_EXTRACT(p.content, '$.solution.answer') as answer,
+        1 as points
+      FROM exam_problems ep
+      JOIN problems p ON ep.problem_id = p.id
+      WHERE ep.exam_id = ? AND ep.exam_type = 'official'
       ORDER BY question_number ASC`;
     
     return this.all(query, [paperId]);
