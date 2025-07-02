@@ -1,14 +1,95 @@
+// Prevent app initialization during tests
+process.env.NODE_ENV = 'test';
+process.env.SKIP_DB_INIT = 'true';
+
+// Mock problematic modules before any imports
+jest.mock('../src/monitoring/validation/setup', () => jest.fn());
+
+jest.mock('../src/data/db', () => ({
+  db: {
+    get: jest.fn(),
+    all: jest.fn(),
+    run: jest.fn(),
+    exec: jest.fn()
+  },
+  initDatabase: jest.fn().mockResolvedValue(true),
+  closeDatabase: jest.fn().mockResolvedValue(true)
+}));
+
+// Define mockUserSchema first
+const mockUserSchema = {
+  jsonSchema: {
+    type: 'object',
+    required: ['email', 'provider'],
+    properties: {
+      email: { type: 'string', format: 'email' },
+      provider: { type: 'string', enum: ['local', 'google', 'apple', 'wechat'] },
+      name: { type: 'string' }
+    }
+  }
+};
+
+// Mock the schema validator
+jest.mock('../data/utils/schema-validator', () => ({
+  validateData: jest.fn().mockImplementation((schemaName, data) => {
+    // Simple validation logic for testing
+    if (schemaName === 'test_model') {
+      const valid = data.name && typeof data.name === 'string';
+      return {
+        valid,
+        errors: valid ? [] : [{ message: 'Invalid name' }]
+      };
+    }
+    return { valid: true, errors: [] };
+  }),
+  validateWithFriendlyErrors: jest.fn().mockImplementation((schemaName, data) => {
+    // Simple validation logic for testing
+    if (schemaName === 'test_model') {
+      const valid = data.name && typeof data.name === 'string';
+      return {
+        valid,
+        errors: valid ? [] : [{ field: 'name', message: 'Invalid name' }]
+      };
+    }
+    return { valid: true, errors: [] };
+  })
+}));
+
+jest.mock('../data/utils/schema-loader', () => ({
+  loadSchemas: jest.fn().mockReturnValue({}),
+  loadAllSchemas: jest.fn().mockReturnValue({}),
+  getAllSchemas: jest.fn().mockReturnValue({}),
+  getSchema: jest.fn().mockImplementation((schemaName) => {
+    if (schemaName === 'user') {
+      return {
+        jsonSchema: {
+          type: 'object',
+          required: ['email', 'provider'],
+          properties: {
+            email: { type: 'string', format: 'email' },
+            provider: { type: 'string', enum: ['local', 'google', 'apple', 'wechat'] },
+            name: { type: 'string' }
+          }
+        }
+      };
+    }
+    return null;
+  }),
+  schemas: {}
+}));
+
+
 /**
  * Schema Validation Tests
  * 
  * Tests for schema validation middleware and model validation logic
  */
 
-const { validateSchema } = require('../middleware/schemaValidation');
-const BaseModel = require('../models/BaseModel');
-const UserModel = require('../models/UserModel');
-const ExamResultModel = require('../models/ExamResultModel');
-const { ValidationError } = require('../middleware/errors/errorClasses');
+const { validateSchema } = require('../src/middleware/schemaValidation');
+const BaseModel = require('../src/models/BaseModel');
+const UserModel = require('../src/models/UserModel');
+const ExamResultModel = require('../src/models/ExamResultModel');
+const { ValidationError } = require('../src/middleware/errors/errorClasses');
 
 // Mock Express req, res, next objects
 const mockRequest = (body = {}) => ({ body });
@@ -26,28 +107,7 @@ describe('Schema Validation', () => {
   });
 
   describe('Validation Middleware', () => {
-    // Mock getSchema function
-    const mockSchema = {
-      jsonSchema: {
-        type: 'object',
-        required: ['email', 'provider'],
-        properties: {
-          email: { type: 'string', format: 'email' },
-          provider: { type: 'string', enum: ['local', 'google', 'apple', 'wechat'] },
-          name: { type: 'string' }
-        }
-      }
-    };
-
-    // Mock schema-loader
-    jest.mock('../data/utils/schema-loader', () => ({
-      getSchema: jest.fn().mockImplementation((schemaName) => {
-        if (schemaName === 'user') {
-          return mockSchema;
-        }
-        return null;
-      })
-    }));
+    // The schema-loader mock is already set up at the top of the file
 
     test('should pass validation with valid data', () => {
       const middleware = validateSchema('user');
@@ -58,7 +118,17 @@ describe('Schema Validation', () => {
       });
       const res = mockResponse();
 
-      middleware(req, res, mockNext);
+      try {
+        middleware(req, res, mockNext);
+      } catch (error) {
+        console.error('Middleware error:', error);
+      }
+
+      // Check if it returned a 500 error
+      if (res.status.mock.calls.length > 0) {
+        console.log('Response status:', res.status.mock.calls[0][0]);
+        console.log('Response json:', res.json.mock.calls[0][0]);
+      }
 
       expect(mockNext).toHaveBeenCalled();
       expect(res.status).not.toHaveBeenCalled();
@@ -127,38 +197,9 @@ describe('Schema Validation', () => {
   });
 
   describe('BaseModel Validation', () => {
-    // Skip actual DB operations by mocking the db module
-    jest.mock('../data/db', () => ({
-      insertWithValidation: jest.fn().mockResolvedValue({ id: 1 }),
-      updateWithValidation: jest.fn().mockResolvedValue({ changes: 1 })
-    }));
-
-    // Mock the schema validator
-    jest.mock('../data/utils/schema-validator', () => ({
-      validateData: jest.fn().mockImplementation((schemaName, data) => {
-        // Simple validation logic for testing
-        if (schemaName === 'test_model') {
-          const valid = data.name && typeof data.name === 'string';
-          return {
-            valid,
-            errors: valid ? [] : [{ message: 'Invalid name' }]
-          };
-        }
-        return { valid: true, errors: [] };
-      }),
-      validateWithFriendlyErrors: jest.fn().mockImplementation((schemaName, data) => {
-        // Simple validation logic for testing
-        if (schemaName === 'test_model') {
-          const valid = data.name && typeof data.name === 'string';
-          return {
-            valid,
-            errors: valid ? [] : [{ field: 'name', message: 'Invalid name' }]
-          };
-        }
-        return { valid: true, errors: [] };
-      })
-    }));
-
+    // Import the mocked db module
+    const db = require('../src/data/db');
+    
     test('should validate data before creation', async () => {
       const model = new BaseModel('test_table', 'test_model');
       

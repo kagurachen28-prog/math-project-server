@@ -1,3 +1,27 @@
+// Prevent app initialization during tests
+process.env.NODE_ENV = 'test';
+process.env.SKIP_DB_INIT = 'true';
+
+// Mock problematic modules before any imports
+jest.mock('../src/monitoring/validation/setup', () => jest.fn());
+
+jest.mock('../src/data/db', () => ({
+  db: {
+    get: jest.fn(),
+    all: jest.fn(),
+    run: jest.fn(),
+    exec: jest.fn()
+  },
+  initDatabase: jest.fn().mockResolvedValue(true),
+  closeDatabase: jest.fn().mockResolvedValue(true)
+}));
+
+jest.mock('../data/utils/schema-loader', () => ({
+  loadSchemas: jest.fn().mockReturnValue({}),
+  getSchema: jest.fn()
+}));
+
+
 /**
  * 知识点API单元测试
  * 
@@ -8,13 +32,14 @@ const request = require('supertest');
 const sinon = require('sinon');
 const jwt = require('jsonwebtoken');
 
-// 导入应用实例以进行API测试
-const app = require('../index');
+// 导入必要的模块
+const express = require('express');
 require('dotenv').config();
 const TEST_JWT_SECRET = process.env.JWT_SECRET || 'test_secret_key';
 
-// 导入服务
+// 导入服务和路由
 const knowledgeService = require('../src/services/knowledgeService');
+const knowledgeRoutes = require('../src/router/knowledgeRoutes');
 
 // 创建测试用的JWT令牌
 function createTestToken(payload = { id: 999, email: 'test@example.com' }) {
@@ -63,9 +88,32 @@ const mockKnowledgePoints = [
 
 // 测试用例
 describe('知识点API单元测试', () => {
+  let app;
   let knowledgeServiceStub;
   
   beforeEach(() => {
+    // 创建独立的Express应用
+    app = express();
+    app.use(express.json());
+    
+    // 模拟认证中间件
+    app.use((req, res, next) => {
+      const token = req.headers.authorization?.replace('Bearer ', '');
+      if (token) {
+        try {
+          const decoded = jwt.verify(token, TEST_JWT_SECRET);
+          req.user = decoded;
+        } catch (err) {
+          // Invalid token, but continue anyway for testing
+          req.user = { id: 999, email: 'test@example.com' };
+        }
+      }
+      next();
+    });
+    
+    // 添加知识点路由
+    app.use('/api', knowledgeRoutes);
+    
     // 在每个测试前创建知识点服务存根
     knowledgeServiceStub = {
       getCategoriesAndSubcategories: sinon.stub(knowledgeService, 'getCategoriesAndSubcategories'),

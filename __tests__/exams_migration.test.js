@@ -8,14 +8,16 @@ const request = require('supertest');
 const sinon = require('sinon');
 const fs = require('fs');
 const path = require('path');
+const sqlite3 = require('sqlite3').verbose();
+const { promisify } = require('util');
 
 // 导入数据库和模型
-const db = require('../data/db');
+const db = require('../src/data/db');
 const { 
   createExamTablesIfNotExist,
   createExamProblemsTableIfNotExist,
   createExamPermissionsTableIfNotExist
-} = require('../models/examModel');
+} = require('../src/models/ExamModel');
 
 // 测试环境配置
 const TEST_DB_PATH = ':memory:'; // 使用内存数据库进行测试
@@ -40,10 +42,15 @@ describe('考试迁移测试', () => {
   
   beforeAll(async () => {
     // 初始化测试数据库
-    testDb = await db.getTestDatabase(TEST_DB_PATH);
+    testDb = new sqlite3.Database(TEST_DB_PATH);
+    
+    // Promisify database methods
+    testDb.runAsync = promisify(testDb.run.bind(testDb));
+    testDb.getAsync = promisify(testDb.get.bind(testDb));
+    testDb.allAsync = promisify(testDb.all.bind(testDb));
     
     // 创建competitions表并插入测试数据
-    await testDb.run(`
+    await testDb.runAsync(`
       CREATE TABLE IF NOT EXISTS competitions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL,

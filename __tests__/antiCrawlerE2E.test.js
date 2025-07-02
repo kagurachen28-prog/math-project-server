@@ -1,7 +1,7 @@
 const request = require('supertest');
 const express = require('express');
-const { applyAntiCrawler } = require('../middleware/antiCrawler');
-const competitionRoutes = require('../router/competitionRoutes');
+const { applyAntiCrawler } = require('../src/middleware/antiCrawler');
+const competitionRoutes = require('../src/router/competitionRoutes');
 
 // 创建一个简化版的应用程序进行测试
 const createTestApp = () => {
