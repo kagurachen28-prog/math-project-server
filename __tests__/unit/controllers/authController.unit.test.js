@@ -147,7 +147,8 @@ describe('AuthController Unit Tests', () => {
       expect(res.status).toHaveBeenCalledWith(500);
       expect(res.json).toHaveBeenCalledWith({
         success: false,
-        error: '服务器内部错误'
+        error: '服务器内部错误',
+        details: 'Database connection failed'
       });
     });
   });
