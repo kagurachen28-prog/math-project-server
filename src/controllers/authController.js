@@ -21,7 +21,7 @@ const authController = {
     const identifier = email || username;
     
     if (!identifier || !password) {
-      return res.status(400).json({ error: '用户名/邮箱和密码必须提供' });
+      return res.status(400).json({ success: false, error: '用户名/邮箱和密码必须提供' });
     }
     
     try {
@@ -29,21 +29,29 @@ const authController = {
       console.log('Login successful for:', identifier);
       console.log('User data being sent:', result.user);
       console.log('User roles:', result.user.roles);
-      res.json(result);
+      
+      // Return success response with the expected format
+      res.json({
+        success: true,
+        token: result.token,
+        user: result.user
+      });
     } catch (error) {
       console.error('登录错误:', error);
+      console.error('Error stack:', error.stack);
       
       // 根据错误类型返回适当的状态码和消息
       if (error.message === 'Invalid credentials') {
-        return res.status(401).json({ error: '邮箱或密码不正确' });
+        return res.status(401).json({ success: false, error: '邮箱或密码不正确' });
       } else if (error.message === 'Account requires password setup') {
         return res.status(401).json({ 
+          success: false,
           error: '该账号需要设置密码', 
           requirePasswordSetup: true,
           userId: error.userId || null 
         });
       } else {
-        return res.status(500).json({ error: '服务器内部错误' });
+        return res.status(500).json({ success: false, error: '服务器内部错误', details: error.message });
       }
     }
   },

@@ -102,16 +102,16 @@ const initializeUserTable = async () => {
 initializeUserTable();
 
 // Basic Auth login endpoint
-router.post('/login', authController.login);
+router.post('/auth/login', authController.login);
 
 // Password setup endpoint for accounts without passwords
-router.post('/setup-password', authController.setupPassword);
+router.post('/auth/setup-password', authController.setupPassword);
 
 // 添加token刷新端点
-router.post('/refresh-token', authController.authenticate, authController.refreshToken);
+router.post('/auth/refresh-token', authController.authenticate, authController.refreshToken);
 
 // Register endpoint - No authentication required
-router.post('/register', validateSchema('user'), authController.register);
+router.post('/auth/register', validateSchema('user'), authController.register);
 
 // 将认证中间件输出，以便其他路由能使用
 module.exports.authenticate = authController.authenticate;
