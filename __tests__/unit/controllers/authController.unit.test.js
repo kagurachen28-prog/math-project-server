@@ -60,6 +60,7 @@ describe('AuthController Unit Tests', () => {
         'password123'
       );
       expect(res.json).toHaveBeenCalledWith({
+        success: true,
         user: mockUser,
         token: 'mock-jwt-token'
       });
@@ -87,6 +88,7 @@ describe('AuthController Unit Tests', () => {
       );
       expect(res.status).toHaveBeenCalledWith(401);
       expect(res.json).toHaveBeenCalledWith({
+        success: false,
         error: '邮箱或密码不正确'
       });
     });
@@ -104,7 +106,8 @@ describe('AuthController Unit Tests', () => {
       expect(authService.validateCredentials).not.toHaveBeenCalled();
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({
-        error: '邮箱和密码必须提供'
+        success: false,
+        error: '用户名/邮箱和密码必须提供'
       });
     });
     
@@ -121,7 +124,8 @@ describe('AuthController Unit Tests', () => {
       expect(authService.validateCredentials).not.toHaveBeenCalled();
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({
-        error: '邮箱和密码必须提供'
+        success: false,
+        error: '用户名/邮箱和密码必须提供'
       });
     });
     
@@ -142,6 +146,7 @@ describe('AuthController Unit Tests', () => {
       // Assert
       expect(res.status).toHaveBeenCalledWith(500);
       expect(res.json).toHaveBeenCalledWith({
+        success: false,
         error: '服务器内部错误'
       });
     });
@@ -175,6 +180,7 @@ describe('AuthController Unit Tests', () => {
       expect(authService.registerUser).toHaveBeenCalledWith(
         'newuser@example.com',
         'password123',
+        undefined,
         'newuser'
       );
       expect(res.status).toHaveBeenCalledWith(201);
