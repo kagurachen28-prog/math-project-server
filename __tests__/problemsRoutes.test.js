@@ -542,18 +542,19 @@ describe('题目API单元测试', () => {
       // 直接返回标签，避免回调问题
       const allTags = [...new Set(mockProblems.flatMap(p => p.tags))];
       
+      // 重置并设置模拟
+      mockController.getProblemTags.reset();
       mockController.getProblemTags.callsFake((req, res) => {
-        res.json(allTags);
+        res.status(200).json(allTags);
       });
       
       const response = await request(app)
-        .get('/api/problems/tags');
+        .get('/api/problems/tags')
+        .expect(200);
       
-      expect(response.status).toBe(200);
-      expect(response.body).toContain('代数');
-      expect(response.body).toContain('几何');
-      expect(response.body).toContain('概率');
-    }, 10000); // 增加超时设置
+      expect(response.body).toEqual(expect.arrayContaining(['代数', '几何', '概率']));
+      expect(mockController.getProblemTags.calledOnce).toBe(true);
+    });
   });
   
   describe('GET /api/problems/legacy/:id', () => {
