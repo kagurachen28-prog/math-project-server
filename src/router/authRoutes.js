@@ -102,16 +102,54 @@ const initializeUserTable = async () => {
 initializeUserTable();
 
 // Basic Auth login endpoint
-router.post('/auth/login', authController.login);
+router.post('/login', authController.login);
 
 // Password setup endpoint for accounts without passwords
-router.post('/auth/setup-password', authController.setupPassword);
+router.post('/setup-password', authController.setupPassword);
 
 // 添加token刷新端点
-router.post('/auth/refresh-token', authController.authenticate, authController.refreshToken);
+router.post('/refresh-token', authController.authenticate, authController.refreshToken);
 
 // Register endpoint - No authentication required
-router.post('/auth/register', validateSchema('user'), authController.register);
+router.post('/register', validateSchema('user'), authController.register);
+
+// Logout endpoint
+router.post('/logout', (req, res) => {
+  res.json({ message: 'Logged out successfully' });
+});
+
+// Change password endpoint
+router.post('/change-password', authController.authenticate, async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    const userId = req.user.id;
+    
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ error: 'Current password and new password are required' });
+    }
+    
+    // Get user from database
+    const user = await UserModel.getUserById(userId);
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    
+    // Verify current password
+    const isValidPassword = await UserModel.verifyPassword(currentPassword, user.password);
+    if (!isValidPassword) {
+      return res.status(400).json({ error: 'Current password is incorrect' });
+    }
+    
+    // Update password
+    const hashedNewPassword = await require('bcrypt').hash(newPassword, 10);
+    await UserModel.updateUser(userId, { password: hashedNewPassword });
+    
+    res.json({ message: 'Password changed successfully' });
+  } catch (error) {
+    console.error('Password change error:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
 
 // 将认证中间件输出，以便其他路由能使用
 module.exports.authenticate = authController.authenticate;
