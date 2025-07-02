@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "d5e22196-bd63-4a35-85b1-e75d17b9174a",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 1,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "d9f1a5fe-f86b-4085-ac21-97e44555adf3",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 2,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "c0c02eea-e193-4bfb-86b5-ea1e287e50f4",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 3,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "f021c2c1-1279-4e4c-9ab5-8eb3dc793f8e",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 4,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "31c7e069-dcc5-412a-abd1-466bb210dff9",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 5,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "0919ec3e-6f43-455e-8e53-fba8b18b5cc9",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 6,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "1e5e5119-a909-46c2-8508-b475c8fe8590",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 7,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "bdc147fb-2d9f-475d-83ca-0208061e93f1",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 8,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "84d0707d-a517-41bb-a026-72023fe75735",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 9,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "0599a25a-cd85-4685-86ae-fd76fbc0bba4",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 10,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "0811959a-4c24-4e80-ac62-964d611cd094",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 11,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "4ea35804-f6ea-4fea-86a0-ea1ec8f04ad0",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 12,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "4cdf91a9-0087-4bab-b0f4-3633e01a29c9",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 13,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "61bedddc-dca0-4045-af41-6524eb3b489b",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 14,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "59eab5ef-11c1-4c18-a1df-fbe83b505c23",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 15,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "0dc8ab15-f36e-4930-ba62-194401ba9f33",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 16,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "79023463-57ff-4473-ae75-905bf1753167",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 17,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "281c6157-b653-4404-900c-b2648511e447",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 18,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "db5c6231-229d-4e29-b7e9-734d87e3efae",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 19,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "9cf3fef7-ec55-4733-8ec6-9b56f1df2c40",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Individual",
+        "problem_number": 20,
+        "original_filename": "BMMT-2024_Individual_Problem.pdf"
+      },
+      "difficulty_level": 3,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  }
+]

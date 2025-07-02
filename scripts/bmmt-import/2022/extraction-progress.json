@@ -1,0 +1,31 @@
+{
+  "year": 2022,
+  "extraction_date": "2025-06-26T06:49:07.454Z",
+  "rounds": {
+    "individual": {
+      "problems_pdf": "BMMT-2022_Individual_Problem.pdf",
+      "solutions_pdf": "BMMT-2022_Individual_Solution.pdf",
+      "total_problems": 20,
+      "extracted": []
+    },
+    "team": {
+      "problems_pdf": "BMMT-2022_Team_Problem.pdf",
+      "solutions_pdf": "BMMT-2022_Team_Solution.pdf",
+      "total_problems": 10,
+      "extracted": []
+    },
+    "speed": {
+      "problems_pdf": "BMMT-2022_Speed_Problem.pdf",
+      "solutions_pdf": "BMMT-2022_Speed_Solution.pdf",
+      "total_problems": 10,
+      "extracted": []
+    },
+    "puzzle": {
+      "problems_pdf": "BMMT-2022_Puzzle_Problem.pdf",
+      "solutions_pdf": "BMMT-2022_Puzzle_Solution.pdf",
+      "total_problems": 10,
+      "extracted": []
+    }
+  },
+  "notes": ""
+}

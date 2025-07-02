@@ -1,0 +1,24 @@
+{
+  "exam": {
+    "id": "1c91432b-b24e-4ae8-9c48-53b4697c5810",
+    "competition_id": 12,
+    "year": 2021,
+    "paper_type": "Final",
+    "duration_minutes": 60,
+    "metadata": {
+      "total_problems": 0,
+      "scoring_rules": "Standard BMMT scoring",
+      "special_instructions": ""
+    }
+  },
+  "exam_details": [
+    {
+      "exam_id": "1c91432b-b24e-4ae8-9c48-53b4697c5810",
+      "exam_type": "official",
+      "language": "en",
+      "title": "BMMT 2021 Final",
+      "description": "Berkeley Math Tournament 2021 Final round"
+    }
+  ],
+  "problems": []
+}
