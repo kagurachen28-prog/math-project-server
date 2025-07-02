@@ -17,8 +17,9 @@ const mockKnowledgeController = {
   getSubcategoryList: sinon.stub(),
   getKnowledgePoints: sinon.stub(),
   getKnowledgePointsCount: sinon.stub(),
-  getAggregate: sinon.stub(),
-  getFormulaCount: sinon.stub() // Add missing method
+  getAggregateData: sinon.stub(),
+  getFormulaCount: sinon.stub(),
+  getFormulaList: sinon.stub()
 };
 
 // Mock the controller module
@@ -324,7 +325,7 @@ describe('知识点API单元测试', () => {
         }
       };
       
-      mockKnowledgeController.getAggregate.callsFake((req, res) => {
+      mockKnowledgeController.getAggregateData.callsFake((req, res) => {
         res.json(aggregateData);
       });
       
