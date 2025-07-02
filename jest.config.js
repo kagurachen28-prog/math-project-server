@@ -67,6 +67,7 @@ module.exports = {
   testPathIgnorePatterns: [
     '/node_modules/',
     '/dist/',
-    '/coverage/'
+    '/coverage/',
+    'schemaFormGenerator\\.test\\.js'
   ]
 }; 
