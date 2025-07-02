@@ -1,0 +1,642 @@
+[
+  {
+    "id": "8b648c2c-dda8-4b43-8b9a-2ca1e15b2e65",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2023,
+        "round": "Team",
+        "problem_number": 1,
+        "original_filename": "BMMT-2023_Team_Problem.pdf"
+      },
+      "difficulty_level": 4,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "a4794f3b-a3ab-4a46-89a2-c4ad6eba6f8d",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2023,
+        "round": "Team",
+        "problem_number": 2,
+        "original_filename": "BMMT-2023_Team_Problem.pdf"
+      },
+      "difficulty_level": 4,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "43534aa7-c23c-4ab0-bb89-3ffd05d3b273",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2023,
+        "round": "Team",
+        "problem_number": 3,
+        "original_filename": "BMMT-2023_Team_Problem.pdf"
+      },
+      "difficulty_level": 4,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "a93a801f-d3d8-4620-95ed-9b9db1511812",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2023,
+        "round": "Team",
+        "problem_number": 4,
+        "original_filename": "BMMT-2023_Team_Problem.pdf"
+      },
+      "difficulty_level": 4,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "e7439954-971e-4c7f-80b1-efbfad552b97",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2023,
+        "round": "Team",
+        "problem_number": 5,
+        "original_filename": "BMMT-2023_Team_Problem.pdf"
+      },
+      "difficulty_level": 4,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "7dc5d622-4b3a-498b-9d20-f0e76be48098",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2023,
+        "round": "Team",
+        "problem_number": 6,
+        "original_filename": "BMMT-2023_Team_Problem.pdf"
+      },
+      "difficulty_level": 4,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "ed447092-673c-46ff-bf97-ef8c7d701f9a",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2023,
+        "round": "Team",
+        "problem_number": 7,
+        "original_filename": "BMMT-2023_Team_Problem.pdf"
+      },
+      "difficulty_level": 4,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "b2134421-88f3-4035-a036-2b2851c61084",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2023,
+        "round": "Team",
+        "problem_number": 8,
+        "original_filename": "BMMT-2023_Team_Problem.pdf"
+      },
+      "difficulty_level": 4,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "f5212ee3-f0e0-4208-b1c8-65a935faf991",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2023,
+        "round": "Team",
+        "problem_number": 9,
+        "original_filename": "BMMT-2023_Team_Problem.pdf"
+      },
+      "difficulty_level": 4,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "303a379d-e7f0-424c-aba3-36b554c448fd",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2023,
+        "round": "Team",
+        "problem_number": 10,
+        "original_filename": "BMMT-2023_Team_Problem.pdf"
+      },
+      "difficulty_level": 4,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  }
+]

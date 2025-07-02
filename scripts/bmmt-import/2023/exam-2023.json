@@ -1,0 +1,24 @@
+{
+  "exam": {
+    "id": "1405ede0-099d-4824-b726-84f14dd80693",
+    "competition_id": 12,
+    "year": 2023,
+    "paper_type": "Final",
+    "duration_minutes": 60,
+    "metadata": {
+      "total_problems": 0,
+      "scoring_rules": "Standard BMMT scoring",
+      "special_instructions": ""
+    }
+  },
+  "exam_details": [
+    {
+      "exam_id": "1405ede0-099d-4824-b726-84f14dd80693",
+      "exam_type": "official",
+      "language": "en",
+      "title": "BMMT 2023 Final",
+      "description": "Berkeley Math Tournament 2023 Final round"
+    }
+  ],
+  "problems": []
+}

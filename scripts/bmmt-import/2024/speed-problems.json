@@ -1,0 +1,642 @@
+[
+  {
+    "id": "607534e9-c131-4d40-ab33-52618c47571d",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Speed",
+        "problem_number": 1,
+        "original_filename": "BMMT-2024_Speed_Problem.pdf"
+      },
+      "difficulty_level": 2,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "ca4fa81c-2b4b-4bfb-9487-7822cd8c3703",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Speed",
+        "problem_number": 2,
+        "original_filename": "BMMT-2024_Speed_Problem.pdf"
+      },
+      "difficulty_level": 2,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "6d651d23-7374-4ade-abea-1fb9f6707786",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Speed",
+        "problem_number": 3,
+        "original_filename": "BMMT-2024_Speed_Problem.pdf"
+      },
+      "difficulty_level": 2,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "15b81d76-fbe1-4f02-bf6b-99d0f4aeb931",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Speed",
+        "problem_number": 4,
+        "original_filename": "BMMT-2024_Speed_Problem.pdf"
+      },
+      "difficulty_level": 2,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "e646a208-50f5-4e71-a727-d22b2c465b4e",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Speed",
+        "problem_number": 5,
+        "original_filename": "BMMT-2024_Speed_Problem.pdf"
+      },
+      "difficulty_level": 2,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "5373ce4b-243b-46c8-8ffe-c473df466844",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Speed",
+        "problem_number": 6,
+        "original_filename": "BMMT-2024_Speed_Problem.pdf"
+      },
+      "difficulty_level": 2,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "86b837f3-887e-4d63-95f7-c6e4837f5a33",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Speed",
+        "problem_number": 7,
+        "original_filename": "BMMT-2024_Speed_Problem.pdf"
+      },
+      "difficulty_level": 2,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "90e62785-8296-4f01-b76e-0c46704656b2",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Speed",
+        "problem_number": 8,
+        "original_filename": "BMMT-2024_Speed_Problem.pdf"
+      },
+      "difficulty_level": 2,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "35618b0c-aac6-4dbf-bfc6-43dce4a1ca23",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Speed",
+        "problem_number": 9,
+        "original_filename": "BMMT-2024_Speed_Problem.pdf"
+      },
+      "difficulty_level": 2,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  },
+  {
+    "id": "b1d896fe-4793-45de-a669-b2ed8baf5bc3",
+    "content": {
+      "problem": {
+        "description": "[PASTE PROBLEM DESCRIPTION FROM PDF HERE]",
+        "images": [],
+        "type": "multiple_choice",
+        "options": [
+          {
+            "id": "A",
+            "content": "[Option A]"
+          },
+          {
+            "id": "B",
+            "content": "[Option B]"
+          },
+          {
+            "id": "C",
+            "content": "[Option C]"
+          },
+          {
+            "id": "D",
+            "content": "[Option D]"
+          },
+          {
+            "id": "E",
+            "content": "[Option E]"
+          }
+        ]
+      },
+      "solution": {
+        "answer": "[ANSWER]",
+        "explanation": "[PASTE SOLUTION EXPLANATION FROM PDF HERE]",
+        "steps": [
+          {
+            "description": "[Step 1]"
+          },
+          {
+            "description": "[Step 2]"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": {
+        "competition": "BmMT",
+        "year": 2024,
+        "round": "Speed",
+        "problem_number": 10,
+        "original_filename": "BMMT-2024_Speed_Problem.pdf"
+      },
+      "difficulty_level": 2,
+      "topics": [],
+      "techniques": [],
+      "time_estimate": 0,
+      "educational_value": {
+        "concepts": [],
+        "common_mistakes": [],
+        "prerequisites": []
+      }
+    },
+    "knowledge_tags": [],
+    "category": "competition"
+  }
+]

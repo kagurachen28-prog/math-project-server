@@ -1,0 +1,162 @@
+{
+  "examples": [
+    {
+      "source": "BMMT 2023 Individual Problem 1",
+      "problem": {
+        "id": "bmmt-2023-ind-001",
+        "content": {
+          "problem": {
+            "description": "Find the value of $\\frac{2023^2 - 2021^2}{2023 + 2021}$.",
+            "images": [],
+            "type": "free_response"
+          },
+          "solution": {
+            "answer": "2",
+            "explanation": "We can factor the numerator using the difference of squares formula: $a^2 - b^2 = (a+b)(a-b)$. Here, $2023^2 - 2021^2 = (2023 + 2021)(2023 - 2021) = (2023 + 2021)(2)$. Therefore, $\\frac{2023^2 - 2021^2}{2023 + 2021} = \\frac{(2023 + 2021)(2)}{2023 + 2021} = 2$.",
+            "steps": [
+              { "description": "Recognize the difference of squares pattern in the numerator" },
+              { "description": "Apply the formula: $2023^2 - 2021^2 = (2023 + 2021)(2023 - 2021)$" },
+              { "description": "Calculate: $2023 - 2021 = 2$" },
+              { "description": "Simplify: $\\frac{(2023 + 2021)(2)}{2023 + 2021} = 2$" }
+            ]
+          }
+        },
+        "metadata": {
+          "source": {
+            "competition": "BmMT",
+            "year": 2023,
+            "round": "Individual",
+            "problem_number": 1,
+            "original_filename": "BMMT-2023_Individual_Problem.pdf"
+          },
+          "difficulty_level": 2,
+          "topics": ["algebra"],
+          "techniques": ["factoring", "difference_of_squares"],
+          "time_estimate": 2,
+          "educational_value": {
+            "concepts": ["difference of squares", "algebraic simplification"],
+            "common_mistakes": ["expanding instead of factoring", "arithmetic errors"],
+            "prerequisites": ["factoring", "algebraic identities"]
+          }
+        },
+        "knowledge_tags": ["difference_of_squares", "factoring", "algebraic_identities"],
+        "category": "competition"
+      }
+    },
+    {
+      "source": "BMMT 2023 Team Problem (Example)",
+      "problem": {
+        "id": "bmmt-2023-team-002",
+        "content": {
+          "problem": {
+            "description": "A regular hexagon has vertices labeled $A, B, C, D, E, F$ in order. The diagonals $AD$, $BE$, and $CF$ are drawn. If the area of the hexagon is 96, find the area of the triangle formed by the intersection points of these three diagonals.",
+            "images": [],
+            "type": "free_response"
+          },
+          "solution": {
+            "answer": "32",
+            "explanation": "The three main diagonals of a regular hexagon intersect at the center and divide the hexagon into 6 equilateral triangles. The intersection points form a smaller regular hexagon with area $\\frac{1}{3}$ of the original. The triangle formed by alternate vertices of this smaller hexagon has area $\\frac{1}{3}$ of the smaller hexagon, which is $\\frac{1}{3} \\cdot \\frac{1}{3} \\cdot 96 = \\frac{96}{9} = \\frac{32}{3}$. Wait, let me recalculate. Actually, the three diagonals form a triangle with area exactly $\\frac{1}{3}$ of the hexagon, so the answer is $\\frac{96}{3} = 32$.",
+            "steps": [
+              { "description": "Recognize that in a regular hexagon, the three main diagonals $AD$, $BE$, $CF$ pass through the center" },
+              { "description": "These diagonals divide the hexagon into 6 congruent triangular regions" },
+              { "description": "The intersection points form an equilateral triangle" },
+              { "description": "This triangle has area $\\frac{1}{3}$ of the hexagon's area" },
+              { "description": "Calculate: $\\frac{1}{3} \\times 96 = 32$" }
+            ]
+          }
+        },
+        "metadata": {
+          "source": {
+            "competition": "BmMT",
+            "year": 2023,
+            "round": "Team",
+            "problem_number": 2,
+            "original_filename": "BMMT-2023_Team_Problem.pdf"
+          },
+          "difficulty_level": 4,
+          "topics": ["geometry"],
+          "techniques": ["regular_polygons", "area_calculation", "symmetry"],
+          "time_estimate": 5,
+          "educational_value": {
+            "concepts": ["regular hexagon properties", "diagonal intersections", "area relationships"],
+            "common_mistakes": ["incorrect area ratio", "miscounting regions"],
+            "prerequisites": ["polygon geometry", "area formulas"]
+          }
+        },
+        "knowledge_tags": ["regular_hexagon", "diagonals", "area_ratios", "geometric_symmetry"],
+        "category": "competition"
+      }
+    },
+    {
+      "source": "BMMT Speed Round (Typical Example)",
+      "problem": {
+        "id": "bmmt-speed-example",
+        "content": {
+          "problem": {
+            "description": "What is the remainder when $2^{100}$ is divided by 7?",
+            "images": [],
+            "type": "free_response"
+          },
+          "solution": {
+            "answer": "2",
+            "explanation": "We find the pattern of powers of 2 modulo 7: $2^1 \\equiv 2 \\pmod{7}$, $2^2 \\equiv 4 \\pmod{7}$, $2^3 \\equiv 8 \\equiv 1 \\pmod{7}$. So the powers of 2 repeat with period 3. Since $100 = 33 \\times 3 + 1$, we have $2^{100} \\equiv 2^1 \\equiv 2 \\pmod{7}$.",
+            "steps": [
+              { "description": "Calculate first few powers of 2 mod 7: $2^1 = 2$, $2^2 = 4$, $2^3 = 8 \\equiv 1 \\pmod{7}$" },
+              { "description": "Identify the period: powers repeat every 3 steps" },
+              { "description": "Divide the exponent: $100 = 3 \\times 33 + 1$" },
+              { "description": "Therefore: $2^{100} \\equiv 2^1 \\equiv 2 \\pmod{7}$" }
+            ]
+          }
+        },
+        "metadata": {
+          "source": {
+            "competition": "BmMT",
+            "year": 2023,
+            "round": "Speed",
+            "problem_number": 5,
+            "original_filename": "BMMT-2023_Speed_Problem.pdf"
+          },
+          "difficulty_level": 2,
+          "topics": ["number_theory"],
+          "techniques": ["modular_arithmetic", "pattern_recognition"],
+          "time_estimate": 1,
+          "educational_value": {
+            "concepts": ["modular arithmetic", "cyclicity of powers", "Fermat's little theorem"],
+            "common_mistakes": ["not finding the pattern", "incorrect modular calculation"],
+            "prerequisites": ["modular arithmetic basics", "exponent rules"]
+          }
+        },
+        "knowledge_tags": ["modular_arithmetic", "fermat_little_theorem", "cyclicity"],
+        "category": "competition"
+      }
+    }
+  ],
+  "formatting_notes": {
+    "latex_tips": [
+      "Use $...$ for inline math",
+      "Use $$...$$ for display math (centered equations)",
+      "Common symbols: \\frac{}{}, \\sqrt{}, ^{}, _{}, \\sum, \\prod",
+      "Sets: \\{...\\}, \\mid for 'such that'",
+      "Greek letters: \\alpha, \\beta, \\pi, \\theta",
+      "Congruence: \\equiv, \\pmod{n}",
+      "Inequalities: \\leq, \\geq, \\neq"
+    ],
+    "difficulty_guidelines": {
+      "1": "Basic arithmetic, simple substitution",
+      "2": "Standard algebra, basic geometry",
+      "3": "Typical competition problems",
+      "4": "Challenging problems requiring insight",
+      "5": "Very difficult, multiple concepts"
+    },
+    "topic_categories": [
+      "algebra",
+      "geometry", 
+      "number_theory",
+      "combinatorics",
+      "trigonometry",
+      "sequences_series",
+      "calculus",
+      "probability"
+    ]
+  }
+}

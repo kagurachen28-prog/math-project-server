@@ -1,0 +1,24 @@
+{
+  "exam": {
+    "id": "7c1cceab-250c-4eeb-9645-43142a02711c",
+    "competition_id": 12,
+    "year": 2024,
+    "paper_type": "Final",
+    "duration_minutes": 60,
+    "metadata": {
+      "total_problems": 0,
+      "scoring_rules": "Standard BMMT scoring",
+      "special_instructions": ""
+    }
+  },
+  "exam_details": [
+    {
+      "exam_id": "7c1cceab-250c-4eeb-9645-43142a02711c",
+      "exam_type": "official",
+      "language": "en",
+      "title": "BMMT 2024 Final",
+      "description": "Berkeley Math Tournament 2024 Final round"
+    }
+  ],
+  "problems": []
+}

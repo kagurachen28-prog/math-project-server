@@ -1,0 +1,62 @@
+{
+  "id": "a760b02c-12bd-4cb3-a7ae-f791ecd0a32d",
+  "content": {
+    "problem": {
+      "description": "Find the value of $x$ if $2x + 5 = 13$.",
+      "images": [],
+      "type": "free_response"
+    },
+    "solution": {
+      "answer": "4",
+      "explanation": "We solve the equation $2x + 5 = 13$ by first subtracting 5 from both sides to get $2x = 8$, then dividing by 2 to get $x = 4$.",
+      "steps": [
+        {
+          "description": "Subtract 5 from both sides: $2x + 5 - 5 = 13 - 5$"
+        },
+        {
+          "description": "Simplify: $2x = 8$"
+        },
+        {
+          "description": "Divide both sides by 2: $x = 4$"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "source": {
+      "competition": "BmMT",
+      "year": 2024,
+      "round": "Individual",
+      "problem_number": 1,
+      "original_filename": "BMMT-2024_Individual_Problem.pdf"
+    },
+    "difficulty_level": 2,
+    "topics": [
+      "algebra",
+      "linear_equations"
+    ],
+    "techniques": [
+      "algebraic_manipulation"
+    ],
+    "time_estimate": 2,
+    "educational_value": {
+      "concepts": [
+        "solving linear equations",
+        "algebraic operations"
+      ],
+      "common_mistakes": [
+        "forgetting to divide both sides",
+        "arithmetic errors"
+      ],
+      "prerequisites": [
+        "basic algebra",
+        "equation solving"
+      ]
+    }
+  },
+  "knowledge_tags": [
+    "linear_equations",
+    "algebra_basics"
+  ],
+  "category": "competition"
+}

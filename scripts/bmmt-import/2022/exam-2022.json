@@ -1,0 +1,24 @@
+{
+  "exam": {
+    "id": "c0f1af3b-de0a-4eae-b7d3-daf83abfd119",
+    "competition_id": 12,
+    "year": 2022,
+    "paper_type": "Final",
+    "duration_minutes": 60,
+    "metadata": {
+      "total_problems": 0,
+      "scoring_rules": "Standard BMMT scoring",
+      "special_instructions": ""
+    }
+  },
+  "exam_details": [
+    {
+      "exam_id": "c0f1af3b-de0a-4eae-b7d3-daf83abfd119",
+      "exam_type": "official",
+      "language": "en",
+      "title": "BMMT 2022 Final",
+      "description": "Berkeley Math Tournament 2022 Final round"
+    }
+  ],
+  "problems": []
+}
