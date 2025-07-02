@@ -61,14 +61,14 @@ describe('考试迁移测试', () => {
     `);
     
     for (const comp of TEST_COMPETITIONS) {
-      await testDb.run(
+      await testDb.runAsync(
         `INSERT INTO competitions (id, name, abbr, description, level) VALUES (?, ?, ?, ?, ?)`,
         [comp.id, comp.name, comp.abbr, comp.description, comp.level]
       );
     }
     
     // 创建problems表并插入测试数据
-    await testDb.run(`
+    await testDb.runAsync(`
       CREATE TABLE IF NOT EXISTS problems (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         competition_id INTEGER,
@@ -80,7 +80,7 @@ describe('考试迁移测试', () => {
     `);
     
     for (const prob of TEST_PROBLEMS) {
-      await testDb.run(
+      await testDb.runAsync(
         `INSERT INTO problems (id, competition_id, title, difficulty, content) VALUES (?, ?, ?, ?, ?)`,
         [prob.id, prob.competition_id, prob.title, prob.difficulty, prob.content]
       );
@@ -98,7 +98,7 @@ describe('考试迁移测试', () => {
       await createExamTablesIfNotExist(testDb);
       
       // 检查表是否存在
-      const result = await testDb.get(
+      const result = await testDb.getAsync(
         "SELECT name FROM sqlite_master WHERE type='table' AND name='exam_official'"
       );
       
@@ -108,7 +108,7 @@ describe('考试迁移测试', () => {
     
     it('应该创建exam_mock表', async () => {
       // 检查表是否存在
-      const result = await testDb.get(
+      const result = await testDb.getAsync(
         "SELECT name FROM sqlite_master WHERE type='table' AND name='exam_mock'"
       );
       
@@ -118,7 +118,7 @@ describe('考试迁移测试', () => {
     
     it('应该创建exam_ai_generated表', async () => {
       // 检查表是否存在
-      const result = await testDb.get(
+      const result = await testDb.getAsync(
         "SELECT name FROM sqlite_master WHERE type='table' AND name='exam_ai_generated'"
       );
       
@@ -131,7 +131,7 @@ describe('考试迁移测试', () => {
       await createExamProblemsTableIfNotExist(testDb);
       
       // 检查表是否存在
-      const result = await testDb.get(
+      const result = await testDb.getAsync(
         "SELECT name FROM sqlite_master WHERE type='table' AND name='exam_problems'"
       );
       
@@ -144,7 +144,7 @@ describe('考试迁移测试', () => {
       await createExamPermissionsTableIfNotExist(testDb);
       
       // 检查表是否存在
-      const result = await testDb.get(
+      const result = await testDb.getAsync(
         "SELECT name FROM sqlite_master WHERE type='table' AND name='exam_permissions'"
       );
       
@@ -154,7 +154,7 @@ describe('考试迁移测试', () => {
     
     it('exam_official表应该有正确的列', async () => {
       // 获取表的列信息
-      const tableInfo = await testDb.all("PRAGMA table_info(exam_official)");
+      const tableInfo = await testDb.allAsync("PRAGMA table_info(exam_official)");
       
       // 检查必要的列是否存在
       const columnNames = tableInfo.map(col => col.name);
@@ -171,7 +171,7 @@ describe('考试迁移测试', () => {
     
     it('exam_mock表应该有正确的列', async () => {
       // 获取表的列信息
-      const tableInfo = await testDb.all("PRAGMA table_info(exam_mock)");
+      const tableInfo = await testDb.allAsync("PRAGMA table_info(exam_mock)");
       
       // 检查必要的列是否存在
       const columnNames = tableInfo.map(col => col.name);
@@ -189,7 +189,7 @@ describe('考试迁移测试', () => {
     
     it('exam_ai_generated表应该有正确的列', async () => {
       // 获取表的列信息
-      const tableInfo = await testDb.all("PRAGMA table_info(exam_ai_generated)");
+      const tableInfo = await testDb.allAsync("PRAGMA table_info(exam_ai_generated)");
       
       // 检查必要的列是否存在
       const columnNames = tableInfo.map(col => col.name);
@@ -209,7 +209,7 @@ describe('考试迁移测试', () => {
     
     it('exam_problems表应该有正确的列', async () => {
       // 获取表的列信息
-      const tableInfo = await testDb.all("PRAGMA table_info(exam_problems)");
+      const tableInfo = await testDb.allAsync("PRAGMA table_info(exam_problems)");
       
       // 检查必要的列是否存在
       const columnNames = tableInfo.map(col => col.name);
@@ -236,7 +236,7 @@ describe('考试迁移测试', () => {
         question_count: 25
       };
       
-      const result = await testDb.run(
+      const result = await testDb.runAsync(
         `INSERT INTO exam_official 
         (competition_id, year, month, day, title, paper_type, duration_minutes, question_count) 
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -255,7 +255,7 @@ describe('考试迁移测试', () => {
       expect(result.lastID).toBeGreaterThan(0);
       
       // 验证数据是否正确插入
-      const inserted = await testDb.get(
+      const inserted = await testDb.getAsync(
         "SELECT * FROM exam_official WHERE id = ?", 
         [result.lastID]
       );
@@ -279,7 +279,7 @@ describe('考试迁移测试', () => {
         is_public: 1
       };
       
-      const result = await testDb.run(
+      const result = await testDb.runAsync(
         `INSERT INTO exam_mock 
         (competition_id, year, month, day, title, duration_minutes, question_count, creator_id, is_public) 
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -299,7 +299,7 @@ describe('考试迁移测试', () => {
       expect(result.lastID).toBeGreaterThan(0);
       
       // 验证数据是否正确插入
-      const inserted = await testDb.get(
+      const inserted = await testDb.getAsync(
         "SELECT * FROM exam_mock WHERE id = ?", 
         [result.lastID]
       );
@@ -326,7 +326,7 @@ describe('考试迁移测试', () => {
         prompt: "Generate AMC 10 style problems"
       };
       
-      const result = await testDb.run(
+      const result = await testDb.runAsync(
         `INSERT INTO exam_ai_generated 
         (competition_id, year, month, day, title, duration_minutes, question_count, creator_id, is_public, model_version, prompt) 
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -348,7 +348,7 @@ describe('考试迁移测试', () => {
       expect(result.lastID).toBeGreaterThan(0);
       
       // 验证数据是否正确插入
-      const inserted = await testDb.get(
+      const inserted = await testDb.getAsync(
         "SELECT * FROM exam_ai_generated WHERE id = ?", 
         [result.lastID]
       );
@@ -369,7 +369,7 @@ describe('考试迁移测试', () => {
         points: 6
       };
       
-      const result = await testDb.run(
+      const result = await testDb.runAsync(
         `INSERT INTO exam_problems 
         (exam_id, exam_type, problem_id, problem_index, points) 
         VALUES (?, ?, ?, ?, ?)`,
@@ -385,7 +385,7 @@ describe('考试迁移测试', () => {
       expect(result.lastID).toBeGreaterThan(0);
       
       // 验证数据是否正确插入
-      const inserted = await testDb.get(
+      const inserted = await testDb.getAsync(
         "SELECT * FROM exam_problems WHERE id = ?", 
         [result.lastID]
       );
@@ -405,7 +405,7 @@ describe('考试迁移测试', () => {
         permissions: JSON.stringify(['view', 'take'])
       };
       
-      const result = await testDb.run(
+      const result = await testDb.runAsync(
         `INSERT INTO exam_permissions 
         (exam_id, exam_type, user_id, permissions) 
         VALUES (?, ?, ?, ?)`,
@@ -420,7 +420,7 @@ describe('考试迁移测试', () => {
       expect(result.lastID).toBeGreaterThan(0);
       
       // 验证数据是否正确插入
-      const inserted = await testDb.get(
+      const inserted = await testDb.getAsync(
         "SELECT * FROM exam_permissions WHERE id = ?", 
         [result.lastID]
       );
@@ -435,7 +435,7 @@ describe('考试迁移测试', () => {
   describe('数据查询测试', () => {
     it('应该能查询按竞赛和年份过滤的考试', async () => {
       // 查询特定竞赛和年份的考试
-      const exams = await testDb.all(
+      const exams = await testDb.allAsync(
         "SELECT * FROM exam_official WHERE competition_id = ? AND year = ?",
         [1, 2023]
       );
@@ -450,7 +450,7 @@ describe('考试迁移测试', () => {
     
     it('应该能联表查询考试和题目', async () => {
       // 联表查询考试和题目
-      const examProblems = await testDb.all(`
+      const examProblems = await testDb.allAsync(`
         SELECT ep.*, p.title as problem_title, p.content as problem_content
         FROM exam_problems ep
         JOIN problems p ON ep.problem_id = p.id
@@ -468,7 +468,7 @@ describe('考试迁移测试', () => {
     
     it('应该能查询用户拥有权限的考试', async () => {
       // 查询用户拥有权限的考试
-      const permittedExams = await testDb.all(`
+      const permittedExams = await testDb.allAsync(`
         SELECT ep.*, em.*
         FROM exam_permissions ep
         JOIN exam_mock em ON ep.exam_id = em.id AND ep.exam_type = 'mock'
@@ -490,13 +490,13 @@ describe('考试迁移测试', () => {
         duration_minutes: 90
       };
       
-      await testDb.run(
+      await testDb.runAsync(
         "UPDATE exam_official SET title = ?, duration_minutes = ? WHERE id = ?",
         [updateData.title, updateData.duration_minutes, 1]
       );
       
       // 验证更新是否成功
-      const updated = await testDb.get(
+      const updated = await testDb.getAsync(
         "SELECT * FROM exam_official WHERE id = ?",
         [1]
       );
@@ -508,13 +508,13 @@ describe('考试迁移测试', () => {
     
     it('应该能删除考试问题关联', async () => {
       // 删除考试问题关联
-      await testDb.run(
+      await testDb.runAsync(
         "DELETE FROM exam_problems WHERE exam_id = ? AND exam_type = ? AND problem_id = ?",
         [1, 'official', 101]
       );
       
       // 验证删除是否成功
-      const deleted = await testDb.get(
+      const deleted = await testDb.getAsync(
         "SELECT * FROM exam_problems WHERE exam_id = ? AND exam_type = ? AND problem_id = ?",
         [1, 'official', 101]
       );
@@ -524,7 +524,7 @@ describe('考试迁移测试', () => {
     
     it('应该能删除考试', async () => {
       // 插入临时考试用于删除测试
-      const tempExam = await testDb.run(
+      const tempExam = await testDb.runAsync(
         `INSERT INTO exam_official 
         (competition_id, year, title, paper_type, duration_minutes) 
         VALUES (?, ?, ?, ?, ?)`,
@@ -534,13 +534,13 @@ describe('考试迁移测试', () => {
       const tempExamId = tempExam.lastID;
       
       // 删除考试
-      await testDb.run(
+      await testDb.runAsync(
         "DELETE FROM exam_official WHERE id = ?",
         [tempExamId]
       );
       
       // 验证删除是否成功
-      const deleted = await testDb.get(
+      const deleted = await testDb.getAsync(
         "SELECT * FROM exam_official WHERE id = ?",
         [tempExamId]
       );
@@ -554,7 +554,7 @@ describe('考试迁移测试', () => {
       // 尝试插入不存在的competition_id
       let errorThrown = false;
       try {
-        await testDb.run(
+        await testDb.runAsync(
           `INSERT INTO exam_official 
           (competition_id, year, title, paper_type, duration_minutes) 
           VALUES (?, ?, ?, ?, ?)`,
@@ -573,7 +573,7 @@ describe('考试迁移测试', () => {
       // 尝试插入不存在的problem_id
       let errorThrown = false;
       try {
-        await testDb.run(
+        await testDb.runAsync(
           `INSERT INTO exam_problems 
           (exam_id, exam_type, problem_id, problem_index, points) 
           VALUES (?, ?, ?, ?, ?)`,

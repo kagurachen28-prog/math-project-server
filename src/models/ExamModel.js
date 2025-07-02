@@ -1253,4 +1253,160 @@ class ExamModel {
   }
 }
 
+/**
+ * Create exam tables if they don't exist
+ * @param {Object} database - Database connection
+ * @returns {Promise<boolean>} Success status
+ */
+ExamModel.createExamTablesIfNotExist = function(database = db) {
+  return new Promise((resolve, reject) => {
+    database.serialize(() => {
+      database.run('BEGIN TRANSACTION');
+      
+      // Create exam_official table
+      database.run(`
+        CREATE TABLE IF NOT EXISTS exam_official (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          competition_id INTEGER,
+          year INTEGER,
+          month INTEGER,
+          day INTEGER,
+          title TEXT,
+          paper_type TEXT,
+          duration_minutes INTEGER,
+          question_count INTEGER,
+          total_score INTEGER DEFAULT 100,
+          pass_score INTEGER,
+          is_archived INTEGER DEFAULT 0,
+          metadata TEXT,
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+          updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+          FOREIGN KEY (competition_id) REFERENCES competitions(id)
+        )
+      `, function(err) {
+        if (err) {
+          database.run('ROLLBACK');
+          return reject(err);
+        }
+        
+        // Create exam_mock table
+        database.run(`
+          CREATE TABLE IF NOT EXISTS exam_mock (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            competition_id INTEGER,
+            year INTEGER,
+            month INTEGER,
+            day INTEGER,
+            title TEXT,
+            duration_minutes INTEGER,
+            question_count INTEGER,
+            total_score INTEGER DEFAULT 100,
+            pass_score INTEGER,
+            creator_id INTEGER,
+            is_public INTEGER DEFAULT 0,
+            metadata TEXT,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (competition_id) REFERENCES competitions(id)
+          )
+        `, function(err) {
+          if (err) {
+            database.run('ROLLBACK');
+            return reject(err);
+          }
+          
+          // Create exam_ai_generated table
+          database.run(`
+            CREATE TABLE IF NOT EXISTS exam_ai_generated (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              competition_id INTEGER,
+              year INTEGER,
+              month INTEGER,
+              day INTEGER,
+              title TEXT,
+              duration_minutes INTEGER,
+              question_count INTEGER,
+              total_score INTEGER DEFAULT 100,
+              pass_score INTEGER,
+              creator_id INTEGER,
+              is_public INTEGER DEFAULT 0,
+              model_version TEXT,
+              prompt TEXT,
+              metadata TEXT,
+              created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+              updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+              FOREIGN KEY (competition_id) REFERENCES competitions(id)
+            )
+          `, function(err) {
+            if (err) {
+              database.run('ROLLBACK');
+              return reject(err);
+            }
+            
+            database.run('COMMIT', function(err) {
+              if (err) {
+                database.run('ROLLBACK');
+                return reject(err);
+              }
+              resolve(true);
+            });
+          });
+        });
+      });
+    });
+  });
+};
+
+/**
+ * Create exam_problems table if it doesn't exist
+ * @param {Object} database - Database connection
+ * @returns {Promise<boolean>} Success status
+ */
+ExamModel.createExamProblemsTableIfNotExist = function(database = db) {
+  return new Promise((resolve, reject) => {
+    database.run(`
+      CREATE TABLE IF NOT EXISTS exam_problems (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        exam_id INTEGER,
+        exam_type TEXT,
+        problem_id INTEGER,
+        problem_index INTEGER,
+        points INTEGER DEFAULT 1,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (problem_id) REFERENCES problems(id)
+      )
+    `, function(err) {
+      if (err) return reject(err);
+      resolve(true);
+    });
+  });
+};
+
+/**
+ * Create exam_permissions table if it doesn't exist
+ * @param {Object} database - Database connection
+ * @returns {Promise<boolean>} Success status
+ */
+ExamModel.createExamPermissionsTableIfNotExist = function(database = db) {
+  return new Promise((resolve, reject) => {
+    database.run(`
+      CREATE TABLE IF NOT EXISTS exam_permissions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        exam_id INTEGER,
+        exam_type TEXT,
+        user_id INTEGER,
+        permissions TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      )
+    `, function(err) {
+      if (err) return reject(err);
+      resolve(true);
+    });
+  });
+};
+
 module.exports = ExamModel;
+module.exports.createExamTablesIfNotExist = ExamModel.createExamTablesIfNotExist;
+module.exports.createExamProblemsTableIfNotExist = ExamModel.createExamProblemsTableIfNotExist;
+module.exports.createExamPermissionsTableIfNotExist = ExamModel.createExamPermissionsTableIfNotExist;
