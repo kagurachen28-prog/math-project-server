@@ -155,6 +155,38 @@ class UserModel {
   }
 
   /**
+   * Update user profile
+   * @param {number} userId - The user ID
+   * @param {Object} profileData - Profile data to update
+   * @returns {Promise<Object>} The updated user object
+   */
+  static async updateProfile(userId, profileData) {
+    // Hash password if provided as plain text
+    if (profileData.plainPassword) {
+      profileData.password = await bcrypt.hash(profileData.plainPassword, 10);
+      delete profileData.plainPassword; // Don't store plain password
+    }
+    
+    return UserRepository.updateUser(userId, profileData);
+  }
+
+  /**
+   * Validate user credentials
+   * @param {string} identifier - Username or email
+   * @param {string} password - Password to validate
+   * @returns {Promise<Object|null>} User object if valid, null otherwise
+   */
+  static async validateCredentials(identifier, password) {
+    const user = await this.getUserByUsernameOrEmail(identifier);
+    if (!user || !user.password) {
+      return null;
+    }
+    
+    const isValid = await this.verifyPassword(password, user.password);
+    return isValid ? user : null;
+  }
+
+  /**
    * Get user roles
    * @param {number} userId - The user ID
    * @returns {Promise<Array>} Array of role names

@@ -41,6 +41,7 @@ const monitoringRoutes = require('./router/monitoringRoutes');
 const dashboardRoutes = require('./router/dashboardRoutes');
 const welcomeDashboardRoutes = require('./router/welcomeDashboardRoutes');
 const formulaProgressRoutes = require('./router/formulaProgressRoutes');
+const knowledgeReadStatusRoutes = require('./router/knowledgeReadStatusRoutes');
 const adminRoutes = require('./router/adminRoutes');
 const userProgressRoutes = require('./router/userProgressRoutes');
 const pastPapersRoutes = require('./router/pastPapersRoutes');
@@ -83,8 +84,54 @@ const { corsMiddleware, corsErrorHandler } = require('./middleware/cors');
 app.use(corsMiddleware);
 app.use(corsErrorHandler);
 
-// Middleware
-app.use(bodyParser.json());
+// Middleware with custom JSON parsing to handle escaped characters
+app.use(bodyParser.json({
+  verify: (req, res, buf) => {
+    try {
+      // Store raw body for potential re-parsing
+      req.rawBody = buf;
+    } catch (err) {
+      // Continue with default parsing
+    }
+  }
+}));
+
+// Custom error handler for JSON parsing errors
+app.use((err, req, res, next) => {
+  if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+    if (req.rawBody) {
+      try {
+        // Try to fix common escape sequence issues
+        let bodyStr = req.rawBody.toString();
+        
+        // Fix double backslash before exclamation marks and other special chars
+        bodyStr = bodyStr.replace(/\\\\([!@#$%^&*()_+\-=\[\]{}|;:,.<>?])/g, '\\$1');
+        
+        // Parse the corrected JSON
+        req.body = JSON.parse(bodyStr);
+        return next();
+      } catch (parseErr) {
+        // If fixing doesn't work, return the original error
+        console.error('JSON parse error after correction attempt:', parseErr);
+      }
+    }
+    
+    console.error('JSON parse error:', {
+      message: err.message,
+      body: err.body,
+      position: err.message.match(/position (\d+)/)?.[1],
+      line: err.message.match(/line (\d+)/)?.[1],
+      column: err.message.match(/column (\d+)/)?.[1]
+    });
+    
+    return res.status(400).json({ 
+      error: 'Invalid JSON format', 
+      details: 'Please check your request body for properly escaped characters'
+    });
+  }
+  next(err);
+});
+
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
 
@@ -323,6 +370,7 @@ app.use('/api/exam-ai-generator', authenticate, examAIGeneratorRoutes); // New A
 app.use('/api', authenticate, dashboardRoutes); // Dashboard routes
 app.use('/api', authenticate, welcomeDashboardRoutes); // Welcome dashboard routes
 app.use('/api', authenticate, formulaProgressRoutes); // Formula progress routes
+app.use('/api', authenticate, knowledgeReadStatusRoutes); // Knowledge read status routes
 app.use('/api/admin', authenticate, adminRoutes); // Admin routes
 app.use('/api/user-progress', authenticate, userProgressRoutes); // User progress routes
 app.use('/api/past-papers', authenticate, pastPapersRoutes); // Past papers routes

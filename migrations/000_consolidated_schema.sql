@@ -8,6 +8,7 @@ CREATE TABLE users (
     provider TEXT NOT NULL,
     provider_id TEXT NOT NULL,
     email TEXT NOT NULL,
+    username TEXT UNIQUE,
     name TEXT,
     password TEXT,
     role TEXT CHECK(role IN ('student', 'teacher')) DEFAULT 'student',
@@ -18,6 +19,7 @@ CREATE TABLE users (
 
 CREATE INDEX idx_users_is_admin ON users(is_admin);
 CREATE INDEX idx_users_role ON users(role);
+CREATE INDEX idx_users_username ON users(username);
 
 -- Competition Tables
 CREATE TABLE competitions (
