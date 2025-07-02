@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "description": "增强型题目库表结构（完全兼容标准化试题Schema）",
   "components": {
-    "sql": "CREATE TABLE problems (\n  id TEXT PRIMARY KEY,  -- UUID格式\n  content JSONB NOT NULL CHECK(jsonb_valid(content)),\n  metadata JSONB NOT NULL,\n  knowledge_tags TEXT[] CHECK(array_length(knowledge_tags,1) <= 10),\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\n-- 创建GIN索引优化JSON查询\nCREATE INDEX idx_problems_content ON problems USING GIN (content);\nCREATE INDEX idx_problems_metadata ON problems USING GIN (metadata);",
+    "sql": "CREATE TABLE problems (\n  id TEXT PRIMARY KEY,  -- UUID format\n  content JSON NOT NULL,\n  metadata JSON NOT NULL,\n  knowledge_tags TEXT,\n  difficulty_level INTEGER DEFAULT 3 CHECK (difficulty_level BETWEEN 1 AND 5),\n  category VARCHAR(50),\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);",
     "jsonSchema": {
       "type": "object",
       "required": [
@@ -89,11 +89,30 @@
           }
         },
         "knowledge_tags": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^[a-z0-9_]+$"
-          }
+          "type": ["string", "null"],
+          "description": "知识点标签，逗号分隔"
+        },
+        "difficulty_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 3,
+          "description": "难度等级（1-5）"
+        },
+        "category": {
+          "type": ["string", "null"],
+          "maxLength": 50,
+          "description": "题目分类"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "创建时间"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "更新时间"
         }
       },
       "definitions": {

@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "用户变更审计表结构定义",
+  "components": {
+    "sql": "CREATE TABLE audit_users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  user_id INTEGER NOT NULL,\n  changed_by INTEGER NOT NULL,\n  change_type TEXT NOT NULL CHECK(change_type IN (\n    'role_change',\n    'admin_grant',\n    'admin_revoke',\n    'account_status_change',\n    'password_reset',\n    'email_change',\n    'profile_update'\n  )),\n  old_value TEXT,\n  new_value TEXT,\n  change_reason TEXT,\n  ip_address TEXT,\n  timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  metadata JSON,\n  FOREIGN KEY (user_id) REFERENCES users(id),\n  FOREIGN KEY (changed_by) REFERENCES users(id)\n);",
+    "jsonSchema": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "changed_by",
+        "change_type"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "审计记录ID（自增）"
+        },
+        "user_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "被修改的用户ID"
+        },
+        "changed_by": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "执行修改的用户ID"
+        },
+        "change_type": {
+          "type": "string",
+          "enum": [
+            "role_change",
+            "admin_grant",
+            "admin_revoke",
+            "account_status_change",
+            "password_reset",
+            "email_change",
+            "profile_update"
+          ],
+          "description": "变更类型"
+        },
+        "old_value": {
+          "type": ["string", "null"],
+          "description": "旧值"
+        },
+        "new_value": {
+          "type": ["string", "null"],
+          "description": "新值"
+        },
+        "change_reason": {
+          "type": ["string", "null"],
+          "description": "变更原因"
+        },
+        "ip_address": {
+          "type": ["string", "null"],
+          "format": "ipv4",
+          "description": "操作者IP地址"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "变更时间"
+        },
+        "metadata": {
+          "type": ["object", "null"],
+          "description": "额外元数据",
+          "properties": {
+            "browser": {
+              "type": "string",
+              "description": "浏览器信息"
+            },
+            "os": {
+              "type": "string",
+              "description": "操作系统"
+            },
+            "session_id": {
+              "type": "string",
+              "description": "会话ID"
+            }
+          }
+        }
+      }
+    },
+    "examples": [
+      {
+        "id": 1,
+        "user_id": 5,
+        "changed_by": 1,
+        "change_type": "role_change",
+        "old_value": "student",
+        "new_value": "teacher",
+        "change_reason": "Completed teacher certification",
+        "ip_address": "192.168.1.100",
+        "timestamp": "2025-07-02T10:30:00Z",
+        "metadata": {
+          "browser": "Chrome 125.0",
+          "os": "Windows 11",
+          "session_id": "sess_abc123"
+        }
+      },
+      {
+        "id": 2,
+        "user_id": 10,
+        "changed_by": 1,
+        "change_type": "admin_grant",
+        "old_value": "false",
+        "new_value": "true",
+        "change_reason": "Promoted to system administrator",
+        "ip_address": "10.0.0.50",
+        "timestamp": "2025-07-02T14:15:00Z"
+      }
+    ]
+  },
+  "version": "1.0.0"
+}

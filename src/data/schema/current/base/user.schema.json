@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "description": "用户表结构定义",
   "components": {
-    "sql": "CREATE TABLE users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  provider TEXT NOT NULL,  -- 'local', 'google', 'apple', 'wechat'\n  provider_id TEXT,  -- 第三方身份提供者ID\n  email TEXT UNIQUE,  -- 用户邮箱，唯一\n  name TEXT,  -- 用户名称\n  password TEXT,  -- 密码哈希（仅本地用户）\n  avatar_url TEXT,  -- 头像URL\n  role TEXT CHECK(role IN ('student', 'teacher', 'admin')) DEFAULT 'student',\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  last_login_at TIMESTAMP,\n  account_status TEXT CHECK(account_status IN ('active', 'inactive', 'suspended')) DEFAULT 'active',\n  metadata JSONB  -- 扩展元数据\n);",
+    "sql": "CREATE TABLE users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  provider TEXT NOT NULL,  -- 'local', 'google', 'apple', 'wechat'\n  provider_id TEXT,  -- 第三方身份提供者ID\n  email TEXT UNIQUE,  -- 用户邮箱，唯一\n  name TEXT,  -- 用户名称\n  password TEXT,  -- 密码哈希（仅本地用户）\n  avatar_url TEXT,  -- 头像URL\n  role TEXT CHECK(role IN ('student', 'teacher')) DEFAULT 'student',  -- 普通用户角色\n  is_admin BOOLEAN DEFAULT FALSE,  -- 管理员标识\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  last_login_at TIMESTAMP,\n  account_status TEXT CHECK(account_status IN ('active', 'inactive', 'suspended')) DEFAULT 'active',\n  metadata JSONB  -- 扩展元数据\n);",
     "jsonSchema": {
       "type": "object",
       "required": [
@@ -50,11 +50,15 @@
           "type": "string",
           "enum": [
             "student",
-            "teacher",
-            "admin"
+            "teacher"
           ],
           "default": "student",
-          "description": "用户角色"
+          "description": "普通用户角色（学生或教师）"
+        },
+        "is_admin": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否为管理员"
         },
         "created_at": {
           "type": "string",
@@ -129,6 +133,7 @@
         "name": "张三",
         "password": "$2b$10$X7ZKj0Xz4Gj2ZmYtQVdC4ObV7J5O9XbvgNW9aOmZ3G2vG7vU5QKTG",
         "role": "student",
+        "is_admin": false,
         "created_at": "2025-03-15T08:30:00Z",
         "last_login_at": "2025-04-21T14:22:15Z",
         "account_status": "active",
@@ -148,8 +153,21 @@
         "name": "李四",
         "avatar_url": "https://example.com/avatars/teacher1.jpg",
         "role": "teacher",
+        "is_admin": false,
         "created_at": "2025-02-10T10:15:00Z",
         "last_login_at": "2025-04-22T09:45:30Z",
+        "account_status": "active"
+      },
+      {
+        "id": 3,
+        "provider": "local",
+        "email": "admin@example.com",
+        "name": "管理员",
+        "password": "$2b$10$X7ZKj0Xz4Gj2ZmYtQVdC4ObV7J5O9XbvgNW9aOmZ3G2vG7vU5QKTG",
+        "role": "teacher",
+        "is_admin": true,
+        "created_at": "2025-01-05T09:00:00Z",
+        "last_login_at": "2025-04-23T08:15:00Z",
         "account_status": "active"
       }
     ]
