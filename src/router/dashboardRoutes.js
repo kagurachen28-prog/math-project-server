@@ -74,7 +74,7 @@ router.get('/exam-dashboard', async (req, res) => {
             COUNT(DISTINCT CASE WHEN er.status = 'in_progress' THEN er.exam_id END) as activeExams
           FROM exam_mock em
           LEFT JOIN exam_results er ON em.id = er.exam_id AND er.exam_type = 'mock'
-          WHERE em.user_id = ?${dateFilter}
+          WHERE em.creator_id = ?${dateFilter}
         `, [userId, ...params], (err, row) => {
           if (err) reject(err);
           else resolve(row);
@@ -93,21 +93,19 @@ router.get('/exam-dashboard', async (req, res) => {
         db.all(`
           SELECT 
             em.id,
-            em.competition_id,
-            em.year,
-            em.paper_type,
+            em.title,
+            em.description,
             em.duration_minutes,
             em.is_public,
-            ed.title,
-            c.abbreviation as competition_name,
+            em.is_template,
+            em.tags,
+            em.created_at,
             COUNT(DISTINCT er.user_id) as student_count,
             AVG(er.score) as avg_score,
-            AVG(CASE WHEN er.percentage >= 60 THEN 1.0 ELSE 0.0 END) * 100 as pass_rate
+            AVG(CASE WHEN (er.correct_answers * 100.0 / er.total_questions) >= 60 THEN 1.0 ELSE 0.0 END) * 100 as pass_rate
           FROM exam_mock em
-          LEFT JOIN exam_details ed ON em.id = ed.exam_id AND ed.exam_type = 'mock' AND ed.language = 'en'
-          LEFT JOIN competitions c ON em.competition_id = c.id
           LEFT JOIN exam_results er ON em.id = er.exam_id AND er.exam_type = 'mock'
-          WHERE em.user_id = ?
+          WHERE em.creator_id = ?
           GROUP BY em.id
           ORDER BY em.created_at DESC
           LIMIT 20
@@ -130,7 +128,7 @@ router.get('/exam-dashboard', async (req, res) => {
           FROM users u
           JOIN exam_results er ON u.id = er.user_id
           JOIN exam_mock em ON er.exam_id = em.id AND er.exam_type = 'mock'
-          WHERE em.user_id = ?${dateFilter}
+          WHERE em.creator_id = ?${dateFilter}
           GROUP BY u.id
           ORDER BY avg_score DESC
           LIMIT 50
@@ -149,7 +147,7 @@ router.get('/exam-dashboard', async (req, res) => {
           SELECT 
             COUNT(DISTINCT er.exam_id) as totalExamsTaken,
             AVG(er.score) as averageScore,
-            AVG(CASE WHEN er.percentage >= 60 THEN 1.0 ELSE 0.0 END) * 100 as passRate,
+            AVG(CASE WHEN (er.correct_answers * 100.0 / er.total_questions) >= 60 THEN 1.0 ELSE 0.0 END) * 100 as passRate,
             COUNT(DISTINCT DATE(er.completed_at)) as studyStreak
           FROM exam_results er
           WHERE er.user_id = ?${dateFilter}
@@ -171,20 +169,17 @@ router.get('/exam-dashboard', async (req, res) => {
         db.all(`
           SELECT 
             e.id,
-            e.competition_id,
-            e.year,
+            e.title,
+            e.description,
             e.duration_minutes,
-            ed.title,
-            c.abbreviation as competition_name,
+            e.is_public,
             'mock' as type,
             COUNT(er.id) as attempt_count,
             MAX(er.score) as best_score,
             CASE WHEN e.created_at > datetime('now', '-7 days') THEN 1 ELSE 0 END as is_new
           FROM exam_mock e
-          LEFT JOIN exam_details ed ON e.id = ed.exam_id AND ed.exam_type = 'mock' AND ed.language = 'en'
-          LEFT JOIN competitions c ON e.competition_id = c.id
           LEFT JOIN exam_results er ON e.id = er.exam_id AND er.user_id = ? AND er.exam_type = 'mock'
-          WHERE e.is_public = 1 OR e.user_id = ?
+          WHERE e.is_public = 1 OR e.creator_id = ?
           GROUP BY e.id
           ORDER BY e.created_at DESC
           LIMIT 20
@@ -201,7 +196,7 @@ router.get('/exam-dashboard', async (req, res) => {
             er.id,
             er.exam_id,
             er.score,
-            CASE WHEN er.percentage >= 60 THEN 1 ELSE 0 END as passed,
+            CASE WHEN (er.correct_answers * 100.0 / er.total_questions) >= 60 THEN 1 ELSE 0 END as passed,
             ROUND(er.time_spent_seconds / 60.0, 2) as duration_minutes,
             er.completed_at,
             ed.title as exam_title

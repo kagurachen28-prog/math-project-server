@@ -19,14 +19,24 @@ router.get('/problems/aggregate', problemsController.getAggregate);
 router.get('/problems/count', problemsController.getProblemsCount);
 
 /**
- * 获取题目列表（分页）
+ * 获取所有知识点标签
  */
-router.get('/problems', problemsController.getProblems);
+router.get('/problems/tags', problemsController.getProblemTags);
+
+/**
+ * 基于旧ID获取题目（向后兼容）
+ */
+router.get('/problems/legacy/:id', problemsController.getLegacyProblem);
 
 /**
  * 获取单个题目详情
  */
 router.get('/problems/:id', problemsController.getProblemById);
+
+/**
+ * 获取题目列表（分页）
+ */
+router.get('/problems', problemsController.getProblems);
 
 /**
  * 创建新题目
@@ -47,15 +57,5 @@ router.delete('/problems/:id', problemsController.deleteProblem);
  * 批量获取题目
  */
 router.post('/problems/batch', problemsController.getBatchProblems);
-
-/**
- * 获取所有知识点标签
- */
-router.get('/problems/tags', problemsController.getProblemTags);
-
-/**
- * 基于旧ID获取题目（向后兼容）
- */
-router.get('/problems/legacy/:id', problemsController.getLegacyProblem);
 
 module.exports = router;
