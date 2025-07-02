@@ -53,14 +53,15 @@ class UserRepository extends BaseRepository {
 
     const sql = `
       INSERT INTO users (
-        provider, provider_id, name, email, password, is_admin, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
+        provider, provider_id, name, username, email, password, is_admin, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'))
     `;
 
     const params = [
       provider, 
       provider_id || email, 
       name || username || email, 
+      username,
       email, 
       password, 
       is_admin ? 1 : 0
@@ -75,7 +76,7 @@ class UserRepository extends BaseRepository {
    * @returns {Promise<Object>} - 更新结果
    */
   async updateUser(userId, userData) {
-    const allowedFields = ['name', 'email', 'password', 'is_admin'];
+    const allowedFields = ['name', 'username', 'email', 'password', 'is_admin'];
 
     // 构建更新SQL
     const updateFields = [];

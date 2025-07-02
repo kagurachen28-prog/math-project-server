@@ -20,6 +20,34 @@ class UserModel {
   }
 
   /**
+   * Get a user by their username
+   * @param {string} username - The username of the user
+   * @returns {Promise<Object|null>} The user object if found, null otherwise
+   */
+  static async getUserByUsername(username) {
+    return UserRepository.getUserByUsername(username);
+  }
+
+  /**
+   * Get a user by username or email
+   * @param {string} identifier - The username or email address
+   * @returns {Promise<Object|null>} The user object if found, null otherwise
+   */
+  static async getUserByUsernameOrEmail(identifier) {
+    // Check if it's an email (contains @)
+    if (identifier.includes('@')) {
+      return UserRepository.getUserByEmail(identifier);
+    }
+    // Otherwise, try username first, then email as fallback
+    const userByUsername = await UserRepository.getUserByUsername(identifier);
+    if (userByUsername) {
+      return userByUsername;
+    }
+    // Fallback to email search in case user entered email without @
+    return UserRepository.getUserByEmail(identifier);
+  }
+
+  /**
    * Get a user by their ID
    * @param {number} id - The user ID
    * @returns {Promise<Object|null>} The user object if found, null otherwise

@@ -10,9 +10,9 @@ const db = new sqlite3.Database('./knowledge.db');
 
 // 要创建的管理员用户
 const admins = [
-  { username: 'admin', password: 'password', name: 'Administrator' },
-  { username: 'touchskyer', password: 'qwert_12345', name: 'TouchSkyer Admin' },
-  { username: 'suri', password: 'pi3.1415', name: 'Suri Admin' }
+  { username: 'admin', email: 'admin@example.com', password: 'password', name: 'Administrator' },
+  { username: 'touchskyer', email: 'xingjingx@gmail.com', password: 'qwert_12345', name: 'TouchSkyer Admin' },
+  { username: 'suri', email: 'surixing@outlook.com', password: 'pi3.1415', name: 'Suri Admin' }
 ];
 
 // 清空并初始化users表
@@ -55,8 +55,8 @@ async function initAdmins() {
             // 插入用户记录
             await new Promise((resolveInsert, rejectInsert) => {
               db.run(
-                'INSERT INTO users (provider, provider_id, email, name, password) VALUES (?, ?, ?, ?, ?)',
-                ['local', admin.username, admin.username, admin.name, hashedPassword],
+                'INSERT INTO users (provider, provider_id, email, name, username, password, is_admin) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                ['local', admin.email, admin.email, admin.name, admin.username, hashedPassword, 1],
                 function(err) {
                   if (err) {
                     console.error(`创建用户 ${admin.username} 失败:`, err);
@@ -72,7 +72,7 @@ async function initAdmins() {
           console.log('所有管理员用户创建完成。');
           
           // 验证用户创建结果
-          db.all('SELECT id, provider, provider_id, email, name FROM users ORDER BY id', (err, rows) => {
+          db.all('SELECT id, provider, provider_id, email, name, username, is_admin FROM users ORDER BY id', (err, rows) => {
             if (err) {
               console.error('查询用户列表失败:', err);
               return reject(err);
@@ -82,8 +82,10 @@ async function initAdmins() {
             console.log('----------------------------------------');
             rows.forEach(user => {
               console.log(`ID: ${user.id}`);
-              console.log(`用户名: ${user.email}`);
+              console.log(`用户名: ${user.username}`);
+              console.log(`邮箱: ${user.email}`);
               console.log(`名称: ${user.name}`);
+              console.log(`管理员: ${user.is_admin ? '是' : '否'}`);
               console.log('----------------------------------------');
             });
             

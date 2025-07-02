@@ -11,14 +11,14 @@ const UserModel = require('../models/UserModel');
 class AuthService {
   /**
    * 验证用户凭证
-   * @param {string} email - 用户邮箱
+   * @param {string} identifier - 用户邮箱或用户名
    * @param {string} password - 用户密码
    * @returns {Promise<Object>} 含有用户信息和token的对象，验证失败则抛出错误
    */
-  async validateCredentials(email, password) {
+  async validateCredentials(identifier, password) {
     try {
-      // 查询用户
-      const user = await UserModel.getUserByEmail(email);
+      // 查询用户 - 支持邮箱或用户名登录
+      const user = await UserModel.getUserByUsernameOrEmail(identifier);
       
       if (!user) {
         throw new Error('Invalid credentials');
@@ -42,7 +42,7 @@ class AuthService {
       } catch (bcryptError) {
         console.error('Bcrypt compare error:', bcryptError);
         // 临时管理员验证（紧急情况下的后备方案）
-        if (email === process.env.ADMIN_USERNAME && password === process.env.ADMIN_PASSWORD) {
+        if (identifier === process.env.ADMIN_USERNAME && password === process.env.ADMIN_PASSWORD) {
           console.log('Admin credentials matched using fallback');
           isValid = true;
         } else {
@@ -63,7 +63,8 @@ class AuthService {
         user: {
           id: user.id,
           email: user.email,
-          name: user.username || user.name,
+          username: user.username,
+          name: user.name || user.username,
           // Use is_admin field to determine admin role
           roles: user.is_admin ? ['admin'] : ['student']
         }
@@ -113,16 +114,24 @@ class AuthService {
    * 注册新用户
    * @param {string} email - 用户邮箱
    * @param {string} password - 用户密码
-   * @param {string} name - 用户名(可选)
+   * @param {string} username - 用户名(可选)
+   * @param {string} name - 显示名称(可选)
    * @returns {Promise<Object>} 含有新用户信息和token的对象
    */
-  async registerUser(email, password, name) {
+  async registerUser(email, password, username, name) {
     try {
       // 检查用户是否已存在
-      const existingUser = await UserModel.getUserByEmail(email);
-      
-      if (existingUser) {
+      const existingUserByEmail = await UserModel.getUserByEmail(email);
+      if (existingUserByEmail) {
         throw new Error('Email already registered');
+      }
+      
+      // 检查用户名是否已存在
+      if (username) {
+        const existingUserByUsername = await UserModel.getUserByUsername(username);
+        if (existingUserByUsername) {
+          throw new Error('Username already taken');
+        }
       }
       
       // 密码哈希
@@ -130,7 +139,8 @@ class AuthService {
       
       // 创建用户数据对象
       const userData = {
-        name: name || email,
+        name: name || username || email,
+        username: username || email.split('@')[0], // Use email prefix as username if not provided
         email: email,
         password: hashedPassword, // Using 'password' field to match the database schema
         provider: 'local', // Assuming these are required fields based on the schema
@@ -150,7 +160,8 @@ class AuthService {
         user: {
           id: userId,
           email,
-          name: name || email,
+          username: username || email.split('@')[0],
+          name: name || username || email,
           roles: ['student']
         }
       };
