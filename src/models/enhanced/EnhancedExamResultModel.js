@@ -26,7 +26,8 @@ class EnhancedExamResultModel extends BaseModel {
    * @returns {Promise<Array>} 考试结果列表
    */
   async findByUserId(userId, options = { limit: 10 }) {
-    return this.findAll('user_id = ? ORDER BY start_time DESC LIMIT ?', [userId, options.limit]);
+    // Updated to use new completed_at timestamp field instead of start_time
+    return this.findAll('user_id = ? ORDER BY completed_at DESC LIMIT ?', [userId, options.limit]);
   }
 
   /**
@@ -68,9 +69,9 @@ class EnhancedExamResultModel extends BaseModel {
           u.name as user_name,
           er.exam_id, 
           er.score, 
-          er.completed,
-          er.start_time, 
-          er.end_time,
+          er.status,           -- New enum field (in_progress, completed, abandoned)
+          er.completed_at,     -- New completion timestamp field
+          er.submit_time,      -- New submission timestamp field
           (SELECT COUNT(*) + 1 FROM exam_results er2 
            WHERE er2.exam_id = er.exam_id AND er2.score > er.score) as rank
         FROM 
@@ -78,7 +79,7 @@ class EnhancedExamResultModel extends BaseModel {
         JOIN 
           users u ON er.user_id = u.id
         WHERE 
-          er.exam_id = ? AND er.completed = 1
+          er.exam_id = ? AND er.status = 'completed'  -- Use new status enum instead of boolean
         ORDER BY 
           er.score DESC
         LIMIT ?
@@ -101,14 +102,9 @@ class EnhancedExamResultModel extends BaseModel {
    * @returns {Promise<Object>} 创建的考试结果
    */
   async createResult(resultData) {
-    // 确保记录开始时间
-    if (!resultData.start_time) {
-      resultData.start_time = new Date().toISOString();
-    }
-    
-    // 默认设置为未完成
-    if (resultData.completed === undefined) {
-      resultData.completed = false;
+    // Default status to in_progress for new exam attempts
+    if (!resultData.status) {
+      resultData.status = 'in_progress';
     }
     
     return this.create(resultData);
@@ -131,8 +127,8 @@ class EnhancedExamResultModel extends BaseModel {
     const updateData = {
       ...result,
       score,
-      completed: true,
-      end_time: new Date().toISOString()
+      status: 'completed',                    // Mark as completed
+      submit_time: new Date().toISOString()   // Record submission time
     };
     
     // 如果提供了问题结果详情，将其存储在metadata中
@@ -166,7 +162,7 @@ class EnhancedExamResultModel extends BaseModel {
         WHERE 
           er.user_id = ?
         ORDER BY 
-          er.start_time DESC
+          er.completed_at DESC  -- Order by completion time instead of start_time
         LIMIT ?
       `;
       
@@ -192,16 +188,17 @@ class EnhancedExamResultModel extends BaseModel {
     return new Promise((resolve, reject) => {
       const db = require('../../data/db');
       
-      let whereClause = 'er.user_id = ? AND er.completed = 1';
+      // Filter for completed exams using new status enum
+      let whereClause = 'er.user_id = ? AND er.status = \'completed\'';
       const params = [userId];
       
       if (startDate) {
-        whereClause += ' AND er.start_time >= ?';
+        whereClause += ' AND er.completed_at >= ?';
         params.push(startDate);
       }
       
       if (endDate) {
-        whereClause += ' AND er.start_time <= ?';
+        whereClause += ' AND er.completed_at <= ?';
         params.push(endDate);
       }
       
