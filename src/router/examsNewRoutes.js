@@ -205,7 +205,7 @@ router.get('/exams/:id', (req, res) => {
   // 获取考试基本信息和详情
   let sql = `
     SELECT e.id, e.competition_id, e.year, e.paper_type, e.duration_minutes,
-           e.total_score, e.pass_score, e.created_at, e.updated_at,
+           e.created_at, e.updated_at,
            ed.title, ed.description
     FROM ${examTable} e
     LEFT JOIN exam_details ed ON e.id = ed.exam_id AND ed.exam_type = ? AND ed.language = ?
@@ -792,7 +792,7 @@ router.get('/exams/by-competition/:competitionId', (req, res) => {
   
   let sql = `
     SELECT e.id, e.competition_id, e.year, e.paper_type, e.duration_minutes,
-           e.total_score, e.pass_score, e.created_at, e.updated_at,
+           e.created_at, e.updated_at,
            ed.title, ed.description
     FROM ${examTable} e
     LEFT JOIN exam_details ed ON e.id = ed.exam_id AND ed.exam_type = ? AND ed.language = ?
@@ -832,7 +832,7 @@ router.get('/exams/by-year/:year', (req, res) => {
   
   let sql = `
     SELECT e.id, e.competition_id, e.year, e.paper_type, e.duration_minutes,
-           e.total_score, e.pass_score, e.created_at, e.updated_at,
+           e.created_at, e.updated_at,
            ed.title, ed.description,
            c.name as competition_name
     FROM ${examTable} e
