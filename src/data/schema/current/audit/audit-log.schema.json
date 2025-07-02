@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "通用审计日志表结构定义",
+  "components": {
+    "sql": "CREATE TABLE audit_log (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  table_name TEXT NOT NULL,\n  record_id TEXT NOT NULL,\n  action TEXT NOT NULL CHECK(action IN ('INSERT', 'UPDATE', 'DELETE')),\n  user_id INTEGER NOT NULL,\n  timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  ip_address TEXT,\n  user_agent TEXT,\n  old_values JSON,\n  new_values JSON,\n  change_reason TEXT,\n  FOREIGN KEY (user_id) REFERENCES users(id)\n);",
+    "jsonSchema": {
+      "type": "object",
+      "required": [
+        "table_name",
+        "record_id",
+        "action",
+        "user_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "审计记录ID（自增）"
+        },
+        "table_name": {
+          "type": "string",
+          "description": "被修改的表名"
+        },
+        "record_id": {
+          "type": "string",
+          "description": "被修改记录的ID"
+        },
+        "action": {
+          "type": "string",
+          "enum": ["INSERT", "UPDATE", "DELETE"],
+          "description": "操作类型"
+        },
+        "user_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "执行操作的用户ID"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "操作时间"
+        },
+        "ip_address": {
+          "type": ["string", "null"],
+          "format": "ipv4",
+          "description": "用户IP地址"
+        },
+        "user_agent": {
+          "type": ["string", "null"],
+          "description": "用户浏览器信息"
+        },
+        "old_values": {
+          "type": ["object", "null"],
+          "description": "修改前的值（JSON格式）"
+        },
+        "new_values": {
+          "type": ["object", "null"],
+          "description": "修改后的值（JSON格式）"
+        },
+        "change_reason": {
+          "type": ["string", "null"],
+          "description": "修改原因"
+        }
+      }
+    },
+    "examples": [
+      {
+        "id": 1,
+        "table_name": "users",
+        "record_id": "123",
+        "action": "UPDATE",
+        "user_id": 1,
+        "timestamp": "2025-07-02T10:30:00Z",
+        "ip_address": "192.168.1.100",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "old_values": {"role": "student"},
+        "new_values": {"role": "teacher"},
+        "change_reason": "Promoted to teacher role"
+      }
+    ]
+  },
+  "version": "1.0.0"
+}

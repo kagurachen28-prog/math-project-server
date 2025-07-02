@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "分类公式表结构定义",
+  "components": {
+    "sql": "CREATE TABLE category_formulas (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  category_key VARCHAR(50) NOT NULL,\n  formula_name TEXT NOT NULL,\n  formula_content TEXT NOT NULL,\n  difficulty_level INTEGER DEFAULT 1 CHECK(difficulty_level BETWEEN 1 AND 5),\n  display_order INTEGER DEFAULT 0,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  FOREIGN KEY (category_key) REFERENCES categories(key) ON DELETE CASCADE\n);",
+    "jsonSchema": {
+      "type": "object",
+      "required": [
+        "category_key",
+        "formula_name",
+        "formula_content"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "公式ID（自增）"
+        },
+        "category_key": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "所属分类键值"
+        },
+        "formula_name": {
+          "type": "string",
+          "description": "公式名称"
+        },
+        "formula_content": {
+          "type": "string",
+          "description": "公式内容（LaTeX格式）"
+        },
+        "difficulty_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 1,
+          "description": "难度等级（1-5）"
+        },
+        "display_order": {
+          "type": "integer",
+          "default": 0,
+          "description": "显示顺序"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "创建时间"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "更新时间"
+        }
+      }
+    },
+    "examples": [
+      {
+        "id": 1,
+        "category_key": "algebra",
+        "formula_name": "Quadratic Formula",
+        "formula_content": "x = \\\\frac{-b \\\\pm \\\\sqrt{b^2 - 4ac}}{2a}",
+        "difficulty_level": 2,
+        "display_order": 1,
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-01-01T00:00:00Z"
+      },
+      {
+        "id": 2,
+        "category_key": "geometry",
+        "formula_name": "Pythagorean Theorem",
+        "formula_content": "a^2 + b^2 = c^2",
+        "difficulty_level": 1,
+        "display_order": 1,
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-01-01T00:00:00Z"
+      },
+      {
+        "id": 3,
+        "category_key": "calculus",
+        "formula_name": "Chain Rule",
+        "formula_content": "\\\\frac{d}{dx}[f(g(x))] = f'(g(x)) \\\\cdot g'(x)",
+        "difficulty_level": 3,
+        "display_order": 1,
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-01-01T00:00:00Z"
+      }
+    ]
+  },
+  "version": "1.0.0"
+}

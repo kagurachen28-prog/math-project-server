@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "管理员操作审计表结构定义",
+  "components": {
+    "sql": "CREATE TABLE audit_admin_actions (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  admin_id INTEGER NOT NULL,\n  action_type TEXT NOT NULL,\n  target_table TEXT,\n  target_id TEXT,\n  action_description TEXT NOT NULL,\n  risk_level TEXT CHECK(risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')),\n  ip_address TEXT,\n  session_id TEXT,\n  timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  metadata JSON,\n  FOREIGN KEY (admin_id) REFERENCES users(id)\n);",
+    "jsonSchema": {
+      "type": "object",
+      "required": [
+        "admin_id",
+        "action_type",
+        "action_description"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "审计记录ID（自增）"
+        },
+        "admin_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "管理员用户ID"
+        },
+        "action_type": {
+          "type": "string",
+          "description": "操作类型",
+          "examples": [
+            "bulk_user_update",
+            "system_config_change",
+            "data_export",
+            "user_deletion",
+            "exam_invalidation",
+            "permission_override"
+          ]
+        },
+        "target_table": {
+          "type": ["string", "null"],
+          "description": "目标表名"
+        },
+        "target_id": {
+          "type": ["string", "null"],
+          "description": "目标记录ID"
+        },
+        "action_description": {
+          "type": "string",
+          "description": "操作详细描述"
+        },
+        "risk_level": {
+          "type": ["string", "null"],
+          "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"],
+          "description": "风险等级"
+        },
+        "ip_address": {
+          "type": ["string", "null"],
+          "format": "ipv4",
+          "description": "管理员IP地址"
+        },
+        "session_id": {
+          "type": ["string", "null"],
+          "description": "会话ID"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "操作时间"
+        },
+        "metadata": {
+          "type": ["object", "null"],
+          "description": "额外元数据",
+          "properties": {
+            "affected_records": {
+              "type": "integer",
+              "description": "受影响的记录数"
+            },
+            "duration_ms": {
+              "type": "integer",
+              "description": "操作耗时（毫秒）"
+            },
+            "rollback_available": {
+              "type": "boolean",
+              "description": "是否可回滚"
+            },
+            "backup_reference": {
+              "type": "string",
+              "description": "备份引用"
+            }
+          }
+        }
+      }
+    },
+    "examples": [
+      {
+        "id": 1,
+        "admin_id": 1,
+        "action_type": "bulk_user_update",
+        "target_table": "users",
+        "action_description": "Bulk update of 150 student accounts to new semester",
+        "risk_level": "MEDIUM",
+        "ip_address": "10.0.0.100",
+        "session_id": "admin_sess_xyz789",
+        "timestamp": "2025-07-02T09:30:00Z",
+        "metadata": {
+          "affected_records": 150,
+          "duration_ms": 2340,
+          "rollback_available": true,
+          "backup_reference": "backup_20250702_093000"
+        }
+      },
+      {
+        "id": 2,
+        "admin_id": 2,
+        "action_type": "system_config_change",
+        "action_description": "Modified exam time limits for AMC competition",
+        "risk_level": "HIGH",
+        "ip_address": "10.0.0.101",
+        "timestamp": "2025-07-02T14:20:00Z",
+        "metadata": {
+          "rollback_available": true
+        }
+      }
+    ]
+  },
+  "version": "1.0.0"
+}

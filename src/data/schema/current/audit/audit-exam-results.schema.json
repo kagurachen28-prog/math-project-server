@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "考试结果变更审计表结构定义",
+  "components": {
+    "sql": "CREATE TABLE audit_exam_results (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  exam_result_id INTEGER NOT NULL,\n  user_id INTEGER NOT NULL,\n  changed_by INTEGER NOT NULL,\n  change_type TEXT NOT NULL CHECK(change_type IN (\n    'score_update',\n    'status_change',\n    'manual_grading',\n    'score_adjustment',\n    'result_invalidation',\n    'result_restoration'\n  )),\n  old_score REAL,\n  new_score REAL,\n  old_status TEXT,\n  new_status TEXT,\n  change_reason TEXT NOT NULL,\n  supporting_evidence TEXT,\n  timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  metadata JSON,\n  FOREIGN KEY (exam_result_id) REFERENCES exam_results(id),\n  FOREIGN KEY (user_id) REFERENCES users(id),\n  FOREIGN KEY (changed_by) REFERENCES users(id)\n);",
+    "jsonSchema": {
+      "type": "object",
+      "required": [
+        "exam_result_id",
+        "user_id",
+        "changed_by",
+        "change_type",
+        "change_reason"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "审计记录ID（自增）"
+        },
+        "exam_result_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "考试结果ID"
+        },
+        "user_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "考生用户ID"
+        },
+        "changed_by": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "执行修改的用户ID"
+        },
+        "change_type": {
+          "type": "string",
+          "enum": [
+            "score_update",
+            "status_change",
+            "manual_grading",
+            "score_adjustment",
+            "result_invalidation",
+            "result_restoration"
+          ],
+          "description": "变更类型"
+        },
+        "old_score": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "原分数"
+        },
+        "new_score": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "新分数"
+        },
+        "old_status": {
+          "type": ["string", "null"],
+          "description": "原状态"
+        },
+        "new_status": {
+          "type": ["string", "null"],
+          "description": "新状态"
+        },
+        "change_reason": {
+          "type": "string",
+          "description": "变更原因（必填）"
+        },
+        "supporting_evidence": {
+          "type": ["string", "null"],
+          "description": "支持性证据或文档引用"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "变更时间"
+        },
+        "metadata": {
+          "type": ["object", "null"],
+          "description": "额外元数据",
+          "properties": {
+            "affected_questions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "受影响的题目ID列表"
+            },
+            "review_notes": {
+              "type": "string",
+              "description": "复核备注"
+            },
+            "approval_id": {
+              "type": "string",
+              "description": "审批流程ID"
+            }
+          }
+        }
+      }
+    },
+    "examples": [
+      {
+        "id": 1,
+        "exam_result_id": 456,
+        "user_id": 20,
+        "changed_by": 3,
+        "change_type": "manual_grading",
+        "old_score": 85.0,
+        "new_score": 88.5,
+        "change_reason": "Partial credit awarded for problem 15 after review",
+        "supporting_evidence": "Review request #RR-2025-0123",
+        "timestamp": "2025-07-02T16:45:00Z",
+        "metadata": {
+          "affected_questions": ["prob_15"],
+          "review_notes": "Student showed correct approach but made calculation error"
+        }
+      },
+      {
+        "id": 2,
+        "exam_result_id": 789,
+        "user_id": 35,
+        "changed_by": 1,
+        "change_type": "result_invalidation",
+        "old_status": "completed",
+        "new_status": "invalidated",
+        "change_reason": "Violation of exam rules detected",
+        "supporting_evidence": "Incident report #IR-2025-0045",
+        "timestamp": "2025-07-02T18:20:00Z"
+      }
+    ]
+  },
+  "version": "1.0.0"
+}

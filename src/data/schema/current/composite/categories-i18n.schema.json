@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "分类国际化表结构定义",
+  "components": {
+    "sql": "CREATE TABLE categories_i18n (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  category_key VARCHAR(50) NOT NULL,\n  lang_code VARCHAR(10) NOT NULL CHECK(lang_code IN ('en', 'zh')),\n  name TEXT NOT NULL,\n  description TEXT,\n  FOREIGN KEY (category_key) REFERENCES categories(key) ON DELETE CASCADE,\n  UNIQUE(category_key, lang_code)\n);",
+    "jsonSchema": {
+      "type": "object",
+      "required": [
+        "category_key",
+        "lang_code",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "记录ID（自增）"
+        },
+        "category_key": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "分类键值"
+        },
+        "lang_code": {
+          "type": "string",
+          "enum": ["en", "zh"],
+          "description": "语言代码"
+        },
+        "name": {
+          "type": "string",
+          "description": "分类名称"
+        },
+        "description": {
+          "type": ["string", "null"],
+          "description": "分类描述"
+        }
+      }
+    },
+    "examples": [
+      {
+        "id": 1,
+        "category_key": "algebra",
+        "lang_code": "en",
+        "name": "Algebra",
+        "description": "Study of mathematical symbols and rules for manipulating these symbols"
+      },
+      {
+        "id": 2,
+        "category_key": "algebra",
+        "lang_code": "zh",
+        "name": "代数",
+        "description": "研究数学符号及其运算规则的学科"
+      },
+      {
+        "id": 3,
+        "category_key": "geometry",
+        "lang_code": "en",
+        "name": "Geometry",
+        "description": "Study of shapes, sizes, and properties of space"
+      },
+      {
+        "id": 4,
+        "category_key": "geometry",
+        "lang_code": "zh",
+        "name": "几何",
+        "description": "研究形状、大小和空间性质的学科"
+      }
+    ]
+  },
+  "version": "1.0.0"
+}

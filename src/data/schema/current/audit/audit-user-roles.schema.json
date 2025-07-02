@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "用户角色分配审计表结构定义",
+  "components": {
+    "sql": "CREATE TABLE audit_user_roles (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  user_id INTEGER NOT NULL,\n  assigned_by INTEGER NOT NULL,\n  action TEXT NOT NULL CHECK(action IN ('GRANT', 'REVOKE')),\n  role_name TEXT NOT NULL,\n  effective_from TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  effective_until TIMESTAMP,\n  reason TEXT,\n  approval_reference TEXT,\n  timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  FOREIGN KEY (user_id) REFERENCES users(id),\n  FOREIGN KEY (assigned_by) REFERENCES users(id)\n);",
+    "jsonSchema": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "assigned_by",
+        "action",
+        "role_name"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "审计记录ID（自增）"
+        },
+        "user_id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "被分配角色的用户ID"
+        },
+        "assigned_by": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "执行分配的用户ID"
+        },
+        "action": {
+          "type": "string",
+          "enum": ["GRANT", "REVOKE"],
+          "description": "操作类型（授予/撤销）"
+        },
+        "role_name": {
+          "type": "string",
+          "description": "角色名称"
+        },
+        "effective_from": {
+          "type": "string",
+          "format": "date-time",
+          "description": "生效开始时间"
+        },
+        "effective_until": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "生效结束时间"
+        },
+        "reason": {
+          "type": ["string", "null"],
+          "description": "分配原因"
+        },
+        "approval_reference": {
+          "type": ["string", "null"],
+          "description": "审批参考号"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "操作时间"
+        }
+      }
+    },
+    "examples": [
+      {
+        "id": 1,
+        "user_id": 25,
+        "assigned_by": 1,
+        "action": "GRANT",
+        "role_name": "teacher",
+        "effective_from": "2025-07-01T00:00:00Z",
+        "effective_until": null,
+        "reason": "Completed teacher training program",
+        "approval_reference": "HR-APPROVAL-2025-0234",
+        "timestamp": "2025-06-30T16:30:00Z"
+      },
+      {
+        "id": 2,
+        "user_id": 30,
+        "assigned_by": 2,
+        "action": "REVOKE",
+        "role_name": "content_moderator",
+        "effective_from": "2025-07-02T12:00:00Z",
+        "reason": "Role reassignment",
+        "timestamp": "2025-07-02T11:45:00Z"
+      }
+    ]
+  },
+  "version": "1.0.0"
+}

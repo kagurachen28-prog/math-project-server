@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "子分类表结构定义",
+  "components": {
+    "sql": "CREATE TABLE subcategories (\n  key VARCHAR(50) NOT NULL,\n  category_key VARCHAR(50) NOT NULL,\n  display_order INTEGER DEFAULT 0,\n  is_active BOOLEAN DEFAULT TRUE,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (category_key, key),\n  FOREIGN KEY (category_key) REFERENCES categories(key) ON DELETE CASCADE\n);",
+    "jsonSchema": {
+      "type": "object",
+      "required": [
+        "key",
+        "category_key"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "maxLength": 50,
+          "pattern": "^[a-z_]+$",
+          "description": "子分类键值（英文小写和下划线）"
+        },
+        "category_key": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "所属分类键值"
+        },
+        "display_order": {
+          "type": "integer",
+          "default": 0,
+          "description": "显示顺序"
+        },
+        "is_active": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否启用"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "创建时间"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "更新时间"
+        }
+      }
+    },
+    "examples": [
+      {
+        "key": "linear_equations",
+        "category_key": "algebra",
+        "display_order": 1,
+        "is_active": true,
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-01-01T00:00:00Z"
+      },
+      {
+        "key": "quadratic_equations",
+        "category_key": "algebra",
+        "display_order": 2,
+        "is_active": true,
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-01-01T00:00:00Z"
+      },
+      {
+        "key": "triangles",
+        "category_key": "geometry",
+        "display_order": 1,
+        "is_active": true,
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-01-01T00:00:00Z"
+      },
+      {
+        "key": "circles",
+        "category_key": "geometry",
+        "display_order": 2,
+        "is_active": true,
+        "created_at": "2025-01-01T00:00:00Z",
+        "updated_at": "2025-01-01T00:00:00Z"
+      }
+    ]
+  },
+  "version": "1.0.0"
+}

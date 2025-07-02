@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "子分类国际化表结构定义",
+  "components": {
+    "sql": "CREATE TABLE subcategories_i18n (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  subcategory_key VARCHAR(50) NOT NULL,\n  category_key VARCHAR(50) NOT NULL,\n  lang_code VARCHAR(10) NOT NULL CHECK(lang_code IN ('en', 'zh')),\n  name TEXT NOT NULL,\n  description TEXT,\n  FOREIGN KEY (category_key, subcategory_key) REFERENCES subcategories(category_key, key) ON DELETE CASCADE,\n  UNIQUE(category_key, subcategory_key, lang_code)\n);",
+    "jsonSchema": {
+      "type": "object",
+      "required": [
+        "subcategory_key",
+        "category_key",
+        "lang_code",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "记录ID（自增）"
+        },
+        "subcategory_key": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "子分类键值"
+        },
+        "category_key": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "所属分类键值"
+        },
+        "lang_code": {
+          "type": "string",
+          "enum": ["en", "zh"],
+          "description": "语言代码"
+        },
+        "name": {
+          "type": "string",
+          "description": "子分类名称"
+        },
+        "description": {
+          "type": ["string", "null"],
+          "description": "子分类描述"
+        }
+      }
+    },
+    "examples": [
+      {
+        "id": 1,
+        "subcategory_key": "linear_equations",
+        "category_key": "algebra",
+        "lang_code": "en",
+        "name": "Linear Equations",
+        "description": "Equations of the first degree"
+      },
+      {
+        "id": 2,
+        "subcategory_key": "linear_equations",
+        "category_key": "algebra",
+        "lang_code": "zh",
+        "name": "线性方程",
+        "description": "一次方程"
+      },
+      {
+        "id": 3,
+        "subcategory_key": "triangles",
+        "category_key": "geometry",
+        "lang_code": "en",
+        "name": "Triangles",
+        "description": "Three-sided polygons"
+      },
+      {
+        "id": 4,
+        "subcategory_key": "triangles",
+        "category_key": "geometry",
+        "lang_code": "zh",
+        "name": "三角形",
+        "description": "三边多边形"
+      }
+    ]
+  },
+  "version": "1.0.0"
+}
