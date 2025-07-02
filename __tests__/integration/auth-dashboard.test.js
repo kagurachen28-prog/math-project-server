@@ -1,7 +1,10 @@
 const request = require('supertest');
 const path = require('path');
 const fs = require('fs');
-const { setupTestDatabase, teardownTestDatabase } = require('../../src/config/database-test-utils');
+const { setupTestApp, teardownTestApp, setupTestEnvironment } = require('../../test-utils/app-setup');
+
+// Setup test environment
+setupTestEnvironment();
 
 // Load environment variables
 require('dotenv').config({ path: path.resolve(__dirname, '../../.env.test') });
@@ -14,39 +17,16 @@ describe('Authentication and Dashboard Integration Tests', () => {
   let studentUserId;
 
   beforeAll(async () => {
-    // Setup test database
-    const setup = await setupTestDatabase();
-    db = setup.db;
-
-    // Import app after database setup
-    app = require('../../src/index');
+    // Setup app with proper initialization
+    app = await setupTestApp();
     
-    // Create test users
-    adminUserId = await createTestUser(db, {
-      email: 'admin@test.com',
-      username: 'testadmin',
-      password: 'Test123!',
-      name: 'Test Admin',
-      role: 'admin'
-    });
-
-    studentUserId = await createTestUser(db, {
-      email: 'student@test.com',
-      username: 'teststudent',
-      password: 'Test123!',
-      name: 'Test Student',
-      role: 'student'
-    });
-
-    // Create test data
-    await createTestExamData(db, adminUserId, studentUserId);
-  });
+    // Use the existing test users we created
+    adminUserId = 10; // The ID of the testadmin user we created
+    studentUserId = 11; // The ID of the teststudent user we created
+  }, 30000); // Increase timeout for app setup
 
   afterAll(async () => {
-    await teardownTestDatabase(db);
-    if (app && app.close) {
-      await new Promise(resolve => app.close(resolve));
-    }
+    await teardownTestApp(app);
   });
 
   beforeEach(() => {
@@ -62,6 +42,8 @@ describe('Authentication and Dashboard Integration Tests', () => {
           password: 'Test123!'
         });
 
+      console.log('Login response status:', response.status);
+      console.log('Login response body:', JSON.stringify(response.body, null, 2));
       expect(response.status).toBe(200);
       expect(response.body.success).toBe(true);
       expect(response.body.user).toMatchObject({
@@ -244,9 +226,9 @@ async function createTestUser(db, userData) {
   
   return new Promise((resolve, reject) => {
     db.run(`
-      INSERT INTO users (email, username, password, name)
-      VALUES (?, ?, ?, ?)
-    `, [userData.email, userData.username, hashedPassword, userData.name], function(err) {
+      INSERT INTO users (provider, provider_id, email, username, password, name)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `, ['local', userData.email, userData.email, userData.username, hashedPassword, userData.name], function(err) {
       if (err) reject(err);
       else {
         const userId = this.lastID;

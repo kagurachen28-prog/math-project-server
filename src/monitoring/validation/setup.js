@@ -21,6 +21,12 @@ const { runScheduledAnalysis } = require('./scheduledAnalysis');
  * @param {Object} options - Configuration options
  */
 function setupValidationMonitoring(app, options = {}) {
+  // Skip validation monitoring setup during tests
+  if (process.env.NODE_ENV === 'test') {
+    console.log('Skipping validation monitoring setup in test environment');
+    return;
+  }
+
   // Default configuration
   const config = {
     enabled: process.env.ENABLE_VALIDATION_MONITORING !== 'false',

@@ -125,10 +125,23 @@ module.exports = {
     const schemaPath = path.join(__dirname, '../../migrations/000_consolidated_schema.sql');
     const schema = fs.readFileSync(schemaPath, 'utf8');
     
+    // Read the missing tables migration
+    const missingTablesMigrationPath = path.join(__dirname, '../../migrations/001_add_missing_tables.sql');
+    const missingTablesMigration = fs.readFileSync(missingTablesMigrationPath, 'utf8');
+    
     return new Promise((resolve, reject) => {
+      // Execute schema first
       db.exec(schema, (err) => {
-        if (err) reject(err);
-        else resolve({ db });
+        if (err) {
+          reject(err);
+          return;
+        }
+        
+        // Then execute missing tables migration
+        db.exec(missingTablesMigration, (err) => {
+          if (err) reject(err);
+          else resolve({ db });
+        });
       });
     });
   },

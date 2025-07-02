@@ -8,8 +8,8 @@
   "problems": "c123c0b2",
   "competition_tables": "fd10ccda",
   "exam_result": "dd5c9c61",
-  "user": "b3c873ac",
-  "problem": "af741d37",
+  "user": "cb10d58b",
+  "problem": "d998db00",
   "competition-details": "61dd18c2",
   "competition-rule": "acb9539c",
   "competition-tables": "ff6e71bf",
@@ -17,5 +17,12 @@
   "exam-mock": "5012a88d",
   "exam-official": "649b2a33",
   "exam-problems": "51b4286c",
-  "exam-result": "208ca896"
+  "exam-result": "aa5b7c00",
+  "categories": "c844f43b",
+  "categories-i18n": "b33eec94",
+  "subcategories": "30f5b1c9",
+  "subcategories-i18n": "18c97f04",
+  "category-formulas": "1cf132da",
+  "exam-result-answers": "acdebd26",
+  "user-roles": "be0b88ec"
 }
