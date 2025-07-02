@@ -20,11 +20,8 @@ const handleError = (res, err, message = 'Database error') => {
   });
 };
 
-/**
- * Get dashboard data for student or teacher
- * GET /api/exam-dashboard
- */
-router.get('/exam-dashboard', async (req, res) => {
+// Dashboard handler function
+const getDashboardData = async (req, res) => {
   // Check authentication
   if (!req.user || !req.user.id) {
     return res.status(401).json({ error: 'Authentication required' });
@@ -50,7 +47,8 @@ router.get('/exam-dashboard', async (req, res) => {
       classPerformance: [],
       studentProgress: [],
       classScoreDistribution: [],
-      classWeakAreas: []
+      classWeakAreas: [],
+      recentActivity: []
     };
 
     // Date filter SQL
@@ -102,7 +100,7 @@ router.get('/exam-dashboard', async (req, res) => {
             em.created_at,
             COUNT(DISTINCT er.user_id) as student_count,
             AVG(er.score) as avg_score,
-            AVG(CASE WHEN (er.correct_answers * 100.0 / er.total_questions) >= 60 THEN 1.0 ELSE 0.0 END) * 100 as pass_rate
+            AVG(CASE WHEN (er.correct_answers * 100.0 / NULLIF(er.total_questions, 0)) >= 60 THEN 1.0 ELSE 0.0 END) * 100 as pass_rate
           FROM exam_mock em
           LEFT JOIN exam_results er ON em.id = er.exam_id AND er.exam_type = 'mock'
           WHERE em.creator_id = ?
@@ -147,7 +145,7 @@ router.get('/exam-dashboard', async (req, res) => {
           SELECT 
             COUNT(DISTINCT er.exam_id) as totalExamsTaken,
             AVG(er.score) as averageScore,
-            AVG(CASE WHEN (er.correct_answers * 100.0 / er.total_questions) >= 60 THEN 1.0 ELSE 0.0 END) * 100 as passRate,
+            AVG(CASE WHEN (er.correct_answers * 100.0 / NULLIF(er.total_questions, 0)) >= 60 THEN 1.0 ELSE 0.0 END) * 100 as passRate,
             COUNT(DISTINCT DATE(er.completed_at)) as studyStreak
           FROM exam_results er
           WHERE er.user_id = ?${dateFilter}
@@ -164,8 +162,8 @@ router.get('/exam-dashboard', async (req, res) => {
         studyStreak: studentStats.studyStreak || 0
       };
 
-      // Available exams for student
-      dashboardData.myExams = await new Promise((resolve, reject) => {
+      // Available exams for student (recentExams)
+      dashboardData.recentExams = await new Promise((resolve, reject) => {
         db.all(`
           SELECT 
             e.id,
@@ -189,30 +187,8 @@ router.get('/exam-dashboard', async (req, res) => {
         });
       });
 
-      // Recent results
-      dashboardData.recentResults = await new Promise((resolve, reject) => {
-        db.all(`
-          SELECT 
-            er.id,
-            er.exam_id,
-            er.score,
-            CASE WHEN (er.correct_answers * 100.0 / er.total_questions) >= 60 THEN 1 ELSE 0 END as passed,
-            ROUND(er.time_spent_seconds / 60.0, 2) as duration_minutes,
-            er.completed_at,
-            ed.title as exam_title
-          FROM exam_results er
-          LEFT JOIN exam_details ed ON er.exam_id = ed.exam_id AND er.exam_type = ed.exam_type AND ed.language = 'en'
-          WHERE er.user_id = ?${dateFilter}
-          ORDER BY er.completed_at DESC
-          LIMIT 10
-        `, [userId, ...params], (err, rows) => {
-          if (err) reject(err);
-          else resolve(rows || []);
-        });
-      });
-
-      // Performance trend data
-      dashboardData.performanceData = await new Promise((resolve, reject) => {
+      // Performance history
+      dashboardData.performanceHistory = await new Promise((resolve, reject) => {
         db.all(`
           SELECT 
             DATE(completed_at) as date,
@@ -228,27 +204,8 @@ router.get('/exam-dashboard', async (req, res) => {
         });
       });
 
-      // Score distribution
-      dashboardData.scoreDistribution = await new Promise((resolve, reject) => {
-        db.all(`
-          SELECT 
-            CASE 
-              WHEN score >= 90 THEN '90-100'
-              WHEN score >= 80 THEN '80-89'
-              WHEN score >= 70 THEN '70-79'
-              WHEN score >= 60 THEN '60-69'
-              ELSE '0-59'
-            END as range,
-            COUNT(*) as count
-          FROM exam_results
-          WHERE user_id = ?${dateFilter}
-          GROUP BY range
-          ORDER BY range
-        `, [userId, ...params], (err, rows) => {
-          if (err) reject(err);
-          else resolve(rows || []);
-        });
-      });
+      // Recommendations (placeholder)
+      dashboardData.recommendations = [];
     }
 
     db.close();
@@ -258,6 +215,15 @@ router.get('/exam-dashboard', async (req, res) => {
     db.close();
     handleError(res, error, 'Failed to fetch dashboard data');
   }
-});
+};
+
+/**
+ * Get dashboard data for student or teacher
+ * GET /api/dashboard
+ */
+router.get('/dashboard', getDashboardData);
+
+// Alias for backward compatibility
+router.get('/exam-dashboard', getDashboardData);
 
 module.exports = router;
