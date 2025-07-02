@@ -13,21 +13,3 @@ module.exports = {
   problemSchema,
 };
 
-
-// Export individual schemas with proper JSDoc
-/**
- * User Schema
- * 
- * @type {Object} JSON Schema for User data
- * @category Base Schemas
- */
-const userSchema = userSchema;
-
-/**
- * Problem Schema
- * 
- * @type {Object} JSON Schema for Problem data
- * @category Base Schemas
- */
-const problemSchema = problemSchema;
-

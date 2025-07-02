@@ -12,13 +12,3 @@ module.exports = {
   loginRequestSchema,
 };
 
-
-// Export individual schemas with proper JSDoc
-/**
- * Auth/loginRequest Schema
- * 
- * @type {Object} JSON Schema for Auth/loginRequest data
- * @category RequestResponse Schemas
- */
-const loginRequestSchema = loginRequestSchema;
-
