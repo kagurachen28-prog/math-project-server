@@ -2,6 +2,7 @@
  * 认证控制器 - 处理用户认证相关请求
  */
 const authService = require('../services/authService');
+const UserModel = require('../models/UserModel');
 const jwt = require('jsonwebtoken');
 
 /**
@@ -14,15 +15,18 @@ const authController = {
    * @param {Object} res - 响应对象
    */
   async login(req, res) {
-    const { email, password } = req.body;
+    const { email, username, password } = req.body;
     
-    if (!email || !password) {
-      return res.status(400).json({ error: '邮箱和密码必须提供' });
+    // 支持邮箱或用户名登录
+    const identifier = email || username;
+    
+    if (!identifier || !password) {
+      return res.status(400).json({ error: '用户名/邮箱和密码必须提供' });
     }
     
     try {
-      const result = await authService.validateCredentials(email, password);
-      console.log('Login successful for:', email);
+      const result = await authService.validateCredentials(identifier, password);
+      console.log('Login successful for:', identifier);
       console.log('User data being sent:', result.user);
       console.log('User roles:', result.user.roles);
       res.json(result);
@@ -50,20 +54,22 @@ const authController = {
    * @param {Object} res - 响应对象
    */
   async register(req, res) {
-    const { email, password, name } = req.body;
+    const { email, password, username, name } = req.body;
     
     if (!email || !password) {
       return res.status(400).json({ error: '邮箱和密码必须提供' });
     }
     
     try {
-      const result = await authService.registerUser(email, password, name);
+      const result = await authService.registerUser(email, password, username, name);
       res.status(201).json(result);
     } catch (error) {
       console.error('注册错误:', error);
       
       if (error.message === 'Email already registered') {
         return res.status(409).json({ error: '该邮箱已注册' });
+      } else if (error.message === 'Username already taken') {
+        return res.status(409).json({ error: '该用户名已被占用' });
       } else {
         return res.status(500).json({ error: '服务器内部错误' });
       }

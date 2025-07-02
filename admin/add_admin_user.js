@@ -86,8 +86,8 @@ function addAdminUser() {
         // 创建新用户
         console.log('创建新的admin用户...');
         db.run(
-          'INSERT INTO users (provider, provider_id, email, name, password) VALUES (?, ?, ?, ?, ?)',
-          ['local', 'admin', 'admin', 'Administrator', hash],
+          'INSERT INTO users (provider, provider_id, email, name, username, password) VALUES (?, ?, ?, ?, ?, ?)',
+          ['local', 'admin', 'admin@example.com', 'Administrator', 'admin', hash],
           function(err) {
             if (err) {
               console.error('创建admin用户失败:', err);
