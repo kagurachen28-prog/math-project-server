@@ -97,8 +97,48 @@ class BaseModel {
    */
   async create(data) {
     try {
-      const result = await db.insertWithValidation(this.tableName, data);
-      return { ...data, id: result.id };
+      // If we have a schema object, validate with it directly
+      const schema = this._getSchema();
+      if (schema && schema.jsonSchema) {
+        // Direct schema validation using AJV
+        const Ajv = require('ajv');
+        const addFormats = require('ajv-formats');
+        const ajv = new Ajv({ allErrors: true, strict: false });
+        addFormats(ajv);
+        
+        const validate = ajv.compile(schema.jsonSchema);
+        const valid = validate(data);
+        
+        if (!valid) {
+          throw {
+            code: 'SCHEMA_VALIDATION_ERROR',
+            errors: validate.errors,
+            message: `Schema validation failed for ${this.tableName}: 数据验证失败`
+          };
+        }
+      }
+      
+      // If validation passes or no schema, proceed with insert
+      // Direct database insert without additional validation
+      return new Promise((resolve, reject) => {
+        const columns = Object.keys(data);
+        const placeholders = columns.map(() => '?').join(', ');
+        const values = columns.map(col => data[col]);
+        
+        const sql = `INSERT INTO ${this.tableName} (${columns.join(', ')}) VALUES (${placeholders})`;
+        
+        db.run(sql, values, function(err) {
+          if (err) {
+            reject({
+              code: 'DATABASE_ERROR',
+              message: err.message,
+              originalError: err
+            });
+          } else {
+            resolve({ ...data, id: this.lastID });
+          }
+        });
+      });
     } catch (error) {
       this._handleValidationError(error);
       throw error;
@@ -114,8 +154,55 @@ class BaseModel {
    */
   async update(id, data) {
     try {
-      await db.updateWithValidation(this.tableName, data, 'id = ?', [id]);
-      return { id, ...data };
+      // Check if record exists
+      const existing = await this.findById(id);
+      if (!existing) {
+        throw new Error('未找到要更新的记录');
+      }
+      
+      // If we have a schema object, validate with it directly (partial validation)
+      const schema = this._getSchema();
+      if (schema && schema.jsonSchema) {
+        // For updates, we need to merge with existing data for validation
+        const fullData = { ...existing, ...data };
+        
+        const Ajv = require('ajv');
+        const addFormats = require('ajv-formats');
+        const ajv = new Ajv({ allErrors: true, strict: false });
+        addFormats(ajv);
+        
+        const validate = ajv.compile(schema.jsonSchema);
+        const valid = validate(fullData);
+        
+        if (!valid) {
+          throw {
+            code: 'SCHEMA_VALIDATION_ERROR',
+            errors: validate.errors,
+            message: `Schema validation failed for ${this.tableName}: 数据验证失败`
+          };
+        }
+      }
+      
+      // Direct database update
+      return new Promise((resolve, reject) => {
+        const columns = Object.keys(data);
+        const setClause = columns.map(col => `${col} = ?`).join(', ');
+        const values = [...columns.map(col => data[col]), id];
+        
+        const sql = `UPDATE ${this.tableName} SET ${setClause} WHERE id = ?`;
+        
+        db.run(sql, values, function(err) {
+          if (err) {
+            reject({
+              code: 'DATABASE_ERROR',
+              message: err.message,
+              originalError: err
+            });
+          } else {
+            resolve({ id, ...existing, ...data });
+          }
+        });
+      });
     } catch (error) {
       this._handleValidationError(error);
       throw error;
