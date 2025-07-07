@@ -23,80 +23,80 @@ jest.mock('../data/utils/schema-loader', () => ({
 
 
 /**
- * 知识点API单元测试
+ * Knowledge Point API Unit Tests
  * 
- * 此文件包含知识点API模块的单元测试，测试各个API端点的功能
+ * This file contains unit tests for the knowledge point API module, testing the functionality of each API endpoint
  */
 
 const request = require('supertest');
 const sinon = require('sinon');
 const jwt = require('jsonwebtoken');
 
-// 导入必要的模块
+// Import necessary modules
 const express = require('express');
 require('dotenv').config();
 const TEST_JWT_SECRET = process.env.JWT_SECRET || 'test_secret_key';
 
-// 导入服务和路由
+// Import services and routes
 const knowledgeService = require('../src/services/knowledgeService');
 const knowledgeRoutes = require('../src/router/knowledgeRoutes');
 
-// 创建测试用的JWT令牌
+// Create JWT token for testing
 function createTestToken(payload = { id: 999, email: 'test@example.com' }) {
   return jwt.sign(payload, TEST_JWT_SECRET, { expiresIn: '1h' });
 }
 
-// 测试数据
+// Test data
 const TEST_USER_TOKEN = createTestToken({ id: 2, email: 'user@example.com', roles: ['user'] });
 
-// 模拟知识点数据
+// Mock knowledge point data
 const mockCategoriesAndSubcategories = {
-  '代数': ['方程', '函数', '数列'],
-  '几何': ['平面几何', '空间几何', '解析几何'],
-  '数论': ['素数', '同余', '数论函数']
+  'Algebra': ['Equations', 'Functions', 'Sequences'],
+  'Geometry': ['Plane Geometry', 'Solid Geometry', 'Analytic Geometry'],
+  'Number Theory': ['Prime Numbers', 'Congruence', 'Number Theoretic Functions']
 };
 
 const mockKnowledgePoints = [
   {
     id: 1,
-    category: '代数',
-    subcategory: '方程',
-    title: '一元二次方程',
-    content: '一元二次方程的标准形式为ax²+bx+c=0，其中a≠0',
+    category: 'Algebra',
+    subcategory: 'Equations',
+    title: 'Quadratic Equations',
+    content: 'The standard form of a quadratic equation is ax²+bx+c=0, where a≠0',
     difficulty: 2,
     importance: 3
   },
   {
     id: 2,
-    category: '几何',
-    subcategory: '平面几何',
-    title: '勾股定理',
-    content: '直角三角形中，两直角边的平方和等于斜边的平方',
+    category: 'Geometry',
+    subcategory: 'Plane Geometry',
+    title: 'Pythagorean Theorem',
+    content: 'In a right triangle, the sum of squares of the two legs equals the square of the hypotenuse',
     difficulty: 2,
     importance: 5
   },
   {
     id: 3,
-    category: '几何',
-    subcategory: '平面几何',
-    title: '三角形面积公式',
-    content: 'S = 1/2 × 底 × 高',
+    category: 'Geometry',
+    subcategory: 'Plane Geometry',
+    title: 'Triangle Area Formula',
+    content: 'S = 1/2 × base × height',
     difficulty: 1,
     importance: 4
   }
 ];
 
-// 测试用例
-describe('知识点API单元测试', () => {
+// Test cases
+describe('Knowledge Point API Unit Tests', () => {
   let app;
   let knowledgeServiceStub;
   
   beforeEach(() => {
-    // 创建独立的Express应用
+    // Create independent Express app
     app = express();
     app.use(express.json());
     
-    // 模拟认证中间件
+    // Mock authentication middleware
     app.use((req, res, next) => {
       const token = req.headers.authorization?.replace('Bearer ', '');
       if (token) {
@@ -111,10 +111,10 @@ describe('知识点API单元测试', () => {
       next();
     });
     
-    // 添加知识点路由
+    // Add knowledge point routes
     app.use('/api', knowledgeRoutes);
     
-    // 在每个测试前创建知识点服务存根
+    // Create knowledge point service stubs before each test
     knowledgeServiceStub = {
       getCategoriesAndSubcategories: sinon.stub(knowledgeService, 'getCategoriesAndSubcategories'),
       getKnowledgePoints: sinon.stub(knowledgeService, 'getKnowledgePoints'),
@@ -125,23 +125,23 @@ describe('知识点API单元测试', () => {
       searchKnowledgePoints: sinon.stub(knowledgeService, 'searchKnowledgePoints')
     };
     
-    // 配置默认响应
+    // Configure default responses
     knowledgeServiceStub.getCategoriesAndSubcategories.resolves(mockCategoriesAndSubcategories);
     knowledgeServiceStub.getKnowledgePoints.resolves(mockKnowledgePoints);
     knowledgeServiceStub.getKnowledgePointById.resolves(mockKnowledgePoints[0]);
-    knowledgeServiceStub.createKnowledgePoint.resolves({ id: 4, ...mockKnowledgePoints[0], title: '新知识点' });
-    knowledgeServiceStub.updateKnowledgePoint.resolves({ ...mockKnowledgePoints[0], title: '更新后的知识点' });
+    knowledgeServiceStub.createKnowledgePoint.resolves({ id: 4, ...mockKnowledgePoints[0], title: 'New Knowledge Point' });
+    knowledgeServiceStub.updateKnowledgePoint.resolves({ ...mockKnowledgePoints[0], title: 'Updated Knowledge Point' });
     knowledgeServiceStub.deleteKnowledgePoint.resolves({ success: true });
     knowledgeServiceStub.searchKnowledgePoints.resolves([mockKnowledgePoints[0]]);
   });
   
   afterEach(() => {
-    // 在每个测试后恢复所有存根
+    // Restore all stubs after each test
     sinon.restore();
   });
   
   describe('GET /api/knowledge/category/count', () => {
-    it('应该返回分类数量', async () => {
+    it('should return category count', async () => {
       const response = await request(app)
         .get('/api/knowledge/category/count')
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);

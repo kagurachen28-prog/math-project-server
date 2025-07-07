@@ -144,7 +144,7 @@ describe.skip('Authentication Integration Tests', () => {
       
       // Assert
       expect(response.status).toBe(409);
-      expect(response.body.error).toContain('已注册');
+      expect(response.body.error).toContain('registered');
       expect(mockUserRepo.createUser).not.toHaveBeenCalled();
     });
     
@@ -244,7 +244,7 @@ describe.skip('Authentication Integration Tests', () => {
       
       // Assert
       expect(response.status).toBe(401);
-      expect(response.body.error).toContain('密码不正确');
+      expect(response.body.error).toContain('password');
       expect(response.body).not.toHaveProperty('token');
     });
     
@@ -262,7 +262,7 @@ describe.skip('Authentication Integration Tests', () => {
       
       // Assert
       expect(response.status).toBe(401);
-      expect(response.body.error).toContain('密码不正确');
+      expect(response.body.error).toContain('password');
     });
   });
   

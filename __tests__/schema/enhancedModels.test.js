@@ -1,19 +1,19 @@
 /**
- * 增强版模型系统集成测试
+ * Enhanced Model System Integration Tests
  * 
- * 此测试文件验证增强版模型系统是否正确集成了schema验证，
- * 并提供了标准化的CRUD操作。
+ * This test file verifies that the enhanced model system properly integrates schema validation
+ * and provides standardized CRUD operations.
  */
 
 const { User, Problem, ExamResult, modelFor } = require('../../src/models/enhanced');
 const db = require('../../src/data/db');
 
-// 测试数据
+// Test data
 const testUser = {
   provider: 'local',
   provider_id: 'local-test-model@example.com', // Required by database
   email: 'test-model@example.com',
-  name: '测试用户',
+  name: 'Test User',
   plainPassword: 'securePassword123'  // This will be hashed by the model
 };
 
@@ -26,14 +26,14 @@ const testProblem = {
         category: 'algebra'
       },
       stem: {
-        content: '这是一个用于测试的数学问题'
+        content: 'This is a math problem for testing'
       },
       response_components: {
         options: [
-          { key: 'A', content: '选项A' },
-          { key: 'B', content: '选项B' },
-          { key: 'C', content: '选项C' },
-          { key: 'D', content: '选项D' }
+          { key: 'A', content: 'Option A' },
+          { key: 'B', content: 'Option B' },
+          { key: 'C', content: 'Option C' },
+          { key: 'D', content: 'Option D' }
         ]
       }
     },
@@ -47,7 +47,7 @@ const testProblem = {
         ]
       },
       solution: {
-        text_analysis: '解题步骤详解...'
+        text_analysis: 'Detailed solution steps...'
       }
     }
   },
@@ -90,10 +90,10 @@ const runAsync = (sql, params = []) => {
   });
 };
 
-// 测试前清理数据
+// Clean up data before tests
 beforeAll(async () => {
   try {
-    // 清理可能存在的测试数据
+    // Clean up any existing test data
     // First, delete all exam_results for users with the test email (to avoid foreign key constraints)
     await runAsync('DELETE FROM exam_results WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
     // Delete any other tables that might reference users
@@ -116,10 +116,10 @@ beforeAll(async () => {
   }
 });
 
-// 测试后清理
+// Clean up after tests
 afterAll(async () => {
   try {
-    // 清理测试数据 - same order as beforeAll to handle foreign keys
+    // Clean up test data - same order as beforeAll to handle foreign keys
     // First, delete all exam_results for users with the test email
     await runAsync('DELETE FROM exam_results WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
     // Delete any other tables that might reference users
@@ -141,30 +141,30 @@ afterAll(async () => {
   }
 });
 
-describe('增强版模型系统测试', () => {
+describe('Enhanced Model System Tests', () => {
   let globalUserId; // Store user ID for use in other tests
   
-  // 用户模型测试
-  describe('User模型', () => {
+  // User model tests
+  describe('User Model', () => {
     let userId;
     
-    test('应能创建用户并验证密码', async () => {
-      // 创建用户
+    test('should create user and verify password', async () => {
+      // Create user
       const user = await User.createUser(testUser);
       userId = user.id;
       globalUserId = user.id; // Store for other tests
       
-      // 验证用户已创建
+      // Verify user was created
       expect(user).toBeDefined();
       expect(user.id).toBeDefined();
       expect(user.email).toBe(testUser.email);
       
-      // 通过ID查找用户
+      // Find user by ID
       const foundUser = await User.findById(userId);
       expect(foundUser).toBeDefined();
       expect(foundUser.email).toBe(testUser.email);
       
-      // 通过邮箱查找用户
+      // Find user by email
       const userByEmail = await User.findByEmail(testUser.email);
       expect(userByEmail).toBeDefined();
       expect(userByEmail.id).toBe(userId);
@@ -196,27 +196,27 @@ describe('增强版模型系统测试', () => {
       }
     });
     
-    test('应能更新用户信息', async () => {
-      const updatedName = '更新后的测试用户';
+    test('should update user information', async () => {
+      const updatedName = 'Updated Test User';
       
-      // 更新用户
+      // Update user
       const updated = await User.updateUser(userId, { name: updatedName });
       expect(updated).toBeDefined();
       expect(updated.name).toBe(updatedName);
       
-      // 验证更新成功
+      // Verify update succeeded
       const user = await User.findById(userId);
       expect(user.name).toBe(updatedName);
     });
   });
   
-  // 问题模型测试
-  describe('Problem模型', () => {
+  // Problem model tests
+  describe('Problem Model', () => {
     let problemId;
     
     // Don't use beforeAll - let each test create its own problem or reuse
     
-    test('应能创建问题', async () => {
+    test('should create problem', async () => {
       // Create a new problem
       testProblem.id = require('crypto').randomUUID();
       const problem = await Problem.create(testProblem);
@@ -225,7 +225,7 @@ describe('增强版模型系统测试', () => {
       // Verify it was created
       expect(problemId).toBeDefined();
       
-      // 通过ID查找问题
+      // Find problem by ID
       const foundProblem = await Problem.findById(problemId);
       expect(foundProblem).toBeDefined();
       expect(foundProblem.id).toBe(problemId);
@@ -233,18 +233,18 @@ describe('增强版模型系统测试', () => {
       expect(foundProblem.category).toBe(testProblem.category);
     });
     
-    test('应能按难度查找问题', async () => {
+    test('should find problems by difficulty', async () => {
       // Create a fresh problem for this test
       const testProblemCopy = { ...testProblem, id: require('crypto').randomUUID() };
       const createdProblem = await Problem.create(testProblemCopy);
       const thisProblemId = createdProblem.id;
       
-      // 按难度查找问题
+      // Find problems by difficulty
       const problems = await Problem.findByDifficulty(testProblem.difficulty_level);
       expect(problems).toBeDefined();
       expect(Array.isArray(problems)).toBe(true);
       
-      // 应包含我们创建的问题
+      // Should include the problem we created
       const hasProblem = problems.some(p => p.id === thisProblemId);
       expect(hasProblem).toBe(true);
       
@@ -252,18 +252,18 @@ describe('增强版模型系统测试', () => {
       await Problem.delete(thisProblemId);
     });
     
-    test('应能按主题查找问题', async () => {
+    test('should find problems by topic', async () => {
       // Create a fresh problem for this test
       const testProblemCopy = { ...testProblem, id: require('crypto').randomUUID() };
       const createdProblem = await Problem.create(testProblemCopy);
       const thisProblemId = createdProblem.id;
       
-      // 按主题查找问题
+      // Find problems by topic
       const problems = await Problem.findByTopic(testProblem.category);
       expect(problems).toBeDefined();
       expect(Array.isArray(problems)).toBe(true);
       
-      // 应包含我们创建的问题
+      // Should include the problem we created
       const hasProblem = problems.some(p => p.id === thisProblemId);
       expect(hasProblem).toBe(true);
       
@@ -272,60 +272,60 @@ describe('增强版模型系统测试', () => {
     });
   });
   
-  // 考试结果模型测试
-  describe('ExamResult模型', () => {
+  // Exam result model tests
+  describe('ExamResult Model', () => {
     let resultId;
     
-    test('应能创建考试结果', async () => {
+    test('should create exam result', async () => {
       // Use the created user ID
       const examResultData = { ...testExamResult, user_id: globalUserId || 1 };
       
-      // 创建考试结果
+      // Create exam result
       const result = await ExamResult.createResult(examResultData);
       resultId = result.id;
       
-      // 验证结果已创建
+      // Verify result was created
       expect(result).toBeDefined();
       expect(result.id).toBeDefined();
       expect(result.score).toBe(testExamResult.score);
       
-      // 通过ID查找结果
+      // Find result by ID
       const foundResult = await ExamResult.findById(resultId);
       expect(foundResult).toBeDefined();
       expect(foundResult.score).toBe(testExamResult.score);
     });
     
-    test('应能查找用户的考试结果', async () => {
-      // 查找用户的考试结果
+    test('should find user exam results', async () => {
+      // Find user's exam results
       const results = await ExamResult.findByUserId(globalUserId || testExamResult.user_id);
       expect(results).toBeDefined();
       expect(Array.isArray(results)).toBe(true);
       
-      // 应包含我们创建的结果
+      // Should include the result we created
       const hasResult = results.some(r => r.id === resultId);
       expect(hasResult).toBe(true);
     });
     
-    test('应能查找特定考试的结果', async () => {
-      // 查找考试的结果
+    test('should find results for specific exam', async () => {
+      // Find exam results
       const results = await ExamResult.findByExamId(testExamResult.exam_id);
       expect(results).toBeDefined();
       expect(Array.isArray(results)).toBe(true);
       
-      // 应包含我们创建的结果
+      // Should include the result we created
       const hasResult = results.some(r => r.id === resultId);
       expect(hasResult).toBe(true);
     });
   });
   
-  // ModelFactory测试
+  // ModelFactory tests
   describe('ModelFactory', () => {
-    test('应能获取任意表的模型', async () => {
-      // 尝试获取一个我们尚未显式创建的模型
+    test('should get model for any table', async () => {
+      // Try to get a model we haven't explicitly created
       const competitionModel = modelFor('competitions');
       expect(competitionModel).toBeDefined();
       
-      // 验证模型具有基本的CRUD方法
+      // Verify model has basic CRUD methods
       expect(typeof competitionModel.findById).toBe('function');
       expect(typeof competitionModel.findAll).toBe('function');
       expect(typeof competitionModel.create).toBe('function');
@@ -334,16 +334,16 @@ describe('增强版模型系统测试', () => {
     });
   });
   
-  // 验证失败测试
-  describe('Schema验证', () => {
-    test('创建不符合schema的记录应该失败', async () => {
-      // 缺少必填字段
+  // Validation failure tests
+  describe('Schema Validation', () => {
+    test('should fail when creating record not conforming to schema', async () => {
+      // Missing required fields
       const invalidUser = {
-        name: '无效用户'
-        // 缺少provider和email
+        name: 'Invalid User'
+        // Missing provider and email
       };
       
-      // 尝试创建应该失败
+      // Creation attempt should fail
       try {
         await User.createUser(invalidUser);
         // If we get here, the test should fail
@@ -351,23 +351,23 @@ describe('增强版模型系统测试', () => {
       } catch (error) {
         // Expected to throw an error
         expect(error).toBeDefined();
-        expect(error.message).toMatch(/validation|required|必填|constraint|null/i);
+        expect(error.message).toMatch(/validation|required|constraint|null/i);
       }
     });
     
-    test('应该可以进行部分更新', async () => {
-      // 获取用户ID
+    test('should allow partial updates', async () => {
+      // Get user ID
       const users = await User.findAll(`email = ?`, [testUser.email]);
       const userId = users[0]?.id;
       
       if (userId) {
-        // 只更新名称
-        const result = await User.updateUser(userId, { name: '部分更新测试' });
+        // Update only the name
+        const result = await User.updateUser(userId, { name: 'Partial Update Test' });
         expect(result).toBeDefined();
         
-        // 验证更新成功
+        // Verify update succeeded
         const user = await User.findById(userId);
-        expect(user.name).toBe('部分更新测试');
+        expect(user.name).toBe('Partial Update Test');
       }
     });
   });
