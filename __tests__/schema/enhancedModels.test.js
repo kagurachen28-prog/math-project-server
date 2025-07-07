@@ -14,10 +14,8 @@ const testUser = {
   provider_id: 'local-test-model@example.com', // Required by database
   email: 'test-model@example.com',
   name: '测试用户',
-  password: 'securePassword123'  // This will be hashed by the model
+  plainPassword: 'securePassword123'  // This will be hashed by the model
 };
-// Store the plain password separately for verification tests
-testUser.plainPassword = 'securePassword123';
 
 const testProblem = {
   id: require('crypto').randomUUID(),
@@ -79,24 +77,68 @@ const testExamResult = {
   completed_at: new Date().toISOString()
 };
 
+// Helper function to promisify db.run
+const runAsync = (sql, params = []) => {
+  return new Promise((resolve, reject) => {
+    db.run(sql, params, function(err) {
+      if (err) {
+        reject(err);
+      } else {
+        resolve({ lastID: this.lastID, changes: this.changes });
+      }
+    });
+  });
+};
+
 // 测试前清理数据
 beforeAll(async () => {
-  // 清理可能存在的测试数据
-  await db.run('DELETE FROM exam_results WHERE exam_id = ?', [testExamResult.exam_id]);
-  // Don't delete by ID since it might change - delete by test-specific criteria
-  await db.run('DELETE FROM problems WHERE category = ? AND difficulty_level = ?', ['algebra', 3]);
-  await db.run('DELETE FROM users WHERE email = ?', [testUser.email]);
+  try {
+    // 清理可能存在的测试数据
+    // First, delete all exam_results for users with the test email (to avoid foreign key constraints)
+    await runAsync('DELETE FROM exam_results WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    // Delete any other tables that might reference users
+    await runAsync('DELETE FROM user_daily_stats WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    await runAsync('DELETE FROM user_exam_attempts WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    await runAsync('DELETE FROM user_formula_progress WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    await runAsync('DELETE FROM user_knowledge_progress WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    await runAsync('DELETE FROM user_problem_attempts WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    await runAsync('DELETE FROM user_roles WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    await runAsync('DELETE FROM user_category_progress WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    // Now we can safely delete the user
+    await runAsync('DELETE FROM users WHERE email = ?', [testUser.email]);
+    // Also delete by provider_id to handle duplicates
+    await runAsync('DELETE FROM users WHERE provider = ? AND provider_id = ?', [testUser.provider, testUser.provider_id]);
+    // Don't delete by ID since it might change - delete by test-specific criteria
+    await runAsync('DELETE FROM problems WHERE category = ? AND difficulty_level = ?', ['algebra', 3]);
+  } catch (error) {
+    console.error('Error in beforeAll:', error);
+    // Don't throw to let tests run and show their own errors
+  }
 });
 
 // 测试后清理
 afterAll(async () => {
-  // 清理测试数据
-  await db.run('DELETE FROM users WHERE email = ?', [testUser.email]);
-  // Clean up all test problems
-  await db.run('DELETE FROM problems WHERE category = ? AND difficulty_level = ?', ['algebra', 3]);
-  await db.run('DELETE FROM exam_results WHERE user_id = ? AND exam_id = ?', [
-    testExamResult.user_id, testExamResult.exam_id
-  ]);
+  try {
+    // 清理测试数据 - same order as beforeAll to handle foreign keys
+    // First, delete all exam_results for users with the test email
+    await runAsync('DELETE FROM exam_results WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    // Delete any other tables that might reference users
+    await runAsync('DELETE FROM user_daily_stats WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    await runAsync('DELETE FROM user_exam_attempts WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    await runAsync('DELETE FROM user_formula_progress WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    await runAsync('DELETE FROM user_knowledge_progress WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    await runAsync('DELETE FROM user_problem_attempts WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    await runAsync('DELETE FROM user_roles WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    await runAsync('DELETE FROM user_category_progress WHERE user_id IN (SELECT id FROM users WHERE email = ?)', [testUser.email]);
+    // Now we can safely delete the user
+    await runAsync('DELETE FROM users WHERE email = ?', [testUser.email]);
+    await runAsync('DELETE FROM users WHERE provider = ? AND provider_id = ?', [testUser.provider, testUser.provider_id]);
+    // Clean up all test problems
+    await runAsync('DELETE FROM problems WHERE category = ? AND difficulty_level = ?', ['algebra', 3]);
+  } catch (error) {
+    console.error('Error in afterAll cleanup:', error);
+    // Don't throw in afterAll to avoid masking test failures
+  }
 });
 
 describe('增强版模型系统测试', () => {
