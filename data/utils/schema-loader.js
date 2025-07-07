@@ -43,7 +43,7 @@ function loadSchemaVersions() {
       schemaVersions = {};
     }
   } catch (error) {
-    console.error('加载Schema版本信息失败:', error);
+    console.error('Failed to load schema version information:', error);
     schemaVersions = {};
   }
 }
@@ -59,7 +59,7 @@ function saveSchemaVersions() {
       'utf8'
     );
   } catch (error) {
-    console.error('保存Schema版本信息失败:', error);
+    console.error('Failed to save schema version information:', error);
   }
 }
 
@@ -70,7 +70,7 @@ function saveSchemaVersions() {
 function loadAllSchemas() {
   try {
     if (!fs.existsSync(SCHEMA_DIR)) {
-      console.error(`Schema目录不存在: ${SCHEMA_DIR}`);
+      console.error(`Schema directory does not exist: ${SCHEMA_DIR}`);
       return {};
     }
 
@@ -102,7 +102,7 @@ function loadAllSchemas() {
     });
     
     if (schemaFiles.length === 0) {
-      console.warn('未找到schema文件');
+      console.warn('No schema files found');
       return {};
     }
     
@@ -140,9 +140,9 @@ function loadAllSchemas() {
           loadedAt: new Date().toISOString()
         };
         
-        console.log(`已加载schema: ${tableName}${hasChanged ? ' (已更新)' : ''}`);
+        console.log(`Loaded schema: ${tableName}${hasChanged ? ' (updated)' : ''}`);
       } catch (error) {
-        console.error(`加载schema文件失败: ${schemaInfo.path}`, error);
+        console.error(`Failed to load schema file: ${schemaInfo.path}`, error);
       }
     });
     
@@ -151,7 +151,7 @@ function loadAllSchemas() {
     
     return schemas;
   } catch (error) {
-    console.error('加载Schema失败:', error);
+    console.error('Failed to load schemas:', error);
     return {};
   }
 }
