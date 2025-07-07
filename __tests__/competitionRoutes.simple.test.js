@@ -1,6 +1,6 @@
 /**
- * 竞赛API单元测试 - 简化版
- * 直接测试API行为，不依赖实际路由文件
+ * Competition API Unit Tests - Simplified Version
+ * Test API behavior directly without relying on actual route files
  */
 
 process.env.NODE_ENV = 'test';
@@ -8,7 +8,7 @@ process.env.NODE_ENV = 'test';
 const request = require('supertest');
 const express = require('express');
 
-describe('竞赛API单元测试', () => {
+describe('Competition API Unit Tests', () => {
   let app;
   
   beforeEach(() => {
@@ -20,7 +20,7 @@ describe('竞赛API单元测试', () => {
     const mockAuth = (req, res, next) => {
       const token = req.headers.authorization?.replace('Bearer ', '');
       if (!token) {
-        return res.status(401).json({ error: '未授权' });
+        return res.status(401).json({ error: 'Unauthorized' });
       }
       req.user = { id: 1, email: 'test@example.com' };
       next();
@@ -61,7 +61,7 @@ describe('竞赛API单元测试', () => {
       
       const competition = competitions[req.params.id];
       if (!competition) {
-        return res.status(404).json({ error: '竞赛不存在' });
+        return res.status(404).json({ error: 'Competition not found' });
       }
       
       res.json(competition);
@@ -71,12 +71,12 @@ describe('竞赛API单元测试', () => {
       const { name, level, description } = req.body;
       
       if (!name || !level) {
-        return res.status(400).json({ error: '缺少必要参数' });
+        return res.status(400).json({ error: 'Missing required parameters' });
       }
       
       const validLevels = ['junior', 'intermediate', 'senior', 'advanced'];
       if (!validLevels.includes(level)) {
-        return res.status(400).json({ error: '无效的级别' });
+        return res.status(400).json({ error: 'Invalid level' });
       }
       
       res.status(201).json({
@@ -93,7 +93,7 @@ describe('竞赛API单元测试', () => {
       const { name, level, description } = req.body;
       
       if (id === '999') {
-        return res.status(404).json({ error: '竞赛不存在' });
+        return res.status(404).json({ error: 'Competition not found' });
       }
       
       res.json({
@@ -109,17 +109,17 @@ describe('竞赛API单元测试', () => {
       const { id } = req.params;
       
       if (id === '999') {
-        return res.status(404).json({ error: '竞赛不存在' });
+        return res.status(404).json({ error: 'Competition not found' });
       }
       
-      res.json({ message: '竞赛删除成功' });
+      res.json({ message: 'Competition deleted successfully' });
     });
     
     app.get('/api/competitions/:id/stats', mockAuth, (req, res) => {
       const { id } = req.params;
       
       if (id === '999') {
-        return res.status(404).json({ error: '竞赛不存在' });
+        return res.status(404).json({ error: 'Competition not found' });
       }
       
       res.json({
@@ -140,7 +140,7 @@ describe('竞赛API单元测试', () => {
   });
   
   describe('GET /api/competitions', () => {
-    it('应该返回竞赛列表', async () => {
+    it('should return competition list', async () => {
       const response = await request(app)
         .get('/api/competitions')
         .set('Authorization', 'Bearer test-token');
@@ -153,7 +153,7 @@ describe('竞赛API单元测试', () => {
       expect(response.body[0]).toHaveProperty('level');
     });
     
-    it('应该支持按级别过滤', async () => {
+    it('should support filtering by level', async () => {
       const response = await request(app)
         .get('/api/competitions?level=junior')
         .set('Authorization', 'Bearer test-token');
@@ -162,7 +162,7 @@ describe('竞赛API单元测试', () => {
       expect(response.body.every(c => c.level === 'junior')).toBe(true);
     });
     
-    it('应该支持搜索功能', async () => {
+    it('should support search functionality', async () => {
       const response = await request(app)
         .get('/api/competitions?search=AMC')
         .set('Authorization', 'Bearer test-token');
@@ -173,7 +173,7 @@ describe('竞赛API单元测试', () => {
       )).toBe(true);
     });
     
-    it('未授权时应返回401', async () => {
+    it('should return 401 when unauthorized', async () => {
       const response = await request(app)
         .get('/api/competitions');
       
@@ -182,7 +182,7 @@ describe('竞赛API单元测试', () => {
   });
   
   describe('GET /api/competitions/:id', () => {
-    it('应该返回指定竞赛详情', async () => {
+    it('should return specified competition details', async () => {
       const response = await request(app)
         .get('/api/competitions/1')
         .set('Authorization', 'Bearer test-token');
@@ -194,7 +194,7 @@ describe('竞赛API单元测试', () => {
       expect(response.body).toHaveProperty('problems');
     });
     
-    it('竞赛不存在时应返回404', async () => {
+    it('should return 404 when competition does not exist', async () => {
       const response = await request(app)
         .get('/api/competitions/999')
         .set('Authorization', 'Bearer test-token');
@@ -205,7 +205,7 @@ describe('竞赛API单元测试', () => {
   });
   
   describe('POST /api/competitions', () => {
-    it('应该成功创建竞赛', async () => {
+    it('should successfully create competition', async () => {
       const newCompetition = {
         name: 'USAMO',
         level: 'advanced',
@@ -223,7 +223,7 @@ describe('竞赛API单元测试', () => {
       expect(response.body).toHaveProperty('created_at');
     });
     
-    it('缺少必要参数时应返回400', async () => {
+    it('should return 400 when missing required parameters', async () => {
       const response = await request(app)
         .post('/api/competitions')
         .set('Authorization', 'Bearer test-token')
@@ -233,7 +233,7 @@ describe('竞赛API单元测试', () => {
       expect(response.body).toHaveProperty('error');
     });
     
-    it('无效的级别应返回400', async () => {
+    it('should return 400 for invalid level', async () => {
       const response = await request(app)
         .post('/api/competitions')
         .set('Authorization', 'Bearer test-token')
@@ -245,7 +245,7 @@ describe('竞赛API单元测试', () => {
   });
   
   describe('PUT /api/competitions/:id', () => {
-    it('应该成功更新竞赛', async () => {
+    it('should successfully update competition', async () => {
       const updateData = {
         name: 'AMC 8 Updated',
         description: 'Updated description'
@@ -260,7 +260,7 @@ describe('竞赛API单元测试', () => {
       expect(response.body).toHaveProperty('updated_at');
     });
     
-    it('竞赛不存在时应返回404', async () => {
+    it('should return 404 when competition does not exist', async () => {
       const response = await request(app)
         .put('/api/competitions/999')
         .set('Authorization', 'Bearer test-token')
@@ -271,7 +271,7 @@ describe('竞赛API单元测试', () => {
   });
   
   describe('DELETE /api/competitions/:id', () => {
-    it('应该成功删除竞赛', async () => {
+    it('should successfully delete competition', async () => {
       const response = await request(app)
         .delete('/api/competitions/1')
         .set('Authorization', 'Bearer test-token');
@@ -280,7 +280,7 @@ describe('竞赛API单元测试', () => {
       expect(response.body).toHaveProperty('message');
     });
     
-    it('竞赛不存在时应返回404', async () => {
+    it('should return 404 when competition does not exist', async () => {
       const response = await request(app)
         .delete('/api/competitions/999')
         .set('Authorization', 'Bearer test-token');
@@ -290,7 +290,7 @@ describe('竞赛API单元测试', () => {
   });
   
   describe('GET /api/competitions/:id/stats', () => {
-    it('应该返回竞赛统计信息', async () => {
+    it('should return competition statistics', async () => {
       const response = await request(app)
         .get('/api/competitions/1/stats')
         .set('Authorization', 'Bearer test-token');
@@ -301,7 +301,7 @@ describe('竞赛API单元测试', () => {
       expect(response.body).toHaveProperty('score_distribution');
     });
     
-    it('竞赛不存在时应返回404', async () => {
+    it('should return 404 when competition does not exist', async () => {
       const response = await request(app)
         .get('/api/competitions/999/stats')
         .set('Authorization', 'Bearer test-token');

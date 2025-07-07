@@ -89,7 +89,7 @@ describe('AuthController Unit Tests', () => {
       expect(res.status).toHaveBeenCalledWith(401);
       expect(res.json).toHaveBeenCalledWith({
         success: false,
-        error: '邮箱或密码不正确'
+        error: 'Invalid email or password'
       });
     });
     
@@ -107,7 +107,7 @@ describe('AuthController Unit Tests', () => {
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({
         success: false,
-        error: '用户名/邮箱和密码必须提供'
+        error: 'Username/email and password are required'
       });
     });
     
@@ -125,7 +125,7 @@ describe('AuthController Unit Tests', () => {
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({
         success: false,
-        error: '用户名/邮箱和密码必须提供'
+        error: 'Username/email and password are required'
       });
     });
     
@@ -147,7 +147,7 @@ describe('AuthController Unit Tests', () => {
       expect(res.status).toHaveBeenCalledWith(500);
       expect(res.json).toHaveBeenCalledWith({
         success: false,
-        error: '服务器内部错误',
+        error: 'Internal server error',
         details: 'Database connection failed'
       });
     });
@@ -209,7 +209,7 @@ describe('AuthController Unit Tests', () => {
       // Assert
       expect(res.status).toHaveBeenCalledWith(409);
       expect(res.json).toHaveBeenCalledWith({
-        error: '该邮箱已注册'
+        error: 'Email already registered'
       });
     });
     
@@ -227,7 +227,7 @@ describe('AuthController Unit Tests', () => {
       expect(authService.registerUser).not.toHaveBeenCalled();
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({
-        error: '邮箱和密码必须提供'
+        error: 'Email and password are required'
       });
     });
     
@@ -245,7 +245,7 @@ describe('AuthController Unit Tests', () => {
       expect(authService.registerUser).not.toHaveBeenCalled();
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({
-        error: '邮箱和密码必须提供'
+        error: 'Email and password are required'
       });
     });
   });

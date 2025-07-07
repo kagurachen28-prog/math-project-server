@@ -1,7 +1,7 @@
 /**
- * 考试端到端测试
+ * Exam End-to-End Tests
  * 
- * 此文件包含考试API的端到端测试，测试完整的用户交互流程
+ * This file contains end-to-end tests for exam APIs, testing complete user interaction flows
  */
 
 const request = require('supertest');
@@ -38,25 +38,25 @@ jest.mock('../src/middleware/auth', () => ({
 
 const app = require('../src/index'); // Import the app after mocking
 
-// 测试配置
+// Test configuration
 require('dotenv').config();
 const TEST_JWT_SECRET = process.env.JWT_SECRET || 'test_secret_key';
 
-// 创建测试用的JWT令牌
+// Create test JWT token
 function createTestToken(payload = { id: 999, email: 'test@example.com' }) {
   return jwt.sign(payload, TEST_JWT_SECRET, { expiresIn: '1h' });
 }
 
-// 测试数据
+// Test data
 const TEST_ADMIN_TOKEN = createTestToken({ id: 1, email: 'admin@example.com', roles: ['admin'], is_admin: true, isAdmin: true });
 const TEST_USER_TOKEN = createTestToken({ id: 2, email: 'user@example.com', roles: ['user'], is_admin: false, isAdmin: false });
 
-// 测试用例
-describe.skip('考试端到端测试', () => {
+// Test cases
+describe.skip('Exam End-to-End Tests', () => {
   let createdExamId;
   let createdMockExamId;
   
-  // 创建一个官方考试供测试使用
+  // Create an official exam for testing
   beforeAll(async () => {
     // Ensure exam tables exist
     const ExamModel = require('../src/models/ExamModel');
@@ -91,7 +91,7 @@ describe.skip('考试端到端测试', () => {
     }
   });
   
-  // 清理测试数据
+  // Clean up test data
   afterAll(async () => {
     if (createdExamId) {
       await request(app)
@@ -106,8 +106,8 @@ describe.skip('考试端到端测试', () => {
     }
   });
   
-  describe('考试管理流程', () => {
-    it('管理员应能创建官方考试', async () => {
+  describe('Exam Management Flow', () => {
+    it('admin should be able to create official exam', async () => {
       const examData = {
         type: 'official',
         competition_id: 1,
@@ -131,11 +131,11 @@ describe.skip('考试端到端测试', () => {
       expect(response.status).toBe(201);
       expect(response.body).toHaveProperty('id');
       
-      // 保存考试ID以便后续清理
+      // Save exam ID for later cleanup
       createdExamId = response.body.id;
     });
     
-    it('管理员应能查看创建的考试', async () => {
+    it('admin should be able to view created exam', async () => {
       const response = await request(app)
         .get(`/api/exams/${createdExamId}?type=official`)
         .set('Authorization', `Bearer ${TEST_ADMIN_TOKEN}`);
@@ -145,7 +145,7 @@ describe.skip('考试端到端测试', () => {
       expect(response.body).toHaveProperty('title', "New Official Exam for E2E Test");
     });
     
-    it('管理员应能更新考试信息', async () => {
+    it('admin should be able to update exam information', async () => {
       const updateData = {
         type: 'official',
         title: "Updated Official Exam for E2E Test",
@@ -159,7 +159,7 @@ describe.skip('考试端到端测试', () => {
       
       expect(response.status).toBe(200);
       
-      // 验证更新是否成功
+      // Verify update was successful
       const getResponse = await request(app)
         .get(`/api/exams/${createdExamId}?type=official`)
         .set('Authorization', `Bearer ${TEST_ADMIN_TOKEN}`);
@@ -168,7 +168,7 @@ describe.skip('考试端到端测试', () => {
       expect(getResponse.body).toHaveProperty('description', "This is a description added in the E2E test");
     });
     
-    it('管理员应能为考试添加问题', async () => {
+    it('admin should be able to add problems to exam', async () => {
       const problemData = [
         { problem_id: 101, problem_index: 0, points: 6 },
         { problem_id: 102, problem_index: 1, points: 6 }
@@ -181,7 +181,7 @@ describe.skip('考试端到端测试', () => {
       
       expect(response.status).toBe(201);
       
-      // 验证问题是否成功添加
+      // Verify problems were successfully added
       const getResponse = await request(app)
         .get(`/api/exams/${createdExamId}/problems?type=official`)
         .set('Authorization', `Bearer ${TEST_ADMIN_TOKEN}`);
@@ -192,8 +192,8 @@ describe.skip('考试端到端测试', () => {
     });
   });
   
-  describe('用户考试流程', () => {
-    it('用户应能创建模拟考试', async () => {
+  describe('User Exam Flow', () => {
+    it('user should be able to create mock exam', async () => {
       const examData = {
         type: 'mock',
         competition_id: 1,
@@ -214,11 +214,11 @@ describe.skip('考试端到端测试', () => {
       expect(response.status).toBe(201);
       expect(response.body).toHaveProperty('id');
       
-      // 保存模拟考试ID以便后续清理
+      // Save mock exam ID for later cleanup
       createdMockExamId = response.body.id;
     });
     
-    it('用户应能为自己创建的模拟考试添加问题', async () => {
+    it('user should be able to add problems to their own mock exam', async () => {
       const problemData = [
         { problem_id: 101, problem_index: 0, points: 6 },
         { problem_id: 102, problem_index: 1, points: 6 }
@@ -232,7 +232,7 @@ describe.skip('考试端到端测试', () => {
       expect(response.status).toBe(201);
     });
     
-    it('用户应能开始自己创建的模拟考试', async () => {
+    it('user should be able to start their own mock exam', async () => {
       const response = await request(app)
         .post(`/api/exams/${createdMockExamId}/start?type=mock`)
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);
@@ -241,15 +241,15 @@ describe.skip('考试端到端测试', () => {
       expect(response.body).toHaveProperty('sessionId');
     });
     
-    it('用户应能提交考试答案', async () => {
-      // 首先开始考试
+    it('user should be able to submit exam answers', async () => {
+      // First start the exam
       const startResponse = await request(app)
         .post(`/api/exams/${createdMockExamId}/start?type=mock`)
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);
       
       const sessionId = startResponse.body.sessionId;
       
-      // 提交答案
+      // Submit answers
       const answerData = {
         sessionId: sessionId,
         answers: [
@@ -270,8 +270,8 @@ describe.skip('考试端到端测试', () => {
     });
   });
   
-  describe('考试权限控制', () => {
-    it('普通用户不应能创建官方考试', async () => {
+  describe('Exam Permission Control', () => {
+    it('regular user should not be able to create official exam', async () => {
       const examData = {
         type: 'official',
         competition_id: 1,
@@ -290,7 +290,7 @@ describe.skip('考试端到端测试', () => {
       expect(response.status).toBe(403);
     });
     
-    it('普通用户不应能更新官方考试', async () => {
+    it('regular user should not be able to update official exam', async () => {
       const updateData = {
         type: 'official',
         title: "Unauthorized Update"
@@ -304,7 +304,7 @@ describe.skip('考试端到端测试', () => {
       expect(response.status).toBe(403);
     });
     
-    it('普通用户不应能删除官方考试', async () => {
+    it('regular user should not be able to delete official exam', async () => {
       const response = await request(app)
         .delete(`/api/exams/${createdExamId}?type=official`)
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);
@@ -313,10 +313,10 @@ describe.skip('考试端到端测试', () => {
     });
   });
   
-  describe('共享和权限测试', () => {
-    it('创建者应能共享自己的考试', async () => {
+  describe('Sharing and Permission Tests', () => {
+    it('creator should be able to share their exam', async () => {
       const shareData = {
-        user_id: 999, // 一个测试用户ID
+        user_id: 999, // A test user ID
         permissions: ['view', 'take']
       };
       
@@ -328,7 +328,7 @@ describe.skip('考试端到端测试', () => {
       expect(response.status).toBe(201);
     });
     
-    it('创建者应能查看自己考试的权限设置', async () => {
+    it('creator should be able to view their exam permission settings', async () => {
       const response = await request(app)
         .get(`/api/exams/${createdMockExamId}/permissions?type=mock`)
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);
@@ -337,10 +337,10 @@ describe.skip('考试端到端测试', () => {
       expect(Array.isArray(response.body)).toBe(true);
     });
     
-    it('创建者应能更新对其他用户的权限设置', async () => {
+    it('creator should be able to update permissions for other users', async () => {
       const updateData = {
         user_id: 999,
-        permissions: ['view'] // 移除take权限
+        permissions: ['view'] // Remove take permission
       };
       
       const response = await request(app)
@@ -350,7 +350,7 @@ describe.skip('考试端到端测试', () => {
       
       expect(response.status).toBe(200);
       
-      // 验证权限是否更新
+      // Verify permissions were updated
       const getResponse = await request(app)
         .get(`/api/exams/${createdMockExamId}/permissions?type=mock`)
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);

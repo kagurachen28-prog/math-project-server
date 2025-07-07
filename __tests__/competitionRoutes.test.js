@@ -9,24 +9,24 @@ require('dotenv').config();
 
 const TEST_JWT_SECRET = process.env.JWT_SECRET || 'test_secret_key';
 
-// 创建测试用的JWT令牌
+// Create test JWT token
 function createTestToken(payload = { id: 999, email: 'test@example.com' }) {
   return jwt.sign(payload, TEST_JWT_SECRET, { expiresIn: '1h' });
 }
 
 const TEST_USER_TOKEN = createTestToken();
 
-describe('竞赛路由单元测试', () => {
+describe('Competition Routes Unit Tests', () => {
   let app;
   
   beforeEach(() => {
     jest.clearAllMocks();
     
-    // 创建独立的Express应用
+    // Create standalone Express application
     app = express();
     app.use(express.json());
     
-    // 模拟认证中间件
+    // Mock authentication middleware
     app.use((req, res, next) => {
       const token = req.headers.authorization?.replace('Bearer ', '');
       if (token) {
@@ -64,7 +64,7 @@ describe('竞赛路由单元测试', () => {
   });
 
   describe('GET /api/competitions/list', () => {
-    it('应返回竞赛列表', async () => {
+    it('should return competition list', async () => {
       const response = await request(app)
         .get('/api/competitions/list')
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);
@@ -76,7 +76,7 @@ describe('竞赛路由单元测试', () => {
   });
 
   describe('GET /api/competitions/detail', () => {
-    it('应返回指定竞赛详情', async () => {
+    it('should return specified competition details', async () => {
       const response = await request(app)
         .get('/api/competitions/detail?abbr=AMC10')
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);
@@ -85,7 +85,7 @@ describe('竞赛路由单元测试', () => {
       expect(response.body).toHaveProperty('abbr', 'AMC10');
     });
 
-    it('当竞赛不存在时应返回404', async () => {
+    it('should return 404 when competition does not exist', async () => {
       const response = await request(app)
         .get('/api/competitions/detail?abbr=INVALID')
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);
