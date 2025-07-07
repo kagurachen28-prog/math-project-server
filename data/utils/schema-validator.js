@@ -32,12 +32,12 @@ function compileValidator(tableName) {
   try {
     const schema = getSchema(tableName);
     if (!schema) {
-      console.error(`未找到表${tableName}的schema`);
+      console.error(`Schema not found for table ${tableName}`);
       return null;
     }
 
     if (!schema.jsonSchema) {
-      console.error(`表${tableName}的schema缺少jsonSchema部分`);
+      console.error(`Schema for table ${tableName} is missing jsonSchema part`);
       return null;
     }
 
@@ -49,7 +49,7 @@ function compileValidator(tableName) {
     
     return validator;
   } catch (error) {
-    console.error(`编译表${tableName}的验证器失败:`, error);
+    console.error(`Failed to compile validator for table ${tableName}:`, error);
     return null;
   }
 }
@@ -81,7 +81,7 @@ function validateData(tableName, data) {
   if (!validator) {
     return {
       valid: false,
-      errors: [{ message: `无法获取表${tableName}的验证器` }]
+      errors: [{ message: `Unable to get validator for table ${tableName}` }]
     };
   }
   
@@ -110,7 +110,7 @@ function validateBulkData(tableName, dataArray) {
   if (!Array.isArray(dataArray)) {
     return {
       valid: false,
-      errors: [{ message: '输入必须是数组' }]
+      errors: [{ message: 'Input must be an array' }]
     };
   }
   
@@ -119,7 +119,7 @@ function validateBulkData(tableName, dataArray) {
   if (!validator) {
     return {
       valid: false,
-      errors: [{ message: `无法获取表${tableName}的验证器` }]
+      errors: [{ message: `Unable to get validator for table ${tableName}` }]
     };
   }
   
@@ -178,34 +178,34 @@ function formatErrors(errors) {
     
     switch (err.keyword) {
       case 'required':
-        message = `缺少必填字段: ${err.params.missingProperty}`;
+        message = `Missing required field: ${err.params.missingProperty}`;
         break;
       case 'type':
-        message = `字段${path}类型错误, 应为: ${err.params.type}`;
+        message = `Field ${path} type error, should be: ${err.params.type}`;
         break;
       case 'format':
-        message = `字段${path}格式错误, 应为: ${err.params.format}`;
+        message = `Field ${path} format error, should be: ${err.params.format}`;
         break;
       case 'enum':
-        message = `字段${path}值无效, 可选值: ${err.params.allowedValues.join(', ')}`;
+        message = `Field ${path} value invalid, allowed values: ${err.params.allowedValues.join(', ')}`;
         break;
       case 'minimum':
-        message = `字段${path}值过小, 最小值: ${err.params.limit}`;
+        message = `Field ${path} value too small, minimum: ${err.params.limit}`;
         break;
       case 'maximum':
-        message = `字段${path}值过大, 最大值: ${err.params.limit}`;
+        message = `Field ${path} value too large, maximum: ${err.params.limit}`;
         break;
       case 'minLength':
-        message = `字段${path}长度过短, 最小长度: ${err.params.limit}`;
+        message = `Field ${path} length too short, minimum length: ${err.params.limit}`;
         break;
       case 'maxLength':
-        message = `字段${path}长度过长, 最大长度: ${err.params.limit}`;
+        message = `Field ${path} length too long, maximum length: ${err.params.limit}`;
         break;
       case 'pattern':
-        message = `字段${path}格式不匹配指定模式`;
+        message = `Field ${path} format does not match specified pattern`;
         break;
       default:
-        message = err.message || '未知错误';
+        message = err.message || 'Unknown error';
     }
     
     return {
@@ -234,7 +234,7 @@ function reloadValidators() {
     compileValidator(tableName);
   });
   
-  console.log(`已重新加载${Object.keys(validators).length}个表验证器`);
+  console.log(`Reloaded ${Object.keys(validators).length} table validators`);
 }
 
 // 初始化时编译所有验证器
