@@ -111,7 +111,7 @@ class KnowledgeService {
       const row = await KnowledgeRepository.getKnowledgePointById(id);
       
       if (!row) {
-        throw new Error('知识点不存在');
+        throw new Error('Knowledge point not found');
       }
       
       // 处理多语言内容
@@ -161,7 +161,7 @@ class KnowledgeService {
       
       // 验证必填字段
       if (!category || !title || !content) {
-        throw new Error('分类、标题和内容为必填项');
+        throw new Error('Category, title and content are required');
       }
       
       // 创建知识点
@@ -181,7 +181,7 @@ class KnowledgeService {
       
       return {
         ...newKnowledgePoint,
-        message: '知识点创建成功'
+        message: 'Knowledge point created successfully'
       };
     } catch (error) {
       console.error('创建知识点错误:', error);
@@ -201,7 +201,7 @@ class KnowledgeService {
       const existingPoint = await KnowledgeRepository.getKnowledgePointById(id);
       
       if (!existingPoint) {
-        throw new Error('知识点不存在');
+        throw new Error('Knowledge point not found');
       }
       
       // 处理特殊情况：更新单个语言内容
@@ -216,7 +216,7 @@ class KnowledgeService {
         const result = await KnowledgeRepository.updateKnowledgePoint(id, knowledgePointData);
         
         if (result.changes === 0) {
-          throw new Error('没有提供需要更新的字段');
+          throw new Error('No fields provided for update');
         }
       }
       
@@ -225,7 +225,7 @@ class KnowledgeService {
       
       return {
         ...updatedPoint,
-        message: '知识点更新成功'
+        message: 'Knowledge point updated successfully'
       };
     } catch (error) {
       console.error('更新知识点错误:', error);
@@ -243,12 +243,12 @@ class KnowledgeService {
       const result = await KnowledgeRepository.deleteKnowledgePoint(id);
       
       if (result.changes === 0) {
-        throw new Error('知识点不存在');
+        throw new Error('Knowledge point not found');
       }
       
       return {
         id,
-        message: '知识点删除成功'
+        message: 'Knowledge point deleted successfully'
       };
     } catch (error) {
       console.error('删除知识点错误:', error);
@@ -296,7 +296,7 @@ class KnowledgeService {
       const currentPoint = await KnowledgeRepository.getKnowledgePointById(id);
       
       if (!currentPoint) {
-        throw new Error('知识点不存在');
+        throw new Error('Knowledge point not found');
       }
       
       // 查找相关知识点
