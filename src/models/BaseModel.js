@@ -135,7 +135,9 @@ class BaseModel {
               originalError: err
             });
           } else {
-            resolve({ ...data, id: this.lastID });
+            // If the data already has an id (e.g., UUID), use it; otherwise use lastID
+            const resultId = data.id || this.lastID;
+            resolve({ ...data, id: resultId });
           }
         });
       });
