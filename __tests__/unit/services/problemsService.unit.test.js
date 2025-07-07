@@ -219,7 +219,7 @@ describe('ProblemsService Unit Tests', () => {
       });
 
       await expect(ProblemsService.getProblemById('non-existent'))
-        .rejects.toThrow('题目不存在');
+        .rejects.toThrow('Problem not found');
     });
 
     it('should handle database errors', async () => {
@@ -280,14 +280,14 @@ describe('ProblemsService Unit Tests', () => {
 
       expect(mockRun).toHaveBeenCalled();
       expect(result.id).toBe('test-uuid-123');
-      expect(result.message).toBe('题目创建成功');
+      expect(result.message).toBe('Problem created successfully');
     });
 
     it('should validate required fields', async () => {
       const invalidData = { content: {} };
 
       await expect(ProblemsService.createProblem(invalidData))
-        .rejects.toThrow('题目结构不完整');
+        .rejects.toThrow('Problem structure incomplete');
     });
 
     it('should handle database errors', async () => {
@@ -350,7 +350,7 @@ describe('ProblemsService Unit Tests', () => {
 
       const result = await ProblemsService.updateProblem('test-id', validUpdateData);
 
-      expect(result.message).toBe('题目更新成功');
+      expect(result.message).toBe('Problem updated successfully');
       expect(result.difficulty).toBe(4);
     });
 
@@ -358,7 +358,7 @@ describe('ProblemsService Unit Tests', () => {
       const invalidData = { content: {} };
 
       await expect(ProblemsService.updateProblem('test-id', invalidData))
-        .rejects.toThrow('题目结构不完整');
+        .rejects.toThrow('Problem structure incomplete');
     });
 
     it('should throw error when problem not found', async () => {
@@ -367,7 +367,7 @@ describe('ProblemsService Unit Tests', () => {
       });
 
       await expect(ProblemsService.updateProblem('non-existent', validUpdateData))
-        .rejects.toThrow('题目不存在');
+        .rejects.toThrow('Problem not found');
     });
 
     it('should handle get errors', async () => {
@@ -402,7 +402,7 @@ describe('ProblemsService Unit Tests', () => {
       });
 
       await expect(ProblemsService.updateProblem('test-id', validUpdateData))
-        .rejects.toThrow('题目不存在或未更新');
+        .rejects.toThrow('Problem not found or not updated');
     });
   });
 
@@ -414,7 +414,7 @@ describe('ProblemsService Unit Tests', () => {
 
       const result = await ProblemsService.deleteProblem('test-id');
 
-      expect(result.message).toBe('题目删除成功');
+      expect(result.message).toBe('Problem deleted successfully');
       expect(result.id).toBe('test-id');
     });
 
@@ -424,7 +424,7 @@ describe('ProblemsService Unit Tests', () => {
       });
 
       await expect(ProblemsService.deleteProblem('non-existent'))
-        .rejects.toThrow('删除失败，题目不存在');
+        .rejects.toThrow('Delete failed, problem not found');
     });
 
     it('should handle database errors', async () => {
@@ -470,20 +470,20 @@ describe('ProblemsService Unit Tests', () => {
 
     it('should validate input', async () => {
       await expect(ProblemsService.getBatchProblems(null))
-        .rejects.toThrow('请提供有效的题目ID数组');
+        .rejects.toThrow('Please provide valid problem ID array');
 
       await expect(ProblemsService.getBatchProblems([]))
-        .rejects.toThrow('请提供有效的题目ID数组');
+        .rejects.toThrow('Please provide valid problem ID array');
 
       await expect(ProblemsService.getBatchProblems('not-array'))
-        .rejects.toThrow('请提供有效的题目ID数组');
+        .rejects.toThrow('Please provide valid problem ID array');
     });
 
     it('should limit batch size', async () => {
       const ids = new Array(51).fill('id');
 
       await expect(ProblemsService.getBatchProblems(ids))
-        .rejects.toThrow('批量请求不能超过50个题目');
+        .rejects.toThrow('Batch request cannot exceed 50 problems');
     });
 
     it('should handle database errors', async () => {
@@ -593,7 +593,7 @@ describe('ProblemsService Unit Tests', () => {
       });
 
       await expect(ProblemsService.getLegacyProblem('non-existent'))
-        .rejects.toThrow('找不到对应的题目');
+        .rejects.toThrow('Corresponding problem not found');
     });
 
     it('should handle mapping errors', async () => {
@@ -615,7 +615,7 @@ describe('ProblemsService Unit Tests', () => {
         });
 
       await expect(ProblemsService.getLegacyProblem('old-123'))
-        .rejects.toThrow('题目不存在');
+        .rejects.toThrow('Problem not found');
     });
 
     it('should handle problem fetch errors', async () => {
@@ -664,7 +664,7 @@ describe('ProblemsService Unit Tests', () => {
         id: 'test-id',
         content: JSON.stringify({
           core: { stem: { content: 'Test' } },
-          evaluation: { solution: { text_analysis: '这是中文解析' } }
+          evaluation: { solution: { text_analysis: 'This is Chinese analysis' } }
         }),
         metadata: JSON.stringify({ pedagogical: { difficulty_level: 4 } }),
         knowledge_tags: JSON.stringify(['algebra']),
@@ -675,7 +675,7 @@ describe('ProblemsService Unit Tests', () => {
       const result = ProblemsService.formatProblemData(row);
 
       expect(result.difficulty).toBe(4);
-      expect(result.content.evaluation.solution.text_analysis_zh).toBe('这是中文解析');
+      expect(result.content.evaluation.solution.text_analysis_zh).toBe('This is Chinese analysis');
     });
 
     it('should handle English solutions', () => {
@@ -743,14 +743,14 @@ describe('ProblemsService Unit Tests', () => {
       const content = {
         evaluation: {
           solution: {
-            text_analysis: '这是中文解析'
+            text_analysis: 'This is Chinese analysis'
           }
         }
       };
 
       const result = ProblemsService.processContentSolution(content);
 
-      expect(result.evaluation.solution.text_analysis_zh).toBe('这是中文解析');
+      expect(result.evaluation.solution.text_analysis_zh).toBe('This is Chinese analysis');
     });
 
     it('should process English solution', () => {
@@ -771,14 +771,14 @@ describe('ProblemsService Unit Tests', () => {
       const content = {
         evaluation: {
           solution: {
-            text_analysis_zh: '中文解析'
+            text_analysis_zh: 'Chinese analysis'
           }
         }
       };
 
       const result = ProblemsService.processContentSolution(content);
 
-      expect(result.evaluation.solution.text_analysis).toBe('中文解析');
+      expect(result.evaluation.solution.text_analysis).toBe('Chinese analysis');
     });
 
     it('should use en solution when no main or zh solution', () => {

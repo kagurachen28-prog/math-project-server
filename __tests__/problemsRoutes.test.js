@@ -1,7 +1,7 @@
 /**
- * 题目API单元测试 - 修复版
+ * Problems API Unit Tests - Fixed Version
  * 
- * 使用独立的Express实例和正确的模拟策略
+ * Using standalone Express instance and proper mocking strategy
  */
 
 process.env.NODE_ENV = 'test';
@@ -10,7 +10,7 @@ const request = require('supertest');
 const express = require('express');
 const sinon = require('sinon');
 
-// 先设置模拟
+// Set up mocks first
 const mockController = {
   getAggregate: sinon.stub(),
   getProblemsCount: sinon.stub(),
@@ -24,47 +24,47 @@ const mockController = {
   getLegacyProblem: sinon.stub()
 };
 
-// 模拟控制器模块
+// Mock controller module
 jest.mock('../src/controllers/problemsController', () => mockController);
 
-// 测试数据
+// Test data
 const mockProblems = [
   {
     id: 1,
-    title: "求解一元二次方程",
-    content: "求解方程 x² - 5x + 6 = 0",
+    title: "Solve quadratic equation",
+    content: "Solve the equation x² - 5x + 6 = 0",
     difficulty: 2,
     type: "official",
-    tags: ["代数", "方程"]
+    tags: ["algebra", "equations"]
   },
   {
     id: 2,
-    title: "求三角形面积",
-    content: "已知三角形的三边长为3cm, 4cm, 5cm",
+    title: "Calculate triangle area",
+    content: "Given a triangle with sides 3cm, 4cm, 5cm",
     difficulty: 2,
     type: "official",
-    tags: ["几何"]
+    tags: ["geometry"]
   },
   {
     id: 3,
-    title: "计算概率",
-    content: "从一副52张的扑克牌中随机抽取一张",
+    title: "Calculate probability",
+    content: "Draw one card randomly from a deck of 52 cards",
     difficulty: 1,
     type: "mock",
     creator_id: 2,
-    tags: ["概率"]
+    tags: ["probability"]
   }
 ];
 
-describe('题目API单元测试', () => {
+describe('Problems API Unit Tests', () => {
   let app;
   
   beforeEach(() => {
-    // 创建独立的Express应用
+    // Create standalone Express application
     app = express();
     app.use(express.json());
     
-    // 模拟认证中间件
+    // Mock authentication middleware
     app.use((req, res, next) => {
       const token = req.headers.authorization?.replace('Bearer ', '');
       if (token) {
@@ -77,19 +77,19 @@ describe('题目API单元测试', () => {
       next();
     });
     
-    // 加载路由
+    // Load routes
     const problemsRoutes = require('../src/router/problemsRoutes');
     app.use('/api', problemsRoutes);
     
-    // 重置所有存根
+    // Reset all stubs
     Object.values(mockController).forEach(stub => stub.reset());
   });
   
   describe('GET /api/problems/aggregate', () => {
-    it('应该返回题目聚合数据', async () => {
+    it('should return problem aggregate data', async () => {
       const aggregateData = {
-        official: { count: 2, categories: ['代数', '几何'] },
-        mock: { count: 1, categories: ['概率'] },
+        official: { count: 2, categories: ['algebra', 'geometry'] },
+        mock: { count: 1, categories: ['probability'] },
         ai_generated: { count: 0, categories: [] },
         total: 3
       };
@@ -111,7 +111,7 @@ describe('题目API单元测试', () => {
   });
   
   describe('GET /api/problems/count', () => {
-    it('应该返回所有题目的数量', async () => {
+    it('should return count of all problems', async () => {
       mockController.getProblemsCount.callsFake((req, res) => {
         res.json({ count: mockProblems.length });
       });
@@ -124,7 +124,7 @@ describe('题目API单元测试', () => {
       expect(response.body.count).toBe(3);
     });
     
-    it('应该按类型返回题目数量', async () => {
+    it('should return problem count by type', async () => {
       mockController.getProblemsCount.callsFake((req, res) => {
         const type = req.query.type;
         const count = mockProblems.filter(p => p.type === type).length;
@@ -141,7 +141,7 @@ describe('题目API单元测试', () => {
   });
   
   describe('GET /api/problems', () => {
-    it('应该返回题目列表', async () => {
+    it('should return problem list', async () => {
       mockController.getProblems.callsFake((req, res) => {
         res.json({
           problems: mockProblems,
@@ -159,7 +159,7 @@ describe('题目API单元测试', () => {
       expect(response.body.problems).toHaveLength(3);
     });
     
-    it('应该支持按类型过滤题目', async () => {
+    it('should support filtering problems by type', async () => {
       mockController.getProblems.callsFake((req, res) => {
         const type = req.query.type;
         const filtered = type ? mockProblems.filter(p => p.type === type) : mockProblems;
@@ -177,7 +177,7 @@ describe('题目API单元测试', () => {
       expect(response.body.problems.every(p => p.type === 'official')).toBe(true);
     });
     
-    it('应该支持按标签过滤题目', async () => {
+    it('should support filtering problems by tag', async () => {
       mockController.getProblems.callsFake((req, res) => {
         const tag = req.query.tag;
         const filtered = tag ? mockProblems.filter(p => p.tags.includes(tag)) : mockProblems;
@@ -188,13 +188,13 @@ describe('题目API单元测试', () => {
       });
       
       const response = await request(app)
-        .get('/api/problems?tag=几何');
+        .get('/api/problems?tag=geometry');
       
       expect(response.status).toBe(200);
       expect(response.body.problems).toHaveLength(1);
     });
     
-    it('应该支持按难度过滤题目', async () => {
+    it('should support filtering problems by difficulty', async () => {
       mockController.getProblems.callsFake((req, res) => {
         const difficulty = req.query.difficulty ? parseInt(req.query.difficulty) : null;
         const filtered = difficulty ? mockProblems.filter(p => p.difficulty === difficulty) : mockProblems;
@@ -211,7 +211,7 @@ describe('题目API单元测试', () => {
       expect(response.body.problems).toHaveLength(2);
     });
     
-    it('应该支持分页', async () => {
+    it('should support pagination', async () => {
       mockController.getProblems.callsFake((req, res) => {
         const page = parseInt(req.query.page) || 1;
         const limit = parseInt(req.query.limit) || 10;
@@ -237,14 +237,14 @@ describe('题目API单元测试', () => {
   });
   
   describe('GET /api/problems/:id', () => {
-    it('应该返回指定ID的题目', async () => {
+    it('should return problem by ID', async () => {
       mockController.getProblemById.callsFake((req, res) => {
         const id = parseInt(req.params.id);
         const problem = mockProblems.find(p => p.id === id);
         if (problem) {
           res.json(problem);
         } else {
-          res.status(404).json({ error: '题目不存在' });
+          res.status(404).json({ error: 'Problem not found' });
         }
       });
       
@@ -253,12 +253,12 @@ describe('题目API单元测试', () => {
       
       expect(response.status).toBe(200);
       expect(response.body.id).toBe(1);
-      expect(response.body.title).toBe('求解一元二次方程');
+      expect(response.body.title).toBe('Solve quadratic equation');
     });
     
-    it('当题目不存在时应返回404', async () => {
+    it('should return 404 when problem does not exist', async () => {
       mockController.getProblemById.callsFake((req, res) => {
-        res.status(404).json({ error: '题目不存在' });
+        res.status(404).json({ error: 'Problem not found' });
       });
       
       const response = await request(app)
@@ -270,12 +270,12 @@ describe('题目API单元测试', () => {
   });
   
   describe('POST /api/problems', () => {
-    it('管理员应能创建官方题目', async () => {
+    it('admin should be able to create official problem', async () => {
       mockController.createProblem.callsFake((req, res) => {
         if (req.user?.roles?.includes('admin')) {
           res.status(201).json({ id: 4, ...req.body });
         } else {
-          res.status(403).json({ error: '权限不足' });
+          res.status(403).json({ error: 'Insufficient permissions' });
         }
       });
       
@@ -283,20 +283,20 @@ describe('题目API单元测试', () => {
         .post('/api/problems')
         .set('Authorization', 'Bearer admin-token')
         .send({
-          title: '新题目',
-          content: '题目内容',
+          title: 'New Problem',
+          content: 'Problem content',
           type: 'official',
           difficulty: 3
         });
       
       expect(response.status).toBe(201);
-      expect(response.body.title).toBe('新题目');
+      expect(response.body.title).toBe('New Problem');
     });
     
-    it('普通用户不应能创建官方题目', async () => {
+    it('regular user should not be able to create official problem', async () => {
       mockController.createProblem.callsFake((req, res) => {
         if (!req.user?.roles?.includes('admin') && req.body.type === 'official') {
-          res.status(403).json({ error: '只有管理员可以创建官方题目' });
+          res.status(403).json({ error: 'Only admins can create official problems' });
         } else {
           res.status(201).json({ id: 4, ...req.body });
         }
@@ -306,14 +306,14 @@ describe('题目API单元测试', () => {
         .post('/api/problems')
         .set('Authorization', 'Bearer user-token')
         .send({
-          title: '新题目',
+          title: 'New Problem',
           type: 'official'
         });
       
       expect(response.status).toBe(403);
     });
     
-    it('普通用户应能创建模拟题目', async () => {
+    it('regular user should be able to create mock problem', async () => {
       mockController.createProblem.callsFake((req, res) => {
         if (req.user && req.body.type === 'mock') {
           res.status(201).json({ 
@@ -322,7 +322,7 @@ describe('题目API单元测试', () => {
             creator_id: req.user.id 
           });
         } else {
-          res.status(403).json({ error: '权限不足' });
+          res.status(403).json({ error: 'Insufficient permissions' });
         }
       });
       
@@ -330,8 +330,8 @@ describe('题目API单元测试', () => {
         .post('/api/problems')
         .set('Authorization', 'Bearer user-token')
         .send({
-          title: '模拟题目',
-          content: '题目内容',
+          title: 'Mock Problem',
+          content: 'Problem content',
           type: 'mock',
           difficulty: 2
         });
@@ -341,10 +341,10 @@ describe('题目API单元测试', () => {
       expect(response.body.creator_id).toBe(2);
     });
     
-    it('缺少必填字段时应返回400', async () => {
+    it('should return 400 when missing required fields', async () => {
       mockController.createProblem.callsFake((req, res) => {
         if (!req.body.title || !req.body.content) {
-          res.status(400).json({ error: '缺少必填字段' });
+          res.status(400).json({ error: 'Missing required fields' });
         } else {
           res.status(201).json({ id: 4, ...req.body });
         }
@@ -354,7 +354,7 @@ describe('题目API单元测试', () => {
         .post('/api/problems')
         .set('Authorization', 'Bearer admin-token')
         .send({
-          content: '只有内容没有标题'
+          content: 'Only content without title'
         });
       
       expect(response.status).toBe(400);
@@ -362,31 +362,31 @@ describe('题目API单元测试', () => {
   });
   
   describe('PUT /api/problems/:id', () => {
-    it('管理员应能更新官方题目', async () => {
+    it('admin should be able to update official problem', async () => {
       mockController.updateProblem.callsFake((req, res) => {
         if (req.user?.roles?.includes('admin')) {
           res.json({ id: req.params.id, ...req.body });
         } else {
-          res.status(403).json({ error: '权限不足' });
+          res.status(403).json({ error: 'Insufficient permissions' });
         }
       });
       
       const response = await request(app)
         .put('/api/problems/1')
         .set('Authorization', 'Bearer admin-token')
-        .send({ title: '更新的标题' });
+        .send({ title: 'Updated Title' });
       
       expect(response.status).toBe(200);
-      expect(response.body.title).toBe('更新的标题');
+      expect(response.body.title).toBe('Updated Title');
     });
     
-    it('普通用户不应能更新官方题目', async () => {
+    it('regular user should not be able to update official problem', async () => {
       mockController.updateProblem.callsFake((req, res) => {
         const problemId = parseInt(req.params.id);
         const problem = mockProblems.find(p => p.id === problemId);
         
         if (problem?.type === 'official' && !req.user?.roles?.includes('admin')) {
-          res.status(403).json({ error: '权限不足' });
+          res.status(403).json({ error: 'Insufficient permissions' });
         } else {
           res.json({ id: req.params.id, ...req.body });
         }
@@ -395,12 +395,12 @@ describe('题目API单元测试', () => {
       const response = await request(app)
         .put('/api/problems/1')
         .set('Authorization', 'Bearer user-token')
-        .send({ title: '尝试更新' });
+        .send({ title: 'Attempt to update' });
       
       expect(response.status).toBe(403);
     });
     
-    it('用户应能更新自己创建的模拟题目', async () => {
+    it('user should be able to update their own mock problem', async () => {
       mockController.updateProblem.callsFake((req, res) => {
         const problemId = parseInt(req.params.id);
         const problem = mockProblems.find(p => p.id === problemId);
@@ -408,39 +408,39 @@ describe('题目API单元测试', () => {
         if (problem?.creator_id === req.user?.id) {
           res.json({ id: req.params.id, ...req.body });
         } else {
-          res.status(403).json({ error: '权限不足' });
+          res.status(403).json({ error: 'Insufficient permissions' });
         }
       });
       
       const response = await request(app)
         .put('/api/problems/3')
         .set('Authorization', 'Bearer user-token')
-        .send({ title: '更新我的题目' });
+        .send({ title: 'Update my problem' });
       
       expect(response.status).toBe(200);
     });
     
-    it('题目不存在时应返回404', async () => {
+    it('should return 404 when problem does not exist', async () => {
       mockController.updateProblem.callsFake((req, res) => {
-        res.status(404).json({ error: '题目不存在' });
+        res.status(404).json({ error: 'Problem not found' });
       });
       
       const response = await request(app)
         .put('/api/problems/999')
         .set('Authorization', 'Bearer admin-token')
-        .send({ title: '更新' });
+        .send({ title: 'Update' });
       
       expect(response.status).toBe(404);
     });
   });
   
   describe('DELETE /api/problems/:id', () => {
-    it('管理员应能删除官方题目', async () => {
+    it('admin should be able to delete official problem', async () => {
       mockController.deleteProblem.callsFake((req, res) => {
         if (req.user?.roles?.includes('admin')) {
           res.status(204).send();
         } else {
-          res.status(403).json({ error: '权限不足' });
+          res.status(403).json({ error: 'Insufficient permissions' });
         }
       });
       
@@ -451,13 +451,13 @@ describe('题目API单元测试', () => {
       expect(response.status).toBe(204);
     });
     
-    it('普通用户不应能删除官方题目', async () => {
+    it('regular user should not be able to delete official problem', async () => {
       mockController.deleteProblem.callsFake((req, res) => {
         const problemId = parseInt(req.params.id);
         const problem = mockProblems.find(p => p.id === problemId);
         
         if (problem?.type === 'official' && !req.user?.roles?.includes('admin')) {
-          res.status(403).json({ error: '权限不足' });
+          res.status(403).json({ error: 'Insufficient permissions' });
         } else {
           res.status(204).send();
         }
@@ -470,7 +470,7 @@ describe('题目API单元测试', () => {
       expect(response.status).toBe(403);
     });
     
-    it('用户应能删除自己创建的模拟题目', async () => {
+    it('user should be able to delete their own mock problem', async () => {
       mockController.deleteProblem.callsFake((req, res) => {
         const problemId = parseInt(req.params.id);
         const problem = mockProblems.find(p => p.id === problemId);
@@ -478,7 +478,7 @@ describe('题目API单元测试', () => {
         if (problem?.creator_id === req.user?.id) {
           res.status(204).send();
         } else {
-          res.status(403).json({ error: '权限不足' });
+          res.status(403).json({ error: 'Insufficient permissions' });
         }
       });
       
@@ -489,9 +489,9 @@ describe('题目API单元测试', () => {
       expect(response.status).toBe(204);
     });
     
-    it('题目不存在时应返回404', async () => {
+    it('should return 404 when problem does not exist', async () => {
       mockController.deleteProblem.callsFake((req, res) => {
-        res.status(404).json({ error: '题目不存在' });
+        res.status(404).json({ error: 'Problem not found' });
       });
       
       const response = await request(app)
@@ -503,14 +503,14 @@ describe('题目API单元测试', () => {
   });
   
   describe('POST /api/problems/batch', () => {
-    it('应该返回批量请求的题目', async () => {
+    it('should return batch requested problems', async () => {
       mockController.getBatchProblems.callsFake((req, res) => {
         const { ids } = req.body;
         if (Array.isArray(ids)) {
           const problems = mockProblems.filter(p => ids.includes(p.id));
           res.json(problems);
         } else {
-          res.status(400).json({ error: '无效的请求格式' });
+          res.status(400).json({ error: 'Invalid request format' });
         }
       });
       
@@ -522,10 +522,10 @@ describe('题目API单元测试', () => {
       expect(response.body).toHaveLength(2);
     });
     
-    it('无效请求格式时应返回400', async () => {
+    it('should return 400 for invalid request format', async () => {
       mockController.getBatchProblems.callsFake((req, res) => {
         if (!req.body.ids || !Array.isArray(req.body.ids)) {
-          res.status(400).json({ error: '无效的请求格式' });
+          res.status(400).json({ error: 'Invalid request format' });
         }
       });
       
@@ -538,11 +538,11 @@ describe('题目API单元测试', () => {
   });
   
   describe('GET /api/problems/tags', () => {
-    it('应该返回所有题目标签', async () => {
-      // 直接返回标签，避免回调问题
+    it('should return all problem tags', async () => {
+      // Return tags directly to avoid callback issues
       const allTags = [...new Set(mockProblems.flatMap(p => p.tags))];
       
-      // 重置并设置模拟
+      // Reset and set up mock
       mockController.getProblemTags.reset();
       mockController.getProblemTags.callsFake((req, res) => {
         res.status(200).json(allTags);
@@ -552,20 +552,20 @@ describe('题目API单元测试', () => {
         .get('/api/problems/tags')
         .expect(200);
       
-      expect(response.body).toEqual(expect.arrayContaining(['代数', '几何', '概率']));
+      expect(response.body).toEqual(expect.arrayContaining(['algebra', 'geometry', 'probability']));
       expect(mockController.getProblemTags.calledOnce).toBe(true);
     });
   });
   
   describe('GET /api/problems/legacy/:id', () => {
-    it('应该返回指定旧ID的题目', async () => {
+    it('should return problem by legacy ID', async () => {
       mockController.getLegacyProblem.callsFake((req, res) => {
         const legacyId = req.params.id;
-        // 模拟旧ID映射
+        // Mock legacy ID mapping
         if (legacyId === 'old-1') {
           res.json(mockProblems[0]);
         } else {
-          res.status(404).json({ error: '题目不存在' });
+          res.status(404).json({ error: 'Problem not found' });
         }
       });
       
@@ -576,9 +576,9 @@ describe('题目API单元测试', () => {
       expect(response.body.id).toBe(1);
     });
     
-    it('当旧ID题目不存在时应返回404', async () => {
+    it('should return 404 when legacy ID problem does not exist', async () => {
       mockController.getLegacyProblem.callsFake((req, res) => {
-        res.status(404).json({ error: '题目不存在' });
+        res.status(404).json({ error: 'Problem not found' });
       });
       
       const response = await request(app)

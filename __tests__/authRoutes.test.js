@@ -99,12 +99,12 @@ describe('Authentication Routes Unit Tests', () => {
         return res.status(401).json({ error: 'Current password incorrect' });
       }
       
-      res.json({ message: '密码修改成功' });
+      res.json({ message: 'Password changed successfully' });
     });
   });
   
   describe('POST /api/auth/register', () => {
-    it('用户应能成功注册', async () => {
+    it('should successfully register a user', async () => {
       const response = await request(app)
         .post('/api/auth/register')
         .send({
@@ -118,7 +118,7 @@ describe('Authentication Routes Unit Tests', () => {
       expect(response.body.user.email).toBe('newuser@example.com');
     });
     
-    it('缺少必要参数时应返回400', async () => {
+    it('should return 400 when missing required parameters', async () => {
       const response = await request(app)
         .post('/api/auth/register')
         .send({
@@ -128,10 +128,10 @@ describe('Authentication Routes Unit Tests', () => {
       
       expect(response.status).toBe(400);
       expect(response.body).toHaveProperty('error');
-      expect(response.body.error).toContain('缺少必要参数');
+      expect(response.body.error).toContain('Missing required parameters');
     });
     
-    it('邮箱已存在时应返回409', async () => {
+    it('should return 409 when email already exists', async () => {
       const response = await request(app)
         .post('/api/auth/register')
         .send({
@@ -140,12 +140,12 @@ describe('Authentication Routes Unit Tests', () => {
         });
       
       expect(response.status).toBe(409);
-      expect(response.body.error).toContain('邮箱已被注册');
+      expect(response.body.error).toContain('Email already registered');
     });
   });
   
   describe('POST /api/auth/login', () => {
-    it('用户应能成功登录', async () => {
+    it('should successfully login a user', async () => {
       const response = await request(app)
         .post('/api/auth/login')
         .send({
@@ -159,7 +159,7 @@ describe('Authentication Routes Unit Tests', () => {
       expect(response.body.user.email).toBe('user@example.com');
     });
     
-    it('密码错误时应返回401', async () => {
+    it('should return 401 when password is incorrect', async () => {
       const response = await request(app)
         .post('/api/auth/login')
         .send({
@@ -168,10 +168,10 @@ describe('Authentication Routes Unit Tests', () => {
         });
       
       expect(response.status).toBe(401);
-      expect(response.body.error).toContain('邮箱或密码错误');
+      expect(response.body.error).toContain('Incorrect email or password');
     });
     
-    it('缺少邮箱或密码时应返回400', async () => {
+    it('should return 400 when email or password is missing', async () => {
       const response = await request(app)
         .post('/api/auth/login')
         .send({
@@ -180,12 +180,12 @@ describe('Authentication Routes Unit Tests', () => {
         });
       
       expect(response.status).toBe(400);
-      expect(response.body.error).toContain('缺少邮箱或密码');
+      expect(response.body.error).toContain('Missing email or password');
     });
   });
   
   describe('GET /api/auth/me', () => {
-    it('登录用户可以获取自己的信息', async () => {
+    it('should return user info for authenticated user', async () => {
       const response = await request(app)
         .get('/api/auth/me')
         .set('Authorization', 'Bearer valid-token');
@@ -195,35 +195,35 @@ describe('Authentication Routes Unit Tests', () => {
       expect(response.body.user.email).toBe('user@example.com');
     });
     
-    it('未登录用户应返回401', async () => {
+    it('should return 401 for unauthenticated user', async () => {
       const response = await request(app)
         .get('/api/auth/me');
       
       expect(response.status).toBe(401);
-      expect(response.body.error).toContain('未提供令牌');
+      expect(response.body.error).toContain('No token provided');
     });
     
-    it('无效令牌应返回401', async () => {
+    it('should return 401 for invalid token', async () => {
       const response = await request(app)
         .get('/api/auth/me')
         .set('Authorization', 'Bearer invalid-token');
       
       expect(response.status).toBe(401);
-      expect(response.body.error).toContain('无效的令牌');
+      expect(response.body.error).toContain('Invalid token');
     });
   });
   
   describe('POST /api/auth/logout', () => {
-    it('用户应能成功登出', async () => {
+    it('should successfully logout a user', async () => {
       const response = await request(app)
         .post('/api/auth/logout')
         .set('Authorization', 'Bearer valid-token');
       
       expect(response.status).toBe(200);
-      expect(response.body.message).toContain('登出成功');
+      expect(response.body.message).toContain('Logout successful');
     });
     
-    it('未登录用户登出应返回401', async () => {
+    it('should return 401 when unauthenticated user tries to logout', async () => {
       const response = await request(app)
         .post('/api/auth/logout');
       
@@ -232,7 +232,7 @@ describe('Authentication Routes Unit Tests', () => {
   });
   
   describe('POST /api/auth/change-password', () => {
-    it('用户可以修改密码', async () => {
+    it('should allow user to change password', async () => {
       const response = await request(app)
         .post('/api/auth/change-password')
         .set('Authorization', 'Bearer valid-token')
@@ -242,10 +242,10 @@ describe('Authentication Routes Unit Tests', () => {
         });
       
       expect(response.status).toBe(200);
-      expect(response.body.message).toContain('密码修改成功');
+      expect(response.body.message).toContain('Password changed successfully');
     });
     
-    it('当前密码错误时应返回401', async () => {
+    it('should return 401 when current password is incorrect', async () => {
       const response = await request(app)
         .post('/api/auth/change-password')
         .set('Authorization', 'Bearer valid-token')
@@ -255,10 +255,10 @@ describe('Authentication Routes Unit Tests', () => {
         });
       
       expect(response.status).toBe(401);
-      expect(response.body.error).toContain('当前密码错误');
+      expect(response.body.error).toContain('Current password incorrect');
     });
     
-    it('未登录用户应返回401', async () => {
+    it('should return 401 for unauthenticated user', async () => {
       const response = await request(app)
         .post('/api/auth/change-password')
         .send({
@@ -269,7 +269,7 @@ describe('Authentication Routes Unit Tests', () => {
       expect(response.status).toBe(401);
     });
     
-    it('缺少密码参数应返回400', async () => {
+    it('should return 400 when password parameters are missing', async () => {
       const response = await request(app)
         .post('/api/auth/change-password')
         .set('Authorization', 'Bearer valid-token')
@@ -279,7 +279,7 @@ describe('Authentication Routes Unit Tests', () => {
         });
       
       expect(response.status).toBe(400);
-      expect(response.body.error).toContain('缺少必要参数');
+      expect(response.body.error).toContain('Missing required parameters');
     });
   });
 });

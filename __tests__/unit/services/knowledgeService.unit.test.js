@@ -164,7 +164,7 @@ describe('KnowledgeService Unit Tests', () => {
       KnowledgeRepository.getKnowledgePointById = jest.fn().mockResolvedValue(null);
 
       await expect(knowledgeService.getKnowledgePointById(999))
-        .rejects.toThrow('知识点不存在');
+        .rejects.toThrow('Knowledge point not found');
     });
 
     it('should handle non-string examples in getKnowledgePointById', async () => {
@@ -213,7 +213,7 @@ describe('KnowledgeService Unit Tests', () => {
       const result = await knowledgeService.createKnowledgePoint(knowledgePointData);
 
       expect(KnowledgeRepository.createKnowledgePoint).toHaveBeenCalledWith(knowledgePointData);
-      expect(result.message).toBe('知识点创建成功');
+      expect(result.message).toBe('Knowledge point created successfully');
       expect(result.id).toBe(10);
     });
 
@@ -221,7 +221,7 @@ describe('KnowledgeService Unit Tests', () => {
       const invalidData = { title: 'Title only' };
 
       await expect(knowledgeService.createKnowledgePoint(invalidData))
-        .rejects.toThrow('分类、标题和内容为必填项');
+        .rejects.toThrow('Category, title and content are required');
     });
 
     it('should handle optional fields', async () => {
@@ -269,7 +269,7 @@ describe('KnowledgeService Unit Tests', () => {
 
       const result = await knowledgeService.updateKnowledgePoint(1, updateData);
 
-      expect(result.message).toBe('知识点更新成功');
+      expect(result.message).toBe('Knowledge point updated successfully');
       expect(result.title).toBe('Updated Title');
     });
 
@@ -288,14 +288,14 @@ describe('KnowledgeService Unit Tests', () => {
 
       expect(KnowledgeRepository.updateKnowledgePointLanguage)
         .toHaveBeenCalledWith(1, 'en', { title: 'English Title' });
-      expect(result.message).toBe('知识点更新成功');
+      expect(result.message).toBe('Knowledge point updated successfully');
     });
 
     it('should throw error when point not found', async () => {
       KnowledgeRepository.getKnowledgePointById = jest.fn().mockResolvedValue(null);
 
       await expect(knowledgeService.updateKnowledgePoint(999, {}))
-        .rejects.toThrow('知识点不存在');
+        .rejects.toThrow('Knowledge point not found');
     });
 
     it('should throw error when no changes made', async () => {
@@ -305,7 +305,7 @@ describe('KnowledgeService Unit Tests', () => {
         .mockResolvedValue({ changes: 0 });
 
       await expect(knowledgeService.updateKnowledgePoint(1, {}))
-        .rejects.toThrow('没有提供需要更新的字段');
+        .rejects.toThrow('No fields provided for update');
     });
 
     it('should handle updateKnowledgePoint errors', async () => {
@@ -326,7 +326,7 @@ describe('KnowledgeService Unit Tests', () => {
 
       const result = await knowledgeService.deleteKnowledgePoint(1);
 
-      expect(result.message).toBe('知识点删除成功');
+      expect(result.message).toBe('Knowledge point deleted successfully');
       expect(result.id).toBe(1);
     });
 
@@ -335,7 +335,7 @@ describe('KnowledgeService Unit Tests', () => {
         .mockResolvedValue({ changes: 0 });
 
       await expect(knowledgeService.deleteKnowledgePoint(999))
-        .rejects.toThrow('知识点不存在');
+        .rejects.toThrow('Knowledge point not found');
     });
 
     it('should handle deleteKnowledgePoint errors', async () => {
@@ -501,7 +501,7 @@ describe('KnowledgeService Unit Tests', () => {
         .mockResolvedValue(null);
 
       await expect(knowledgeService.getRecommendedKnowledgePoints(999))
-        .rejects.toThrow('知识点不存在');
+        .rejects.toThrow('Knowledge point not found');
     });
 
     it('should handle points without related_knowledge_points field', async () => {
@@ -539,7 +539,7 @@ describe('KnowledgeService Unit Tests', () => {
       const mockPoint = {
         id: 1,
         title: 'Test Point',
-        examples: '以下是一些例子...'
+        examples: 'Here are some examples...'
       };
       KnowledgeRepository.getKnowledgePointById = jest.fn().mockResolvedValue(mockPoint);
 

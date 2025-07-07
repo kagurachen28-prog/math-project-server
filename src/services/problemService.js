@@ -139,7 +139,7 @@ class ProblemService {
   async getProblemById(problemId) {
     return new Promise((resolve, reject) => {
       db.get(
-        'SELECT id, content, metadata, knowledge_tags, created_at, updated_at FROM problems WHERE id = ?',
+        'SELECT id, content, metadata, knowledge_tags, created_at, updated_at FROM problems WHERE id = ? AND json_valid(content) = 1 AND json_valid(metadata) = 1',
         [problemId],
         (err, row) => {
           if (err) {
@@ -148,7 +148,7 @@ class ProblemService {
           }
           
           if (!row) {
-            return reject(new Error('Problem not found'));
+            return reject(new Error('Problem not found or has invalid JSON data'));
           }
           
           try {
@@ -375,17 +375,17 @@ class ProblemService {
    * @returns {Promise<Object>} 聚合数据
    */
   async getAggregateData(type = 'all') {
-    // 构建查询条件
-    let whereClause = '';
+    // 构建查询条件 - 添加JSON有效性检查
+    let whereClause = 'WHERE json_valid(content) = 1 AND json_valid(metadata) = 1';
     const params = [];
     
     if (type !== 'all') {
-      whereClause = "WHERE json_extract(metadata, '$.provenance.type') = ?";
+      whereClause += " AND json_extract(metadata, '$.provenance.type') = ?";
       params.push(type);
     }
     
     return new Promise((resolve, reject) => {
-      // 获取所有分类
+      // 获取所有分类，只处理有效JSON
       db.all(
         `SELECT DISTINCT json_extract(content, '$.core.question_type.category') as category 
          FROM problems ${whereClause} 
@@ -400,14 +400,15 @@ class ProblemService {
           // 提取分类名称
           const categoryNames = categories
             .map(cat => cat.category)
-            .filter(cat => cat); // 过滤空值
+            .filter(cat => cat && cat !== null); // 过滤空值和null
           
           // 获取每个分类的问题数量
           const categoryCounts = {};
           const promises = categoryNames.map(category => {
             return new Promise((resolve, reject) => {
               let countQuery = `SELECT COUNT(*) as count FROM problems 
-                                WHERE json_extract(content, '$.core.question_type.category') = ?`;
+                                WHERE json_valid(content) = 1 AND json_valid(metadata) = 1 
+                                AND json_extract(content, '$.core.question_type.category') = ?`;
               let countParams = [category];
               
               if (type !== 'all') {
@@ -426,11 +427,12 @@ class ProblemService {
             });
           });
           
-          // 获取问题类型统计
+          // 获取问题类型统计，只统计有效JSON
           const typePromise = new Promise((resolve, reject) => {
             db.all(
               `SELECT json_extract(metadata, '$.provenance.type') as type, COUNT(*) as count 
                FROM problems 
+               WHERE json_valid(content) = 1 AND json_valid(metadata) = 1
                GROUP BY type`,
               (err, rows) => {
                 if (err) {
@@ -438,7 +440,7 @@ class ProblemService {
                 } else {
                   const typeCounts = {};
                   rows.forEach(row => {
-                    if (row.type) {
+                    if (row.type && row.type !== null) {
                       typeCounts[row.type] = row.count;
                     }
                   });
@@ -479,6 +481,10 @@ class ProblemService {
   buildFilterQuery(queryParams) {
     const conditions = [];
     const params = [];
+    
+    // 添加JSON有效性检查作为基础条件
+    conditions.push("json_valid(content) = 1");
+    conditions.push("json_valid(metadata) = 1");
     
     // 根据难度过滤
     if (queryParams.difficulty) {

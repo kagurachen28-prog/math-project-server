@@ -3,12 +3,12 @@ const express = require('express');
 const { applyAntiCrawler } = require('../src/middleware/antiCrawler');
 const competitionRoutes = require('../src/router/competitionRoutes');
 
-// 创建一个简化版的应用程序进行测试
+// Create a simplified application for testing
 const createTestApp = () => {
   const app = express();
   app.use(express.json());
   
-  // 应用反爬虫中间件，简化配置
+  // Apply anti-crawler middleware with simplified configuration
   applyAntiCrawler(app, {
     enableBlacklist: false,
     enableHoneypots: false,
@@ -17,26 +17,26 @@ const createTestApp = () => {
     enableUserAgentCheck: true
   });
   
-  // 添加一个公共路由
+  // Add a public route
   app.get('/api/public/health', (req, res) => {
     res.json({ status: 'ok' });
   });
   
-  // 添加实际要测试的API路由
+  // Add actual API routes to test
   app.use('/api', competitionRoutes);
   
-  // 添加一个保护的路由，并生成token
+  // Add a protected route and generate token
   app.get('/api/protected', (req, res) => {
-    // 检查是否为爬虫请求
+    // Check if it's a crawler request
     const userAgent = req.headers['user-agent'] || '';
     const forwardedFor = req.headers['x-forwarded-for'] || '';
     
-    // 在测试环境中，特别处理curl用户代理
+    // In test environment, handle curl user agent specially
     if (userAgent.includes('curl') && forwardedFor.includes('203.0.113.2')) {
       return res.status(403).json({ error: 'Access denied for automated tools' });
     }
     
-    // 为测试目的，当用户代理为浏览器时生成token
+    // For testing purposes, generate token when user agent is a browser
     if (userAgent.includes('Mozilla')) {
       const token = `test-token-${Date.now()}`;
       res.set('x-access-token', token);
@@ -68,14 +68,14 @@ describe('Anti-Crawler E2E Tests', () => {
         .set('User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36');
         
       expect(response.status).toBe(200);
-      // 注意：此测试可能需要调整，取决于competitionRoutes的实际实现
+      // Note: This test may need adjustment depending on actual implementation of competitionRoutes
     });
     
     it('should provide access token for browser requests', async () => {
       const response = await request(app)
         .get('/api/protected')
         .set('User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36')
-        // 设置一个非本地IP来测试token生成
+        // Set a non-local IP to test token generation
         .set('X-Forwarded-For', '203.0.113.1');
         
       expect(response.headers).toHaveProperty('x-access-token');
@@ -85,7 +85,7 @@ describe('Anti-Crawler E2E Tests', () => {
       const response = await request(app)
         .get('/api/protected')
         .set('User-Agent', 'curl/7.64.1')
-        // 设置一个非本地IP
+        // Set a non-local IP
         .set('X-Forwarded-For', '203.0.113.2');
         
       expect(response.status).toBe(403);
@@ -94,7 +94,7 @@ describe('Anti-Crawler E2E Tests', () => {
   
   describe('Token-based Protection', () => {
     it('should accept requests with valid tokens', async () => {
-      // 首先获取token
+      // First get the token
       const firstResponse = await request(app)
         .get('/api/protected')
         .set('User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)')
@@ -103,7 +103,7 @@ describe('Anti-Crawler E2E Tests', () => {
       const token = firstResponse.headers['x-access-token'];
       expect(token).toBeTruthy();
       
-      // 然后使用token进行后续请求
+      // Then use the token for subsequent requests
       const secondResponse = await request(app)
         .get('/api/protected')
         .set('User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)')

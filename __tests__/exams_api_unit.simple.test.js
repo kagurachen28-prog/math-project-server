@@ -1,6 +1,6 @@
 /**
- * 考试API单元测试 - 简化版
- * 直接测试API行为，不依赖实际路由文件
+ * Exam API Unit Tests - Simplified Version
+ * Test API behavior directly without relying on actual route files
  */
 
 process.env.NODE_ENV = 'test';
@@ -8,7 +8,7 @@ process.env.NODE_ENV = 'test';
 const request = require('supertest');
 const express = require('express');
 
-describe('考试API单元测试', () => {
+describe('Exam API Unit Tests', () => {
   let app;
   
   beforeEach(() => {
@@ -20,7 +20,7 @@ describe('考试API单元测试', () => {
     const mockAuth = (req, res, next) => {
       const token = req.headers.authorization?.replace('Bearer ', '');
       if (!token) {
-        return res.status(401).json({ error: '未授权' });
+        return res.status(401).json({ error: 'Unauthorized' });
       }
       
       // Decode token to get user info (simplified for testing)
@@ -72,14 +72,14 @@ describe('考试API单元测试', () => {
       const { type } = req.query;
       
       if (!type) {
-        return res.status(400).json({ error: '缺少type参数' });
+        return res.status(400).json({ error: 'Missing type parameter' });
       }
       
       const exams = mockExams[type] || [];
       const exam = exams.find(e => e.id === parseInt(id));
       
       if (!exam) {
-        return res.status(404).json({ error: '考试不存在' });
+        return res.status(404).json({ error: 'Exam not found' });
       }
       
       res.json(exam);
@@ -92,12 +92,12 @@ describe('考试API单元测试', () => {
       
       // Check authorization for official exams
       if (type === 'official' && !isAdmin) {
-        return res.status(403).json({ error: '无权创建官方考试' });
+        return res.status(403).json({ error: 'No permission to create official exam' });
       }
       
       // Validate required fields
       if (!type || !competition_id || !year || !title) {
-        return res.status(400).json({ error: '缺少必要参数' });
+        return res.status(400).json({ error: 'Missing required parameters' });
       }
       
       res.status(201).json({
@@ -122,16 +122,16 @@ describe('考试API单元测试', () => {
       const exam = exams.find(e => e.id === parseInt(id));
       
       if (!exam) {
-        return res.status(404).json({ error: '考试不存在' });
+        return res.status(404).json({ error: 'Exam not found' });
       }
       
       // Check authorization
       if (type === 'official' && !isAdmin) {
-        return res.status(403).json({ error: '无权更新官方考试' });
+        return res.status(403).json({ error: 'No permission to update official exam' });
       }
       
       if ((type === 'mock' || type === 'ai_generated') && exam.creator_id !== req.user.id && !isAdmin) {
-        return res.status(403).json({ error: '无权更新他人创建的考试' });
+        return res.status(403).json({ error: 'No permission to update exam created by others' });
       }
       
       res.json({ ...exam, title: title || exam.title, updated_at: new Date().toISOString() });
@@ -144,7 +144,7 @@ describe('考试API单元测试', () => {
       const isAdmin = req.user.roles.includes('admin');
       
       if (!type) {
-        return res.status(400).json({ error: '缺少type参数' });
+        return res.status(400).json({ error: 'Missing type parameter' });
       }
       
       // Find the exam
@@ -152,19 +152,19 @@ describe('考试API单元测试', () => {
       const exam = exams.find(e => e.id === parseInt(id));
       
       if (!exam) {
-        return res.status(404).json({ error: '考试不存在' });
+        return res.status(404).json({ error: 'Exam not found' });
       }
       
       // Check authorization
       if (type === 'official' && !isAdmin) {
-        return res.status(403).json({ error: '无权删除官方考试' });
+        return res.status(403).json({ error: 'No permission to delete official exam' });
       }
       
       if ((type === 'mock' || type === 'ai_generated') && exam.creator_id !== req.user.id && !isAdmin) {
-        return res.status(403).json({ error: '无权删除他人创建的考试' });
+        return res.status(403).json({ error: 'No permission to delete exam created by others' });
       }
       
-      res.json({ message: '考试删除成功' });
+      res.json({ message: 'Exam deleted successfully' });
     });
     
     // GET /api/exams/:id/problems
@@ -173,7 +173,7 @@ describe('考试API单元测试', () => {
       const { type } = req.query;
       
       if (!type) {
-        return res.status(400).json({ error: '缺少type参数' });
+        return res.status(400).json({ error: 'Missing type parameter' });
       }
       
       res.json([
@@ -189,7 +189,7 @@ describe('考试API单元测试', () => {
       const isAdmin = req.user.roles.includes('admin');
       
       if (!type) {
-        return res.status(400).json({ error: '缺少type参数' });
+        return res.status(400).json({ error: 'Missing type parameter' });
       }
       
       // Find the exam
@@ -197,19 +197,19 @@ describe('考试API单元测试', () => {
       const exam = exams.find(e => e.id === parseInt(id));
       
       if (!exam) {
-        return res.status(404).json({ error: '考试不存在' });
+        return res.status(404).json({ error: 'Exam not found' });
       }
       
       // Check authorization
       if (type === 'official' && !isAdmin) {
-        return res.status(403).json({ error: '无权添加问题到官方考试' });
+        return res.status(403).json({ error: 'No permission to add problems to official exam' });
       }
       
       if ((type === 'mock' || type === 'ai_generated') && exam.creator_id !== req.user.id && !isAdmin) {
-        return res.status(403).json({ error: '无权添加问题到他人创建的考试' });
+        return res.status(403).json({ error: 'No permission to add problems to exam created by others' });
       }
       
-      res.status(201).json({ message: '问题添加成功', count: req.body.length });
+      res.status(201).json({ message: 'Problems added successfully', count: req.body.length });
     });
     
     // POST /api/exams/:id/start
@@ -218,7 +218,7 @@ describe('考试API单元测试', () => {
       const { type } = req.query;
       
       if (!type) {
-        return res.status(400).json({ error: '缺少type参数' });
+        return res.status(400).json({ error: 'Missing type parameter' });
       }
       
       res.json({
@@ -234,12 +234,12 @@ describe('考试API单元测试', () => {
       const { sessionId, answers } = req.body;
       
       if (!sessionId || !answers) {
-        return res.status(400).json({ error: '缺少必要参数' });
+        return res.status(400).json({ error: 'Missing required parameters' });
       }
       
       // Simulate session validation
       if (sessionId === 999) {
-        return res.status(400).json({ error: '无效的会话ID' });
+        return res.status(400).json({ error: 'Invalid session ID' });
       }
       
       // Calculate mock score
@@ -258,7 +258,7 @@ describe('考试API单元测试', () => {
   });
   
   describe('GET /api/exams', () => {
-    it('应该返回所有考试列表', async () => {
+    it('should return all exam list', async () => {
       const response = await request(app)
         .get('/api/exams')
         .set('Authorization', 'Bearer user-token');
@@ -269,7 +269,7 @@ describe('考试API单元测试', () => {
       expect(response.body).toHaveProperty('ai_generated');
     });
     
-    it('应该支持按竞赛过滤考试', async () => {
+    it('should support filtering exams by competition', async () => {
       const response = await request(app)
         .get('/api/exams?competition=1')
         .set('Authorization', 'Bearer user-token');
@@ -278,7 +278,7 @@ describe('考试API单元测试', () => {
       expect(response.body.official.every(e => e.competition_id === 1)).toBe(true);
     });
     
-    it('应该支持按年份过滤考试', async () => {
+    it('should support filtering exams by year', async () => {
       const response = await request(app)
         .get('/api/exams?year=2023')
         .set('Authorization', 'Bearer user-token');
@@ -289,7 +289,7 @@ describe('考试API单元测试', () => {
   });
   
   describe('GET /api/exams/:id', () => {
-    it('应该返回指定ID的考试详情', async () => {
+    it('should return exam details for specified ID', async () => {
       const response = await request(app)
         .get('/api/exams/1?type=official')
         .set('Authorization', 'Bearer user-token');
@@ -298,7 +298,7 @@ describe('考试API单元测试', () => {
       expect(response.body.id).toBe(1);
     });
     
-    it('当考试不存在时应返回404', async () => {
+    it('should return 404 when exam does not exist', async () => {
       const response = await request(app)
         .get('/api/exams/999?type=official')
         .set('Authorization', 'Bearer user-token');
@@ -306,7 +306,7 @@ describe('考试API单元测试', () => {
       expect(response.status).toBe(404);
     });
     
-    it('缺少type参数时应返回400', async () => {
+    it('should return 400 when type parameter is missing', async () => {
       const response = await request(app)
         .get('/api/exams/1')
         .set('Authorization', 'Bearer user-token');
@@ -316,7 +316,7 @@ describe('考试API单元测试', () => {
   });
   
   describe('POST /api/exams', () => {
-    it('管理员应能创建官方考试', async () => {
+    it('admin should be able to create official exam', async () => {
       const examData = {
         type: 'official',
         competition_id: 1,
@@ -336,7 +336,7 @@ describe('考试API单元测试', () => {
       expect(response.body).toHaveProperty('id');
     });
     
-    it('普通用户应能创建模拟考试', async () => {
+    it('regular user should be able to create mock exam', async () => {
       const examData = {
         type: 'mock',
         competition_id: 1,
@@ -356,7 +356,7 @@ describe('考试API单元测试', () => {
       expect(response.body).toHaveProperty('id');
     });
     
-    it('普通用户应能创建AI生成考试', async () => {
+    it('regular user should be able to create AI generated exam', async () => {
       const examData = {
         type: 'ai_generated',
         competition_id: 1,
@@ -378,7 +378,7 @@ describe('考试API单元测试', () => {
       expect(response.body).toHaveProperty('id');
     });
     
-    it('普通用户不应能创建官方考试', async () => {
+    it('regular user should not be able to create official exam', async () => {
       const examData = {
         type: 'official',
         competition_id: 1,
@@ -397,10 +397,10 @@ describe('考试API单元测试', () => {
       expect(response.status).toBe(403);
     });
     
-    it('缺少必要参数时应返回400', async () => {
+    it('should return 400 when missing required parameters', async () => {
       const examData = {
         type: 'official',
-        // 缺少competition_id
+        // Missing competition_id
         year: 2023,
         title: 'Invalid Exam'
       };
@@ -415,7 +415,7 @@ describe('考试API单元测试', () => {
   });
   
   describe('PUT /api/exams/:id', () => {
-    it('管理员应能更新官方考试', async () => {
+    it('admin should be able to update official exam', async () => {
       const updateData = {
         type: 'official',
         title: 'Updated Test Exam'
@@ -429,7 +429,7 @@ describe('考试API单元测试', () => {
       expect(response.status).toBe(200);
     });
     
-    it('用户应能更新自己创建的模拟考试', async () => {
+    it('user should be able to update their own mock exam', async () => {
       const updateData = {
         type: 'mock',
         title: 'Updated Mock Exam'
@@ -443,7 +443,7 @@ describe('考试API单元测试', () => {
       expect(response.status).toBe(200);
     });
     
-    it('用户不应能更新别人创建的模拟考试', async () => {
+    it('user should not be able to update mock exam created by others', async () => {
       const updateData = {
         type: 'mock',
         title: 'Unauthorized Update'
@@ -459,7 +459,7 @@ describe('考试API单元测试', () => {
   });
   
   describe('DELETE /api/exams/:id', () => {
-    it('管理员应能删除官方考试', async () => {
+    it('admin should be able to delete official exam', async () => {
       const response = await request(app)
         .delete('/api/exams/1?type=official')
         .set('Authorization', 'Bearer admin-token');
@@ -467,7 +467,7 @@ describe('考试API单元测试', () => {
       expect(response.status).toBe(200);
     });
     
-    it('用户应能删除自己创建的模拟考试', async () => {
+    it('user should be able to delete their own mock exam', async () => {
       const response = await request(app)
         .delete('/api/exams/3?type=mock')
         .set('Authorization', 'Bearer user-token');
@@ -475,7 +475,7 @@ describe('考试API单元测试', () => {
       expect(response.status).toBe(200);
     });
     
-    it('用户不应能删除别人创建的模拟考试', async () => {
+    it('user should not be able to delete mock exam created by others', async () => {
       const response = await request(app)
         .delete('/api/exams/4?type=mock')
         .set('Authorization', 'Bearer user-token');
@@ -485,7 +485,7 @@ describe('考试API单元测试', () => {
   });
   
   describe('GET /api/exams/:id/problems', () => {
-    it('应该返回考试的问题列表', async () => {
+    it('should return exam problem list', async () => {
       const response = await request(app)
         .get('/api/exams/1/problems?type=official')
         .set('Authorization', 'Bearer user-token');
@@ -497,7 +497,7 @@ describe('考试API单元测试', () => {
   });
   
   describe('POST /api/exams/:id/problems', () => {
-    it('管理员应能添加问题到官方考试', async () => {
+    it('admin should be able to add problems to official exam', async () => {
       const problemData = [
         { problem_id: 101, problem_index: 0, points: 6 },
         { problem_id: 102, problem_index: 1, points: 6 }
@@ -511,7 +511,7 @@ describe('考试API单元测试', () => {
       expect(response.status).toBe(201);
     });
     
-    it('用户应能添加问题到自己创建的模拟考试', async () => {
+    it('user should be able to add problems to their own mock exam', async () => {
       const problemData = [
         { problem_id: 101, problem_index: 0, points: 6 }
       ];
@@ -526,7 +526,7 @@ describe('考试API单元测试', () => {
   });
   
   describe('POST /api/exams/:id/start', () => {
-    it('用户应能开始考试', async () => {
+    it('user should be able to start exam', async () => {
       const response = await request(app)
         .post('/api/exams/1/start?type=official')
         .set('Authorization', 'Bearer user-token');
@@ -537,7 +537,7 @@ describe('考试API单元测试', () => {
   });
   
   describe('POST /api/exams/:id/submit', () => {
-    it('用户应能提交考试答案', async () => {
+    it('user should be able to submit exam answers', async () => {
       const submitData = {
         sessionId: 123,
         answers: [
@@ -557,7 +557,7 @@ describe('考试API单元测试', () => {
       expect(response.body).toHaveProperty('results');
     });
     
-    it('当会话ID无效时应返回400', async () => {
+    it('should return 400 when session ID is invalid', async () => {
       const submitData = {
         sessionId: 999,
         answers: [

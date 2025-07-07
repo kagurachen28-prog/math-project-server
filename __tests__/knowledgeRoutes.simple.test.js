@@ -1,6 +1,6 @@
 /**
- * 知识点API单元测试 - 简化版
- * 直接测试API行为，不依赖实际路由文件
+ * Knowledge Point API Unit Tests - Simplified Version
+ * Test API behavior directly without relying on actual route files
  */
 
 process.env.NODE_ENV = 'test';
@@ -8,7 +8,7 @@ process.env.NODE_ENV = 'test';
 const request = require('supertest');
 const express = require('express');
 
-describe('知识点API单元测试', () => {
+describe('Knowledge Point API Unit Tests', () => {
   let app;
   
   beforeEach(() => {
@@ -20,7 +20,7 @@ describe('知识点API单元测试', () => {
     const mockAuth = (req, res, next) => {
       const token = req.headers.authorization?.replace('Bearer ', '');
       if (!token) {
-        return res.status(401).json({ error: '未授权' });
+        return res.status(401).json({ error: 'Unauthorized' });
       }
       req.user = { id: 1, email: 'test@example.com' };
       next();
@@ -32,24 +32,24 @@ describe('知识点API单元测试', () => {
     });
     
     app.get('/api/knowledge/category/list', mockAuth, (req, res) => {
-      res.json(['代数', '几何', '数论', '组合']);
+      res.json(['Algebra', 'Geometry', 'Number Theory', 'Combinatorics']);
     });
     
     app.get('/api/knowledge/category/subcategory/count', mockAuth, (req, res) => {
       const { category } = req.query;
       if (!category) {
-        return res.status(400).json({ error: '缺少category参数' });
+        return res.status(400).json({ error: 'Missing category parameter' });
       }
       
       const counts = {
-        '代数': 3,
-        '几何': 3,
-        '数论': 3,
-        '组合': 3
+        'Algebra': 3,
+        'Geometry': 3,
+        'Number Theory': 3,
+        'Combinatorics': 3
       };
       
       if (!counts[category]) {
-        return res.status(404).json({ error: '分类不存在' });
+        return res.status(404).json({ error: 'Category not found' });
       }
       
       res.json({ count: counts[category] });
@@ -58,14 +58,14 @@ describe('知识点API单元测试', () => {
     app.get('/api/knowledge/category/subcategory/list', mockAuth, (req, res) => {
       const { category } = req.query;
       if (!category) {
-        return res.status(400).json({ error: '缺少category参数' });
+        return res.status(400).json({ error: 'Missing category parameter' });
       }
       
       const subcategories = {
-        '代数': ['方程', '函数', '多项式'],
-        '几何': ['平面几何', '立体几何', '解析几何'],
-        '数论': ['整数', '质数', '同余'],
-        '组合': ['排列组合', '概率', '图论']
+        'Algebra': ['Equations', 'Functions', 'Polynomials'],
+        'Geometry': ['Plane Geometry', 'Solid Geometry', 'Analytic Geometry'],
+        'Number Theory': ['Integers', 'Prime Numbers', 'Congruence'],
+        'Combinatorics': ['Permutations and Combinations', 'Probability', 'Graph Theory']
       };
       
       res.json(subcategories[category] || []);
@@ -74,9 +74,9 @@ describe('知识点API单元测试', () => {
     app.get('/api/knowledge/points', mockAuth, (req, res) => {
       const { category, subcategory } = req.query;
       let points = [
-        { id: 1, category: '代数', subcategory: '方程', name: '一元二次方程' },
-        { id: 2, category: '几何', subcategory: '平面几何', name: '三角形' },
-        { id: 3, category: '数论', subcategory: '整数', name: '整除性' }
+        { id: 1, category: 'Algebra', subcategory: 'Equations', name: 'Quadratic Equations' },
+        { id: 2, category: 'Geometry', subcategory: 'Plane Geometry', name: 'Triangles' },
+        { id: 3, category: 'Number Theory', subcategory: 'Integers', name: 'Divisibility' }
       ];
       
       if (category) {
@@ -97,10 +97,10 @@ describe('知识点API单元测试', () => {
     app.get('/api/knowledge/points/count', mockAuth, (req, res) => {
       const { category } = req.query;
       const counts = {
-        '代数': 15,
-        '几何': 12,
-        '数论': 13,
-        '组合': 10
+        'Algebra': 15,
+        'Geometry': 12,
+        'Number Theory': 13,
+        'Combinatorics': 10
       };
       
       const count = category ? (counts[category] || 0) : 50;
@@ -113,17 +113,17 @@ describe('知识点API单元测试', () => {
         totalSubcategories: 12,
         totalKnowledgePoints: 50,
         byCategory: {
-          '代数': { subcategories: 3, points: 15 },
-          '几何': { subcategories: 3, points: 12 },
-          '数论': { subcategories: 3, points: 13 },
-          '组合': { subcategories: 3, points: 10 }
+          'Algebra': { subcategories: 3, points: 15 },
+          'Geometry': { subcategories: 3, points: 12 },
+          'Number Theory': { subcategories: 3, points: 13 },
+          'Combinatorics': { subcategories: 3, points: 10 }
         }
       });
     });
   });
   
   describe('GET /api/knowledge/category/count', () => {
-    it('应该返回分类数量', async () => {
+    it('should return category count', async () => {
       const response = await request(app)
         .get('/api/knowledge/category/count')
         .set('Authorization', 'Bearer test-token');
@@ -133,7 +133,7 @@ describe('知识点API单元测试', () => {
       expect(response.body.count).toBe(4);
     });
     
-    it('未授权时应返回401', async () => {
+    it('should return 401 when unauthorized', async () => {
       const response = await request(app)
         .get('/api/knowledge/category/count');
       
@@ -142,7 +142,7 @@ describe('知识点API单元测试', () => {
   });
   
   describe('GET /api/knowledge/category/list', () => {
-    it('应该返回分类列表', async () => {
+    it('should return category list', async () => {
       const response = await request(app)
         .get('/api/knowledge/category/list')
         .set('Authorization', 'Bearer test-token');
@@ -150,53 +150,53 @@ describe('知识点API单元测试', () => {
       expect(response.status).toBe(200);
       expect(Array.isArray(response.body)).toBe(true);
       expect(response.body).toHaveLength(4);
-      expect(response.body).toContain('代数');
-      expect(response.body).toContain('几何');
+      expect(response.body).toContain('Algebra');
+      expect(response.body).toContain('Geometry');
     });
   });
   
   describe('GET /api/knowledge/category/subcategory/count', () => {
-    it('应该返回子分类数量', async () => {
+    it('should return subcategory count', async () => {
       const response = await request(app)
-        .get('/api/knowledge/category/subcategory/count?category=代数')
+        .get('/api/knowledge/category/subcategory/count?category=Algebra')
         .set('Authorization', 'Bearer test-token');
       
       expect(response.status).toBe(200);
       expect(response.body.count).toBe(3);
     });
     
-    it('缺少category参数时应返回400', async () => {
+    it('should return 400 when category parameter is missing', async () => {
       const response = await request(app)
         .get('/api/knowledge/category/subcategory/count')
         .set('Authorization', 'Bearer test-token');
       
       expect(response.status).toBe(400);
-      expect(response.body.error).toContain('缺少category参数');
+      expect(response.body.error).toContain('Missing category parameter');
     });
     
-    it('当分类不存在时应返回404', async () => {
+    it('should return 404 when category does not exist', async () => {
       const response = await request(app)
-        .get('/api/knowledge/category/subcategory/count?category=不存在')
+        .get('/api/knowledge/category/subcategory/count?category=NonExistent')
         .set('Authorization', 'Bearer test-token');
       
       expect(response.status).toBe(404);
-      expect(response.body.error).toContain('分类不存在');
+      expect(response.body.error).toContain('Category not found');
     });
   });
   
   describe('GET /api/knowledge/category/subcategory/list', () => {
-    it('应该返回子分类列表', async () => {
+    it('should return subcategory list', async () => {
       const response = await request(app)
-        .get('/api/knowledge/category/subcategory/list?category=几何')
+        .get('/api/knowledge/category/subcategory/list?category=Geometry')
         .set('Authorization', 'Bearer test-token');
       
       expect(response.status).toBe(200);
       expect(Array.isArray(response.body)).toBe(true);
-      expect(response.body).toContain('平面几何');
-      expect(response.body).toContain('立体几何');
+      expect(response.body).toContain('Plane Geometry');
+      expect(response.body).toContain('Solid Geometry');
     });
     
-    it('缺少category参数时应返回400', async () => {
+    it('should return 400 when category parameter is missing', async () => {
       const response = await request(app)
         .get('/api/knowledge/category/subcategory/list')
         .set('Authorization', 'Bearer test-token');
@@ -206,7 +206,7 @@ describe('知识点API单元测试', () => {
   });
   
   describe('GET /api/knowledge/points', () => {
-    it('应该返回知识点列表', async () => {
+    it('should return knowledge point list', async () => {
       const response = await request(app)
         .get('/api/knowledge/points')
         .set('Authorization', 'Bearer test-token');
@@ -217,27 +217,27 @@ describe('知识点API单元测试', () => {
       expect(Array.isArray(response.body.points)).toBe(true);
     });
     
-    it('应该支持按分类过滤知识点', async () => {
+    it('should support filtering knowledge points by category', async () => {
       const response = await request(app)
-        .get('/api/knowledge/points?category=代数')
+        .get('/api/knowledge/points?category=Algebra')
         .set('Authorization', 'Bearer test-token');
       
       expect(response.status).toBe(200);
-      expect(response.body.points.every(p => p.category === '代数')).toBe(true);
+      expect(response.body.points.every(p => p.category === 'Algebra')).toBe(true);
     });
     
-    it('应该支持按子分类过滤知识点', async () => {
+    it('should support filtering knowledge points by subcategory', async () => {
       const response = await request(app)
-        .get('/api/knowledge/points?subcategory=方程')
+        .get('/api/knowledge/points?subcategory=Equations')
         .set('Authorization', 'Bearer test-token');
       
       expect(response.status).toBe(200);
-      expect(response.body.points.every(p => p.subcategory === '方程')).toBe(true);
+      expect(response.body.points.every(p => p.subcategory === 'Equations')).toBe(true);
     });
   });
   
   describe('GET /api/knowledge/points/count', () => {
-    it('应该返回知识点数量', async () => {
+    it('should return knowledge point count', async () => {
       const response = await request(app)
         .get('/api/knowledge/points/count')
         .set('Authorization', 'Bearer test-token');
@@ -246,9 +246,9 @@ describe('知识点API单元测试', () => {
       expect(response.body.count).toBe(50);
     });
     
-    it('应该支持按分类过滤知识点数量', async () => {
+    it('should support filtering knowledge point count by category', async () => {
       const response = await request(app)
-        .get('/api/knowledge/points/count?category=几何')
+        .get('/api/knowledge/points/count?category=Geometry')
         .set('Authorization', 'Bearer test-token');
       
       expect(response.status).toBe(200);
@@ -257,7 +257,7 @@ describe('知识点API单元测试', () => {
   });
   
   describe('GET /api/knowledge/aggregate', () => {
-    it('应该返回聚合数据', async () => {
+    it('should return aggregated data', async () => {
       const response = await request(app)
         .get('/api/knowledge/aggregate')
         .set('Authorization', 'Bearer test-token');

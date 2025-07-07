@@ -49,19 +49,19 @@ const jwt = require('jsonwebtoken');
 require('dotenv').config();
 const TEST_JWT_SECRET = process.env.JWT_SECRET || 'test_secret_key';
 
-// 导入数据库
+// Import database
 const db = require('../src/data/db');
 
-// 创建测试用的JWT令牌
+// Create test JWT token
 function createTestToken(payload = { id: 999, email: 'test@example.com' }) {
   return jwt.sign(payload, TEST_JWT_SECRET, { expiresIn: '1h' });
 }
 
-// 测试数据
+// Test data
 const TEST_ADMIN_TOKEN = createTestToken({ id: 1, email: 'admin@example.com', roles: ['admin'] });
 const TEST_USER_TOKEN = createTestToken({ id: 2, email: 'user@example.com', roles: ['user'] });
 
-// 模拟考试数据
+// Mock exam data
 const mockExamData = {
   id: 1,
   competition_id: 1,
@@ -74,19 +74,19 @@ const mockExamData = {
   question_count: 25
 };
 
-// 测试用例
-describe.skip('考试API单元测试', () => {
+// Test cases
+describe.skip('Exam API Unit Tests', () => {
   let app;
   
   beforeEach(() => {
-    // 清除所有模拟
+    // Clear all mocks
     jest.clearAllMocks();
     
-    // 创建独立的Express应用
+    // Create standalone Express application
     app = express();
     app.use(express.json());
     
-    // 模拟认证中间件
+    // Mock authentication middleware
     app.use((req, res, next) => {
       const token = req.headers.authorization?.replace('Bearer ', '');
       if (token) {
@@ -100,7 +100,7 @@ describe.skip('考试API单元测试', () => {
       next();
     });
     
-    // 配置默认数据库响应
+    // Configure default database responses
     mockDb.all.mockImplementation((sql, params, callback) => {
       if (callback) callback(null, [mockExamData]);
       else return Promise.resolve([mockExamData]);
@@ -134,18 +134,18 @@ describe.skip('考试API单元测试', () => {
       if (callback) callback();
     });
     
-    // 加载考试路由
+    // Load exam routes
     const examsRoutes = require('../src/router/examsNewRoutes');
     app.use('/api', examsRoutes);
   });
   
   afterEach(() => {
-    // 清除所有模拟
+    // Clear all mocks
     jest.clearAllMocks();
   });
   
   describe('GET /api/exams', () => {
-    it('应该返回所有考试列表', async () => {
+    it('should return all exam list', async () => {
       const response = await request(app)
         .get('/api/exams')
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);
@@ -157,7 +157,7 @@ describe.skip('考试API单元测试', () => {
       expect(Array.isArray(response.body.data)).toBe(true);
     });
     
-    it('应该支持按竞赛过滤考试', async () => {
+    it('should support filtering exams by competition', async () => {
       const response = await request(app)
         .get('/api/exams?competition=1')
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);
@@ -166,23 +166,23 @@ describe.skip('考试API单元测试', () => {
         console.error('Response:', response.status, response.body);
       }
       expect(response.status).toBe(200);
-      // 验证数据库查询使用了正确的competition_id过滤
+      // Verify database query used correct competition_id filter
       expect(mockDb.all).toHaveBeenCalled();
     });
     
-    it('应该支持按年份过滤考试', async () => {
+    it('should support filtering exams by year', async () => {
       const response = await request(app)
         .get('/api/exams?year=2023')
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);
       
       expect(response.status).toBe(200);
-      // 验证数据库查询使用了正确的year过滤
+      // Verify database query used correct year filter
       expect(mockDb.all).toHaveBeenCalled();
     });
   });
   
   describe('GET /api/exams/:id', () => {
-    it('应该返回指定ID的考试详情', async () => {
+    it('should return exam details for specified ID', async () => {
       const response = await request(app)
         .get('/api/exams/1?type=official')
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);
@@ -193,8 +193,8 @@ describe.skip('考试API单元测试', () => {
       expect(response.body.data).toHaveProperty('id', 1);
     });
     
-    it('当考试不存在时应返回404', async () => {
-      // 修改模拟以返回null（模拟不存在的考试）
+    it('should return 404 when exam does not exist', async () => {
+      // Modify mock to return null (simulate non-existent exam)
       mockDb.get.mockImplementation((sql, params, callback) => {
         if (callback) callback(null, null);
         else return Promise.resolve(null);
@@ -207,7 +207,7 @@ describe.skip('考试API单元测试', () => {
       expect(response.status).toBe(404);
     });
     
-    it('缺少type参数时应使用默认official类型', async () => {
+    it('should use default official type when type parameter is missing', async () => {
       const response = await request(app)
         .get('/api/exams/1')
         .set('Authorization', `Bearer ${TEST_USER_TOKEN}`);
@@ -217,7 +217,7 @@ describe.skip('考试API单元测试', () => {
   });
   
   describe('POST /api/exams', () => {
-    it('管理员应能创建官方考试', async () => {
+    it('admin should be able to create official exam', async () => {
       const examData = {
         type: 'official',
         competition_id: 1,
@@ -237,7 +237,7 @@ describe.skip('考试API单元测试', () => {
       expect(response.body).toHaveProperty('id');
     });
     
-    it('普通用户应能创建模拟考试', async () => {
+    it('regular user should be able to create mock exam', async () => {
       const examData = {
         type: 'mock',
         competition_id: 1,
@@ -257,7 +257,7 @@ describe.skip('考试API单元测试', () => {
       expect(response.body).toHaveProperty('id');
     });
     
-    it('普通用户应能创建AI生成考试', async () => {
+    it('regular user should be able to create AI generated exam', async () => {
       const examData = {
         type: 'ai_generated',
         competition_id: 1,
@@ -279,7 +279,7 @@ describe.skip('考试API单元测试', () => {
       expect(response.body).toHaveProperty('id');
     });
     
-    it('普通用户不应能创建官方考试', async () => {
+    it('regular user should not be able to create official exam', async () => {
       const examData = {
         type: 'official',
         competition_id: 1,
@@ -298,10 +298,10 @@ describe.skip('考试API单元测试', () => {
       expect(response.status).toBe(403);
     });
     
-    it('缺少必要参数时应返回400', async () => {
+    it('should return 400 when missing required parameters', async () => {
       const examData = {
         type: 'official',
-        // 缺少competition_id
+        // Missing competition_id
         year: 2023,
         title: "Invalid Exam"
       };
@@ -316,7 +316,7 @@ describe.skip('考试API单元测试', () => {
   });
   
   describe('PUT /api/exams/:id', () => {
-    it('管理员应能更新官方考试', async () => {
+    it('admin should be able to update official exam', async () => {
       const updateData = {
         type: 'official',
         title: "Updated Test Exam"
@@ -330,8 +330,8 @@ describe.skip('考试API单元测试', () => {
       expect(response.status).toBe(200);
     });
     
-    it('用户应能更新自己创建的模拟考试', async () => {
-      // 修改模拟以返回包含creator_id的模拟考试
+    it('user should be able to update their own mock exam', async () => {
+      // Modify mock to return mock exam with creator_id
       mockDb.get.mockImplementation((sql, params, callback) => {
         const result = { ...mockExamData, creator_id: 2 };
         if (callback) callback(null, result);
@@ -351,8 +351,8 @@ describe.skip('考试API单元测试', () => {
       expect(response.status).toBe(200);
     });
     
-    it('用户不应能更新别人创建的模拟考试', async () => {
-      // 修改模拟以返回包含creator_id的模拟考试
+    it('user should not be able to update mock exam created by others', async () => {
+      // Modify mock to return mock exam with creator_id
       mockDb.get.mockImplementation((sql, params, callback) => {
         const result = { ...mockExamData, creator_id: 999 };
         if (callback) callback(null, result);
@@ -374,7 +374,7 @@ describe.skip('考试API单元测试', () => {
   });
   
   describe('DELETE /api/exams/:id', () => {
-    it('管理员应能删除官方考试', async () => {
+    it('admin should be able to delete official exam', async () => {
       const response = await request(app)
         .delete('/api/exams/1?type=official')
         .set('Authorization', `Bearer ${TEST_ADMIN_TOKEN}`);
@@ -382,8 +382,8 @@ describe.skip('考试API单元测试', () => {
       expect(response.status).toBe(200);
     });
     
-    it('用户应能删除自己创建的模拟考试', async () => {
-      // 修改模拟以返回包含creator_id的模拟考试
+    it('user should be able to delete their own mock exam', async () => {
+      // Modify mock to return mock exam with creator_id
       mockDb.get.mockImplementation((sql, params, callback) => {
         const result = { ...mockExamData, creator_id: 2 };
         if (callback) callback(null, result);
@@ -397,8 +397,8 @@ describe.skip('考试API单元测试', () => {
       expect(response.status).toBe(200);
     });
     
-    it('用户不应能删除别人创建的模拟考试', async () => {
-      // 修改模拟以返回包含creator_id的模拟考试
+    it('user should not be able to delete mock exam created by others', async () => {
+      // Modify mock to return mock exam with creator_id
       mockDb.get.mockImplementation((sql, params, callback) => {
         const result = { ...mockExamData, creator_id: 999 };
         if (callback) callback(null, result);
@@ -414,8 +414,8 @@ describe.skip('考试API单元测试', () => {
   });
   
   describe('GET /api/exams/:id/problems', () => {
-    it('应该返回考试的问题列表', async () => {
-      // 配置模拟以返回问题列表
+    it('should return exam problem list', async () => {
+      // Configure mock to return problem list
       mockDb.all.mockImplementation((sql, params, callback) => {
         const result = [
           { id: 1, problem_id: 101, problem_index: 0, points: 6 },
@@ -436,7 +436,7 @@ describe.skip('考试API单元测试', () => {
   });
   
   describe('POST /api/exams/:id/problems', () => {
-    it('管理员应能添加问题到官方考试', async () => {
+    it('admin should be able to add problems to official exam', async () => {
       const problemData = [
         { problem_id: 101, problem_index: 0, points: 6 },
         { problem_id: 102, problem_index: 1, points: 6 }
@@ -450,8 +450,8 @@ describe.skip('考试API单元测试', () => {
       expect(response.status).toBe(201);
     });
     
-    it('用户应能添加问题到自己创建的模拟考试', async () => {
-      // 修改模拟以返回包含creator_id的模拟考试
+    it('user should be able to add problems to their own mock exam', async () => {
+      // Modify mock to return mock exam with creator_id
       mockDb.get.mockImplementation((sql, params, callback) => {
         const result = { ...mockExamData, creator_id: 2 };
         if (callback) callback(null, result);
@@ -472,8 +472,8 @@ describe.skip('考试API单元测试', () => {
   });
   
   describe('POST /api/exams/:id/start', () => {
-    it('用户应能开始考试', async () => {
-      // 配置模拟以返回考试会话ID
+    it('user should be able to start exam', async () => {
+      // Configure mock to return exam session ID
       mockDb.run.mockImplementation((sql, params, callback) => {
         const result = { lastID: 123 };
         if (callback) callback(null, result);
@@ -490,8 +490,8 @@ describe.skip('考试API单元测试', () => {
   });
   
   describe('POST /api/exams/:id/submit', () => {
-    it('用户应能提交考试答案', async () => {
-      // 配置模拟以返回考试会话信息
+    it('user should be able to submit exam answers', async () => {
+      // Configure mock to return exam session information
       mockDb.get.mockImplementation((sql, params, callback) => {
         const result = {
           id: 123,
@@ -534,8 +534,8 @@ describe.skip('考试API单元测试', () => {
       expect(response.body).toHaveProperty('results');
     });
     
-    it('当会话ID无效时应返回400', async () => {
-      // 配置模拟以返回null（模拟不存在的会话）
+    it('should return 400 when session ID is invalid', async () => {
+      // Configure mock to return null (simulate non-existent session)
       mockDb.get.mockImplementation((sql, params, callback) => {
         if (callback) callback(null, null);
         else return Promise.resolve(null);
