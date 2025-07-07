@@ -206,9 +206,9 @@ class ProblemsService {
           LIMIT ? OFFSET ?
         `;
         
-        const queryParams = [...params, limit, offset];
+        const allParams = [...params, limit, offset];
         
-        db.all(query, queryParams, (err, rows) => {
+        db.all(query, allParams, (err, rows) => {
           if (err) return reject(err);
           
           // 处理JSON字段
