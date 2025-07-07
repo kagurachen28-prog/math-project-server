@@ -1,0 +1,38 @@
+{
+  "all": true,
+  "include": [
+    "src/**/*.js",
+    "middleware/**/*.js",
+    "router/**/*.js"
+  ],
+  "exclude": [
+    "**/__tests__/**",
+    "**/node_modules/**",
+    "src/monitoring/**",
+    "**/test-utils/**",
+    "coverage/**",
+    "coverage-reports/**",
+    "**/*.test.js",
+    "**/*.spec.js"
+  ],
+  "reporter": [
+    "text",
+    "lcov",
+    "html",
+    "json-summary",
+    "json"
+  ],
+  "report-dir": "coverage-reports/latest",
+  "temp-dir": "coverage-reports/.nyc_output",
+  "check-coverage": false,
+  "branches": 50,
+  "lines": 50,
+  "functions": 50,
+  "statements": 50,
+  "watermarks": {
+    "lines": [80, 95],
+    "functions": [80, 95],
+    "branches": [80, 95],
+    "statements": [80, 95]
+  }
+}

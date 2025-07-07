@@ -32,8 +32,8 @@ module.exports = {
     '!src/monitoring/**', // 暂时排除监控代码
     '!**/test-utils/**'
   ],
-  coverageDirectory: 'coverage',
-  coverageReporters: ['text', 'lcov', 'html', 'json-summary'],
+  coverageDirectory: 'coverage-reports/jest-coverage',
+  coverageReporters: ['text', 'lcov', 'html', 'json-summary', 'json'],
   coverageThreshold: {
     global: {
       branches: 50,
