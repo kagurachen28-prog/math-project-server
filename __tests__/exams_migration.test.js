@@ -1,7 +1,7 @@
 /**
- * 考试迁移测试
+ * Exam Migration Tests
  * 
- * 此文件测试考试模块的数据库迁移，包括表创建、数据迁移和API功能
+ * This file tests the exam module's database migration, including table creation, data migration, and API functionality
  */
 
 const request = require('supertest');
@@ -25,7 +25,7 @@ jest.mock('../src/middleware/auth', () => ({
 
 const app = require('../src/index'); // Import the Express app after mocking
 
-// 导入数据库和模型
+// Import database and models
 const db = require('../src/data/db');
 const { 
   createExamTablesIfNotExist,
@@ -33,11 +33,11 @@ const {
   createExamPermissionsTableIfNotExist
 } = require('../src/models/ExamModel');
 
-// 测试环境配置
-const TEST_DB_PATH = ':memory:'; // 使用内存数据库进行测试
+// Test environment configuration
+const TEST_DB_PATH = ':memory:'; // Use in-memory database for testing
 const API_BASE_URL = 'http://localhost:8888';
 
-// 测试数据
+// Test data
 const TEST_COMPETITIONS = [
   { id: 1, name: "AMC 10", abbr: "AMC10", description: "American Mathematics Competition 10", level: "high_school" },
   { id: 2, name: "AMC 12", abbr: "AMC12", description: "American Mathematics Competition 12", level: "high_school" }
@@ -50,12 +50,12 @@ const TEST_PROBLEMS = [
   { id: 104, competition_id: 2, title: "Problem 4", difficulty: 4, content: JSON.stringify({ statement: "What is 4+4?", answer: "8" }) }
 ];
 
-// 测试用例
-describe('考试迁移测试', () => {
+// Test cases
+describe('Exam Migration Tests', () => {
   let testDb;
   
   beforeAll(async () => {
-    // 初始化测试数据库
+    // Initialize test database
     testDb = new sqlite3.Database(TEST_DB_PATH);
     
     // Promisify database methods with proper context handling
@@ -70,7 +70,7 @@ describe('考试迁移测试', () => {
     testDb.getAsync = promisify(testDb.get.bind(testDb));
     testDb.allAsync = promisify(testDb.all.bind(testDb));
     
-    // 创建competitions表并插入测试数据
+    // Create competitions table and insert test data
     await testDb.runAsync(`
       CREATE TABLE IF NOT EXISTS competitions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -88,7 +88,7 @@ describe('考试迁移测试', () => {
       );
     }
     
-    // 创建problems表并插入测试数据
+    // Create problems table and insert test data
     await testDb.runAsync(`
       CREATE TABLE IF NOT EXISTS problems (
         id INTEGER PRIMARY KEY AUTOINCREMENT,

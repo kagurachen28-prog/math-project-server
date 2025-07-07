@@ -1,6 +1,6 @@
 /**
- * 认证路由单元测试 - 修复版
- * 使用完全模拟的方式避免复杂的依赖
+ * Authentication Routes Unit Tests - Fixed Version
+ * Using complete mocking to avoid complex dependencies
  */
 
 process.env.NODE_ENV = 'test';
@@ -8,7 +8,7 @@ process.env.NODE_ENV = 'test';
 const request = require('supertest');
 const express = require('express');
 
-describe('认证路由单元测试', () => {
+describe('Authentication Routes Unit Tests', () => {
   let app;
   
   beforeEach(() => {
@@ -20,7 +20,7 @@ describe('认证路由单元测试', () => {
     const mockAuth = (req, res, next) => {
       const token = req.headers.authorization?.replace('Bearer ', '');
       if (!token) {
-        return res.status(401).json({ error: '未提供令牌' });
+        return res.status(401).json({ error: 'No token provided' });
       }
       
       // Simple token validation
@@ -29,7 +29,7 @@ describe('认证路由单元测试', () => {
       } else if (token === 'admin-token') {
         req.user = { id: 1, email: 'admin@example.com', roles: ['admin'] };
       } else {
-        return res.status(401).json({ error: '无效的令牌' });
+        return res.status(401).json({ error: 'Invalid token' });
       }
       next();
     };
@@ -39,12 +39,12 @@ describe('认证路由单元测试', () => {
       const { email, password } = req.body;
       
       if (!email || !password) {
-        return res.status(400).json({ error: '缺少必要参数' });
+        return res.status(400).json({ error: 'Missing required parameters' });
       }
       
       // Check if email already exists
       if (email === 'existing@example.com') {
-        return res.status(409).json({ error: '邮箱已被注册' });
+        return res.status(409).json({ error: 'Email already registered' });
       }
       
       // Successful registration
@@ -62,7 +62,7 @@ describe('认证路由单元测试', () => {
       const { email, password } = req.body;
       
       if (!email || !password) {
-        return res.status(400).json({ error: '缺少邮箱或密码' });
+        return res.status(400).json({ error: 'Missing email or password' });
       }
       
       // Simple credential check
@@ -76,7 +76,7 @@ describe('认证路由单元测试', () => {
           token: 'valid-token'
         });
       } else {
-        res.status(401).json({ error: '邮箱或密码错误' });
+        res.status(401).json({ error: 'Incorrect email or password' });
       }
     });
     
@@ -85,18 +85,18 @@ describe('认证路由单元测试', () => {
     });
     
     app.post('/api/auth/logout', mockAuth, (req, res) => {
-      res.json({ message: '登出成功' });
+      res.json({ message: 'Logout successful' });
     });
     
     app.post('/api/auth/change-password', mockAuth, (req, res) => {
       const { currentPassword, newPassword } = req.body;
       
       if (!currentPassword || !newPassword) {
-        return res.status(400).json({ error: '缺少必要参数' });
+        return res.status(400).json({ error: 'Missing required parameters' });
       }
       
       if (currentPassword !== 'oldpassword') {
-        return res.status(401).json({ error: '当前密码错误' });
+        return res.status(401).json({ error: 'Current password incorrect' });
       }
       
       res.json({ message: '密码修改成功' });
