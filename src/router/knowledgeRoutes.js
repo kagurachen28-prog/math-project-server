@@ -35,4 +35,7 @@ router.get('/knowledge/aggregate', knowledgeController.getAggregateData);
 // 10. 获取随机知识点用于测试公式渲染
 router.get('/knowledge/random-test', knowledgeController.getRandomKnowledgePointsForTesting);
 
+// 11. 获取随机问题用于测试公式渲染
+router.get('/knowledge/random-problems-test', knowledgeController.getRandomProblemsForTesting);
+
 module.exports = router;
