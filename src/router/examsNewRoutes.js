@@ -203,14 +203,35 @@ router.get('/exams/:id', (req, res) => {
   const db = new sqlite3.Database(DB_PATH);
   
   // 获取考试基本信息和详情
-  let sql = `
-    SELECT e.id, e.competition_id, e.year, e.paper_type, e.duration_minutes,
-           e.created_at, e.updated_at,
-           ed.title, ed.description
-    FROM ${examTable} e
-    LEFT JOIN exam_details ed ON e.id = ed.exam_id AND ed.exam_type = ? AND ed.language = ?
-    WHERE e.id = ?
-  `;
+  let sql;
+  if (type === 'official') {
+    sql = `
+      SELECT e.id, e.competition_id, e.year, e.paper_type, e.duration_minutes,
+             NULL as created_at, NULL as updated_at,
+             ed.title, ed.description
+      FROM ${examTable} e
+      LEFT JOIN exam_details ed ON e.id = ed.exam_id AND ed.exam_type = ? AND ed.language = ?
+      WHERE e.id = ?
+    `;
+  } else if (type === 'ai_generated') {
+    sql = `
+      SELECT e.id, e.competition_id, e.year, NULL as paper_type, e.duration_minutes,
+             e.generated_at as created_at, NULL as updated_at,
+             ed.title, ed.description
+      FROM ${examTable} e
+      LEFT JOIN exam_details ed ON e.id = ed.exam_id AND ed.exam_type = ? AND ed.language = ?
+      WHERE e.id = ?
+    `;
+  } else {
+    sql = `
+      SELECT e.id, NULL as competition_id, NULL as year, NULL as paper_type, e.duration_minutes,
+             e.created_at, e.updated_at,
+             ed.title, ed.description
+      FROM ${examTable} e
+      LEFT JOIN exam_details ed ON e.id = ed.exam_id AND ed.exam_type = ? AND ed.language = ?
+      WHERE e.id = ?
+    `;
+  }
   
   db.get(sql, [type, lang, id], (err, exam) => {
     if (err) {
