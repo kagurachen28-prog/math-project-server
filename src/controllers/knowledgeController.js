@@ -501,6 +501,34 @@ const knowledgeController = {
       
       res.status(500).json({ error: '服务器内部错误' });
     }
+  },
+
+  /**
+   * 获取随机问题用于测试renderFormula
+   * @param {Object} req - 请求对象
+   * @param {Object} res - 响应对象
+   */
+  async getRandomProblemsForTesting(req, res) {
+    try {
+      const count = req.query.count ? parseInt(req.query.count, 10) : 100;
+      
+      // 验证参数
+      if (count < 1 || count > 500) {
+        return res.status(400).json({ error: '数量必须在1-500之间' });
+      }
+      
+      const problems = await knowledgeService.getRandomProblemsForTesting(count);
+      
+      res.json({
+        success: true,
+        count: problems.length,
+        data: problems,
+        message: `成功获取${problems.length}个含有公式的随机问题用于测试`
+      });
+    } catch (error) {
+      console.error('获取随机问题错误:', error);
+      res.status(500).json({ error: '服务器内部错误' });
+    }
   }
 };
 
