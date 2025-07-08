@@ -74,7 +74,7 @@ const standardLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   skipSuccessfulRequests: false,
-  skip: (req) => isLocalIP(req.ip) || isLocalForwarded(req),
+  skip: (req) => process.env.DISABLE_RATE_LIMITING === 'true' || isLocalIP(req.ip) || isLocalForwarded(req),
   keyGenerator: (req) => {
     // Use IP combined with user agent for better uniqueness
     const userAgent = req.headers['user-agent'] || 'unknown';
@@ -103,7 +103,7 @@ const apiLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   skipSuccessfulRequests: false,
-  skip: (req) => isLocalIP(req.ip) || isLocalForwarded(req),
+  skip: (req) => process.env.DISABLE_RATE_LIMITING === 'true' || isLocalIP(req.ip) || isLocalForwarded(req),
   keyGenerator: (req) => {
     // Use IP combined with endpoint path for more precise control
     const path = req.path.split('/').slice(0, 3).join('/'); // Group by base path
@@ -139,7 +139,7 @@ const authLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   skipSuccessfulRequests: true, // Don't count successful authentication
-  skip: (req) => isLocalIP(req.ip) || isLocalForwarded(req),
+  skip: (req) => process.env.DISABLE_RATE_LIMITING === 'true' || isLocalIP(req.ip) || isLocalForwarded(req),
   keyGenerator: (req) => req.ip, // For auth, use IP only to prevent account enumeration
   handler: (req, res, next, options) => {
     // Log potential brute force attempts
@@ -168,7 +168,7 @@ const burstPatterns = new Map();
 
 const burstDetection = (req, res, next) => {
   // Skip for local development
-  if (isLocalIP(req.ip) || isLocalForwarded(req)) {
+  if (process.env.DISABLE_RATE_LIMITING === 'true' || isLocalIP(req.ip) || isLocalForwarded(req)) {
     return next();
   }
   
@@ -248,7 +248,7 @@ const resourceTypes = {
 
 const resourceLimiter = (req, res, next) => {
   // Skip for local development
-  if (isLocalIP(req.ip) || isLocalForwarded(req)) {
+  if (process.env.DISABLE_RATE_LIMITING === 'true' || isLocalIP(req.ip) || isLocalForwarded(req)) {
     return next();
   }
   

@@ -34,6 +34,7 @@ const patternDetection = (req, res, next) => {
   // Skip for public endpoints and localhost/development environments
   if (req.path.startsWith('/api/public/') || 
       req.path === '/images/' || 
+      process.env.DISABLE_RATE_LIMITING === 'true' ||
       isLocalIP(req.ip) || 
       isLocalForwarded(req)) {
     return next();
