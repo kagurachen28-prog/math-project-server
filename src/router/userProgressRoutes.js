@@ -23,6 +23,13 @@ router.get('/summary/:userId', (req, res) => {
       SELECT * FROM user_summary_stats WHERE user_id = ?
     `).get(userId);
 
+    // Get total counts
+    const totalCounts = db.prepare(`
+      SELECT 
+        (SELECT COUNT(*) FROM problems) as total_problems,
+        (SELECT COUNT(*) FROM knowledge_points) as total_knowledge_points
+    `).get();
+
     // Get recent problem attempts
     const recentProblems = db.prepare(`
       SELECT 
@@ -91,16 +98,20 @@ router.get('/summary/:userId', (req, res) => {
     `).all(userId);
 
     res.json({
-      summary: summaryStats || {
-        total_problems_attempted: 0,
-        problems_solved_correctly: 0,
-        total_problem_attempts: 0,
-        knowledge_points_started: 0,
-        knowledge_points_completed: 0,
-        total_knowledge_time_minutes: 0,
-        total_exams_attempted: 0,
-        exams_completed: 0,
-        average_exam_score: 0
+      summary: {
+        ...(summaryStats || {
+          total_problems_attempted: 0,
+          problems_solved_correctly: 0,
+          total_problem_attempts: 0,
+          knowledge_points_started: 0,
+          knowledge_points_completed: 0,
+          total_knowledge_time_minutes: 0,
+          total_exams_attempted: 0,
+          exams_completed: 0,
+          average_exam_score: 0
+        }),
+        total_problems: totalCounts?.total_problems || 0,
+        total_knowledge_points: totalCounts?.total_knowledge_points || 0
       },
       recentProblems,
       knowledgeProgress,
