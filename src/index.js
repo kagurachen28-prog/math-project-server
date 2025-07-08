@@ -258,7 +258,7 @@ app.get('/api/images/*', authenticate, (req, res) => {
 });
 
 // SQLite database setup
-const db = new sqlite3.Database(path.join(__dirname, '..', 'knowledge.db'), (err) => {
+const db = new sqlite3.Database(path.join(__dirname, '..', 'data', 'knowledge.db'), (err) => {
   if (err) {
     console.error('Error opening database', err.message);
   } else {
