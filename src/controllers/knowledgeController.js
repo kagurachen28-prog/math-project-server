@@ -411,6 +411,36 @@ const knowledgeController = {
   },
   
   /**
+   * 获取随机知识点用于测试公式渲染
+   * @param {Object} req - 请求对象
+   * @param {Object} res - 响应对象
+   */
+  async getRandomKnowledgePointsForTesting(req, res) {
+    try {
+      const count = req.query.count ? parseInt(req.query.count, 10) : 100;
+      const language = req.query.language || req.query.lang || 'zh';
+      
+      // 验证参数
+      if (count < 1 || count > 500) {
+        return res.status(400).json({ error: '数量必须在1-500之间' });
+      }
+      
+      const knowledgePoints = await knowledgeService.getRandomKnowledgePointsForTesting(count, language);
+      
+      res.json({
+        success: true,
+        count: knowledgePoints.length,
+        language: language,
+        data: knowledgePoints,
+        message: `成功获取${knowledgePoints.length}个随机知识点用于测试`
+      });
+    } catch (error) {
+      console.error('获取随机知识点错误:', error);
+      res.status(500).json({ error: '服务器内部错误' });
+    }
+  },
+  
+  /**
    * 删除知识点
    * @param {Object} req - 请求对象
    * @param {Object} res - 响应对象

@@ -234,6 +234,27 @@ class KnowledgeService {
   }
   
   /**
+   * 获取随机知识点用于测试公式渲染
+   * @param {number} count - 要获取的数量，默认100
+   * @param {string} language - 语言代码，默认'zh'
+   * @returns {Promise<Array>} 随机知识点列表
+   */
+  async getRandomKnowledgePointsForTesting(count = 100, language = 'zh') {
+    try {
+      const knowledgePoints = await KnowledgeRepository.getRandomKnowledgePointsWithExamples(count, language);
+      
+      // 返回原始数据，让客户端处理解析
+      return knowledgePoints.map(point => ({
+        ...point,
+        _examplesNeedsParsing: true
+      }));
+    } catch (error) {
+      console.error('获取随机知识点错误:', error);
+      throw error;
+    }
+  }
+  
+  /**
    * 删除知识点
    * @param {number} id - 知识点ID
    * @returns {Promise<Object>} 删除结果
