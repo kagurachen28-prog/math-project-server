@@ -2,7 +2,7 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
 // Database connection
-const db = new sqlite3.Database(path.join(__dirname, '..', 'knowledge.db'), (err) => {
+const db = new sqlite3.Database(path.join(__dirname, '..', 'data', 'knowledge.db'), (err) => {
   if (err) {
     console.error('Error opening database', err.message);
     process.exit(1);

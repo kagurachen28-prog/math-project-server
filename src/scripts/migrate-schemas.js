@@ -92,7 +92,7 @@ async function createBackup() {
   
   try {
     // Get database file path
-    const dbPath = path.resolve(__dirname, '../knowledge.db');
+    const dbPath = path.resolve(__dirname, '../data/knowledge.db');
     
     // Create backup directory if it doesn't exist
     const backupDir = path.resolve(__dirname, '../data/backup');

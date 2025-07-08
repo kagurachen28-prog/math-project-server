@@ -6,7 +6,7 @@
 
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
-const dbPath = path.resolve(__dirname, '../../knowledge.db');
+const dbPath = path.resolve(__dirname, '../../data/knowledge.db');
 
 // Connect to database
 const db = new sqlite3.Database(dbPath, (err) => {
