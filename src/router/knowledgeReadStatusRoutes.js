@@ -7,9 +7,13 @@ const express = require('express');
 const router = express.Router();
 const Database = require('better-sqlite3');
 const path = require('path');
+const KnowledgeReadStatusService = require('../services/knowledgeReadStatusService');
 
 // Database connection
 const db = new Database(path.join(__dirname, '..', '..', 'knowledge.db'));
+
+// Initialize service
+const knowledgeReadStatusService = new KnowledgeReadStatusService(db);
 
 /**
  * Toggle read status for a knowledge point
@@ -34,64 +38,18 @@ router.post('/knowledge-read-status/toggle', async (req, res) => {
       });
     }
 
-    // Map isRead to status values
-    const status = isRead ? 'learning' : 'not_started';
-    const progressPercentage = isRead ? 10 : 0; // 10% progress for just reading
+    // Use the service to toggle read status
+    const result = knowledgeReadStatusService.toggleReadStatus(userId, knowledgePointId, isRead);
 
-    // Check if record exists
-    const existing = db.prepare(`
-      SELECT id, status FROM user_knowledge_progress 
-      WHERE user_id = ? AND knowledge_point_id = ?
-    `).get(userId, knowledgePointId);
-
-    if (existing) {
-      // Only update if status is changing
-      if ((existing.status === 'not_started' && isRead) || 
-          (existing.status !== 'not_started' && !isRead)) {
-        
-        // Don't downgrade from 'completed' to 'not_started'
-        if (existing.status === 'completed' && !isRead) {
-          return res.json({
-            success: true,
-            message: 'Cannot mark completed knowledge as unread',
-            currentStatus: existing.status
-          });
-        }
-
-        db.prepare(`
-          UPDATE user_knowledge_progress 
-          SET status = ?, 
-              progress_percentage = CASE 
-                WHEN ? > progress_percentage THEN ? 
-                ELSE progress_percentage 
-              END,
-              last_accessed = CURRENT_TIMESTAMP,
-              updated_at = CURRENT_TIMESTAMP
-          WHERE user_id = ? AND knowledge_point_id = ?
-        `).run(status, progressPercentage, progressPercentage, userId, knowledgePointId);
-      }
+    if (result.success) {
+      res.json({
+        success: true,
+        message: isRead ? 'Marked as read' : 'Marked as unread',
+        data: result.data
+      });
     } else {
-      // Insert new record
-      db.prepare(`
-        INSERT INTO user_knowledge_progress 
-        (user_id, knowledge_point_id, status, progress_percentage, time_spent_minutes, notes)
-        VALUES (?, ?, ?, ?, 0, '')
-      `).run(userId, knowledgePointId, status, progressPercentage);
+      res.status(500).json(result);
     }
-
-    // Get updated status
-    const updated = db.prepare(`
-      SELECT status, progress_percentage 
-      FROM user_knowledge_progress 
-      WHERE user_id = ? AND knowledge_point_id = ?
-    `).get(userId, knowledgePointId);
-
-    res.json({
-      success: true,
-      message: isRead ? 'Marked as read' : 'Marked as unread',
-      status: updated.status,
-      progressPercentage: updated.progress_percentage
-    });
 
   } catch (error) {
     console.error('Error updating read status:', error);
@@ -126,43 +84,26 @@ router.post('/knowledge-read-status/batch-status', async (req, res) => {
       });
     }
 
-    const placeholders = knowledgePointIds.map(() => '?').join(',');
-    const statuses = db.prepare(`
-      SELECT 
-        knowledge_point_id,
-        status,
-        progress_percentage,
-        last_accessed
-      FROM user_knowledge_progress 
-      WHERE user_id = ? AND knowledge_point_id IN (${placeholders})
-    `).all(userId, ...knowledgePointIds);
+    // Use the service to get batch status
+    const result = knowledgeReadStatusService.getBatchReadStatus(userId, knowledgePointIds);
 
-    // Create a map for easy lookup
-    const statusMap = {};
-    statuses.forEach(item => {
-      statusMap[item.knowledge_point_id] = {
-        status: item.status,
-        isRead: item.status !== 'not_started',
-        progressPercentage: item.progress_percentage,
-        lastAccessed: item.last_accessed
-      };
-    });
+    if (result.success) {
+      // Format response to match expected structure
+      const formattedData = knowledgePointIds.map(id => {
+        const status = result.data.find(item => item.knowledge_point_id === id);
+        return {
+          knowledgePointId: id,
+          isRead: status ? status.is_read : false
+        };
+      });
 
-    // Include all requested IDs, even if no progress exists
-    const result = knowledgePointIds.map(id => ({
-      knowledgePointId: id,
-      ...(statusMap[id] || {
-        status: 'not_started',
-        isRead: false,
-        progressPercentage: 0,
-        lastAccessed: null
-      })
-    }));
-
-    res.json({
-      success: true,
-      data: result
-    });
+      res.json({
+        success: true,
+        data: formattedData
+      });
+    } else {
+      res.status(500).json(result);
+    }
 
   } catch (error) {
     console.error('Error getting batch status:', error);
@@ -175,13 +116,13 @@ router.post('/knowledge-read-status/batch-status', async (req, res) => {
 });
 
 /**
- * Mark knowledge point as read when user views it
- * POST /api/knowledge-read-status/mark-viewed
+ * Get user's learning progress
+ * GET /api/knowledge-read-status/progress
  */
-router.post('/knowledge-read-status/mark-viewed', async (req, res) => {
+router.get('/knowledge-read-status/progress', async (req, res) => {
   try {
     const userId = req.user?.id;
-    const { knowledgePointId } = req.body;
+    const { category } = req.query;
     
     if (!userId) {
       return res.status(401).json({ 
@@ -190,61 +131,62 @@ router.post('/knowledge-read-status/mark-viewed', async (req, res) => {
       });
     }
 
-    if (!knowledgePointId) {
-      return res.status(400).json({ 
+    // Use the service to get progress
+    const result = knowledgeReadStatusService.getUserProgress(userId, category);
+
+    if (result.success) {
+      res.json(result);
+    } else {
+      res.status(500).json(result);
+    }
+
+  } catch (error) {
+    console.error('Error getting progress:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to get progress',
+      error: error.message
+    });
+  }
+});
+
+/**
+ * Reset progress for a specific category
+ * DELETE /api/knowledge-read-status/reset/:category
+ */
+router.delete('/knowledge-read-status/reset/:category', async (req, res) => {
+  try {
+    const userId = req.user?.id;
+    const { category } = req.params;
+    
+    if (!userId) {
+      return res.status(401).json({ 
         success: false, 
-        message: 'Knowledge point ID is required' 
+        message: 'Authentication required' 
       });
     }
 
-    // Check current status
-    const current = db.prepare(`
-      SELECT status FROM user_knowledge_progress 
-      WHERE user_id = ? AND knowledge_point_id = ?
-    `).get(userId, knowledgePointId);
-
-    // Only update if currently not_started
-    if (!current || current.status === 'not_started') {
-      if (current) {
-        db.prepare(`
-          UPDATE user_knowledge_progress 
-          SET status = 'learning',
-              progress_percentage = CASE 
-                WHEN progress_percentage < 10 THEN 10 
-                ELSE progress_percentage 
-              END,
-              time_spent_minutes = time_spent_minutes + 1,
-              last_accessed = CURRENT_TIMESTAMP,
-              updated_at = CURRENT_TIMESTAMP
-          WHERE user_id = ? AND knowledge_point_id = ?
-        `).run(userId, knowledgePointId);
-      } else {
-        db.prepare(`
-          INSERT INTO user_knowledge_progress 
-          (user_id, knowledge_point_id, status, progress_percentage, time_spent_minutes, notes)
-          VALUES (?, ?, 'learning', 10, 1, '')
-        `).run(userId, knowledgePointId);
-      }
-    } else {
-      // Just update last accessed time
-      db.prepare(`
-        UPDATE user_knowledge_progress 
-        SET last_accessed = CURRENT_TIMESTAMP,
-            time_spent_minutes = time_spent_minutes + 1
-        WHERE user_id = ? AND knowledge_point_id = ?
-      `).run(userId, knowledgePointId);
+    if (!category) {
+      return res.status(400).json({ 
+        success: false, 
+        message: 'Category is required' 
+      });
     }
 
-    res.json({
-      success: true,
-      message: 'View recorded'
-    });
+    // Use the service to reset progress
+    const result = knowledgeReadStatusService.resetCategoryProgress(userId, category);
+
+    if (result.success) {
+      res.json(result);
+    } else {
+      res.status(500).json(result);
+    }
 
   } catch (error) {
-    console.error('Error marking as viewed:', error);
+    console.error('Error resetting progress:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to mark as viewed',
+      message: 'Failed to reset progress',
       error: error.message
     });
   }
