@@ -13,7 +13,7 @@ const path = require('path');
 // Configuration
 const config = {
   apiBaseUrl: 'http://localhost:8888/api',
-  dbPath: '../knowledge.db',
+  dbPath: '../data/knowledge.db',
   logDir: './logs',
   languages: ['en', 'cn'],
   sampleSize: 10, // Number of times to run each test for averaging

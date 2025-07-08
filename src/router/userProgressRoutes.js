@@ -5,7 +5,7 @@ const path = require('path');
 const Database = require('better-sqlite3');
 const { updateUserCategoryProgress } = require('../utils/updateCategoryProgress');
 
-const DB_PATH = path.join(__dirname, '..', '..', 'knowledge.db');
+const DB_PATH = path.join(__dirname, '..', '..', 'data', 'knowledge.db');
 const db = new Database(DB_PATH);
 
 // Get user summary statistics

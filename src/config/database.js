@@ -5,7 +5,7 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
 // Use absolute path for better reliability
-const dbPath = path.join(__dirname, '..', '..', 'knowledge.db');
+const dbPath = path.join(__dirname, '..', '..', 'data', 'knowledge.db');
 
 const db = new sqlite3.Database(dbPath, (err) => {
   if (err) {

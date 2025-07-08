@@ -15,7 +15,7 @@ class ValidationPerformanceMonitor {
     this.db = null;
     this.startTimes = new Map();
     this.options = {
-      dbPath: options.dbPath || path.join(__dirname, '../../../knowledge.db'),
+      dbPath: options.dbPath || path.join(__dirname, '../../../data/knowledge.db'),
       logDir: options.logDir || path.join(__dirname, '../../../data/logs/validation'),
       tableName: options.tableName || 'validation_performance',
       sampleRate: options.sampleRate || 0.1, // Sample 10% of validation operations by default

@@ -7,7 +7,7 @@ const Database = require('better-sqlite3');
 const path = require('path');
 
 function updateUserCategoryProgress(userId, categoryKey = null) {
-  const db = new Database(path.join(__dirname, '..', '..', 'knowledge.db'));
+  const db = new Database(path.join(__dirname, '..', '..', 'data', 'knowledge.db'));
   
   try {
     // If categoryKey is provided, update only that category

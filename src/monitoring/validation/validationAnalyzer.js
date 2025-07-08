@@ -17,7 +17,7 @@ const performanceMonitor = require('./validationPerformanceMonitor');
 class ValidationAnalyzer {
   constructor(options = {}) {
     this.options = {
-      dbPath: options.dbPath || path.join(__dirname, '../../../knowledge.db'),
+      dbPath: options.dbPath || path.join(__dirname, '../../../data/knowledge.db'),
       outputDir: options.outputDir || path.join(__dirname, '../../../data/logs/validation/reports'),
       errorTableName: options.errorTableName || 'validation_errors',
       performanceTableName: options.performanceTableName || 'validation_performance',

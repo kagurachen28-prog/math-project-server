@@ -10,7 +10,7 @@ const path = require('path');
 const { updateUserCategoryProgress } = require('../utils/updateCategoryProgress');
 
 // Database connection
-const db = new Database(path.join(__dirname, '..', '..', 'knowledge.db'));
+const db = new Database(path.join(__dirname, '..', '..', 'data', 'knowledge.db'));
 
 /**
  * Mark a formula as learned/unlearned

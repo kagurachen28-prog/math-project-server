@@ -9,7 +9,7 @@ const Database = require('better-sqlite3');
 const path = require('path');
 
 // Database connection
-const db = new Database(path.join(__dirname, '..', '..', 'knowledge.db'));
+const db = new Database(path.join(__dirname, '..', '..', 'data', 'knowledge.db'));
 
 /**
  * Get simplified dashboard data for welcome page

@@ -2,7 +2,7 @@
  * 题目服务 - 处理与数学题目相关的业务逻辑
  */
 const sqlite3 = require('sqlite3').verbose();
-const db = new sqlite3.Database('./knowledge.db');
+const db = new sqlite3.Database('./data/knowledge.db');
 const { v4: uuidv4 } = require('uuid');
 const crypto = require('crypto');
 

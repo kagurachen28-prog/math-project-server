@@ -3,7 +3,7 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
 const router = express.Router();
-const DB_PATH = path.join(__dirname, '..', '..', 'knowledge.db');
+const DB_PATH = path.join(__dirname, '..', '..', 'data', 'knowledge.db');
 
 // Helper function for database operations
 const runQuery = (sql, params = []) => {

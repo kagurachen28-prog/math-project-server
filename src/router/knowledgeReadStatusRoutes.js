@@ -10,7 +10,7 @@ const path = require('path');
 const KnowledgeReadStatusService = require('../services/knowledgeReadStatusService');
 
 // Database connection
-const db = new Database(path.join(__dirname, '..', '..', 'knowledge.db'));
+const db = new Database(path.join(__dirname, '..', '..', 'data', 'knowledge.db'));
 
 // Initialize service
 const knowledgeReadStatusService = new KnowledgeReadStatusService(db);

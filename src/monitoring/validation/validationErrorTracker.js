@@ -13,7 +13,7 @@ class ValidationErrorTracker {
   constructor(options = {}) {
     this.db = null;
     this.options = {
-      dbPath: options.dbPath || path.join(__dirname, '../../../knowledge.db'),
+      dbPath: options.dbPath || path.join(__dirname, '../../../data/knowledge.db'),
       logDir: options.logDir || path.join(__dirname, '../../../data/logs/validation'),
       tableName: options.tableName || 'validation_errors',
       enableConsoleLogging: options.enableConsoleLogging || process.env.NODE_ENV !== 'production',

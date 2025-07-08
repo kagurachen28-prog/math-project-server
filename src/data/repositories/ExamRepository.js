@@ -8,7 +8,7 @@ const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 
 // Database connection path
-const DB_PATH = path.join(__dirname, '../../knowledge.db');
+const DB_PATH = path.join(__dirname, '../../data/knowledge.db');
 
 /**
  * Helper function to get the appropriate exam table name
