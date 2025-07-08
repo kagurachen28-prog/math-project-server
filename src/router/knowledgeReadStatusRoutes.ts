@@ -107,18 +107,10 @@ router.post('/knowledge-read-status/batch-status', async (req: AuthenticatedRequ
     const result = knowledgeReadStatusService.getBatchReadStatus(userId, knowledgePointIds);
 
     if (result.success) {
-      // Format response to match the ReadStatusItem type
-      const formattedData: ReadStatusItem[] = knowledgePointIds.map(id => {
-        const status = result.data.find(item => item.knowledge_point_id === id);
-        return {
-          knowledgePointId: id,
-          isRead: status ? status.is_read : false
-        };
-      });
-
+      // Service now returns camelCase properties, so we can use the data directly
       const response: ApiResponse<ReadStatusItem[]> = {
         success: true,
-        data: formattedData
+        data: result.data
       };
       res.json(response);
     } else {
