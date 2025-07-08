@@ -138,7 +138,7 @@ app.use(cookieParser());
 // Authentication middleware
 const authenticate = (req, res, next) => {
   // Skip authentication for login/register endpoints
-  if (req.path === '/login' || req.path === '/register' || req.path.startsWith('/auth/') || req.path === '/public/health') {
+  if (req.path === '/login' || req.path === '/register' || req.path.startsWith('/auth/') || req.path === '/public/health' || req.path.startsWith('/past-papers/')) {
     return next();
   }
   
@@ -373,7 +373,7 @@ app.use('/api', authenticate, formulaProgressRoutes); // Formula progress routes
 app.use('/api', authenticate, knowledgeReadStatusRoutes); // Knowledge read status routes
 app.use('/api/admin', authenticate, adminRoutes); // Admin routes
 app.use('/api/user-progress', authenticate, userProgressRoutes); // User progress routes
-app.use('/api/past-papers', authenticate, pastPapersRoutes); // Past papers routes
+app.use('/api/past-papers', pastPapersRoutes); // Past papers routes (mostly public endpoints)
 // Register i18n knowledge routes with v2 prefix
 app.use('/api/v2', authenticate, knowledgeRoutesI18n);
 // Register our new internationalized knowledge points router

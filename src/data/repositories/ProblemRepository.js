@@ -255,6 +255,24 @@ class ProblemRepository extends BaseRepository {
     const sql = 'SELECT new_id FROM problem_id_mappings WHERE old_id = ? AND type = ?';
     return this.get(sql, [oldId, type]);
   }
+
+  /**
+   * 获取随机包含公式的问题（用于测试）
+   * @param {number} count - 要获取的随机问题数量
+   * @returns {Promise<Array>} - 随机问题列表
+   */
+  async getRandomProblemsWithFormulas(count = 100) {
+    const sql = `
+      SELECT p.*, e.title as exam_title, e.year as exam_year, c.name as competition_name
+      FROM problems p
+      LEFT JOIN exams e ON p.exam_id = e.id
+      LEFT JOIN competitions c ON e.competition_id = c.id
+      WHERE p.content LIKE '%$%' OR p.content LIKE '%\\\\[%' OR p.content LIKE '%\\\\(%'
+      ORDER BY RANDOM()
+      LIMIT ?
+    `;
+    return this.all(sql, [count]);
+  }
 }
 
 module.exports = new ProblemRepository();
