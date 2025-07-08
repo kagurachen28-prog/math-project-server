@@ -23,6 +23,7 @@ router.post('/knowledge-read-status/toggle', async (req, res) => {
   try {
     const userId = req.user?.id;
     const { knowledgePointId, isRead } = req.body;
+    console.log('Toggle endpoint - userId:', userId, 'user object:', req.user);
     
     if (!userId) {
       return res.status(401).json({ 

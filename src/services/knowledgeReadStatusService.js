@@ -17,6 +17,7 @@ class KnowledgeReadStatusService {
    * @returns {Object} Result object with success status
    */
   toggleReadStatus(userId, knowledgePointId, isRead) {
+    console.log('toggleReadStatus called:', { userId, knowledgePointId, isRead });
     try {
       // Check if record exists
       const existingStmt = this.db.prepare(`
@@ -24,6 +25,7 @@ class KnowledgeReadStatusService {
         WHERE user_id = ? AND knowledge_point_id = ?
       `);
       const existing = existingStmt.get(userId, knowledgePointId);
+      console.log('Existing record:', existing);
 
       let result;
       if (existing) {
@@ -48,6 +50,7 @@ class KnowledgeReadStatusService {
           VALUES (?, ?, ?)
         `);
         const info = insertStmt.run(userId, knowledgePointId, isRead ? 1 : 0);
+        console.log('Insert result:', info);
         
         // Get inserted record
         const selectStmt = this.db.prepare(`
@@ -80,6 +83,7 @@ class KnowledgeReadStatusService {
    * @returns {Object} Result object with read status data
    */
   getBatchReadStatus(userId, knowledgePointIds) {
+    console.log('getBatchReadStatus called:', { userId, knowledgePointIds: knowledgePointIds.length });
     try {
       if (!knowledgePointIds || knowledgePointIds.length === 0) {
         return {
@@ -99,12 +103,14 @@ class KnowledgeReadStatusService {
       `);
 
       const results = stmt.all(userId, ...knowledgePointIds);
+      console.log('Batch query results:', results.length, 'records found');
 
       // Format the response to match the expected client format
       const data = results.map(row => ({
         knowledge_point_id: row.knowledge_point_id,
         is_read: row.is_read === 1
       }));
+      console.log('Formatted data sample:', data.slice(0, 5));
 
       return {
         success: true,
