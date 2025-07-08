@@ -1,7 +1,5 @@
-// Central export file for all types
-export * from './models';
-export * from './api';
-export * from './requests';
+// Re-export types from shared package
+export * from '@math-project/types';
 
-// Re-export for convenience
+// Keep Express types for convenience
 export type { Request, Response, NextFunction } from 'express';
