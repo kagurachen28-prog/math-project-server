@@ -20,6 +20,9 @@ const cookieParser = require('cookie-parser');
 // Import anti-crawler middleware
 const { applyAntiCrawler } = require('./middleware/antiCrawler');
 
+// Import i18n middleware
+const { createI18nMiddleware } = require('./config/i18n');
+
 // Import validation monitoring system
 const setupValidationMonitoring = require('./monitoring/validation/setup');
 
@@ -134,6 +137,9 @@ app.use((err, req, res, next) => {
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+// Add i18n middleware
+app.use(createI18nMiddleware());
 
 // Authentication middleware
 const authenticate = (req, res, next) => {
