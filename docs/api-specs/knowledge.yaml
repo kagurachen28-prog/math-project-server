@@ -1,0 +1,150 @@
+paths:
+  /knowledge/categories:
+    get:
+      summary: Get all categories
+      tags:
+        - Knowledge
+      operationId: getCategories
+      parameters:
+        - $ref: '#/components/parameters/offsetParam'
+        - $ref: '#/components/parameters/limitParam'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Category'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+
+  /knowledge/points:
+    get:
+      summary: Get knowledge points
+      tags:
+        - Knowledge
+      operationId: getKnowledgePoints
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+          description: Filter by category
+        - name: subcategory
+          in: query
+          schema:
+            type: string
+          description: Filter by subcategory
+        - $ref: '#/components/parameters/offsetParam'
+        - $ref: '#/components/parameters/limitParam'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/KnowledgePoint'
+                  total:
+                    type: integer
+                  offset:
+                    type: integer
+                  limit:
+                    type: integer
+
+  /knowledge/points/{id}:
+    get:
+      summary: Get knowledge point by ID
+      tags:
+        - Knowledge
+      operationId: getKnowledgePoint
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/KnowledgePoint'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+components:
+  schemas:
+    Category:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        knowledge_points_count:
+          type: integer
+
+    KnowledgePoint:
+      type: object
+      required:
+        - id
+        - category
+        - title
+        - description
+      properties:
+        id:
+          type: integer
+        category:
+          type: string
+        subcategory:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        detailed_description:
+          type: string
+        examples:
+          type: array
+          items:
+            type: string
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        tags:
+          type: array
+          items:
+            type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
