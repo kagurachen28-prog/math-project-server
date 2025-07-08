@@ -86,7 +86,7 @@ const standardLimiter = rateLimit({
     // Add random delay to rate limited responses (1-2 seconds)
     const delay = 1000 + Math.random() * 1000;
     setTimeout(() => {
-      res.status(403).json({
+      res.status(429).json({
         error: options.message.error,
         retryAfter: Math.ceil(options.windowMs / 1000)
       });
@@ -116,7 +116,7 @@ const apiLimiter = rateLimit({
     // Add random delay (1-2 seconds)
     const delay = 1000 + Math.random() * 1000;
     setTimeout(() => {
-      res.status(403).json({
+      res.status(429).json({
         error: options.message.error,
         retryAfter: Math.ceil(options.windowMs / 1000)
       });
@@ -148,7 +148,7 @@ const authLimiter = rateLimit({
     // Add longer random delay (2-3 seconds) for auth endpoints
     const delay = 2000 + Math.random() * 1000;
     setTimeout(() => {
-      res.status(403).json({
+      res.status(429).json({
         error: options.message.error,
         retryAfter: Math.ceil(options.windowMs / 1000)
       });
@@ -212,7 +212,7 @@ const burstDetection = (req, res, next) => {
         // Add substantial delay to slow down automated attacks
         const delay = 3000;
         setTimeout(() => {
-          res.status(403).json({ 
+          res.status(429).json({ 
             error: 'Request rate too high. Please reduce request frequency.' 
           });
         }, delay);
@@ -270,7 +270,7 @@ const resourceLimiter = (req, res, next) => {
     // Add random delay
     const delay = 1000 + Math.random() * 1000;
     setTimeout(() => {
-      res.status(403).json({
+      res.status(429).json({
         error: `Rate limit for ${basePath} exceeded. Please try again later.`,
         retryAfter: 300 // 5 minutes in seconds
       });
