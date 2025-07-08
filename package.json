@@ -36,10 +36,13 @@
     "schema:sync": "node src/scripts/schema-sync/sync-schemas.js",
     "validation:analyze": "node src/monitoring/validation/validationAnalyzer.js",
     "validation:setup": "node src/monitoring/validation/setup.js",
-    "monitoring:install": "node -e \"require('./src/monitoring/validation/setup').setupMonitoring()\""
+    "monitoring:install": "node -e \"require('./src/monitoring/validation/setup').setupMonitoring()\"",
+    "generate:api-types": "openapi-typescript ../api-specs/openapi.yaml --output src/generated/api.ts",
+    "validate:api": "swagger-cli validate ../api-specs/openapi.yaml",
+    "bundle:api": "swagger-cli bundle ../api-specs/openapi.yaml --outfile dist/openapi.json"
   },
   "dependencies": {
-    "@iamtouchskyer/math-project-types": "^0.1.1",
+    "@iamtouchskyer/math-project-types": "^0.4.1",
     "@upstash/context7-mcp": "^1.0.6",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
@@ -69,6 +72,7 @@
     "uuid": "^9.0.1"
   },
   "devDependencies": {
+    "@apidevtools/swagger-cli": "^4.0.4",
     "@types/basic-auth": "^1.1.8",
     "@types/bcrypt": "^5.0.2",
     "@types/cookie-parser": "^1.4.8",
@@ -93,6 +97,7 @@
     "nodemon": "^3.1.10",
     "nyc": "^17.1.0",
     "open": "^10.1.2",
+    "openapi-typescript": "^7.8.0",
     "sinon": "^20.0.0",
     "supertest": "^7.1.1",
     "ts-node": "^10.9.2",
