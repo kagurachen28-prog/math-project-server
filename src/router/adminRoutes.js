@@ -140,11 +140,11 @@ router.get('/dashboard', async (req, res) => {
     // Get exam distribution
     const examStats = await runQueryAll(`
       SELECT 
-        c.name as competition,
+        c.abbreviation as competition,
         COUNT(DISTINCT e.id) as count
       FROM exam_official e
       JOIN competitions c ON e.competition_id = c.id
-      GROUP BY c.name
+      GROUP BY c.abbreviation
       ORDER BY count DESC
       LIMIT 10
     `);

@@ -11,8 +11,18 @@ const corsMiddleware = (req, res, next) => {
   // Get the request origin
   const origin = req.headers.origin;
   
+  // Allow multiple localhost ports for development
+  const allowedOrigins = [
+    allowedOrigin,
+    'http://localhost:3000',
+    'http://localhost:3001',
+    'http://localhost:3002',
+    'http://localhost:5173', // Vite default port
+    'http://localhost:5174'  // Vite alternate port
+  ];
+  
   // Set CORS headers - Allow the specific origin that sent the request
-  if (origin === allowedOrigin || origin === 'http://localhost:3000' || !origin) {
+  if (allowedOrigins.includes(origin) || !origin) {
     res.header('Access-Control-Allow-Origin', origin || '*');
   } else {
     // If using wildcard, set it here
