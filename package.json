@@ -37,12 +37,12 @@
     "validation:analyze": "node src/monitoring/validation/validationAnalyzer.js",
     "validation:setup": "node src/monitoring/validation/setup.js",
     "monitoring:install": "node -e \"require('./src/monitoring/validation/setup').setupMonitoring()\"",
-    "generate:api-types": "openapi-typescript ../api-specs/openapi.yaml --output src/generated/api.ts",
-    "validate:api": "swagger-cli validate ../api-specs/openapi.yaml",
-    "bundle:api": "swagger-cli bundle ../api-specs/openapi.yaml --outfile dist/openapi.json"
+    "generate:api-types": "openapi-typescript docs/api-specs/openapi.yaml --output src/generated/api.ts",
+    "validate:api": "swagger-cli validate docs/api-specs/openapi.yaml",
+    "bundle:api": "swagger-cli bundle docs/api-specs/openapi.yaml --outfile dist/openapi.json"
   },
   "dependencies": {
-    "@iamtouchskyer/math-project-types": "^0.4.1",
+    "@iamtouchskyer/math-project-types": "^0.5.1",
     "@upstash/context7-mcp": "^1.0.6",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
