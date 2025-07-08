@@ -2,6 +2,7 @@
  * 知识点服务 - 处理知识点相关的核心业务逻辑
  */
 const { KnowledgeRepository } = require('../data/repositories');
+const ProblemRepository = require('../data/repositories/ProblemRepository');
 
 /**
  * 安全解析JSON字符串
@@ -361,6 +362,73 @@ class KnowledgeService {
       return recommendations;
     } catch (error) {
       console.error('获取推荐知识点错误:', error);
+      throw error;
+    }
+  }
+
+  /**
+   * 获取随机问题用于测试renderFormula
+   * @param {number} count - 数量，默认100
+   * @returns {Promise<Array>} 随机问题列表
+   */
+  async getRandomProblemsForTesting(count = 100) {
+    try {
+      const problems = await ProblemRepository.getRandomProblemsWithFormulas(count);
+      
+      // 从content中提取所有的LaTeX公式
+      return problems.map(problem => {
+        const formulas = [];
+        const content = problem.content || '';
+        
+        // 匹配 $...$ 和 $$...$$ 格式的公式
+        const singleDollarRegex = /\$([^$]+)\$/g;
+        const doubleDollarRegex = /\$\$([^$]+)\$\$/g;
+        
+        // 匹配 \[...\] 和 \(...\) 格式的公式
+        const bracketRegex = /\\\[([^\]]+)\\\]/g;
+        const parenthesisRegex = /\\\(([^)]+)\\\)/g;
+        
+        let match;
+        
+        // 提取单美元符号公式
+        while ((match = singleDollarRegex.exec(content)) !== null) {
+          formulas.push({
+            formula: `$${match[1]}$`,
+            type: 'inline'
+          });
+        }
+        
+        // 提取双美元符号公式
+        while ((match = doubleDollarRegex.exec(content)) !== null) {
+          formulas.push({
+            formula: `$$${match[1]}$$`,
+            type: 'display'
+          });
+        }
+        
+        // 提取方括号公式
+        while ((match = bracketRegex.exec(content)) !== null) {
+          formulas.push({
+            formula: `\\[${match[1]}\\]`,
+            type: 'display'
+          });
+        }
+        
+        // 提取圆括号公式
+        while ((match = parenthesisRegex.exec(content)) !== null) {
+          formulas.push({
+            formula: `\\(${match[1]}\\)`,
+            type: 'inline'
+          });
+        }
+        
+        return {
+          ...problem,
+          formulas: formulas
+        };
+      });
+    } catch (error) {
+      console.error('获取随机问题错误:', error);
       throw error;
     }
   }
