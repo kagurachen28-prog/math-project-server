@@ -1,3 +1,5 @@
+const { convertKeysToCamelCase } = require('../utils/caseConverter');
+
 /**
  * Knowledge Read Status Service
  * Handles the business logic for tracking user's learning progress
@@ -59,11 +61,13 @@ class KnowledgeReadStatusService {
         result = selectStmt.get(info.lastInsertRowid);
       }
 
+      // Convert snake_case to camelCase for API response
+      const convertedResult = convertKeysToCamelCase(result);
       return {
         success: true,
         data: {
-          ...result,
-          is_read: result.is_read === 1
+          ...convertedResult,
+          isRead: result.is_read === 1
         }
       };
     } catch (error) {
@@ -105,10 +109,10 @@ class KnowledgeReadStatusService {
       const results = stmt.all(userId, ...knowledgePointIds);
       console.log('Batch query results:', results.length, 'records found');
 
-      // Format the response to match the expected client format
+      // Format the response to match the expected client format with camelCase
       const data = results.map(row => ({
-        knowledge_point_id: row.knowledge_point_id,
-        is_read: row.is_read === 1
+        knowledgePointId: row.knowledge_point_id,
+        isRead: row.is_read === 1
       }));
       console.log('Formatted data sample:', data.slice(0, 5));
 
