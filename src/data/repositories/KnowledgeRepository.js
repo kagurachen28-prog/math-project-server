@@ -197,6 +197,27 @@ class KnowledgeRepository extends BaseRepository {
   }
 
   /**
+   * 获取随机知识点（包含examples字段）
+   * @param {number} count - 要获取的随机知识点数量
+   * @param {string} language - 语言代码
+   * @returns {Promise<Array>} - 随机知识点列表
+   */
+  async getRandomKnowledgePointsWithExamples(count = 100, language = 'zh') {
+    const query = `
+      SELECT kp.id, kp.category_key, kp.subcategory_key, 
+             kpi.title, kpi.description, kpi.detailed_description, kpi.examples,
+             kp.created_at, kp.updated_at
+      FROM knowledge_points kp
+      LEFT JOIN knowledge_points_i18n kpi ON kp.id = kpi.knowledge_point_id AND kpi.lang_code = ?
+      WHERE kpi.examples IS NOT NULL AND kpi.examples != '' AND kpi.examples != '[]'
+      ORDER BY RANDOM()
+      LIMIT ?
+    `;
+    
+    return this.all(query, [language, count]);
+  }
+
+  /**
    * 更新特定语言的知识点内容
    * @param {number} id - 知识点ID
    * @param {string} language - 语言代码

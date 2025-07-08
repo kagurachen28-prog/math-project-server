@@ -32,4 +32,7 @@ router.get('/knowledge/category/:category/formula/list', knowledgeController.get
 // 新的聚合端点，一次调用返回所有分类数量和列表
 router.get('/knowledge/aggregate', knowledgeController.getAggregateData);
 
+// 10. 获取随机知识点用于测试公式渲染
+router.get('/knowledge/random-test', knowledgeController.getRandomKnowledgePointsForTesting);
+
 module.exports = router;
