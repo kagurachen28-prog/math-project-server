@@ -63,3 +63,4 @@ docs/
 - [API文档](docs/api/index.md)
 - [部署指南](docs/deployment/production-setup.md)
 - [项目架构](docs/architecture/system-overview.md)
+- [开发者指南](docs/DEVELOPMENT.md)

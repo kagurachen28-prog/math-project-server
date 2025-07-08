@@ -13,6 +13,60 @@
 - 使用 supertest 测试 HTTP 接口。
 - **递进式开发**: 每个阶段完成后保证所有测试都能通过。
 
+### 测试模式和最佳实践
+
+#### 1. 简化路由测试模式
+```javascript
+process.env.NODE_ENV = 'test';
+
+const request = require('supertest');
+const express = require('express');
+
+describe('API Tests', () => {
+  let app;
+  
+  beforeEach(() => {
+    app = express();
+    app.use(express.json());
+    
+    // Define routes directly
+    app.get('/api/endpoint', (req, res) => {
+      res.json({ data: 'test' });
+    });
+  });
+  
+  it('should work', async () => {
+    const response = await request(app)
+      .get('/api/endpoint');
+    expect(response.status).toBe(200);
+  });
+});
+```
+
+#### 2. 服务层测试模式
+```javascript
+const sinon = require('sinon');
+
+describe('Service Tests', () => {
+  let dbStub;
+  
+  beforeEach(() => {
+    dbStub = sinon.stub();
+  });
+  
+  afterEach(() => {
+    sinon.restore();
+  });
+  
+  // Test implementation
+});
+```
+
+#### 3. 测试隔离原则
+- 创建独立的Express实例进行测试
+- Mock所有外部依赖（数据库、服务、中间件）
+- 使用简化的测试文件避免复杂依赖
+
 ---
 
 ## 二、单元测试开发计划
