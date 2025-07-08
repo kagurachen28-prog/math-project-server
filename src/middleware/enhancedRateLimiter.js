@@ -3,6 +3,14 @@ const rateLimit = require('express-rate-limit');
 const { isBlacklisted, blacklistIP } = require('./ipBlacklist');
 const { SecurityViolationError } = require('../utils/errors/SecurityErrors');
 const { isLocalIP, isLocalForwarded } = require('./antiCrawler');
+const { 
+  getStandardErrorMessage, 
+  getApiErrorMessage, 
+  getAuthErrorMessage, 
+  getBurstErrorMessage, 
+  getResourceErrorMessage,
+  calculateRetryAfter 
+} = require('./rateLimitMessages');
 
 // Create a memory store with dynamic key expiration
 class AdvancedMemoryStore {
@@ -86,10 +94,8 @@ const standardLimiter = rateLimit({
     // Add random delay to rate limited responses (1-2 seconds)
     const delay = 1000 + Math.random() * 1000;
     setTimeout(() => {
-      res.status(429).json({
-        error: options.message.error,
-        retryAfter: Math.ceil(options.windowMs / 1000)
-      });
+      const errorMessage = getStandardErrorMessage(req, calculateRetryAfter(options.windowMs));
+      res.status(429).json(errorMessage);
     }, delay);
   },
   store: standardStore
@@ -116,10 +122,8 @@ const apiLimiter = rateLimit({
     // Add random delay (1-2 seconds)
     const delay = 1000 + Math.random() * 1000;
     setTimeout(() => {
-      res.status(429).json({
-        error: options.message.error,
-        retryAfter: Math.ceil(options.windowMs / 1000)
-      });
+      const errorMessage = getApiErrorMessage(req, calculateRetryAfter(options.windowMs));
+      res.status(429).json(errorMessage);
     }, delay);
     
     // If client exceeds API limit by 2x, add to suspicious patterns
@@ -148,10 +152,8 @@ const authLimiter = rateLimit({
     // Add longer random delay (2-3 seconds) for auth endpoints
     const delay = 2000 + Math.random() * 1000;
     setTimeout(() => {
-      res.status(429).json({
-        error: options.message.error,
-        retryAfter: Math.ceil(options.windowMs / 1000)
-      });
+      const errorMessage = getAuthErrorMessage(req, calculateRetryAfter(options.windowMs));
+      res.status(429).json(errorMessage);
     }, delay);
     
     // If client exceeds auth limit by 2x, blacklist temporarily
@@ -212,9 +214,8 @@ const burstDetection = (req, res, next) => {
         // Add substantial delay to slow down automated attacks
         const delay = 3000;
         setTimeout(() => {
-          res.status(429).json({ 
-            error: 'Request rate too high. Please reduce request frequency.' 
-          });
+          const errorMessage = getBurstErrorMessage(req);
+          res.status(429).json(errorMessage);
         }, delay);
         return;
       }
@@ -270,10 +271,8 @@ const resourceLimiter = (req, res, next) => {
     // Add random delay
     const delay = 1000 + Math.random() * 1000;
     setTimeout(() => {
-      res.status(429).json({
-        error: `Rate limit for ${basePath} exceeded. Please try again later.`,
-        retryAfter: 300 // 5 minutes in seconds
-      });
+      const errorMessage = getResourceErrorMessage(req, basePath, 300);
+      res.status(429).json(errorMessage);
     }, delay);
     return;
   }
