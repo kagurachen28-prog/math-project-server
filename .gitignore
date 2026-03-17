@@ -70,3 +70,4 @@ test-token.js
 # Temporary extracted data
 *.extracted.json
 *-complete.json
+.env.development
