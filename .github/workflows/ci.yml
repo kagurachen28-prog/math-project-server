@@ -23,12 +23,23 @@ jobs:
 
       - run: npm ci
 
+      # Generate random secrets for each CI run so no sensitive values
+      # are hardcoded in the workflow file. These are ephemeral CI-only
+      # test values — they are NOT production credentials.
+      - name: Generate CI test secrets
+        id: secrets
+        run: |
+          echo "jwt_secret=$(openssl rand -hex 32)" >> "$GITHUB_OUTPUT"
+          echo "session_secret=$(openssl rand -hex 32)" >> "$GITHUB_OUTPUT"
+          echo "admin_password=$(openssl rand -hex 16)" >> "$GITHUB_OUTPUT"
+
       - name: Run tests
         run: npm test
         env:
           NODE_ENV: test
-          JWT_SECRET: ci-test-jwt-secret-not-real
-          SESSION_SECRET: ci-test-session-secret-not-real
+          # CI-only test values — randomly generated per run, not real credentials
+          JWT_SECRET: ${{ steps.secrets.outputs.jwt_secret }}
+          SESSION_SECRET: ${{ steps.secrets.outputs.session_secret }}
           ADMIN_USERNAME: ci-test-admin
-          ADMIN_PASSWORD: ci-test-password
+          ADMIN_PASSWORD: ${{ steps.secrets.outputs.admin_password }}
           ALLOWED_ORIGINS: http://localhost:3000
