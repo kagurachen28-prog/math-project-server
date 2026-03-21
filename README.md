@@ -1,5 +1,18 @@
 # 数学项目服务端
 
+> ## 🚨 Security Notice — Action Required
+>
+> Sensitive credentials (`.env` files containing `JWT_SECRET`, `SESSION_SECRET`,
+> OAuth secrets, and admin passwords) **remain in this repository's git history**.
+> They were removed from tracking but past commits still contain the plaintext values.
+>
+> **Before deploying or sharing this repo you MUST:**
+> 1. Run the git history cleanup script — see [`docs/security/GIT_HISTORY_CLEANUP.md`](docs/security/GIT_HISTORY_CLEANUP.md)
+> 2. Force-push the rewritten history
+> 3. **Rotate every credential** listed in the cleanup guide — treat them all as compromised
+>
+> Until these steps are complete, anyone with repo access can retrieve the secrets.
+
 基于 Express.js 和 SQLite 的数学学习平台后端服务。
 
 ### 安装步骤

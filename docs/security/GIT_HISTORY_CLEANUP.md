@@ -1,5 +1,23 @@
 # Security: Git History Cleanup Guide
 
+> ## 🚨 CRITICAL SECURITY WARNING
+>
+> **Sensitive credentials (JWT_SECRET, SESSION_SECRET, OAuth secrets, admin passwords)
+> are still accessible in this repository's git history.** Merging this PR removes the
+> files from the working tree, but **does NOT erase them from past commits**.
+>
+> Anyone with read access to this repo can retrieve the secrets right now:
+> ```bash
+> git log --all --oneline -- .env
+> git show <commit-hash>:.env
+> ```
+>
+> **The repo owner MUST run the cleanup script below AND rotate every exposed
+> credential.** Until both steps are complete, all secrets should be considered
+> compromised.
+
+---
+
 ## Problem
 
 Several files containing sensitive data were committed to the repository before `.gitignore` rules were added:
